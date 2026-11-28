@@ -287,7 +287,7 @@ function AddressContent({ net, address }: { net: NetworkId; address: string }) {
             </div>
           </div>
         </Card>
-        <Card title={t`QR code`} layer="core" id="address-qr">
+        <Card title={t`QR code`} layer="core">
           <AddressQr address={address} />
         </Card>
       </div>
