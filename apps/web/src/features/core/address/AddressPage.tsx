@@ -1,7 +1,7 @@
 import { Plural, useLingui } from '@lingui/react/macro'
 import { type UseQueryResult } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
-import { useMemo, useState, type ReactNode } from 'react'
+import { useMemo, type ReactNode } from 'react'
 import { useLiveFeedStamp } from '@/data/core/seen-pending'
 import { stampOf, type SourceStamp, type Sourced } from '@/data/envelope'
 import { useDecentralizedOnly } from '@/data/health'
@@ -24,7 +24,6 @@ import {
   Stat,
   Time,
   Unavailable,
-  useMediaQuery,
   useReveal,
 } from '@/ui'
 import { deferred } from '@/ui/deferred'
@@ -149,8 +148,6 @@ function PendingCard({ pending, stamp }: { pending: PendingTx[]; stamp?: SourceS
 
 function AddressContent({ net, address }: { net: NetworkId; address: string }) {
   const { t } = useLingui()
-  const phone = useMediaQuery('(max-width: 640px)')
-  const [qrOpen, setQrOpen] = useState(false)
   const { index, from, seen, summary, txs, utxos, pendingInIndex } = useAddressData(net, address)
   const live = useAddressActivity(net, address, !isDevnet(net) && !index.pending, from)
 
@@ -248,22 +245,6 @@ function AddressContent({ net, address }: { net: NetworkId; address: string }) {
           title={t`Summary`}
           layer="core"
           source={stamp}
-          actions={
-            phone ? (
-              <button
-                type="button"
-                className="dh-btn dh-btn--sm"
-                aria-expanded={qrOpen}
-                aria-controls="address-qr"
-                data-address-qr-toggle
-                onClick={() => {
-                  setQrOpen((v) => !v)
-                }}
-              >
-                {qrOpen ? t`Hide QR code` : t`Show QR code`}
-              </button>
-            ) : undefined
-          }
           state={cardState(summary)}
           error={summary.error}
           onRetry={() => void summary.refetch()}
@@ -305,17 +286,10 @@ function AddressContent({ net, address }: { net: NetworkId; address: string }) {
               />
             </div>
           </div>
-          {phone ? (
-            <div id="address-qr" className="mt-3" data-address-qr hidden={!qrOpen}>
-              {qrOpen ? <AddressQr address={address} /> : null}
-            </div>
-          ) : null}
         </Card>
-        {phone ? null : (
-          <Card title={t`QR code`} layer="core">
-            <AddressQr address={address} />
-          </Card>
-        )}
+        <Card title={t`QR code`} layer="core" id="address-qr">
+          <AddressQr address={address} />
+        </Card>
       </div>
 
       <PendingCard pending={pending} />

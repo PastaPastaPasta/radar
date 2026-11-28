@@ -119,9 +119,7 @@ test.describe('address page', () => {
     await expect(summary).toContainText(/DASH/)
 
     await expect(page.getByRole('table', { name: /Transactions/ })).toBeVisible()
-    const showQr = page.getByRole('button', { name: 'Show QR code' })
-    if ((page.viewportSize()?.width ?? 1000) <= 640) await showQr.click()
-    else await expect(showQr).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Show QR code' })).toHaveCount(0)
     await expect(page.getByRole('img', { name: /QR code of the address/ })).toBeVisible()
     await expect(page.locator('[data-live]')).toBeVisible()
     await sourced(page)

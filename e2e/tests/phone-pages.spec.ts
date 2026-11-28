@@ -68,7 +68,7 @@ test.describe('A long name in a phone row card', () => {
 })
 
 test.describe('Address summary on a phone', () => {
-  test('keeps the figures in one block, the QR code behind a button, and the history close @IN-06 @HY-08', async ({
+  test('keeps the figures in one block, shows the QR code, and keeps the history close @IN-06 @HY-08', async ({
     page,
   }) => {
     test.skip(!onPhone(page), 'phone layout only')
@@ -76,14 +76,8 @@ test.describe('Address summary on a phone', () => {
     const summary = page.locator('[data-address-summary]')
     await expect(summary).toContainText('Balance')
     await expect(page.getByText('Watching for new transactions on this address.')).toBeVisible()
-    await expect(page.locator('#address-qr')).toBeHidden()
-    await expect(page.locator('#address-qr img')).toHaveCount(0)
-    const toggle = page.getByRole('button', { name: 'Show QR code' })
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
-    await toggle.click()
-    await expect(page.locator('#address-qr')).toBeVisible()
-    await page.getByRole('button', { name: 'Hide QR code' }).click()
-    await expect(page.locator('#address-qr')).toBeHidden()
+    await expect(page.getByRole('img', { name: /QR code of the address/ })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Show QR code' })).toHaveCount(0)
     const first = page.locator('#history tbody tr').first()
     await expect(first).toBeVisible()
     const top = await first.evaluate((el) => el.getBoundingClientRect().top + window.scrollY)
