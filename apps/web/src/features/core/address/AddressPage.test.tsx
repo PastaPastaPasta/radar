@@ -102,9 +102,8 @@ describe('Address page', () => {
       )
     afterEach(() => vi.unstubAllGlobals())
 
-    it('groups the figures in one block and shows the QR code only on request @IN-06 @HY-08', async () => {
+    it('groups the figures in one block and shows the QR code with no toggle @IN-06 @HY-08', async () => {
       phone()
-      const user = userEvent.setup()
       renderAt(`/address/${ADDRESS}`)
       const summary = await waitFor(() => {
         const el = document.querySelector<HTMLElement>('[data-address-summary]')
@@ -120,34 +119,10 @@ describe('Address page', () => {
       ]) {
         expect(within(summary).getByText(label)).toBeInTheDocument()
       }
-      expect(screen.queryByRole('heading', { name: 'QR code' })).toBeNull()
-      expect(screen.queryByRole('img', { name: /QR code of the address/ })).toBeNull()
       expect(await screen.findByText(/Watching for new transactions/)).toBeVisible()
-      const toggle = screen.getByRole('button', { name: 'Show QR code' })
-      expect(toggle).toHaveAttribute('aria-expanded', 'false')
-      await user.click(toggle)
+      expect(screen.getByRole('heading', { name: 'QR code' })).toBeInTheDocument()
       expect(await screen.findByRole('img', { name: /QR code of the address/ })).toBeVisible()
-      expect(screen.getByRole('button', { name: 'Hide QR code' })).toHaveAttribute(
-        'aria-expanded',
-        'true',
-      )
-      await user.click(screen.getByRole('button', { name: 'Hide QR code' }))
-      expect(screen.queryByRole('img', { name: /QR code of the address/ })).toBeNull()
-    })
-
-    it('points the QR toggle at an element that exists whether the code is open or closed @IN-06', async () => {
-      phone()
-      const user = userEvent.setup()
-      renderAt(`/address/${ADDRESS}`)
-      const toggle = await screen.findByRole('button', { name: 'Show QR code' })
-      const target = () => document.getElementById(toggle.getAttribute('aria-controls')!)
-      expect(target()).not.toBeNull()
-      expect(target()).not.toBeVisible()
-      await user.click(toggle)
-      expect(target()).toBeVisible()
-      await user.click(toggle)
-      expect(target()).not.toBeNull()
-      expect(target()).not.toBeVisible()
+      expect(screen.queryByRole('button', { name: 'Show QR code' })).toBeNull()
     })
   })
 
