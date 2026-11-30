@@ -1,20 +1,25 @@
 import { useQueries, useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
+import { core } from '@/data/core/client'
 import { coreQueries } from '@/data/core/queries'
 import type { MnRow } from '@/data/masternodes/rows'
+import { dataClass, viewKeys } from '@/data/query'
 import { radarQueries } from '@/data/radar/queries'
 import { useRefetchOnRise } from '@/features/entity'
 import type { NetworkId } from '@/lib/network'
 import { byPayout, payeeOf, type Payee } from './payee'
 
-/** How many of the newest blocks the feed shows. */
-export const FEED_BLOCKS = 8
+/** A block at or below the tip that nodes don't serve yet is asked for again this often, this many times. */
+const NOT_YET_MS = 4_000
+const NOT_YET_READS = 4
+
+const notYet = () => new Error('No node serves this block yet')
 
 export interface LiveBlock {
   height: number
   /** ms; undefined until the block is read. */
   time: number | undefined
-  /** Undefined until the block is read. */
+  /** Undefined until the block and Radar's list are both read. */
   payee: Payee | undefined
   failed: boolean
 }
@@ -27,15 +32,16 @@ export interface LiveBlocks {
 }
 
 /**
- * The map's live part. The newest blocks, each with the masternode it paid, follow the tip as the shell's stream
- * raises it. Each new block also asks Radar's small status document again: when it names a finished crawl, every
- * older crawl document on the page is read again (`watchCrawls`), so the map moves to the new crawl within a block
- * instead of waiting out the five-minute poll of the 2 MB list.
+ * The map's live part. The newest `count` blocks, each with the masternode it paid, follow the tip as the shell's
+ * stream raises it. Each new block also asks Radar's small status document again: when it names a finished crawl,
+ * every older crawl document on the page is read again (`watchCrawls`), so the map moves to the new crawl within a
+ * block instead of waiting out the five-minute poll of the 2 MB list. `rows` is undefined until that list is read,
+ * and no payee is named before then.
  */
 export function useLiveBlocks(
   net: NetworkId,
-  rows: readonly MnRow[],
-  enabled: boolean,
+  rows: readonly MnRow[] | undefined,
+  { count, enabled }: { count: number; enabled: boolean },
 ): LiveBlocks {
   const tipQ = useQuery({ ...coreQueries.tip(net), enabled })
   const tip = tipQ.data?.data.height
@@ -47,25 +53,36 @@ export function useLiveBlocks(
     () =>
       tip === undefined
         ? []
-        : Array.from({ length: FEED_BLOCKS }, (_, i) => tip - i).filter((h) => h >= 0),
-    [tip],
+        : Array.from({ length: count }, (_, i) => tip - i).filter((h) => h >= 0),
+    [tip, count],
   )
   const reads = useQueries({
     queries: heights.map((height) => ({
-      ...coreQueries.block(net, { height }, { priority: 'prefetch' }),
+      ...dataClass('live'),
+      // Its own entry: here a missing block is one a node doesn't serve yet (its header came first), not a miss.
+      queryKey: viewKeys(net, 'map-block', { height }),
+      queryFn: async ({ signal }: { signal: AbortSignal }) => {
+        const got = await core.block(net, { height }, signal, { priority: 'prefetch' })
+        if (got.data === null) throw notYet()
+        return { ...got, data: got.data }
+      },
+      retry: NOT_YET_READS,
+      retryDelay: NOT_YET_MS,
       enabled,
     })),
   })
-  const payouts = useMemo(() => byPayout(rows), [rows])
-  const blocks = heights.map((height, i): LiveBlock => {
-    const q = reads[i]
-    const b = q?.data?.data ?? undefined
-    return {
-      height,
-      time: b?.time,
-      payee: b ? payeeOf(b, payouts) : undefined,
-      failed: q?.isError === true || q?.data?.data === null,
-    }
-  })
-  return { tip, blocks }
+  const payouts = useMemo(() => (rows ? byPayout(rows) : undefined), [rows])
+  return {
+    tip,
+    blocks: heights.map((height, i): LiveBlock => {
+      const q = reads[i]
+      const block = q?.data?.data
+      return {
+        height,
+        time: block?.time,
+        payee: block && payouts ? payeeOf(block, payouts) : undefined,
+        failed: q?.isError === true,
+      }
+    }),
+  }
 }

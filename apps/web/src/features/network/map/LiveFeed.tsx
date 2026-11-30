@@ -26,8 +26,11 @@ export function LiveFeed({
   crawlTip,
   onNode,
   selected,
+  listError,
 }: {
   tip: number | undefined
+  /** Radar's list failed, so no payee can be named. */
+  listError: boolean
   blocks: readonly LiveBlock[]
   /** The block Radar's list was read at, so the feed can say how far the chain has moved since. */
   crawlTip: number | undefined
@@ -58,6 +61,11 @@ export function LiveFeed({
           </>
         ) : null}
       </p>
+      {listError ? (
+        <p className="rx-feed__wait rx-dim" data-feed-no-list>
+          {t`Radar’s masternode list couldn’t be read, so the payees aren’t named.`}
+        </p>
+      ) : null}
       {blocks.length === 0 ? (
         <p className="rx-feed__wait rx-dim">{t`Waiting for the chain’s tip…`}</p>
       ) : (
@@ -95,7 +103,10 @@ function FeedRow({
     body = b.failed ? (
       <span className="rx-dim">{t`This block couldn’t be read.`}</span>
     ) : (
-      <span className="rx-skel rx-feed__skel" aria-label={t`Reading the block…`} />
+      <>
+        <span className="rx-skel rx-feed__skel" aria-hidden="true" />
+        <span className="dh-sr">{t`Reading the block…`}</span>
+      </>
     )
   } else if (p.kind === 'unknown') {
     body = <span className="rx-dim">{t`Paid a masternode Radar’s list doesn’t have yet.`}</span>

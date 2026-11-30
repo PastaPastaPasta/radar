@@ -40,7 +40,7 @@ msgstr "{0, plural, other {一半由 # 家提供商承载}}"
 msgid "{0, plural, one {One of # masternodes paid at this address} other {One of # masternodes paid at this address}}"
 msgstr "{0, plural, other {在此地址收款的 # 个主节点之一}}"
 
-#. placeholder {0}: formatInt(Math.max(0, tip - c.last_paid_height))
+#. placeholder {0}: formatInt(Math.max(0, tip - last))
 msgid "{0} blocks ago"
 msgstr "{0} 个区块前"
 
@@ -174,7 +174,7 @@ msgstr "于区块 {0} 被封禁"
 msgid "Block"
 msgstr "区块"
 
-#. placeholder {0}: formatInt(c.last_paid_height)
+#. placeholder {0}: formatInt(last)
 msgid "block {0}"
 msgstr "区块 {0}"
 
@@ -538,6 +538,9 @@ msgstr "Radar 不抓取开发网。"
 
 msgid "Radar's last crawl finished"
 msgstr "Radar 上次抓取完成于"
+
+msgid "Radar’s masternode list couldn’t be read, so the payees aren’t named."
+msgstr "无法读取 Radar 的主节点列表，因此不显示收款方。"
 
 msgid "Ranking"
 msgstr "排名"

@@ -40,7 +40,7 @@ msgstr "{0, plural, other {半数が # 社のプロバイダー}}"
 msgid "{0, plural, one {One of # masternodes paid at this address} other {One of # masternodes paid at this address}}"
 msgstr "{0, plural, other {このアドレスで支払いを受ける # 台のマスターノードの 1 台}}"
 
-#. placeholder {0}: formatInt(Math.max(0, tip - c.last_paid_height))
+#. placeholder {0}: formatInt(Math.max(0, tip - last))
 msgid "{0} blocks ago"
 msgstr "{0} ブロック前"
 
@@ -174,7 +174,7 @@ msgstr "ブロック {0} で BAN"
 msgid "Block"
 msgstr "ブロック"
 
-#. placeholder {0}: formatInt(c.last_paid_height)
+#. placeholder {0}: formatInt(last)
 msgid "block {0}"
 msgstr "ブロック {0}"
 
@@ -538,6 +538,9 @@ msgstr "Radar は devnet をクロールしません。"
 
 msgid "Radar's last crawl finished"
 msgstr "Radar の直近のクロール完了"
+
+msgid "Radar’s masternode list couldn’t be read, so the payees aren’t named."
+msgstr "Radar のマスターノード一覧を読み込めなかったため、受取先は表示されません。"
 
 msgid "Ranking"
 msgstr "ランキング"

@@ -40,7 +40,7 @@ msgstr "{0, plural, one {Yarısı # sağlayıcıda} other {Yarısı # sağlayıc
 msgid "{0, plural, one {One of # masternodes paid at this address} other {One of # masternodes paid at this address}}"
 msgstr "{0, plural, one {Bu adrese ödeme alan # masternode’dan biri} other {Bu adrese ödeme alan # masternode’dan biri}}"
 
-#. placeholder {0}: formatInt(Math.max(0, tip - c.last_paid_height))
+#. placeholder {0}: formatInt(Math.max(0, tip - last))
 msgid "{0} blocks ago"
 msgstr "{0} blok önce"
 
@@ -174,7 +174,7 @@ msgstr "{0}. blokta yasaklandı"
 msgid "Block"
 msgstr "Blok"
 
-#. placeholder {0}: formatInt(c.last_paid_height)
+#. placeholder {0}: formatInt(last)
 msgid "block {0}"
 msgstr "blok {0}"
 
@@ -538,6 +538,9 @@ msgstr "Radar devnet’leri taramaz."
 
 msgid "Radar's last crawl finished"
 msgstr "Radar’ın son taraması tamamlandı"
+
+msgid "Radar’s masternode list couldn’t be read, so the payees aren’t named."
+msgstr "Radar’ın masternode listesi okunamadı, bu yüzden ödeme alanlar gösterilmiyor."
 
 msgid "Ranking"
 msgstr "Sıralama"

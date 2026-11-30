@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { act, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, screen, waitFor } from '@testing-library/react'
+import { useState } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { core } from '@/data/core/client'
 import type { DecodedBlock } from '@/data/core/types'
@@ -44,8 +45,8 @@ const blockAt = (height: number) =>
     ],
   } as unknown as DecodedBlock)
 
-function Feed() {
-  const live = useLiveBlocks('mainnet', ROWS, true)
+function Feed({ rows }: { rows: typeof ROWS | undefined }) {
+  const live = useLiveBlocks('mainnet', rows, { count: 8, enabled: true })
   return (
     <LiveFeed
       tip={live.tip}
@@ -53,6 +54,7 @@ function Feed() {
       crawlTip={100}
       onNode={() => undefined}
       selected={undefined}
+      listError={false}
     />
   )
 }
@@ -81,7 +83,7 @@ describe('the map’s latest blocks @RA-50', () => {
     await renderInRouter(
       <I18nProvider i18n={i18n}>
         <QueryClientProvider client={client}>
-          <Feed />
+          <Feed rows={ROWS} />
         </QueryClientProvider>
       </I18nProvider>,
     )
@@ -104,5 +106,51 @@ describe('the map’s latest blocks @RA-50', () => {
     expect(document.querySelector('[data-newest]')).toHaveTextContent('Evo')
     await waitFor(() => expect(statusReads).toBe(2))
     server.events.removeListener('request:start', count)
+  })
+
+  it('names no payee before Radar’s list is read, and asks again for a block no node serves yet', async () => {
+    vi.spyOn(core, 'tip').mockResolvedValue(tip(102))
+    let misses = 0
+    const reads = vi.spyOn(core, 'block').mockImplementation((_net, ref) => {
+      const height = 'height' in ref ? ref.height : 0
+      if (height === 102 && misses < 1) {
+        misses++
+        return Promise.resolve(stamped(null))
+      }
+      return Promise.resolve(blockAt(height))
+    })
+    const client = new QueryClient()
+    function Later() {
+      const [read, setRead] = useState(false)
+      return (
+        <>
+          <button
+            type="button"
+            onClick={() => {
+              setRead(true)
+            }}
+          >
+            read the list
+          </button>
+          <Feed rows={read ? ROWS : undefined} />
+        </>
+      )
+    }
+    await renderInRouter(
+      <I18nProvider i18n={i18n}>
+        <QueryClientProvider client={client}>
+          <Later />
+        </QueryClientProvider>
+      </I18nProvider>,
+    )
+    await waitFor(() => expect(feedHeights()).toHaveLength(8))
+    await waitFor(() => expect(reads).toHaveBeenCalledTimes(9), { timeout: 10_000 })
+    expect(screen.queryByText(/Radar’s list doesn’t have/)).toBeNull()
+    expect(screen.queryByText('Falkenstein, Germany')).toBeNull()
+    expect(screen.queryByText(/couldn’t be read/)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'read the list' }))
+    await waitFor(() =>
+      expect(document.querySelector('[data-newest]')).toHaveTextContent('Falkenstein, Germany'),
+    )
   })
 })

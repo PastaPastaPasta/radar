@@ -40,7 +40,7 @@ msgstr "{0, plural, one {Die Hälfte bei # Anbieter} other {Die Hälfte bei # An
 msgid "{0, plural, one {One of # masternodes paid at this address} other {One of # masternodes paid at this address}}"
 msgstr "{0, plural, one {Einer von # Masternodes mit Auszahlung an diese Adresse} other {Einer von # Masternodes mit Auszahlung an diese Adresse}}"
 
-#. placeholder {0}: formatInt(Math.max(0, tip - c.last_paid_height))
+#. placeholder {0}: formatInt(Math.max(0, tip - last))
 msgid "{0} blocks ago"
 msgstr "vor {0} Blöcken"
 
@@ -174,7 +174,7 @@ msgstr "Bei Block {0} gesperrt"
 msgid "Block"
 msgstr "Block"
 
-#. placeholder {0}: formatInt(c.last_paid_height)
+#. placeholder {0}: formatInt(last)
 msgid "block {0}"
 msgstr "Block {0}"
 
@@ -538,6 +538,9 @@ msgstr "Radar crawlt keine Devnets."
 
 msgid "Radar's last crawl finished"
 msgstr "Der letzte Crawl von Radar endete"
+
+msgid "Radar’s masternode list couldn’t be read, so the payees aren’t named."
+msgstr "Radars Masternode-Liste konnte nicht gelesen werden, daher werden die Empfänger nicht genannt."
 
 msgid "Ranking"
 msgstr "Rangliste"

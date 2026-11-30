@@ -3,7 +3,7 @@ import { useLingui } from '@lingui/react/macro'
 import { useQuery, type UseQueryResult } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import type { MessageDescriptor } from '@lingui/core'
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useMemo, type ReactNode } from 'react'
 import { stampOf, type Sourced } from '@/data/envelope'
 import { useDecentralizedOnly } from '@/data/health'
 import { mnHostLabels } from '@/data/masternodes/facets'
@@ -90,6 +90,10 @@ interface Board {
   summary: UseQueryResult<Sourced<unknown>> | undefined
   loading: boolean
   tip: number | undefined
+  /** Radar's masternode list, which every view reads for the feed's payees: undefined until it is read. */
+  payeeRows: MnRow[] | undefined
+  rowsPending: boolean
+  rowsError: boolean
   /**
    * An old map link's hidden categories, applied as they were, and the same in the list's filters (`undefined` when
    * the list's filters can't say it).
@@ -163,6 +167,9 @@ function useBoard(net: NetworkId, controls: MapSearchControls, enabled: boolean)
     summary: nodes ? sumQ : undefined,
     loading: enabled && (nodes ? geoQ.isPending : mnQ.isPending),
     tip: mnQ.data?.height,
+    payeeRows: mnQ.data ? rows : undefined,
+    rowsPending: enabled && mnQ.isPending,
+    rowsError: mnQ.isError,
     legacy:
       hiddenBy && search.hide
         ? {
@@ -311,7 +318,10 @@ function MapBoard({ board: b, controls }: { board: Board; controls: MapSearchCon
   const narrow = useMediaQuery(NARROW)
   const total = b.conc?.city.total ?? 0
   const share = useShare(total)
-  const live = useLiveBlocks(net, b.rows, true)
+  const live = useLiveBlocks(net, b.payeeRows, {
+    count: phone ? 4 : 8,
+    enabled: !b.query.isError,
+  })
   useSectionSource([
     b.query.data ? stampOf(b.query.data) : undefined,
     b.summary?.data ? stampOf(b.summary.data) : undefined,
@@ -369,13 +379,18 @@ function MapBoard({ board: b, controls }: { board: Board; controls: MapSearchCon
     }
     const p = findPlace(b.places, id)
     const off = p && !inBox(regionBox(region), ...projectWorld(p.lon, p.lat))
-    set({ place: id, protx: undefined, ...(off ? { region: undefined } : {}) })
+    set({ place: id, protx: undefined, rank: undefined, ...(off ? { region: undefined } : {}) })
   }
   const clear = () => {
     set(clearedFilters(b.scope))
   }
+  // A payee is a masternode: opening one from every reachable address counts masternodes, so its card's counts are.
   const openNode = (protx: string) => {
-    set({ protx: protx === search.protx ? undefined : protx, place: undefined })
+    set({
+      ...(b.scope === 'nodes' ? scopeChange('mn') : {}),
+      protx: protx === search.protx ? undefined : protx,
+      place: undefined,
+    })
   }
 
   const card =
@@ -383,6 +398,10 @@ function MapBoard({ board: b, controls }: { board: Board; controls: MapSearchCon
       <NodePanel
         row={shown}
         tip={live.tip ?? b.tip}
+        paidAt={
+          live.blocks.find((x) => x.payee?.kind === 'one' && x.payee.row.protx === shown.protx)
+            ?.height
+        }
         standing={standing}
         share={share}
         onClose={
@@ -443,7 +462,8 @@ function MapBoard({ board: b, controls }: { board: Board; controls: MapSearchCon
                 {card}
                 <LiveFeed
                   tip={live.tip}
-                  blocks={phone ? live.blocks.slice(0, 4) : live.blocks}
+                  blocks={live.blocks}
+                  listError={b.rowsError}
                   crawlTip={b.tip}
                   onNode={openNode}
                   selected={search.protx}
@@ -747,7 +767,7 @@ function Notes({ board: b, controls }: { board: Board; controls: MapSearchContro
             : null}
         </p>
       ) : null}
-      {search.protx && !b.loading && !b.rows.some((r) => r.protx === search.protx) ? (
+      {search.protx && b.payeeRows && !b.rows.some((r) => r.protx === search.protx) ? (
         <p className="rx-mapnote" role="status" data-node-missing>
           {t`The masternode in the address is not in Radar's list: it may have left the network.`}
         </p>
@@ -846,9 +866,12 @@ function NodePanel({
   onCountBanned,
   onCountTypes,
   onClear,
+  paidAt,
 }: {
   row: MnRow
   tip: number | undefined
+  /** The feed's block that paid it, newer than the crawl's record. */
+  paidAt: number | undefined
   standing: Standing
   share: (n: number) => string
   onClose: (() => void) | undefined
@@ -923,7 +946,7 @@ function NodePanel({
           </>
         ) : null}
       </p>
-      <NodeCard row={row} tip={tip} />
+      <NodeCard row={row} tip={tip} paidAt={paidAt} />
     </section>
   )
 }
@@ -947,7 +970,7 @@ function Rankings({
 }) {
   const { t } = useLingui()
   const { search, filter, set } = controls
-  const [tab, setTab] = useState<RankTab>('city')
+  const tab: RankTab = search.rank ?? 'city'
   const conc = b.conc
   const cityShare = useShare(conc?.city.total ?? 0)
   const countryShare = useShare(conc?.country.total ?? 0)
@@ -966,7 +989,6 @@ function Rankings({
         ? plural(f.k, { one: 'Half in # country', other: 'Half in # countries' })
         : plural(f.k, { one: 'Half with # provider', other: 'Half with # providers' })
   }
-  const halfLine = t`Half of the total above`
 
   const head = (
     <div className="rx-mrankings__head">
@@ -1048,7 +1070,6 @@ function Rankings({
       })}
       share={cityShare}
       unknown={nodes ? t`No place (mostly Tor and I2P)` : t`No location`}
-      halfLine={halfLine}
       shown={(n, all) => t`Showing ${formatInt(n)} of ${formatInt(all)} cities`}
       picked={search.place}
       onPick={onPlace}
@@ -1078,7 +1099,6 @@ function Rankings({
         }))}
         share={countryShare}
         unknown={nodes ? t`No location (mostly Tor and I2P)` : t`No location`}
-        halfLine={halfLine}
         shown={(n, all) => t`Showing ${formatInt(n)} of ${formatInt(all)} countries`}
         picked={filter.country?.length === 1 ? filter.country[0] : undefined}
         onPick={
@@ -1108,7 +1128,6 @@ function Rankings({
         }))}
         share={providerShare}
         unknown={nodes ? t`No provider on record (mostly Tor and I2P)` : t`No provider on record`}
-        halfLine={halfLine}
         shown={(n, all) => t`Showing ${formatInt(n)} of ${formatInt(all)} hosting providers`}
         picked={conc.provider.ranked.find((s) => s.asns?.join(',') === filter.host?.join(','))?.key}
         onPick={
@@ -1138,10 +1157,12 @@ function Rankings({
             ]}
             value={tab}
             onChange={(id) => {
-              setTab(id as RankTab)
+              set({ rank: id === 'city' ? undefined : (id as Exclude<RankTab, 'city'>) })
             }}
           />
-          {tab === 'city' ? cities : (fromSummary ?? (tab === 'country' ? countries : providers))}
+          <Fragment key={tab}>
+            {tab === 'city' ? cities : (fromSummary ?? (tab === 'country' ? countries : providers))}
+          </Fragment>
         </>
       ) : (
         <div className="rx-mrankings__grid">

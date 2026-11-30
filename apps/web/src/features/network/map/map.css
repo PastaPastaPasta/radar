@@ -510,6 +510,10 @@
   gap: 20px;
   align-items: start;
 }
+/* one ranking at a time, at a width where its numbers stay next to its names */
+.rx-mrankings > .rx-mrank {
+  max-width: 640px;
+}
 .rx-mrankings > .dh-seg.rx-seg {
   justify-self: start;
   max-width: 100%;

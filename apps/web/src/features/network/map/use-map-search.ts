@@ -11,6 +11,8 @@ export interface MapSearch extends MnFilter {
   /** The city picked on the map or in the list. */
   place?: string | undefined
   region?: Exclude<Region, 'world'> | undefined
+  /** The ranking a narrow screen shows; cities when absent. */
+  rank?: 'country' | 'provider' | undefined
   protx?: string | undefined
   /** Links from the old map: read once, turned into the filter they meant, then dropped. */
   color?: ColorMode | undefined

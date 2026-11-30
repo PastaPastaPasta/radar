@@ -9,14 +9,24 @@ import { placeText } from './place-text'
 const DASH = '—'
 
 /** One masternode's facts: the card the map shows for the masternode in its address. */
-export function NodeCard({ row, tip }: { row: MnRow; tip: number | undefined }) {
+export function NodeCard({
+  row,
+  tip,
+  paidAt,
+}: {
+  row: MnRow
+  tip: number | undefined
+  /** A block seen paying it since the crawl, which then wins over the crawl's record. */
+  paidAt?: number | undefined
+}) {
   const { t } = useLingui()
   const c = row.crawl
-  const paid = !c?.last_paid_height
+  const last = Math.max(paidAt ?? 0, c?.last_paid_height ?? 0)
+  const paid = !last
     ? t`never`
     : tip
-      ? t`${formatInt(Math.max(0, tip - c.last_paid_height))} blocks ago`
-      : t`block ${formatInt(c.last_paid_height)}`
+      ? t`${formatInt(Math.max(0, tip - last))} blocks ago`
+      : t`block ${formatInt(last)}`
   const facts: [string, string][] = [
     [t`Address`, row.service ?? DASH],
     [t`Version`, c?.version ?? DASH],

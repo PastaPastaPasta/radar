@@ -40,7 +40,7 @@ msgstr "{0, plural, one {Metade em # fornecedor} other {Metade em # fornecedores
 msgid "{0, plural, one {One of # masternodes paid at this address} other {One of # masternodes paid at this address}}"
 msgstr "{0, plural, one {Um de # masternodes pagos neste endereço} other {Um de # masternodes pagos neste endereço}}"
 
-#. placeholder {0}: formatInt(Math.max(0, tip - c.last_paid_height))
+#. placeholder {0}: formatInt(Math.max(0, tip - last))
 msgid "{0} blocks ago"
 msgstr "há {0} blocos"
 
@@ -174,7 +174,7 @@ msgstr "Banido no bloco {0}"
 msgid "Block"
 msgstr "Bloco"
 
-#. placeholder {0}: formatInt(c.last_paid_height)
+#. placeholder {0}: formatInt(last)
 msgid "block {0}"
 msgstr "bloco {0}"
 
@@ -538,6 +538,9 @@ msgstr "O Radar não rastreia devnets."
 
 msgid "Radar's last crawl finished"
 msgstr "O último rastreio do Radar terminou"
+
+msgid "Radar’s masternode list couldn’t be read, so the payees aren’t named."
+msgstr "Não foi possível ler a lista de masternodes do Radar, por isso os destinatários não são indicados."
 
 msgid "Ranking"
 msgstr "Classificação"

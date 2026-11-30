@@ -15,6 +15,7 @@ const mapSearch = mnFilterSearch.extend({
   layer: zDefault(z.enum(['mn', 'nodes']), defaults.layer),
   place: zOpt(z.string().max(200)),
   region: zOpt(z.enum(['europe', 'americas', 'asia'])),
+  rank: zOpt(z.enum(['country', 'provider'])),
   protx: zOpt(zHex64),
   color: zOpt(z.enum(['reach', 'pose', 'version', 'type'])),
   hide: zOpt(zCsv),

@@ -6,9 +6,9 @@ import { InfiniteSentinel } from '@/ui/infinite'
 import { segments, type Concentration } from './map-model'
 
 /** Rows each step of the list adds as the reader scrolls. */
-export const RANK_STEP = 20
+const RANK_STEP = 20
 
-export interface RankItem {
+interface RankItem {
   key: string
   n: number
   name: ReactNode
@@ -16,7 +16,7 @@ export interface RankItem {
   plain: string
 }
 
-export interface RankPanelProps {
+interface RankPanelProps {
   /** Ties the heading to the section. */
   id: string
   title: string
@@ -30,8 +30,6 @@ export interface RankPanelProps {
   share: (n: number) => string
   /** What the unknown part is ("No location"). */
   unknown: string
-  /** The rule after the rows that hold half. */
-  halfLine: string
   /** "Showing 30 of 128 cities", for the live region as rows load. */
   shown: (count: number, total: number) => string
   picked: string | undefined
@@ -41,7 +39,6 @@ export interface RankPanelProps {
   contained: boolean
   /** Marks each row for tests and the map: `data-<rowAttr>="key"`. */
   rowAttr?: string
-  children?: ReactNode
 }
 
 /**
@@ -58,13 +55,11 @@ export function RankPanel({
   items,
   share,
   unknown,
-  halfLine,
   shown,
   picked,
   onPick,
   contained,
   rowAttr,
-  children,
 }: RankPanelProps) {
   const { t } = useLingui()
   const scroll = useRef<HTMLDivElement>(null)
@@ -73,13 +68,12 @@ export function RankPanel({
   const count = Math.max(reveal.count, at + 1)
   const max = Math.max(1, items[0]?.n ?? 1)
   const parts = segments(c)
-  const named = new Map(items.slice(0, 5).map((it, i) => [it.key, i + 1]))
-  const label = (p: (typeof parts)[number]) =>
-    p.share
-      ? (items.find((it) => it.key === p.share!.key)?.plain ?? p.share.key)
-      : p.kind === 'rest'
-        ? t`The rest`
-        : unknown
+  const label = (p: (typeof parts)[number]) => {
+    const s = p.share
+    if (s) return items.find((it) => it.key === s.key)?.plain ?? s.key
+    if (p.kind === 'rest') return t`The rest`
+    return unknown
+  }
 
   // A row picked elsewhere (the map) is brought into its column's view, without moving the page.
   useEffect(() => {
@@ -87,7 +81,7 @@ export function RankPanel({
     if (!contained || !box || !picked) return
     const row = box.querySelector<HTMLElement>(`[data-rank-key="${CSS.escape(picked)}"]`)
     if (!row) return
-    const top = row.offsetTop - box.offsetTop
+    const top = row.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop
     if (top < box.scrollTop || top + row.offsetHeight > box.scrollTop + box.clientHeight) {
       box.scrollTop = Math.max(0, top - box.clientHeight / 3)
     }
@@ -95,7 +89,7 @@ export function RankPanel({
 
   const paging = reveal.paging
   return (
-    <section className="rx-mrank" aria-labelledby={id} data-ranking={id}>
+    <section className="rx-mrank" aria-labelledby={contained ? undefined : id} data-ranking={id}>
       <header className="rx-mrank__head">
         <h3 id={id} className="rx-mrank__title">
           {title}
@@ -115,7 +109,6 @@ export function RankPanel({
         ))}
         <i className="rx-mrank__half" />
       </div>
-      {children}
       <div
         ref={scroll}
         className="rx-mrank__scroll"
@@ -126,7 +119,7 @@ export function RankPanel({
       >
         <ol className="rx-mrank__list" aria-label={listLabel}>
           {items.slice(0, count).map((it, i) => {
-            const rank = named.get(it.key)
+            const rank = i < 5 ? i + 1 : undefined
             const body = (
               <>
                 <span className="rx-mrank__n0" aria-hidden="true">
@@ -170,7 +163,7 @@ export function RankPanel({
                 )}
                 {c.toHalf !== undefined && i + 1 === c.toHalf && c.toHalf < items.length ? (
                   <p className="rx-mrank__halfline" data-half-line>
-                    {halfLine}
+                    {t`Half of the total above`}
                   </p>
                 ) : null}
               </li>
