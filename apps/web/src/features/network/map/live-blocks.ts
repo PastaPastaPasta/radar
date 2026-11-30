@@ -1,5 +1,5 @@
 import { useQueries, useQuery } from '@tanstack/react-query'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { core } from '@/data/core/client'
 import { coreQueries } from '@/data/core/queries'
 import type { MnRow } from '@/data/masternodes/rows'
@@ -38,6 +38,8 @@ export interface LiveBlocks {
   tip: number | undefined
   /** Newest first. */
   blocks: LiveBlock[]
+  /** The newest block seen paying each masternode since the page opened, by ProTx, kept after it leaves `blocks`. */
+  paid: ReadonlyMap<string, number>
 }
 
 /**
@@ -83,17 +85,34 @@ export function useLiveBlocks(
     })),
   })
   const payouts = useMemo(() => (rows ? byPayout(rows) : undefined), [rows])
-  return {
-    tip,
-    blocks: heights.map((height, i): LiveBlock => {
-      const q = reads[i]
-      const block = q?.data?.data
-      return {
-        height,
-        time: block?.time,
-        payee: block && payouts ? payeeOf(block, payouts) : undefined,
-        failed: q?.isError === true,
-      }
-    }),
+  const blocks = heights.map((height, i): LiveBlock => {
+    const q = reads[i]
+    const block = q?.data?.data
+    return {
+      height,
+      time: block?.time,
+      payee: block && payouts ? payeeOf(block, payouts) : undefined,
+      failed: q?.isError === true,
+    }
+  })
+
+  const seen = blocks
+    .flatMap((b) => (b.payee?.kind === 'one' ? [`${b.payee.row.protx}@${String(b.height)}`] : []))
+    .join(' ')
+  const [paid, setPaid] = useState<{
+    net: NetworkId
+    seen: string
+    by: ReadonlyMap<string, number>
+  }>(() => ({ net, seen: '', by: new Map() }))
+  let current = paid
+  if (paid.net !== net || paid.seen !== seen) {
+    const by = new Map(paid.net === net ? paid.by : [])
+    for (const pair of seen ? seen.split(' ') : []) {
+      const [protx, at] = pair.split('@') as [string, string]
+      if ((by.get(protx) ?? -1) < Number(at)) by.set(protx, Number(at))
+    }
+    current = { net, seen, by }
+    setPaid(current)
   }
+  return { tip, blocks, paid: current.by }
 }

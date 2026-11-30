@@ -396,10 +396,7 @@ function MapBoard({ board: b, controls }: { board: Board; controls: MapSearchCon
       <NodePanel
         row={shown}
         tip={live.tip ?? b.tip}
-        paidAt={
-          live.blocks.find((x) => x.payee?.kind === 'one' && x.payee.row.protx === shown.protx)
-            ?.height
-        }
+        paidAt={live.paid.get(shown.protx)}
         standing={standing}
         share={share}
         onClose={

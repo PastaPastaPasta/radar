@@ -66,7 +66,7 @@ export function InfiniteSentinel({
   root?: RefObject<Element | null> | undefined
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const engaged = useEngaged()
+  const engaged = useEngaged(root)
   useNear(ref, onNear, enabled && engaged && auto, version, root)
   const [manual] = useState(() => !observerAvailable())
   return (
@@ -201,7 +201,7 @@ const ENGAGING = ['scroll', 'wheel', 'touchmove', 'keydown'] as const
  * only what it shows first, even on a screen tall enough to show the end of the list. A wheel or a swipe counts on a
  * list too short to scroll, so it still loads on the first move.
  */
-export function useEngaged(): boolean {
+export function useEngaged(root?: RefObject<Element | null>): boolean {
   const [engaged, setEngaged] = useState(false)
   useEffect(() => {
     if (engaged) return
@@ -210,11 +210,18 @@ export function useEngaged(): boolean {
       if (e.type === 'scroll' && (quiet() || Math.abs(window.scrollY - start) < 2)) return
       setEngaged(true)
     }
+    // A box that scrolls on its own: its scroll (a dragged scrollbar) never reaches the window.
+    const box = root?.current
+    const onBox = () => {
+      setEngaged(true)
+    }
     for (const type of ENGAGING) window.addEventListener(type, on, { passive: true })
+    box?.addEventListener('scroll', onBox, { passive: true })
     return () => {
       for (const type of ENGAGING) window.removeEventListener(type, on)
+      box?.removeEventListener('scroll', onBox)
     }
-  }, [engaged])
+  }, [engaged, root])
   return engaged
 }
 

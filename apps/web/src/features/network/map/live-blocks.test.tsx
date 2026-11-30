@@ -39,7 +39,9 @@ const blockAt = (height: number) =>
       {
         outputs: [
           { value: 1n, scriptPubKey: '', address: 'Xminer' },
-          { value: 1n, scriptPubKey: '', address: height % 2 ? 'Xsingapore' : 'Xfalkenstein' },
+          ...(height < 110
+            ? [{ value: 1n, scriptPubKey: '', address: height % 2 ? 'Xsingapore' : 'Xfalkenstein' }]
+            : []),
         ],
       },
     ],
@@ -48,14 +50,17 @@ const blockAt = (height: number) =>
 function Feed({ rows }: { rows: typeof ROWS | undefined }) {
   const live = useLiveBlocks('mainnet', rows, { count: 8, enabled: true })
   return (
-    <LiveFeed
-      tip={live.tip}
-      blocks={live.blocks}
-      crawlTip={100}
-      onNode={() => undefined}
-      selected={undefined}
-      listError={false}
-    />
+    <>
+      <output data-paid={live.paid.get(ROWS[0]!.protx)} />
+      <LiveFeed
+        tip={live.tip}
+        blocks={live.blocks}
+        crawlTip={100}
+        onNode={() => undefined}
+        selected={undefined}
+        listError={false}
+      />
+    </>
   )
 }
 
@@ -105,6 +110,15 @@ describe('the map’s latest blocks @RA-50', () => {
     )
     expect(document.querySelector('[data-newest]')).toHaveTextContent('Evo')
     await waitFor(() => expect(statusReads).toBe(2))
+    expect(document.querySelector('[data-paid]')).toHaveAttribute('data-paid', '102')
+
+    // Blocks with no listed payee push the last payment out of the feed: it is still known.
+    act(() => {
+      client.setQueryData(dapiKeys('mainnet', 'tip'), tip(120))
+    })
+    await waitFor(() => expect(feedHeights()[7]).toBe(113))
+    await waitFor(() => expect(screen.getAllByText(/Radar’s list doesn’t have/)).toHaveLength(8))
+    expect(document.querySelector('[data-paid]')).toHaveAttribute('data-paid', '102')
     server.events.removeListener('request:start', count)
   })
 
