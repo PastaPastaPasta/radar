@@ -24,6 +24,22 @@ msgstr "{0, plural, other {PoSe で停止中の Evonode # 台は数えていま�
 msgid "{0, plural, one {# PoSe-banned masternode is not counted: it serves nothing until it is revived.} other {# PoSe-banned masternodes are not counted: they serve nothing until they are revived.}}"
 msgstr "{0, plural, other {PoSe で停止中のマスターノード # 台は数えていません。復帰するまで何も提供しないためです。}}"
 
+#. placeholder {0}: f.k
+msgid "{0, plural, one {Half in # city} other {Half in # cities}}"
+msgstr "{0, plural, other {半数が # 都市}}"
+
+#. placeholder {0}: f.k
+msgid "{0, plural, one {Half in # country} other {Half in # countries}}"
+msgstr "{0, plural, other {半数が # か国}}"
+
+#. placeholder {0}: f.k
+msgid "{0, plural, one {Half with # provider} other {Half with # providers}}"
+msgstr "{0, plural, other {半数が # 社のプロバイダー}}"
+
+#. placeholder {0}: p.rows.length
+msgid "{0, plural, one {One of # masternodes paid at this address} other {One of # masternodes paid at this address}}"
+msgstr "{0, plural, other {このアドレスで支払いを受ける # 台のマスターノードの 1 台}}"
+
 #. placeholder {0}: formatInt(Math.max(0, tip - c.last_paid_height))
 msgid "{0} blocks ago"
 msgstr "{0} ブロック前"
@@ -80,9 +96,6 @@ msgstr "{n, plural, other {マスターノード #件}}"
 msgid "{n, plural, one {# reachable address} other {# reachable addresses}}"
 msgstr "{n, plural, other {到達可能なアドレス # 件}}"
 
-msgid "{others, plural, one {# other} other {# others}}"
-msgstr "{others, plural, other {その他 #}}"
-
 msgid "{others, plural, one {It shares {city} with # other counted masternode: {part} of the total run there.} other {It shares {city} with # other counted masternodes: {part} of the total run there.}}"
 msgstr "{others, plural, other {{city} にはほかに # 台の集計対象マスターノードがあり、全体の {part} がそこで稼働しています。}}"
 
@@ -94,6 +107,9 @@ msgstr "{tot}のうち {pct} が 1 つの都市（{where}）で稼働"
 
 msgid "{pct} of these {tot} run in one city, {where}"
 msgstr "これら{tot}のうち {pct} が 1 つの都市（{where}）で稼働"
+
+msgid "{since, plural, one {Radar’s list is # block behind the chain.} other {Radar’s list is # blocks behind the chain.}}"
+msgstr "{since, plural, other {Radar のリストはチェーンより # ブロック遅れています。}}"
 
 msgid "{unplaced, plural, one {# has no location the crawl could find; the shares count it as unknown.} other {# have no location the crawl could find; the shares count them as unknown.}}"
 msgstr "{unplaced, plural, other {# 台はクロールで場所が見つかりませんでした。割合では不明として数えます。}}"
@@ -162,6 +178,10 @@ msgstr "ブロック"
 msgid "block {0}"
 msgstr "ブロック {0}"
 
+#. placeholder {0}: formatInt(tip)
+msgid "Block {0}"
+msgstr "ブロック {0}"
+
 msgid "Both networks"
 msgstr "両方のネットワーク"
 
@@ -176,6 +196,9 @@ msgstr "登録アドレスへの P2P ハンドシェイクで、マスターノ�
 
 msgid "Cities"
 msgstr "都市"
+
+msgid "Cities, countries and hosting providers"
+msgstr "都市、国、ホスティングプロバイダー"
 
 msgid "Cities, largest first"
 msgstr "都市（多い順）"
@@ -225,6 +248,9 @@ msgstr "国"
 msgid "Countries and hosting providers"
 msgstr "国とホスティングプロバイダー"
 
+msgid "Countries, largest first"
+msgstr "国（多い順）"
+
 #. placeholder {0}: countryName(c)
 msgid "Country: {0}"
 msgstr "国: {0}"
@@ -237,6 +263,9 @@ msgstr "クロールに応答なし"
 
 msgid "DKG: {d}"
 msgstr "DKG: {d}"
+
+msgid "Each block pays one masternode. The newest one’s city is ringed on the map."
+msgstr "各ブロックは 1 台のマスターノードに支払います。最新の支払先の都市がマップ上でリングで示されます。"
 
 msgid "Enabled"
 msgstr "有効"
@@ -283,29 +312,20 @@ msgstr "{tot} の半分が {cities} にあります"
 msgid "Half of the {tot} run in {cities}"
 msgstr "{tot}の半数が{cities}で稼働"
 
-msgid "Half of the evonodes run in the cities above."
-msgstr "Evonode の半数が上の都市で稼働しています。"
-
-msgid "Half of the masternodes run in the cities above."
-msgstr "マスターノードの半数が上の都市で稼働しています。"
-
-msgid "Half of the reachable addresses are in the cities above."
-msgstr "到達可能なアドレスの半分は上の都市にあります。"
+msgid "Half of the total above"
+msgstr "ここまでで全体の半数"
 
 msgid "Half of these {tot} run in {cities}"
 msgstr "これら{tot}の半数が{cities}で稼働"
-
-msgid "Half of these evonodes run in the cities above."
-msgstr "これらの Evonode の半数が上の都市で稼働しています。"
-
-msgid "Half of these masternodes run in the cities above."
-msgstr "これらのマスターノードの半数が上の都市で稼働しています。"
 
 msgid "Hosting"
 msgstr "ホスティング"
 
 msgid "Hosting providers"
 msgstr "ホスティングプロバイダー"
+
+msgid "Hosting providers, largest first"
+msgstr "ホスティングプロバイダー（多い順）"
 
 #. placeholder {0}: hosts[h] ?? `AS${h}`
 msgid "Hosting: {0}"
@@ -337,6 +357,12 @@ msgstr "変更の種類"
 
 msgid "Last paid"
 msgstr "最終支払い"
+
+msgid "Latest blocks"
+msgstr "最新のブロック"
+
+msgid "Latest blocks, newest first"
+msgstr "最新のブロック（新しい順）"
 
 msgid "Latest masternode list changes"
 msgstr "マスターノードリストの最新の変更"
@@ -387,6 +413,9 @@ msgstr "マスターノードの登録と支払いは、当社の Dash ノード
 msgid "Masternodes"
 msgstr "マスターノード"
 
+msgid "More than half in one"
+msgstr "1 つで半数以上"
+
 msgid "Network"
 msgstr "ネットワーク"
 
@@ -413,6 +442,9 @@ msgstr "位置なし（主に Tor と I2P）"
 
 msgid "No masternode matches these filters."
 msgstr "このフィルターに一致するマスターノードはありません。"
+
+msgid "No place (mostly Tor and I2P)"
+msgstr "場所なし（主に Tor と I2P）"
 
 msgid "No provider on record"
 msgstr "プロバイダーの記録なし"
@@ -456,6 +488,9 @@ msgstr "その他のバージョン"
 msgid "Owner address"
 msgstr "オーナーアドレス"
 
+msgid "Paid a masternode Radar’s list doesn’t have yet."
+msgstr "Radar のリストにまだないマスターノードに支払いました。"
+
 msgid "Payout address"
 msgstr "支払先アドレス"
 
@@ -492,6 +527,9 @@ msgstr "PoSe で停止中のみ"
 msgid "ProTx, IP, city or provider"
 msgstr "ProTx、IP、都市、プロバイダー"
 
+msgid "Providers"
+msgstr "プロバイダー"
+
 msgid "Radar API"
 msgstr "Radar API"
 
@@ -501,8 +539,14 @@ msgstr "Radar は devnet をクロールしません。"
 msgid "Radar's last crawl finished"
 msgstr "Radar の直近のクロール完了"
 
+msgid "Ranking"
+msgstr "ランキング"
+
 msgid "Reachable"
 msgstr "到達可能"
+
+msgid "Reading the block…"
+msgstr "ブロックを読み取り中…"
 
 msgid "Region"
 msgstr "地域"
@@ -527,16 +571,29 @@ msgstr "フィルター {0} を解除"
 msgid "Search: {0}"
 msgstr "検索: {0}"
 
-#. placeholder {0}: formatInt(places.length)
-msgid "Show all {0} cities"
-msgstr "{0} 都市をすべて表示"
+msgid "Selection and latest blocks"
+msgstr "選択と最新のブロック"
 
-msgid "Show fewer"
-msgstr "表示を減らす"
+msgid "Several cities"
+msgstr "複数の都市"
 
-#. placeholder {0}: formatInt(s.n)
-msgid "Show only these: {0}"
-msgstr "これだけを表示: {0}"
+msgid "Show more"
+msgstr "もっと見る"
+
+#. placeholder {0}: formatInt(n)
+#. placeholder {1}: formatInt(all)
+msgid "Showing {0} of {1} cities"
+msgstr "{1} 都市中 {0} 都市を表示"
+
+#. placeholder {0}: formatInt(n)
+#. placeholder {1}: formatInt(all)
+msgid "Showing {0} of {1} countries"
+msgstr "{1} か国中 {0} か国を表示"
+
+#. placeholder {0}: formatInt(n)
+#. placeholder {1}: formatInt(all)
+msgid "Showing {0} of {1} hosting providers"
+msgstr "{1} 社中 {0} 社のホスティングプロバイダーを表示"
 
 msgid "The 300 latest masternode list changes, newest first, and when recording started."
 msgstr "マスターノードリストの直近 300 件の変更を新しい順に返し、記録の開始時刻も含みます。"
@@ -598,14 +655,20 @@ msgstr "数えているマスターノードは 1 台だけで、{where} で稼�
 msgid "The only reachable address is in {where}"
 msgstr "唯一の到達可能なアドレスは {where} にあります"
 
+msgid "The rest"
+msgstr "その他"
+
 msgid "The site and the API are served from documents the crawler publishes after each crawl, so they stay up when the crawler doesn't."
 msgstr "サイトと API は、クローラーが各クロール後に公開するドキュメントから配信されるため、クローラーが停止していても稼働し続けます。"
 
-msgid "The tick marks half of every reachable address."
-msgstr "目盛りは到達可能なすべてのアドレスの半分を示します。"
+msgid "The tick on each bar marks half of every reachable address."
+msgstr "各バーの目盛りは、到達可能な全アドレスの半数を示します。"
 
-msgid "The tick marks half. Pick a country or a provider to see where its masternodes are."
-msgstr "目盛りは半分を示します。国かプロバイダーを選ぶと、そのマスターノードの場所が分かります。"
+msgid "The tick on each bar marks half. Pick a city to ring it on the map, or a country or a provider to count only its masternodes."
+msgstr "各バーの目盛りは半数を示します。都市を選ぶとマップ上でリングで示し、国やプロバイダーを選ぶとそのマスターノードだけを数えます。"
+
+msgid "This block couldn’t be read."
+msgstr "このブロックを読み取れませんでした。"
 
 msgid "This masternode"
 msgstr "このマスターノード"
@@ -630,6 +693,9 @@ msgstr "バージョン: {v}"
 
 msgid "Voting address"
 msgstr "投票アドレス"
+
+msgid "Waiting for the chain’s tip…"
+msgstr "チェーンの先頭を待っています…"
 
 msgid "What to count"
 msgstr "数える対象"

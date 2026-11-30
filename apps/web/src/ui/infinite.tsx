@@ -6,15 +6,16 @@ export const NEAR_MARGIN = '400px 0px'
 export const observerAvailable = () => typeof IntersectionObserver !== 'undefined'
 
 /**
- * Calls `onNear` while the element is within `NEAR_MARGIN` of the viewport and `enabled` holds. The observer is made
- * again whenever `enabled` turns on or `version` changes (a load landed), so a sentinel still near after a load asks
- * for the next one even when nothing reported "fetching" in between.
+ * Calls `onNear` while the element is within `NEAR_MARGIN` of the viewport (or of `root`, a box that scrolls on its
+ * own) and `enabled` holds. The observer is made again whenever `enabled` turns on or `version` changes (a load
+ * landed), so a sentinel still near after a load asks for the next one even when nothing reported "fetching" in between.
  */
 export function useNear(
   ref: RefObject<Element | null>,
   onNear: () => void,
   enabled: boolean,
   version: unknown = 0,
+  root?: RefObject<Element | null>,
 ): void {
   const latest = useRef(onNear)
   useLayoutEffect(() => {
@@ -27,11 +28,11 @@ export function useNear(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) latest.current()
       },
-      { rootMargin: NEAR_MARGIN },
+      { root: root?.current ?? null, rootMargin: NEAR_MARGIN },
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [ref, enabled, version])
+  }, [ref, enabled, version, root])
 }
 
 /**
@@ -47,6 +48,7 @@ export function InfiniteSentinel({
   version,
   auto = true,
   edge = 'end',
+  root,
 }: {
   onNear: () => void
   /** True while there is more to load and nothing is on its way. */
@@ -60,10 +62,12 @@ export function InfiniteSentinel({
   /** Whether it may load by itself as it nears the view; the fallback button needs only `enabled`. */
   auto?: boolean
   edge?: 'start' | 'end'
+  /** The box the list scrolls in, when it is not the page. */
+  root?: RefObject<Element | null> | undefined
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const engaged = useEngaged()
-  useNear(ref, onNear, enabled && engaged && auto, version)
+  useNear(ref, onNear, enabled && engaged && auto, version, root)
   const [manual] = useState(() => !observerAvailable())
   return (
     <div ref={ref} className="rx-sentinel" data-sentinel={edge} data-loading={loading || undefined}>

@@ -24,6 +24,22 @@ msgstr "{0, plural, one {# Evonode, забанена PoSe, не враховує
 msgid "{0, plural, one {# PoSe-banned masternode is not counted: it serves nothing until it is revived.} other {# PoSe-banned masternodes are not counted: they serve nothing until they are revived.}}"
 msgstr "{0, plural, one {# мастернода, забанена PoSe, не враховується: вона нічого не обслуговує, доки її не відновлять.} few {# мастерноди, забанені PoSe, не враховуються: вони нічого не обслуговують, доки їх не відновлять.} many {# мастернод, забанених PoSe, не враховуються: вони нічого не обслуговують, доки їх не відновлять.} other {# мастерноди, забаненої PoSe, не враховуються: вони нічого не обслуговують, доки їх не відновлять.}}"
 
+#. placeholder {0}: f.k
+msgid "{0, plural, one {Half in # city} other {Half in # cities}}"
+msgstr "{0, plural, one {Половина в # місті} few {Половина в # містах} many {Половина в # містах} other {Половина в # міста}}"
+
+#. placeholder {0}: f.k
+msgid "{0, plural, one {Half in # country} other {Half in # countries}}"
+msgstr "{0, plural, one {Половина в # країні} few {Половина в # країнах} many {Половина в # країнах} other {Половина в # країни}}"
+
+#. placeholder {0}: f.k
+msgid "{0, plural, one {Half with # provider} other {Half with # providers}}"
+msgstr "{0, plural, one {Половина в # провайдера} few {Половина в # провайдерів} many {Половина в # провайдерів} other {Половина в # провайдера}}"
+
+#. placeholder {0}: p.rows.length
+msgid "{0, plural, one {One of # masternodes paid at this address} other {One of # masternodes paid at this address}}"
+msgstr "{0, plural, one {Одна з # мастерноди з виплатами на цю адресу} few {Одна з # мастернод з виплатами на цю адресу} many {Одна з # мастернод з виплатами на цю адресу} other {Одна з # мастерноди з виплатами на цю адресу}}"
+
 #. placeholder {0}: formatInt(Math.max(0, tip - c.last_paid_height))
 msgid "{0} blocks ago"
 msgstr "{0} блоків тому"
@@ -80,9 +96,6 @@ msgstr "{n, plural, one {# мастернода} few {# мастерноди} ma
 msgid "{n, plural, one {# reachable address} other {# reachable addresses}}"
 msgstr "{n, plural, one {# доступна адреса} few {# доступні адреси} many {# доступних адрес} other {# доступної адреси}}"
 
-msgid "{others, plural, one {# other} other {# others}}"
-msgstr "{others, plural, one {ще #} few {ще #} many {ще #} other {ще #}}"
-
 msgid "{others, plural, one {It shares {city} with # other counted masternode: {part} of the total run there.} other {It shares {city} with # other counted masternodes: {part} of the total run there.}}"
 msgstr "{others, plural, one {У місті {city} з нею ще # врахована мастернода: там працюють {part} від загальної кількості.} few {У місті {city} з нею ще # враховані мастерноди: там працюють {part} від загальної кількості.} many {У місті {city} з нею ще # врахованих мастернод: там працюють {part} від загальної кількості.} other {У місті {city} з нею ще # врахованої мастерноди: там працюють {part} від загальної кількості.}}"
 
@@ -94,6 +107,9 @@ msgstr "{pct} з {tot} працюють в одному місті — {where}"
 
 msgid "{pct} of these {tot} run in one city, {where}"
 msgstr "{pct} з цих {tot} працюють в одному місті — {where}"
+
+msgid "{since, plural, one {Radar’s list is # block behind the chain.} other {Radar’s list is # blocks behind the chain.}}"
+msgstr "{since, plural, one {Список Radar відстає від ланцюга на # блок.} few {Список Radar відстає від ланцюга на # блоки.} many {Список Radar відстає від ланцюга на # блоків.} other {Список Radar відстає від ланцюга на # блоку.}}"
 
 msgid "{unplaced, plural, one {# has no location the crawl could find; the shares count it as unknown.} other {# have no location the crawl could find; the shares count them as unknown.}}"
 msgstr "{unplaced, plural, one {Для # обхід не знайшов розташування; у частках її враховано як невідому.} few {Для # обхід не знайшов розташування; у частках їх враховано як невідомі.} many {Для # обхід не знайшов розташування; у частках їх враховано як невідомі.} other {Для # обхід не знайшов розташування; у частках їх враховано як невідомі.}}"
@@ -162,6 +178,10 @@ msgstr "Блок"
 msgid "block {0}"
 msgstr "блок {0}"
 
+#. placeholder {0}: formatInt(tip)
+msgid "Block {0}"
+msgstr "Блок {0}"
+
 msgid "Both networks"
 msgstr "Обидві мережі"
 
@@ -176,6 +196,9 @@ msgstr "Одразу перевіряє мастернод P2P-рукостис�
 
 msgid "Cities"
 msgstr "Міста"
+
+msgid "Cities, countries and hosting providers"
+msgstr "Міста, країни та хостинг-провайдери"
 
 msgid "Cities, largest first"
 msgstr "Міста, найбільші першими"
@@ -225,6 +248,9 @@ msgstr "Країни"
 msgid "Countries and hosting providers"
 msgstr "Країни та хостинг-провайдери"
 
+msgid "Countries, largest first"
+msgstr "Країни, найбільші першими"
+
 #. placeholder {0}: countryName(c)
 msgid "Country: {0}"
 msgstr "Країна: {0}"
@@ -237,6 +263,9 @@ msgstr "Не відповіла на обхід"
 
 msgid "DKG: {d}"
 msgstr "DKG: {d}"
+
+msgid "Each block pays one masternode. The newest one’s city is ringed on the map."
+msgstr "Кожен блок платить одній мастерноді. Місто найновішої обведено кільцем на мапі."
 
 msgid "Enabled"
 msgstr "Увімкнена"
@@ -283,29 +312,20 @@ msgstr "Половина з {tot} розташована в {cities}"
 msgid "Half of the {tot} run in {cities}"
 msgstr "Половина з {tot} працює в {cities}"
 
-msgid "Half of the evonodes run in the cities above."
-msgstr "Половина Evonode працює в містах вище."
-
-msgid "Half of the masternodes run in the cities above."
-msgstr "Половина мастернод працює в містах вище."
-
-msgid "Half of the reachable addresses are in the cities above."
-msgstr "Половина доступних адрес розташована в містах вище."
+msgid "Half of the total above"
+msgstr "Вище — половина від загальної кількості"
 
 msgid "Half of these {tot} run in {cities}"
 msgstr "Половина з цих {tot} працює в {cities}"
-
-msgid "Half of these evonodes run in the cities above."
-msgstr "Половина цих Evonode працює в містах вище."
-
-msgid "Half of these masternodes run in the cities above."
-msgstr "Половина цих мастернод працює в містах вище."
 
 msgid "Hosting"
 msgstr "Хостинг"
 
 msgid "Hosting providers"
 msgstr "Хостинг-провайдери"
+
+msgid "Hosting providers, largest first"
+msgstr "Хостинг-провайдери, найбільші першими"
 
 #. placeholder {0}: hosts[h] ?? `AS${h}`
 msgid "Hosting: {0}"
@@ -337,6 +357,12 @@ msgstr "Вид зміни"
 
 msgid "Last paid"
 msgstr "Остання виплата"
+
+msgid "Latest blocks"
+msgstr "Останні блоки"
+
+msgid "Latest blocks, newest first"
+msgstr "Останні блоки, нові першими"
 
 msgid "Latest masternode list changes"
 msgstr "Останні зміни списку мастернод"
@@ -387,6 +413,9 @@ msgstr "Реєстрації та виплати мастернод беруть
 msgid "Masternodes"
 msgstr "Мастерноди"
 
+msgid "More than half in one"
+msgstr "Понад половину в одному"
+
 msgid "Network"
 msgstr "Мережа"
 
@@ -413,6 +442,9 @@ msgstr "Без розташування (переважно Tor та I2P)"
 
 msgid "No masternode matches these filters."
 msgstr "Жодна мастернода не відповідає цим фільтрам."
+
+msgid "No place (mostly Tor and I2P)"
+msgstr "Без місця (переважно Tor та I2P)"
 
 msgid "No provider on record"
 msgstr "Провайдер невідомий"
@@ -456,6 +488,9 @@ msgstr "Інші версії"
 msgid "Owner address"
 msgstr "Адреса власника"
 
+msgid "Paid a masternode Radar’s list doesn’t have yet."
+msgstr "Виплата мастерноді, якої ще немає у списку Radar."
+
 msgid "Payout address"
 msgstr "Адреса виплат"
 
@@ -492,6 +527,9 @@ msgstr "Лише забанені PoSe"
 msgid "ProTx, IP, city or provider"
 msgstr "ProTx, IP, місто або провайдер"
 
+msgid "Providers"
+msgstr "Провайдери"
+
 msgid "Radar API"
 msgstr "API Radar"
 
@@ -501,8 +539,14 @@ msgstr "Radar не обходить devnet."
 msgid "Radar's last crawl finished"
 msgstr "Останній обхід Radar завершився"
 
+msgid "Ranking"
+msgstr "Рейтинг"
+
 msgid "Reachable"
 msgstr "Доступний"
+
+msgid "Reading the block…"
+msgstr "Читаємо блок…"
 
 msgid "Region"
 msgstr "Регіон"
@@ -527,16 +571,29 @@ msgstr "Прибрати фільтр {0}"
 msgid "Search: {0}"
 msgstr "Пошук: {0}"
 
-#. placeholder {0}: formatInt(places.length)
-msgid "Show all {0} cities"
-msgstr "Показати всі міста ({0})"
+msgid "Selection and latest blocks"
+msgstr "Вибір і останні блоки"
 
-msgid "Show fewer"
-msgstr "Показати менше"
+msgid "Several cities"
+msgstr "Кілька міст"
 
-#. placeholder {0}: formatInt(s.n)
-msgid "Show only these: {0}"
-msgstr "Показати лише їх: {0}"
+msgid "Show more"
+msgstr "Показати ще"
+
+#. placeholder {0}: formatInt(n)
+#. placeholder {1}: formatInt(all)
+msgid "Showing {0} of {1} cities"
+msgstr "Показано {0} з {1} міст"
+
+#. placeholder {0}: formatInt(n)
+#. placeholder {1}: formatInt(all)
+msgid "Showing {0} of {1} countries"
+msgstr "Показано {0} з {1} країн"
+
+#. placeholder {0}: formatInt(n)
+#. placeholder {1}: formatInt(all)
+msgid "Showing {0} of {1} hosting providers"
+msgstr "Показано {0} з {1} хостинг-провайдерів"
 
 msgid "The 300 latest masternode list changes, newest first, and when recording started."
 msgstr "300 останніх змін списку мастернод, нові спочатку, і час початку запису."
@@ -598,14 +655,20 @@ msgstr "Єдина врахована мастернода працює в мі�
 msgid "The only reachable address is in {where}"
 msgstr "Єдина доступна адреса розташована в {where}"
 
+msgid "The rest"
+msgstr "Решта"
+
 msgid "The site and the API are served from documents the crawler publishes after each crawl, so they stay up when the crawler doesn't."
 msgstr "Сайт і API віддаються з документів, які краулер публікує після кожного обходу, тому вони працюють, навіть коли краулер недоступний."
 
-msgid "The tick marks half of every reachable address."
-msgstr "Позначка показує половину всіх доступних адрес."
+msgid "The tick on each bar marks half of every reachable address."
+msgstr "Позначка на кожній смузі показує половину всіх доступних адрес."
 
-msgid "The tick marks half. Pick a country or a provider to see where its masternodes are."
-msgstr "Позначка показує половину. Виберіть країну або провайдера, щоб побачити, де його мастерноди."
+msgid "The tick on each bar marks half. Pick a city to ring it on the map, or a country or a provider to count only its masternodes."
+msgstr "Позначка на кожній смузі показує половину. Виберіть місто, щоб обвести його кільцем на мапі, або країну чи провайдера, щоб рахувати лише їхні мастерноди."
+
+msgid "This block couldn’t be read."
+msgstr "Не вдалося прочитати цей блок."
 
 msgid "This masternode"
 msgstr "Ця мастернода"
@@ -630,6 +693,9 @@ msgstr "Версія: {v}"
 
 msgid "Voting address"
 msgstr "Адреса для голосування"
+
+msgid "Waiting for the chain’s tip…"
+msgstr "Чекаємо на вершину ланцюга…"
 
 msgid "What to count"
 msgstr "Що рахувати"

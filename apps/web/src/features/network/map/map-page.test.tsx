@@ -18,6 +18,7 @@ const search = () => new URLSearchParams(history.location.search)
 const h1 = () => screen.getByRole('heading', { level: 1 })
 const cities = () => screen.getByRole('list', { name: 'Cities, largest first' })
 const rows = () => within(cities()).getAllByRole('button')
+const ranking = (name: string) => screen.getByRole('list', { name: `${name}, largest first` })
 
 afterEach(() => {
   writeSourceMode('all')
@@ -86,7 +87,7 @@ describe('the Map page', () => {
     expect(rows()[0]).toHaveTextContent(/Falkenstein.*49/)
     // "Frankfurt am Main (Innenstadt I)" is Frankfurt am Main
     expect(rows()[1]).toHaveTextContent(/Frankfurt am Main.*27/)
-    expect(document.querySelectorAll('[data-half-line]')).toHaveLength(1)
+    expect(cities().querySelectorAll('[data-half-line]')).toHaveLength(1)
     expect(screen.getByText(/20 PoSe-banned masternodes are not counted/)).toBeInTheDocument()
     expect(document.querySelector('[data-map-figure] svg')).toHaveAttribute(
       'aria-label',
@@ -116,12 +117,8 @@ describe('the Map page', () => {
   it('narrows to a country or a provider from its share bar @RA-51', async () => {
     const user = userEvent.setup()
     renderAt('/map')
-    const bars = await waitFor(() => {
-      const el = document.querySelector<HTMLElement>('[data-map-bars]')
-      expect(el).not.toBeNull()
-      return el!
-    })
-    await user.click(within(bars).getByRole('button', { name: /Germany/ }))
+    await waitFor(() => expect(ranking('Countries')).toBeInTheDocument())
+    await user.click(within(ranking('Countries')).getByRole('button', { name: /Germany/ }))
     await waitFor(() => expect(search().get('country')).toBe('DE'))
     await waitFor(() =>
       expect(h1()).toHaveTextContent(
@@ -131,7 +128,9 @@ describe('the Map page', () => {
     const chip = screen.getByRole('button', { name: 'Remove the filter Country: Germany' })
     await user.click(chip)
     await waitFor(() => expect(search().has('country')).toBe(false))
-    await user.click(within(bars).getByRole('button', { name: /Hetzner Online GmbH/ }))
+    await user.click(
+      within(ranking('Hosting providers')).getByRole('button', { name: /Hetzner Online GmbH/ }),
+    )
     await waitFor(() => expect(search().get('host')).toMatch(/24940/))
   })
 
@@ -481,9 +480,9 @@ describe('the Map page', () => {
       ),
     )
     await waitFor(() =>
-      expect(document.querySelector('[data-map-bars] .rx-sharebar__pct')).toHaveTextContent(
-        '62.5%',
-      ),
+      expect(
+        document.querySelector('[data-ranking="rank-country"] .rx-mrank__pct'),
+      ).toHaveTextContent('62.5%'),
     )
   })
 

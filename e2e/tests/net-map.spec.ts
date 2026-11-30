@@ -12,7 +12,15 @@ const BANNED = 'a8355582b280be9452f939d34637ab82226ba2c97e1aac15eaf6db878fec0130
 
 const h1 = (page: Page) => page.getByRole('heading', { level: 1 })
 const cities = (page: Page) => page.getByRole('list', { name: 'Cities, largest first' })
-const bars = (page: Page) => page.locator('[data-map-bars]')
+/** One ranking's list; narrower than a desktop the rankings take turns, so its tab is picked first. */
+async function ranking(page: Page, name: 'Countries' | 'Hosting providers') {
+  const tab = page
+    .locator('[data-map-bars]')
+    .getByRole('group', { name: 'Ranking' })
+    .getByRole('button', { name: name === 'Countries' ? 'Countries' : 'Providers' })
+  if (await tab.isVisible()) await tab.click()
+  return page.getByRole('list', { name: `${name}, largest first` })
+}
 
 /** Opens the map and waits for its claim, its land and its list of cities. */
 async function openMap(page: Page, query = '') {
@@ -35,7 +43,7 @@ test.describe('The map', () => {
     await expect(rows.nth(0)).toContainText('Falkenstein')
     await expect(rows.nth(0)).toContainText('49')
     await expect(rows.nth(1)).toContainText('Frankfurt am Main')
-    await expect(page.locator('[data-half-line]')).toHaveCount(1)
+    await expect(cities(page).locator('[data-half-line]')).toHaveCount(1)
     await expect(page.locator('.rx-pmap__disc[data-place]').first()).toBeVisible()
     await expect(page.locator('.rx-pmap__labels text').first()).toBeVisible()
     await expect(page.locator('[data-left-out]')).toContainText(
@@ -46,11 +54,19 @@ test.describe('The map', () => {
     expect(map.y, 'the map starts on the first screen').toBeLessThan(page.viewportSize()!.height)
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0)
     if (!isPhone(info)) {
-      const list = (await cities(page).boundingBox())!
-      expect(list.x, 'the list sits beside the map').toBeGreaterThan(map.x + map.width)
-      expect(list.y, 'the list starts on the first screen').toBeLessThan(
-        page.viewportSize()!.height,
+      const feed = (await page.locator('[data-map-feed]').boundingBox())!
+      expect(feed.x, 'the latest blocks sit beside the map').toBeGreaterThan(map.x + map.width)
+      expect(feed.y, 'and start on the first screen').toBeLessThan(page.viewportSize()!.height)
+      const rail = (await page.locator('[data-map-side]').boundingBox())!
+      const figure = (await page.locator('[data-map-figure]').boundingBox())!
+      expect(Math.abs(rail.height - figure.height), 'the rail is as tall as the map').toBeLessThan(
+        2,
       )
+      const panels = await page
+        .locator('[data-map-bars] [data-ranking]')
+        .evaluateAll((els) => els.map((e) => e.getBoundingClientRect().y))
+      expect(panels, 'the three rankings share one row').toHaveLength(3)
+      expect(new Set(panels.map(Math.round)).size).toBe(1)
     }
     await expectAccessible(page)
   })
@@ -83,14 +99,14 @@ test.describe('The map', () => {
     page,
   }) => {
     await openMap(page)
-    await bars(page)
-      .getByRole('button', { name: /Germany/ })
-      .click()
+    await (await ranking(page, 'Countries')).getByRole('button', { name: /Germany/ }).click()
     await expect(page).toHaveURL(/country=DE/)
     await expect(h1(page)).toHaveText(/^\d+% of these 78 masternodes run in one city, Falkenstein/)
     await page.getByRole('button', { name: 'Remove the filter Country: Germany' }).click()
     await expect(page).not.toHaveURL(/country=/)
-    await bars(page)
+    await (
+      await ranking(page, 'Hosting providers')
+    )
       .getByRole('button', { name: /Hetzner Online GmbH/ })
       .click()
     await expect(page).toHaveURL(/host=/)
@@ -182,6 +198,31 @@ test.describe('The map', () => {
     await expect(page).not.toHaveURL(/\/map/)
   })
 
+  test('follows the chain: the newest blocks, each with its payee, newest first @RA-50', async ({
+    page,
+  }) => {
+    await openMap(page)
+    const feed = page.locator('[data-map-feed]')
+    await expect(feed.locator('[data-feed-block]').first()).toBeVisible({ timeout: 30_000 })
+    const tip = Number(await feed.locator('[data-feed-tip]').getAttribute('data-feed-tip'))
+    await expect(feed.locator('[data-feed-block]').first()).toHaveAttribute(
+      'data-feed-block',
+      String(tip),
+    )
+    await expect(feed.locator('[data-feed-block] .rx-skel')).toHaveCount(0, { timeout: 30_000 })
+  })
+
+  test('loads more of a ranking as it is scrolled, not by page @RA-50', async ({ page }) => {
+    await openMap(page)
+    const rows = cities(page).getByRole('listitem')
+    const first = await rows.count()
+    expect(first).toBeLessThan(130)
+    await rows.last().scrollIntoViewIfNeeded()
+    await page.mouse.wheel(0, 400)
+    await expect.poll(() => rows.count(), { timeout: 15_000 }).toBeGreaterThan(first)
+    await expect(page.getByRole('button', { name: /Show all/ })).toHaveCount(0)
+  })
+
   test('fits a phone: one column, no sheet and no sideways scroll @RA-52', async ({
     page,
   }, info) => {
@@ -206,6 +247,6 @@ test.describe('The map', () => {
     await expect(page.locator('[data-unavailable="mode"]')).toHaveCount(1)
     await expect(page.locator('[data-map-view][data-ready]')).toBeAttached({ timeout: 30_000 })
     await expect(page.locator('.rx-pmap__disc[data-place]')).toHaveCount(0)
-    await expect(page.locator('[data-places]')).toHaveCount(0)
+    await expect(page.locator('[data-ranking]')).toHaveCount(0)
   })
 })

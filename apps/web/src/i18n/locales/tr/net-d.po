@@ -24,6 +24,22 @@ msgstr "{0, plural, one {PoSe tarafından yasaklı # Evonode sayılmıyor: yenid
 msgid "{0, plural, one {# PoSe-banned masternode is not counted: it serves nothing until it is revived.} other {# PoSe-banned masternodes are not counted: they serve nothing until they are revived.}}"
 msgstr "{0, plural, one {PoSe tarafından yasaklı # masternode sayılmıyor: yeniden canlandırılana kadar hizmet vermez.} other {PoSe tarafından yasaklı # masternode sayılmıyor: yeniden canlandırılana kadar hizmet vermezler.}}"
 
+#. placeholder {0}: f.k
+msgid "{0, plural, one {Half in # city} other {Half in # cities}}"
+msgstr "{0, plural, one {Yarısı # şehirde} other {Yarısı # şehirde}}"
+
+#. placeholder {0}: f.k
+msgid "{0, plural, one {Half in # country} other {Half in # countries}}"
+msgstr "{0, plural, one {Yarısı # ülkede} other {Yarısı # ülkede}}"
+
+#. placeholder {0}: f.k
+msgid "{0, plural, one {Half with # provider} other {Half with # providers}}"
+msgstr "{0, plural, one {Yarısı # sağlayıcıda} other {Yarısı # sağlayıcıda}}"
+
+#. placeholder {0}: p.rows.length
+msgid "{0, plural, one {One of # masternodes paid at this address} other {One of # masternodes paid at this address}}"
+msgstr "{0, plural, one {Bu adrese ödeme alan # masternode’dan biri} other {Bu adrese ödeme alan # masternode’dan biri}}"
+
 #. placeholder {0}: formatInt(Math.max(0, tip - c.last_paid_height))
 msgid "{0} blocks ago"
 msgstr "{0} blok önce"
@@ -80,9 +96,6 @@ msgstr "{n, plural, one {# masternode} other {# masternode}}"
 msgid "{n, plural, one {# reachable address} other {# reachable addresses}}"
 msgstr "{n, plural, one {# erişilebilir adres} other {# erişilebilir adres}}"
 
-msgid "{others, plural, one {# other} other {# others}}"
-msgstr "{others, plural, one {# diğer} other {# diğer}}"
-
 msgid "{others, plural, one {It shares {city} with # other counted masternode: {part} of the total run there.} other {It shares {city} with # other counted masternodes: {part} of the total run there.}}"
 msgstr "{others, plural, one {{city} şehrini # sayılan masternode ile paylaşıyor: toplamın {part} kadarı orada çalışıyor.} other {{city} şehrini # sayılan masternode ile paylaşıyor: toplamın {part} kadarı orada çalışıyor.}}"
 
@@ -94,6 +107,9 @@ msgstr "{tot} içinden {pct} tek bir şehirde çalışıyor: {where}"
 
 msgid "{pct} of these {tot} run in one city, {where}"
 msgstr "Bu {tot} içinden {pct} tek bir şehirde çalışıyor: {where}"
+
+msgid "{since, plural, one {Radar’s list is # block behind the chain.} other {Radar’s list is # blocks behind the chain.}}"
+msgstr "{since, plural, one {Radar’ın listesi zincirin # blok gerisinde.} other {Radar’ın listesi zincirin # blok gerisinde.}}"
 
 msgid "{unplaced, plural, one {# has no location the crawl could find; the shares count it as unknown.} other {# have no location the crawl could find; the shares count them as unknown.}}"
 msgstr "{unplaced, plural, one {Taramanın konum bulamadığı # düğüm var; paylarda bilinmeyen olarak sayılıyor.} other {Taramanın konum bulamadığı # düğüm var; paylarda bilinmeyen olarak sayılıyorlar.}}"
@@ -162,6 +178,10 @@ msgstr "Blok"
 msgid "block {0}"
 msgstr "blok {0}"
 
+#. placeholder {0}: formatInt(tip)
+msgid "Block {0}"
+msgstr "Blok {0}"
+
 msgid "Both networks"
 msgstr "Her iki ağ"
 
@@ -176,6 +196,9 @@ msgstr "Bir masternode’u kayıtlı adresine yapılan P2P el sıkışmasıyla h
 
 msgid "Cities"
 msgstr "Şehirler"
+
+msgid "Cities, countries and hosting providers"
+msgstr "Şehirler, ülkeler ve barındırma sağlayıcıları"
 
 msgid "Cities, largest first"
 msgstr "Şehirler, en büyükten başlayarak"
@@ -225,6 +248,9 @@ msgstr "Ülkeler"
 msgid "Countries and hosting providers"
 msgstr "Ülkeler ve barındırma sağlayıcıları"
 
+msgid "Countries, largest first"
+msgstr "Ülkeler, en büyükten başlayarak"
+
 #. placeholder {0}: countryName(c)
 msgid "Country: {0}"
 msgstr "Ülke: {0}"
@@ -237,6 +263,9 @@ msgstr "Taramaya yanıt vermedi"
 
 msgid "DKG: {d}"
 msgstr "DKG: {d}"
+
+msgid "Each block pays one masternode. The newest one’s city is ringed on the map."
+msgstr "Her blok bir masternode’a ödeme yapar. En yenisinin şehri haritada halkayla gösterilir."
 
 msgid "Enabled"
 msgstr "Etkin"
@@ -283,29 +312,20 @@ msgstr "{tot} içinden yarısı {cities} içinde"
 msgid "Half of the {tot} run in {cities}"
 msgstr "{tot} içinden yarısı {cities} çalışıyor"
 
-msgid "Half of the evonodes run in the cities above."
-msgstr "Evonode’ların yarısı yukarıdaki şehirlerde çalışıyor."
-
-msgid "Half of the masternodes run in the cities above."
-msgstr "Masternode’ların yarısı yukarıdaki şehirlerde çalışıyor."
-
-msgid "Half of the reachable addresses are in the cities above."
-msgstr "Erişilebilir adreslerin yarısı yukarıdaki şehirlerde."
+msgid "Half of the total above"
+msgstr "Yukarıdakiler toplamın yarısı"
 
 msgid "Half of these {tot} run in {cities}"
 msgstr "Bu {tot} içinden yarısı {cities} çalışıyor"
-
-msgid "Half of these evonodes run in the cities above."
-msgstr "Bu Evonode’ların yarısı yukarıdaki şehirlerde çalışıyor."
-
-msgid "Half of these masternodes run in the cities above."
-msgstr "Bu masternode’ların yarısı yukarıdaki şehirlerde çalışıyor."
 
 msgid "Hosting"
 msgstr "Barındırma"
 
 msgid "Hosting providers"
 msgstr "Barındırma sağlayıcıları"
+
+msgid "Hosting providers, largest first"
+msgstr "Barındırma sağlayıcıları, en büyükten başlayarak"
 
 #. placeholder {0}: hosts[h] ?? `AS${h}`
 msgid "Hosting: {0}"
@@ -337,6 +357,12 @@ msgstr "Değişiklik türü"
 
 msgid "Last paid"
 msgstr "Son ödeme"
+
+msgid "Latest blocks"
+msgstr "Son bloklar"
+
+msgid "Latest blocks, newest first"
+msgstr "Son bloklar, en yeniden başlayarak"
 
 msgid "Latest masternode list changes"
 msgstr "Masternode listesindeki son değişiklikler"
@@ -387,6 +413,9 @@ msgstr "Masternode kayıtları ve ödemeleri kendi Dash düğümümüzden gelir.
 msgid "Masternodes"
 msgstr "Masternode’lar"
 
+msgid "More than half in one"
+msgstr "Yarıdan fazlası tek birinde"
+
 msgid "Network"
 msgstr "Ağ"
 
@@ -413,6 +442,9 @@ msgstr "Konum yok (çoğu Tor ve I2P)"
 
 msgid "No masternode matches these filters."
 msgstr "Bu filtrelere uyan masternode yok."
+
+msgid "No place (mostly Tor and I2P)"
+msgstr "Yer yok (çoğu Tor ve I2P)"
 
 msgid "No provider on record"
 msgstr "Kayıtlı sağlayıcı yok"
@@ -456,6 +488,9 @@ msgstr "Diğer sürümler"
 msgid "Owner address"
 msgstr "Sahip adresi"
 
+msgid "Paid a masternode Radar’s list doesn’t have yet."
+msgstr "Radar’ın listesinde henüz olmayan bir masternode’a ödeme yaptı."
+
 msgid "Payout address"
 msgstr "Ödeme adresi"
 
@@ -492,6 +527,9 @@ msgstr "Yalnızca PoSe tarafından yasaklılar"
 msgid "ProTx, IP, city or provider"
 msgstr "ProTx, IP, şehir veya sağlayıcı"
 
+msgid "Providers"
+msgstr "Sağlayıcılar"
+
 msgid "Radar API"
 msgstr "Radar API"
 
@@ -501,8 +539,14 @@ msgstr "Radar devnet’leri taramaz."
 msgid "Radar's last crawl finished"
 msgstr "Radar’ın son taraması tamamlandı"
 
+msgid "Ranking"
+msgstr "Sıralama"
+
 msgid "Reachable"
 msgstr "Erişilebilir"
+
+msgid "Reading the block…"
+msgstr "Blok okunuyor…"
 
 msgid "Region"
 msgstr "Bölge"
@@ -527,16 +571,29 @@ msgstr "{0} filtresini kaldır"
 msgid "Search: {0}"
 msgstr "Arama: {0}"
 
-#. placeholder {0}: formatInt(places.length)
-msgid "Show all {0} cities"
-msgstr "{0} şehrin tümünü göster"
+msgid "Selection and latest blocks"
+msgstr "Seçim ve son bloklar"
 
-msgid "Show fewer"
-msgstr "Daha az göster"
+msgid "Several cities"
+msgstr "Birkaç şehir"
 
-#. placeholder {0}: formatInt(s.n)
-msgid "Show only these: {0}"
-msgstr "Yalnızca bunları göster: {0}"
+msgid "Show more"
+msgstr "Daha fazla göster"
+
+#. placeholder {0}: formatInt(n)
+#. placeholder {1}: formatInt(all)
+msgid "Showing {0} of {1} cities"
+msgstr "{1} şehirden {0} tanesi gösteriliyor"
+
+#. placeholder {0}: formatInt(n)
+#. placeholder {1}: formatInt(all)
+msgid "Showing {0} of {1} countries"
+msgstr "{1} ülkeden {0} tanesi gösteriliyor"
+
+#. placeholder {0}: formatInt(n)
+#. placeholder {1}: formatInt(all)
+msgid "Showing {0} of {1} hosting providers"
+msgstr "{1} barındırma sağlayıcısından {0} tanesi gösteriliyor"
 
 msgid "The 300 latest masternode list changes, newest first, and when recording started."
 msgstr "Masternode listesindeki son 300 değişiklik, en yeniden eskiye, ve kaydın ne zaman başladığı."
@@ -598,14 +655,20 @@ msgstr "Sayılan tek masternode {where} içinde çalışıyor"
 msgid "The only reachable address is in {where}"
 msgstr "Tek erişilebilir adres {where} içinde"
 
+msgid "The rest"
+msgstr "Geri kalanı"
+
 msgid "The site and the API are served from documents the crawler publishes after each crawl, so they stay up when the crawler doesn't."
 msgstr "Site ve API, tarayıcının her taramadan sonra yayımladığı belgelerden sunulur; bu yüzden tarayıcı çalışmasa bile erişilebilir kalır."
 
-msgid "The tick marks half of every reachable address."
-msgstr "Çizgi, tüm erişilebilir adreslerin yarısını gösterir."
+msgid "The tick on each bar marks half of every reachable address."
+msgstr "Her çubuktaki çentik, tüm erişilebilir adreslerin yarısını işaretler."
 
-msgid "The tick marks half. Pick a country or a provider to see where its masternodes are."
-msgstr "Çizgi yarıyı gösterir. Masternode’larının nerede olduğunu görmek için bir ülke veya sağlayıcı seçin."
+msgid "The tick on each bar marks half. Pick a city to ring it on the map, or a country or a provider to count only its masternodes."
+msgstr "Her çubuktaki çentik yarıyı işaretler. Haritada halkayla göstermek için bir şehir, yalnızca onun masternode’larını saymak için bir ülke veya sağlayıcı seçin."
+
+msgid "This block couldn’t be read."
+msgstr "Bu blok okunamadı."
 
 msgid "This masternode"
 msgstr "Bu masternode"
@@ -630,6 +693,9 @@ msgstr "Sürüm: {v}"
 
 msgid "Voting address"
 msgstr "Oylama adresi"
+
+msgid "Waiting for the chain’s tip…"
+msgstr "Zincir ucu bekleniyor…"
 
 msgid "What to count"
 msgstr "Neyin sayılacağı"
