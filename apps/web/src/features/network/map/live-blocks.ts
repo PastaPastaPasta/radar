@@ -3,7 +3,7 @@ import { useMemo } from 'react'
 import { core } from '@/data/core/client'
 import { coreQueries } from '@/data/core/queries'
 import type { MnRow } from '@/data/masternodes/rows'
-import { dataClass, viewKeys } from '@/data/query'
+import { dataClass, queryDefaults, viewKeys } from '@/data/query'
 import { radarQueries } from '@/data/radar/queries'
 import { useRefetchOnRise } from '@/features/entity'
 import type { NetworkId } from '@/lib/network'
@@ -13,7 +13,16 @@ import { byPayout, payeeOf, type Payee } from './payee'
 const NOT_YET_MS = 4_000
 const NOT_YET_READS = 4
 
-const notYet = () => new Error('No node serves this block yet')
+class NotYet extends Error {
+  constructor() {
+    super('No node serves this block yet')
+  }
+}
+
+const { retry: baseRetry, retryDelay: baseDelay } = queryDefaults.queries as {
+  retry: (failures: number, error: Error) => boolean
+  retryDelay: (attempt: number, error: Error) => number
+}
 
 export interface LiveBlock {
   height: number
@@ -63,11 +72,13 @@ export function useLiveBlocks(
       queryKey: viewKeys(net, 'map-block', { height }),
       queryFn: async ({ signal }: { signal: AbortSignal }) => {
         const got = await core.block(net, { height }, signal, { priority: 'prefetch' })
-        if (got.data === null) throw notYet()
+        if (got.data === null) throw new NotYet()
         return { ...got, data: got.data }
       },
-      retry: NOT_YET_READS,
-      retryDelay: NOT_YET_MS,
+      retry: (failures: number, error: Error) =>
+        error instanceof NotYet ? failures < NOT_YET_READS : baseRetry(failures, error),
+      retryDelay: (attempt: number, error: Error) =>
+        error instanceof NotYet ? NOT_YET_MS : baseDelay(attempt, error),
       enabled,
     })),
   })

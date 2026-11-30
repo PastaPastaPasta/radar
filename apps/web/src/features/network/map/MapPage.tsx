@@ -92,7 +92,6 @@ interface Board {
   tip: number | undefined
   /** Radar's masternode list, which every view reads for the feed's payees: undefined until it is read. */
   payeeRows: MnRow[] | undefined
-  rowsPending: boolean
   rowsError: boolean
   /**
    * An old map link's hidden categories, applied as they were, and the same in the list's filters (`undefined` when
@@ -168,7 +167,6 @@ function useBoard(net: NetworkId, controls: MapSearchControls, enabled: boolean)
     loading: enabled && (nodes ? geoQ.isPending : mnQ.isPending),
     tip: mnQ.data?.height,
     payeeRows: mnQ.data ? rows : undefined,
-    rowsPending: enabled && mnQ.isPending,
     rowsError: mnQ.isError,
     legacy:
       hiddenBy && search.hide

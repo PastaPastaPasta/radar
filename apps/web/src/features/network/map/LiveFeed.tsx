@@ -75,6 +75,7 @@ export function LiveFeed({
               key={b.height}
               block={b}
               newest={i === 0}
+              listError={listError}
               onNode={onNode}
               selected={selected}
             />
@@ -90,9 +91,11 @@ function FeedRow({
   newest,
   onNode,
   selected,
+  listError,
 }: {
   block: LiveBlock
   newest: boolean
+  listError: boolean
   onNode: (protx: string) => void
   selected: string | undefined
 }) {
@@ -100,7 +103,7 @@ function FeedRow({
   const p = b.payee
   let body
   if (!p) {
-    body = b.failed ? (
+    body = listError ? null : b.failed ? (
       <span className="rx-dim">{t`This block couldn’t be read.`}</span>
     ) : (
       <>
