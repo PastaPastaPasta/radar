@@ -3,7 +3,7 @@ import { useLingui } from '@lingui/react/macro'
 import { useQuery, type UseQueryResult } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import type { MessageDescriptor } from '@lingui/core'
-import { useEffect, useMemo, type ReactNode } from 'react'
+import { Fragment, useEffect, useMemo, type ReactNode } from 'react'
 import { stampOf, type Sourced } from '@/data/envelope'
 import { useDecentralizedOnly } from '@/data/health'
 import { mnHostLabels } from '@/data/masternodes/facets'
@@ -38,6 +38,7 @@ import {
   concentrationsOfRows,
   findPlace,
   halfForm,
+  placeOfRow,
   isNarrowed,
   placesOfGeo,
   placesOfRows,
@@ -46,6 +47,7 @@ import {
   scopeOf,
   shownFraction,
   standingOf,
+  type Concentration,
   type Concentrations,
   type Place,
   type Scope,
@@ -54,14 +56,17 @@ import {
 } from './map-model'
 import { NodeCard } from './NodeCard'
 import { placeText } from './place-text'
-import { PlaceList } from './PlaceList'
+import { LiveFeed } from './LiveFeed'
+import { useLiveBlocks } from './live-blocks'
 import { PlaceMap } from './PlaceMap'
 import { inBox, regionBox } from './regions'
-import { ShareBar } from './ShareBar'
+import { RankPanel } from './RankPanel'
 import { useMapSearch, type MapSearchControls } from './use-map-search'
 import './map.css'
 
 const PHONE = '(max-width: 640px)'
+/** Below this the rankings take turns in one list rather than three columns. */
+const NARROW = '(max-width: 1023px)'
 
 function useShare(total: number): (n: number) => string {
   const { t } = useLingui()
@@ -85,6 +90,9 @@ interface Board {
   summary: UseQueryResult<Sourced<unknown>> | undefined
   loading: boolean
   tip: number | undefined
+  /** Radar's masternode list, which every view reads for the feed's payees: undefined until it is read. */
+  payeeRows: MnRow[] | undefined
+  rowsError: boolean
   /**
    * An old map link's hidden categories, applied as they were, and the same in the list's filters (`undefined` when
    * the list's filters can't say it).
@@ -100,7 +108,8 @@ function useBoard(net: NetworkId, controls: MapSearchControls, enabled: boolean)
   const { search, filter, set } = controls
   const scope = scopeOf(search)
   const nodes = scope === 'nodes'
-  const mnQ = useQuery({ ...radarQueries.masternodes(net), enabled: enabled && !nodes })
+  // Every view reads the masternodes: the feed of latest blocks names the masternode each one paid.
+  const mnQ = useQuery({ ...radarQueries.masternodes(net), enabled })
   const geoQ = useQuery({ ...radarQueries.geo(net), enabled: enabled && nodes })
   const sumQ = useQuery({ ...radarQueries.summary(net), enabled: enabled && nodes })
 
@@ -157,6 +166,8 @@ function useBoard(net: NetworkId, controls: MapSearchControls, enabled: boolean)
     summary: nodes ? sumQ : undefined,
     loading: enabled && (nodes ? geoQ.isPending : mnQ.isPending),
     tip: mnQ.data?.height,
+    payeeRows: mnQ.data ? rows : undefined,
+    rowsError: mnQ.isError,
     legacy:
       hiddenBy && search.hide
         ? {
@@ -278,7 +289,7 @@ export function MapPage() {
 function LandOnly() {
   const { t } = useLingui()
   return (
-    <div className="rx-mapgrid rx-mapgrid--bare">
+    <div className="rx-mapstage rx-mapstage--bare">
       <Unavailable title={t`The map needs Radar's crawl`} source="radar" />
       <PlaceMap
         places={[]}
@@ -299,10 +310,16 @@ function LandOnly() {
 
 function MapBoard({ board: b, controls }: { board: Board; controls: MapSearchControls }) {
   const { t } = useLingui()
+  const net = useNetwork()
   const { search, filter, set } = controls
   const phone = useMediaQuery(PHONE)
+  const narrow = useMediaQuery(NARROW)
   const total = b.conc?.city.total ?? 0
   const share = useShare(total)
+  const live = useLiveBlocks(net, b.payeeRows, {
+    count: phone ? 4 : 8,
+    enabled: !b.query.isError,
+  })
   useSectionSource([
     b.query.data ? stampOf(b.query.data) : undefined,
     b.summary?.data ? stampOf(b.summary.data) : undefined,
@@ -341,6 +358,17 @@ function MapBoard({ board: b, controls }: { board: Board; controls: MapSearchCon
           place: standing?.kind === 'counted' ? standing.place.id : undefined,
         }
       : undefined
+  const newest = live.blocks[0]
+  const paid = newest?.payee?.kind === 'one' ? newest.payee.row : undefined
+  const flash =
+    paid?.crawl?.lat != null && paid.crawl.lon != null && newest
+      ? {
+          lat: paid.crawl.lat,
+          lon: paid.crawl.lon,
+          place: placeOfRow(b.places, paid)?.id,
+          key: newest.height,
+        }
+      : undefined
 
   const select = (id: string | undefined) => {
     if (id === undefined) {
@@ -349,22 +377,55 @@ function MapBoard({ board: b, controls }: { board: Board; controls: MapSearchCon
     }
     const p = findPlace(b.places, id)
     const off = p && !inBox(regionBox(region), ...projectWorld(p.lon, p.lat))
-    set({ place: id, protx: undefined, ...(off ? { region: undefined } : {}) })
+    set({ place: id, protx: undefined, rank: undefined, ...(off ? { region: undefined } : {}) })
   }
   const clear = () => {
     set(clearedFilters(b.scope))
   }
+  // A payee is a masternode: opening one from every reachable address counts masternodes, so its card's counts are.
+  const openNode = (protx: string) => {
+    set({
+      ...(b.scope === 'nodes' ? scopeChange('mn') : {}),
+      protx: protx === search.protx ? undefined : protx,
+      place: undefined,
+    })
+  }
 
-  const halfLine =
-    noun === 'nodes'
-      ? t`Half of the reachable addresses are in the cities above.`
-      : noun === 'evo'
-        ? b.narrowed
-          ? t`Half of these evonodes run in the cities above.`
-          : t`Half of the evonodes run in the cities above.`
-        : b.narrowed
-          ? t`Half of these masternodes run in the cities above.`
-          : t`Half of the masternodes run in the cities above.`
+  const card =
+    shown && standing ? (
+      <NodePanel
+        row={shown}
+        tip={live.tip ?? b.tip}
+        paidAt={live.paid.get(shown.protx)}
+        standing={standing}
+        share={share}
+        onClose={
+          node
+            ? () => {
+                set({ protx: undefined })
+              }
+            : undefined
+        }
+        onCountBanned={() => {
+          set({ status: ['enabled', 'pose-banned'], place: undefined })
+        }}
+        onCountTypes={() => {
+          set({ type: undefined, place: undefined })
+        }}
+        onClear={clear}
+      />
+    ) : selected ? (
+      <PlaceCard
+        place={selected}
+        board={b}
+        count={count}
+        share={share}
+        filter={filter}
+        onClose={() => {
+          set({ place: undefined })
+        }}
+      />
+    ) : null
 
   return (
     <div className="rx-mapboard">
@@ -374,7 +435,7 @@ function MapBoard({ board: b, controls }: { board: Board; controls: MapSearchCon
         <ErrorState error={b.query.error} source="radar" onRetry={() => void b.query.refetch()} />
       ) : (
         <>
-          <div className="rx-mapgrid" data-map-root>
+          <div className="rx-mapstage" data-map-root>
             <PlaceMap
               places={b.places}
               region={region}
@@ -383,6 +444,7 @@ function MapBoard({ board: b, controls }: { board: Board; controls: MapSearchCon
               }}
               selected={selected?.id}
               marked={marked}
+              flash={flash}
               onSelect={select}
               placeName={placeText}
               count={count}
@@ -390,61 +452,21 @@ function MapBoard({ board: b, controls }: { board: Board; controls: MapSearchCon
               summary={summary}
               labels={8}
             />
-            <div className="rx-mapside" data-map-side>
-              {shown && standing ? (
-                <NodePanel
-                  row={shown}
-                  tip={b.tip}
-                  standing={standing}
-                  share={share}
-                  onClose={
-                    node
-                      ? () => {
-                          set({ protx: undefined })
-                        }
-                      : undefined
-                  }
-                  onCountBanned={() => {
-                    set({ status: ['enabled', 'pose-banned'], place: undefined })
-                  }}
-                  onCountTypes={() => {
-                    set({ type: undefined, place: undefined })
-                  }}
-                  onClear={clear}
+            <aside className="rx-maprail" data-map-side aria-label={t`Selection and latest blocks`}>
+              <div className="rx-maprail__inner">
+                {card}
+                <LiveFeed
+                  tip={live.tip}
+                  blocks={live.blocks}
+                  listError={b.rowsError}
+                  crawlTip={b.tip}
+                  onNode={openNode}
+                  selected={search.protx}
                 />
-              ) : selected ? (
-                <PlaceCard
-                  place={selected}
-                  board={b}
-                  count={count}
-                  share={share}
-                  filter={filter}
-                  onClose={() => {
-                    set({ place: undefined })
-                  }}
-                />
-              ) : null}
-              <h2 className="rx-mapside__title">{t`Cities`}</h2>
-              {b.loading ? (
-                <Skeleton shape="row" count={8} />
-              ) : total === 0 ? (
-                <NoneCounted board={b} onClear={clear} />
-              ) : (
-                <PlaceList
-                  places={b.places}
-                  toHalf={b.conc?.city.toHalf}
-                  halfLine={halfLine}
-                  selected={selected?.id}
-                  onSelect={select}
-                  name={(p) => <PlaceName place={p} />}
-                  share={share}
-                  limit={phone ? 6 : 12}
-                />
-              )}
-            </div>
+              </div>
+            </aside>
           </div>
-          {/* Every reachable node's countries come from the summary: its loading and failure show even when no city is placed. */}
-          {total > 0 || b.scope === 'nodes' ? <Bars board={b} controls={controls} /> : null}
+          <Rankings board={b} controls={controls} narrow={narrow} onPlace={select} />
         </>
       )}
     </div>
@@ -740,7 +762,7 @@ function Notes({ board: b, controls }: { board: Board; controls: MapSearchContro
             : null}
         </p>
       ) : null}
-      {search.protx && !b.loading && !b.rows.some((r) => r.protx === search.protx) ? (
+      {search.protx && b.payeeRows && !b.rows.some((r) => r.protx === search.protx) ? (
         <p className="rx-mapnote" role="status" data-node-missing>
           {t`The masternode in the address is not in Radar's list: it may have left the network.`}
         </p>
@@ -839,9 +861,12 @@ function NodePanel({
   onCountBanned,
   onCountTypes,
   onClear,
+  paidAt,
 }: {
   row: MnRow
   tip: number | undefined
+  /** The feed's block that paid it, newer than the crawl's record. */
+  paidAt: number | undefined
   standing: Standing
   share: (n: number) => string
   onClose: (() => void) | undefined
@@ -916,93 +941,235 @@ function NodePanel({
           </>
         ) : null}
       </p>
-      <NodeCard row={row} tip={tip} />
+      <NodeCard row={row} tip={tip} paidAt={paidAt} />
     </section>
   )
 }
 
-function Bars({ board: b, controls }: { board: Board; controls: MapSearchControls }) {
+type RankTab = 'city' | 'country' | 'provider'
+
+/**
+ * The three rankings side by side, each in a column that scrolls on its own and loads more as it does, so no column
+ * runs on past the others. Narrower, one shows at a time and loads with the page.
+ */
+function Rankings({
+  board: b,
+  controls,
+  narrow,
+  onPlace,
+}: {
+  board: Board
+  controls: MapSearchControls
+  narrow: boolean
+  onPlace: (id: string | undefined) => void
+}) {
   const { t } = useLingui()
-  const { filter, set } = controls
-  const countryShare = useShare(b.conc?.country.total ?? 0)
-  const providerShare = useShare(b.conc?.provider.total ?? 0)
+  const { search, filter, set } = controls
+  const tab: RankTab = search.rank ?? 'city'
+  const conc = b.conc
+  const cityShare = useShare(conc?.city.total ?? 0)
+  const countryShare = useShare(conc?.country.total ?? 0)
+  const providerShare = useShare(conc?.provider.total ?? 0)
   const nodes = b.scope === 'nodes'
+  const byId = useMemo(() => new Map(b.places.map((p) => [p.id, p])), [b.places])
+
+  const halfIn = (c: Concentration | undefined, unit: 'city' | 'country' | 'provider') => {
+    if (!c || c.total === 0) return undefined
+    const f = halfForm(c)
+    if (f.kind === 'one') return t`More than half in one`
+    if (f.kind !== 'half') return undefined
+    return unit === 'city'
+      ? plural(f.k, { one: 'Half in # city', other: 'Half in # cities' })
+      : unit === 'country'
+        ? plural(f.k, { one: 'Half in # country', other: 'Half in # countries' })
+        : plural(f.k, { one: 'Half with # provider', other: 'Half with # providers' })
+  }
+
   const head = (
-    <>
-      <h2 id="map-bars" className="rx-mapbars__title">
-        {t`Countries and hosting providers`}
+    <div className="rx-mrankings__head">
+      <h2 id="map-bars" className="rx-mrankings__title">
+        {t`Cities, countries and hosting providers`}
       </h2>
-      <p className="rx-mapbars__lede">
+      <p className="rx-mrankings__lede">
         {nodes
-          ? t`The tick marks half of every reachable address.`
-          : t`The tick marks half. Pick a country or a provider to see where its masternodes are.`}
+          ? t`The tick on each bar marks half of every reachable address.`
+          : t`The tick on each bar marks half. Pick a city to ring it on the map, or a country or a provider to count only its masternodes.`}
       </p>
-    </>
+    </div>
   )
-  // Every reachable node's countries and providers come from the summary: the city map stays while it loads or fails.
-  if (nodes && b.summary?.isError)
-    return (
-      <section className="rx-mapbars" aria-labelledby="map-bars" data-map-bars="error">
-        {head}
+
+  // Every reachable node's countries and providers come from the summary: the cities stay while it loads or fails,
+  // and the two rankings it holds wait or fail together, in one panel as wide as both.
+  const summaryState =
+    nodes && b.summary?.isError ? 'error' : nodes && b.summary?.isPending ? 'loading' : undefined
+  const fromSummary = summaryState ? (
+    <section
+      className="rx-mrank rx-mrank--wide"
+      aria-labelledby="rank-summary"
+      data-ranking="rank-summary"
+      data-ranking-state={summaryState}
+    >
+      <header className="rx-mrank__head">
+        <h3 id="rank-summary" className="rx-mrank__title">
+          {t`Countries and hosting providers`}
+        </h3>
+      </header>
+      {summaryState === 'error' ? (
         <ErrorState
-          error={b.summary.error}
+          error={b.summary!.error}
           source="radar"
           compact
           onRetry={() => void b.summary?.refetch()}
         />
-      </section>
-    )
-  if (nodes && b.summary?.isPending)
+      ) : (
+        <Skeleton shape="row" count={6} />
+      )}
+    </section>
+  ) : null
+
+  if (b.loading)
     return (
-      <section className="rx-mapbars" aria-labelledby="map-bars" data-map-bars="loading">
+      <section className="rx-mrankings" aria-labelledby="map-bars" data-map-bars="loading">
         {head}
-        <Skeleton shape="block" count={2} />
+        <Skeleton shape="row" count={8} />
       </section>
     )
-  if (!b.conc || b.conc.country.total === 0 || b.conc.provider.total === 0) return null
-  const pickCountry = nodes
-    ? undefined
-    : (s: Share) => {
-        set({ country: filter.country?.[0] === s.key ? undefined : [s.key], place: undefined })
-      }
-  const pickHost = nodes
-    ? undefined
-    : (s: Share) => {
-        const same = filter.host?.join(',') === s.asns?.join(',')
-        set({ host: same || !s.asns?.length ? undefined : s.asns, place: undefined })
-      }
-  return (
-    <section className="rx-mapbars" aria-labelledby="map-bars" data-map-bars>
-      {head}
-      <div className="rx-mapbars__grid">
-        <ShareBar
-          title={t`Countries`}
-          c={b.conc.country}
-          name={(s) => (
+  if (!conc || conc.city.total === 0)
+    return (
+      <section
+        className="rx-mrankings"
+        aria-labelledby="map-bars"
+        data-map-bars={summaryState ?? 'none'}
+      >
+        {head}
+        <NoneCounted board={b} onClear={() => set(clearedFilters(b.scope))} />
+        {summaryState === 'error' ? fromSummary : null}
+      </section>
+    )
+
+  const cities = (
+    <RankPanel
+      id="rank-city"
+      title={t`Cities`}
+      listLabel={t`Cities, largest first`}
+      summary={halfIn(conc.city, 'city')}
+      c={conc.city}
+      items={conc.city.ranked.map((s) => {
+        const p = byId.get(s.key)
+        return {
+          key: s.key,
+          n: s.n,
+          name: p ? <PlaceName place={p} /> : s.key,
+          plain: p ? placeText(p) : s.key,
+        }
+      })}
+      share={cityShare}
+      unknown={nodes ? t`No place (mostly Tor and I2P)` : t`No location`}
+      shown={(n, all) => t`Showing ${formatInt(n)} of ${formatInt(all)} cities`}
+      picked={search.place}
+      onPick={onPlace}
+      contained={!narrow}
+      rowAttr="place-row"
+    />
+  )
+
+  const countries =
+    conc.country.total === 0 ? null : (
+      <RankPanel
+        id="rank-country"
+        title={t`Countries`}
+        listLabel={t`Countries, largest first`}
+        summary={halfIn(conc.country, 'country')}
+        c={conc.country}
+        items={conc.country.ranked.map((s) => ({
+          key: s.key,
+          n: s.n,
+          name: (
             <>
               <span aria-hidden="true">{flag(s.key)} </span>
               {countryName(s.key)}
             </>
+          ),
+          plain: countryName(s.key),
+        }))}
+        share={countryShare}
+        unknown={nodes ? t`No location (mostly Tor and I2P)` : t`No location`}
+        shown={(n, all) => t`Showing ${formatInt(n)} of ${formatInt(all)} countries`}
+        picked={filter.country?.length === 1 ? filter.country[0] : undefined}
+        onPick={
+          nodes
+            ? undefined
+            : (key) => {
+                set({ country: key === undefined ? undefined : [key], place: undefined })
+              }
+        }
+        contained={!narrow}
+      />
+    )
+
+  const providers =
+    conc.provider.total === 0 ? null : (
+      <RankPanel
+        id="rank-provider"
+        title={t`Hosting providers`}
+        listLabel={t`Hosting providers, largest first`}
+        summary={halfIn(conc.provider, 'provider')}
+        c={conc.provider}
+        items={conc.provider.ranked.map((s) => ({
+          key: s.key,
+          n: s.n,
+          name: s.key.replace(/\.$/, ''),
+          plain: s.key.replace(/\.$/, ''),
+        }))}
+        share={providerShare}
+        unknown={nodes ? t`No provider on record (mostly Tor and I2P)` : t`No provider on record`}
+        shown={(n, all) => t`Showing ${formatInt(n)} of ${formatInt(all)} hosting providers`}
+        picked={conc.provider.ranked.find((s) => s.asns?.join(',') === filter.host?.join(','))?.key}
+        onPick={
+          nodes
+            ? undefined
+            : (key) => {
+                const s =
+                  key === undefined ? undefined : conc.provider.ranked.find((r) => r.key === key)
+                set({ host: s?.asns?.length ? s.asns : undefined, place: undefined })
+              }
+        }
+        contained={!narrow}
+      />
+    )
+
+  return (
+    <section className="rx-mrankings" aria-labelledby="map-bars" data-map-bars={summaryState ?? ''}>
+      {head}
+      {narrow ? (
+        <>
+          <SegFilter
+            label={t`Ranking`}
+            options={[
+              { id: 'city', label: t`Cities` },
+              { id: 'country', label: t`Countries` },
+              { id: 'provider', label: t`Providers` },
+            ]}
+            value={tab}
+            onChange={(id) => {
+              set({ rank: id === 'city' ? undefined : (id as Exclude<RankTab, 'city'>) })
+            }}
+          />
+          <Fragment key={tab}>
+            {tab === 'city' ? cities : (fromSummary ?? (tab === 'country' ? countries : providers))}
+          </Fragment>
+        </>
+      ) : (
+        <div className="rx-mrankings__grid">
+          {cities}
+          {fromSummary ?? (
+            <>
+              {countries}
+              {providers}
+            </>
           )}
-          plain={(s) => countryName(s.key)}
-          share={countryShare}
-          unknown={nodes ? t`No location (mostly Tor and I2P)` : t`No location`}
-          onPick={pickCountry}
-          picked={filter.country?.length === 1 ? filter.country[0] : undefined}
-        />
-        <ShareBar
-          title={t`Hosting providers`}
-          c={b.conc.provider}
-          name={(s) => s.key}
-          plain={(s) => s.key}
-          share={providerShare}
-          unknown={nodes ? t`No provider on record (mostly Tor and I2P)` : t`No provider on record`}
-          onPick={pickHost}
-          picked={
-            b.conc.provider.ranked.find((s) => s.asns?.join(',') === filter.host?.join(','))?.key
-          }
-        />
-      </div>
+        </div>
+      )}
     </section>
   )
 }

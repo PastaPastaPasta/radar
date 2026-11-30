@@ -24,7 +24,23 @@ msgstr "{0, plural, other {# 个被 PoSe 封禁的 Evonode 未计入：在恢复
 msgid "{0, plural, one {# PoSe-banned masternode is not counted: it serves nothing until it is revived.} other {# PoSe-banned masternodes are not counted: they serve nothing until they are revived.}}"
 msgstr "{0, plural, other {# 个被 PoSe 封禁的主节点未计入：在恢复之前它们不提供任何服务。}}"
 
-#. placeholder {0}: formatInt(Math.max(0, tip - c.last_paid_height))
+#. placeholder {0}: f.k
+msgid "{0, plural, one {Half in # city} other {Half in # cities}}"
+msgstr "{0, plural, other {一半在 # 个城市}}"
+
+#. placeholder {0}: f.k
+msgid "{0, plural, one {Half in # country} other {Half in # countries}}"
+msgstr "{0, plural, other {一半在 # 个国家/地区}}"
+
+#. placeholder {0}: f.k
+msgid "{0, plural, one {Half with # provider} other {Half with # providers}}"
+msgstr "{0, plural, other {一半由 # 家提供商承载}}"
+
+#. placeholder {0}: p.rows.length
+msgid "{0, plural, one {One of # masternodes paid at this address} other {One of # masternodes paid at this address}}"
+msgstr "{0, plural, other {在此地址收款的 # 个主节点之一}}"
+
+#. placeholder {0}: formatInt(Math.max(0, tip - last))
 msgid "{0} blocks ago"
 msgstr "{0} 个区块前"
 
@@ -80,9 +96,6 @@ msgstr "{n, plural, other {# 个主节点}}"
 msgid "{n, plural, one {# reachable address} other {# reachable addresses}}"
 msgstr "{n, plural, other {# 个可达地址}}"
 
-msgid "{others, plural, one {# other} other {# others}}"
-msgstr "{others, plural, other {其他 # 个}}"
-
 msgid "{others, plural, one {It shares {city} with # other counted masternode: {part} of the total run there.} other {It shares {city} with # other counted masternodes: {part} of the total run there.}}"
 msgstr "{others, plural, other {{city} 还有 # 个计入的主节点：总数的 {part} 运行在那里。}}"
 
@@ -94,6 +107,9 @@ msgstr "{tot}中有 {pct} 运行在同一个城市：{where}"
 
 msgid "{pct} of these {tot} run in one city, {where}"
 msgstr "这{tot}中有 {pct} 运行在同一个城市：{where}"
+
+msgid "{since, plural, one {Radar’s list is # block behind the chain.} other {Radar’s list is # blocks behind the chain.}}"
+msgstr "{since, plural, other {Radar 的列表落后于链 # 个区块。}}"
 
 msgid "{unplaced, plural, one {# has no location the crawl could find; the shares count it as unknown.} other {# have no location the crawl could find; the shares count them as unknown.}}"
 msgstr "{unplaced, plural, other {有 # 个节点抓取未能找到位置；在占比中计为未知。}}"
@@ -158,8 +174,12 @@ msgstr "于区块 {0} 被封禁"
 msgid "Block"
 msgstr "区块"
 
-#. placeholder {0}: formatInt(c.last_paid_height)
+#. placeholder {0}: formatInt(last)
 msgid "block {0}"
+msgstr "区块 {0}"
+
+#. placeholder {0}: formatInt(tip)
+msgid "Block {0}"
 msgstr "区块 {0}"
 
 msgid "Both networks"
@@ -176,6 +196,9 @@ msgstr "通过向主节点注册地址发起 P2P 握手，立即检查该主节�
 
 msgid "Cities"
 msgstr "城市"
+
+msgid "Cities, countries and hosting providers"
+msgstr "城市、国家/地区和托管提供商"
 
 msgid "Cities, largest first"
 msgstr "城市，从大到小"
@@ -225,6 +248,9 @@ msgstr "国家/地区"
 msgid "Countries and hosting providers"
 msgstr "国家/地区和托管提供商"
 
+msgid "Countries, largest first"
+msgstr "国家/地区，从大到小"
+
 #. placeholder {0}: countryName(c)
 msgid "Country: {0}"
 msgstr "国家/地区：{0}"
@@ -237,6 +263,9 @@ msgstr "未响应抓取"
 
 msgid "DKG: {d}"
 msgstr "DKG：{d}"
+
+msgid "Each block pays one masternode. The newest one’s city is ringed on the map."
+msgstr "每个区块向一个主节点付款。最新收款主节点所在的城市在地图上以圆环标出。"
 
 msgid "Enabled"
 msgstr "已启用"
@@ -283,29 +312,20 @@ msgstr "{tot}中有一半位于 {cities}"
 msgid "Half of the {tot} run in {cities}"
 msgstr "{tot}中有一半运行在{cities}"
 
-msgid "Half of the evonodes run in the cities above."
-msgstr "一半的 Evonode 运行在以上城市。"
-
-msgid "Half of the masternodes run in the cities above."
-msgstr "一半的主节点运行在以上城市。"
-
-msgid "Half of the reachable addresses are in the cities above."
-msgstr "一半的可达地址位于上面的城市。"
+msgid "Half of the total above"
+msgstr "以上合计占总数的一半"
 
 msgid "Half of these {tot} run in {cities}"
 msgstr "这{tot}中有一半运行在{cities}"
-
-msgid "Half of these evonodes run in the cities above."
-msgstr "这些 Evonode 的一半运行在以上城市。"
-
-msgid "Half of these masternodes run in the cities above."
-msgstr "这些主节点的一半运行在以上城市。"
 
 msgid "Hosting"
 msgstr "托管"
 
 msgid "Hosting providers"
 msgstr "托管提供商"
+
+msgid "Hosting providers, largest first"
+msgstr "托管提供商，从大到小"
 
 #. placeholder {0}: hosts[h] ?? `AS${h}`
 msgid "Hosting: {0}"
@@ -337,6 +357,12 @@ msgstr "变更类型"
 
 msgid "Last paid"
 msgstr "最近付款"
+
+msgid "Latest blocks"
+msgstr "最新区块"
+
+msgid "Latest blocks, newest first"
+msgstr "最新区块，从新到旧"
 
 msgid "Latest masternode list changes"
 msgstr "主节点列表的最新变更"
@@ -387,6 +413,9 @@ msgstr "主节点注册和支付信息来自我们自己的 Dash 节点。Platfo
 msgid "Masternodes"
 msgstr "主节点"
 
+msgid "More than half in one"
+msgstr "一个就超过一半"
+
 msgid "Network"
 msgstr "网络"
 
@@ -413,6 +442,9 @@ msgstr "无位置（多为 Tor 和 I2P）"
 
 msgid "No masternode matches these filters."
 msgstr "没有符合这些筛选条件的主节点。"
+
+msgid "No place (mostly Tor and I2P)"
+msgstr "无地点（多为 Tor 和 I2P）"
 
 msgid "No provider on record"
 msgstr "无提供商记录"
@@ -456,6 +488,9 @@ msgstr "其他版本"
 msgid "Owner address"
 msgstr "所有者地址"
 
+msgid "Paid a masternode Radar’s list doesn’t have yet."
+msgstr "付款给了 Radar 列表中尚未收录的主节点。"
+
 msgid "Payout address"
 msgstr "付款地址"
 
@@ -492,6 +527,9 @@ msgstr "仅被 PoSe 封禁的"
 msgid "ProTx, IP, city or provider"
 msgstr "ProTx、IP、城市或提供商"
 
+msgid "Providers"
+msgstr "提供商"
+
 msgid "Radar API"
 msgstr "Radar API"
 
@@ -501,8 +539,17 @@ msgstr "Radar 不抓取开发网。"
 msgid "Radar's last crawl finished"
 msgstr "Radar 上次抓取完成于"
 
+msgid "Radar’s masternode list couldn’t be read, so the payees aren’t named."
+msgstr "无法读取 Radar 的主节点列表，因此不显示收款方。"
+
+msgid "Ranking"
+msgstr "排名"
+
 msgid "Reachable"
 msgstr "可达"
+
+msgid "Reading the block…"
+msgstr "正在读取区块…"
 
 msgid "Region"
 msgstr "地区"
@@ -527,16 +574,29 @@ msgstr "移除筛选 {0}"
 msgid "Search: {0}"
 msgstr "搜索：{0}"
 
-#. placeholder {0}: formatInt(places.length)
-msgid "Show all {0} cities"
-msgstr "显示全部 {0} 个城市"
+msgid "Selection and latest blocks"
+msgstr "所选内容和最新区块"
 
-msgid "Show fewer"
-msgstr "显示更少"
+msgid "Several cities"
+msgstr "多个城市"
 
-#. placeholder {0}: formatInt(s.n)
-msgid "Show only these: {0}"
-msgstr "只显示这些：{0}"
+msgid "Show more"
+msgstr "显示更多"
+
+#. placeholder {0}: formatInt(n)
+#. placeholder {1}: formatInt(all)
+msgid "Showing {0} of {1} cities"
+msgstr "显示 {1} 个城市中的 {0} 个"
+
+#. placeholder {0}: formatInt(n)
+#. placeholder {1}: formatInt(all)
+msgid "Showing {0} of {1} countries"
+msgstr "显示 {1} 个国家/地区中的 {0} 个"
+
+#. placeholder {0}: formatInt(n)
+#. placeholder {1}: formatInt(all)
+msgid "Showing {0} of {1} hosting providers"
+msgstr "显示 {1} 家托管提供商中的 {0} 家"
 
 msgid "The 300 latest masternode list changes, newest first, and when recording started."
 msgstr "主节点列表最新的 300 条变更，最新的在前，以及开始记录的时间。"
@@ -598,14 +658,20 @@ msgstr "唯一计入的主节点运行在 {where}"
 msgid "The only reachable address is in {where}"
 msgstr "唯一的可达地址位于 {where}"
 
+msgid "The rest"
+msgstr "其余"
+
 msgid "The site and the API are served from documents the crawler publishes after each crawl, so they stay up when the crawler doesn't."
 msgstr "网站和 API 由爬虫在每次爬取后发布的文档提供，因此即使爬虫停止，它们也能继续运行。"
 
-msgid "The tick marks half of every reachable address."
-msgstr "刻度标示所有可达地址的一半。"
+msgid "The tick on each bar marks half of every reachable address."
+msgstr "每个条形上的刻度标出所有可达地址的一半。"
 
-msgid "The tick marks half. Pick a country or a provider to see where its masternodes are."
-msgstr "刻度标示一半。选择一个国家/地区或提供商，查看其主节点所在位置。"
+msgid "The tick on each bar marks half. Pick a city to ring it on the map, or a country or a provider to count only its masternodes."
+msgstr "每个条形上的刻度标出一半。选择一个城市可在地图上以圆环标出，选择一个国家/地区或提供商则只计算其主节点。"
+
+msgid "This block couldn’t be read."
+msgstr "无法读取此区块。"
 
 msgid "This masternode"
 msgstr "此主节点"
@@ -630,6 +696,9 @@ msgstr "版本：{v}"
 
 msgid "Voting address"
 msgstr "投票地址"
+
+msgid "Waiting for the chain’s tip…"
+msgstr "正在等待链顶…"
 
 msgid "What to count"
 msgstr "统计对象"

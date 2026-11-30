@@ -13,6 +13,8 @@ export interface PlaceMapProps {
   selected: string | undefined
   /** Where the masternode the address names is, ringed: on its city's disc when it is counted, or on its own spot. */
   marked: { lon: number; lat: number; place: string | undefined } | undefined
+  /** The masternode the newest block paid: a ring that pulses once on its city (or its own spot), per block. */
+  flash?: { lon: number; lat: number; place: string | undefined; key: number } | undefined
   onSelect: (id: string) => void
   placeName: (p: Place) => string
   /** "671 masternodes". */
@@ -60,6 +62,7 @@ export function PlaceMap({
   onRegion,
   selected,
   marked,
+  flash,
   onSelect,
   placeName,
   count,
@@ -120,6 +123,15 @@ export function PlaceMap({
           return { x, y, r: MIN_RING_PX * unit }
         })()
       : undefined
+  const flashDisc = flash?.place ? discs.find((d) => d.p.id === flash.place) : undefined
+  const pulse = flash
+    ? flashDisc
+      ? { x: flashDisc.x, y: flashDisc.y, r: radius(flashDisc.p.n) }
+      : (() => {
+          const [x, y] = projectWorld(flash.lon, flash.lat)
+          return { x, y, r: MIN_RING_PX * unit }
+        })()
+    : undefined
   const regionLabels: Record<Region, string> = {
     world: t`World`,
     europe: t`Europe`,
@@ -196,6 +208,23 @@ export function PlaceMap({
               r={mark.r + 6 * unit}
               style={{ strokeWidth: 2 * unit }}
             />
+          ) : null}
+          {pulse && flash ? (
+            <g key={flash.key} className="rx-pmap__flash" data-flash={flash.place ?? 'spot'}>
+              <circle
+                cx={pulse.x}
+                cy={pulse.y}
+                r={pulse.r + 4 * unit}
+                style={{ strokeWidth: 2.5 * unit }}
+              />
+              <circle
+                className="rx-pmap__flash-wave"
+                cx={pulse.x}
+                cy={pulse.y}
+                r={pulse.r + 4 * unit}
+                style={{ strokeWidth: 2 * unit }}
+              />
+            </g>
           ) : null}
           <g className="rx-pmap__labels" aria-hidden="true" style={{ fontSize: font }}>
             {discs.map(({ p }) => {

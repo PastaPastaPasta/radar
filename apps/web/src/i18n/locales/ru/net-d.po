@@ -24,7 +24,23 @@ msgstr "{0, plural, one {# Evonode, забаненная PoSe, не учитыв
 msgid "{0, plural, one {# PoSe-banned masternode is not counted: it serves nothing until it is revived.} other {# PoSe-banned masternodes are not counted: they serve nothing until they are revived.}}"
 msgstr "{0, plural, one {# мастернода, забаненная PoSe, не учитывается: она ничего не обслуживает, пока её не восстановят.} few {# мастерноды, забаненные PoSe, не учитываются: они ничего не обслуживают, пока их не восстановят.} many {# мастернод, забаненных PoSe, не учитываются: они ничего не обслуживают, пока их не восстановят.} other {# мастерноды, забаненной PoSe, не учитываются: они ничего не обслуживают, пока их не восстановят.}}"
 
-#. placeholder {0}: formatInt(Math.max(0, tip - c.last_paid_height))
+#. placeholder {0}: f.k
+msgid "{0, plural, one {Half in # city} other {Half in # cities}}"
+msgstr "{0, plural, one {Половина в # городе} few {Половина в # городах} many {Половина в # городах} other {Половина в # города}}"
+
+#. placeholder {0}: f.k
+msgid "{0, plural, one {Half in # country} other {Half in # countries}}"
+msgstr "{0, plural, one {Половина в # стране} few {Половина в # странах} many {Половина в # странах} other {Половина в # страны}}"
+
+#. placeholder {0}: f.k
+msgid "{0, plural, one {Half with # provider} other {Half with # providers}}"
+msgstr "{0, plural, one {Половина у # провайдера} few {Половина у # провайдеров} many {Половина у # провайдеров} other {Половина у # провайдера}}"
+
+#. placeholder {0}: p.rows.length
+msgid "{0, plural, one {One of # masternodes paid at this address} other {One of # masternodes paid at this address}}"
+msgstr "{0, plural, one {Одна из # мастерноды с выплатами на этот адрес} few {Одна из # мастернод с выплатами на этот адрес} many {Одна из # мастернод с выплатами на этот адрес} other {Одна из # мастерноды с выплатами на этот адрес}}"
+
+#. placeholder {0}: formatInt(Math.max(0, tip - last))
 msgid "{0} blocks ago"
 msgstr "{0} блоков назад"
 
@@ -80,9 +96,6 @@ msgstr "{n, plural, one {# мастернода} few {# мастерноды} ma
 msgid "{n, plural, one {# reachable address} other {# reachable addresses}}"
 msgstr "{n, plural, one {# доступный адрес} few {# доступных адреса} many {# доступных адресов} other {# доступного адреса}}"
 
-msgid "{others, plural, one {# other} other {# others}}"
-msgstr "{others, plural, one {ещё #} few {ещё #} many {ещё #} other {ещё #}}"
-
 msgid "{others, plural, one {It shares {city} with # other counted masternode: {part} of the total run there.} other {It shares {city} with # other counted masternodes: {part} of the total run there.}}"
 msgstr "{others, plural, one {В городе {city} с ней ещё # учтённая мастернода: там работают {part} от общего числа.} few {В городе {city} с ней ещё # учтённые мастерноды: там работают {part} от общего числа.} many {В городе {city} с ней ещё # учтённых мастернод: там работают {part} от общего числа.} other {В городе {city} с ней ещё # учтённой мастерноды: там работают {part} от общего числа.}}"
 
@@ -94,6 +107,9 @@ msgstr "{pct} из {tot} работают в одном городе — {where}
 
 msgid "{pct} of these {tot} run in one city, {where}"
 msgstr "{pct} из этих {tot} работают в одном городе — {where}"
+
+msgid "{since, plural, one {Radar’s list is # block behind the chain.} other {Radar’s list is # blocks behind the chain.}}"
+msgstr "{since, plural, one {Список Radar отстаёт от цепочки на # блок.} few {Список Radar отстаёт от цепочки на # блока.} many {Список Radar отстаёт от цепочки на # блоков.} other {Список Radar отстаёт от цепочки на # блока.}}"
 
 msgid "{unplaced, plural, one {# has no location the crawl could find; the shares count it as unknown.} other {# have no location the crawl could find; the shares count them as unknown.}}"
 msgstr "{unplaced, plural, one {Для # обход не нашёл местоположения; в долях она учтена как неизвестная.} few {Для # обход не нашёл местоположения; в долях они учтены как неизвестные.} many {Для # обход не нашёл местоположения; в долях они учтены как неизвестные.} other {Для # обход не нашёл местоположения; в долях они учтены как неизвестные.}}"
@@ -158,9 +174,13 @@ msgstr "Забанен на блоке {0}"
 msgid "Block"
 msgstr "Блок"
 
-#. placeholder {0}: formatInt(c.last_paid_height)
+#. placeholder {0}: formatInt(last)
 msgid "block {0}"
 msgstr "блок {0}"
+
+#. placeholder {0}: formatInt(tip)
+msgid "Block {0}"
+msgstr "Блок {0}"
 
 msgid "Both networks"
 msgstr "Обе сети"
@@ -176,6 +196,9 @@ msgstr "Сразу проверяет мастерноду P2P-рукопожа�
 
 msgid "Cities"
 msgstr "Города"
+
+msgid "Cities, countries and hosting providers"
+msgstr "Города, страны и хостинг-провайдеры"
 
 msgid "Cities, largest first"
 msgstr "Города, крупнейшие первыми"
@@ -225,6 +248,9 @@ msgstr "Страны"
 msgid "Countries and hosting providers"
 msgstr "Страны и хостинг-провайдеры"
 
+msgid "Countries, largest first"
+msgstr "Страны, крупнейшие первыми"
+
 #. placeholder {0}: countryName(c)
 msgid "Country: {0}"
 msgstr "Страна: {0}"
@@ -237,6 +263,9 @@ msgstr "Не ответила на обход"
 
 msgid "DKG: {d}"
 msgstr "DKG: {d}"
+
+msgid "Each block pays one masternode. The newest one’s city is ringed on the map."
+msgstr "Каждый блок платит одной мастерноде. Город самой новой обведён кольцом на карте."
 
 msgid "Enabled"
 msgstr "Включена"
@@ -283,29 +312,20 @@ msgstr "Половина из {tot} находится в {cities}"
 msgid "Half of the {tot} run in {cities}"
 msgstr "Половина из {tot} работает в {cities}"
 
-msgid "Half of the evonodes run in the cities above."
-msgstr "Половина Evonode работает в городах выше."
-
-msgid "Half of the masternodes run in the cities above."
-msgstr "Половина мастернод работает в городах выше."
-
-msgid "Half of the reachable addresses are in the cities above."
-msgstr "Половина доступных адресов находится в городах выше."
+msgid "Half of the total above"
+msgstr "Выше — половина от общего числа"
 
 msgid "Half of these {tot} run in {cities}"
 msgstr "Половина из этих {tot} работает в {cities}"
-
-msgid "Half of these evonodes run in the cities above."
-msgstr "Половина этих Evonode работает в городах выше."
-
-msgid "Half of these masternodes run in the cities above."
-msgstr "Половина этих мастернод работает в городах выше."
 
 msgid "Hosting"
 msgstr "Хостинг"
 
 msgid "Hosting providers"
 msgstr "Хостинг-провайдеры"
+
+msgid "Hosting providers, largest first"
+msgstr "Хостинг-провайдеры, крупнейшие первыми"
 
 #. placeholder {0}: hosts[h] ?? `AS${h}`
 msgid "Hosting: {0}"
@@ -337,6 +357,12 @@ msgstr "Вид изменения"
 
 msgid "Last paid"
 msgstr "Последняя выплата"
+
+msgid "Latest blocks"
+msgstr "Последние блоки"
+
+msgid "Latest blocks, newest first"
+msgstr "Последние блоки, новые первыми"
 
 msgid "Latest masternode list changes"
 msgstr "Последние изменения списка мастернод"
@@ -387,6 +413,9 @@ msgstr "Регистрации и выплаты мастернод берутс
 msgid "Masternodes"
 msgstr "Мастерноды"
 
+msgid "More than half in one"
+msgstr "Больше половины в одном"
+
 msgid "Network"
 msgstr "Сеть"
 
@@ -413,6 +442,9 @@ msgstr "Без местоположения (в основном Tor и I2P)"
 
 msgid "No masternode matches these filters."
 msgstr "Ни одна мастернода не подходит под эти фильтры."
+
+msgid "No place (mostly Tor and I2P)"
+msgstr "Без места (в основном Tor и I2P)"
 
 msgid "No provider on record"
 msgstr "Провайдер неизвестен"
@@ -456,6 +488,9 @@ msgstr "Другие версии"
 msgid "Owner address"
 msgstr "Адрес владельца"
 
+msgid "Paid a masternode Radar’s list doesn’t have yet."
+msgstr "Выплата мастерноде, которой ещё нет в списке Radar."
+
 msgid "Payout address"
 msgstr "Адрес выплаты"
 
@@ -492,6 +527,9 @@ msgstr "Только забаненные PoSe"
 msgid "ProTx, IP, city or provider"
 msgstr "ProTx, IP, город или провайдер"
 
+msgid "Providers"
+msgstr "Провайдеры"
+
 msgid "Radar API"
 msgstr "API Radar"
 
@@ -501,8 +539,17 @@ msgstr "Radar не обходит devnet."
 msgid "Radar's last crawl finished"
 msgstr "Последний обход Radar завершён"
 
+msgid "Radar’s masternode list couldn’t be read, so the payees aren’t named."
+msgstr "Не удалось прочитать список мастернод Radar, поэтому получатели не названы."
+
+msgid "Ranking"
+msgstr "Рейтинг"
+
 msgid "Reachable"
 msgstr "Доступна"
+
+msgid "Reading the block…"
+msgstr "Читаем блок…"
 
 msgid "Region"
 msgstr "Регион"
@@ -527,16 +574,29 @@ msgstr "Убрать фильтр {0}"
 msgid "Search: {0}"
 msgstr "Поиск: {0}"
 
-#. placeholder {0}: formatInt(places.length)
-msgid "Show all {0} cities"
-msgstr "Показать все города ({0})"
+msgid "Selection and latest blocks"
+msgstr "Выбор и последние блоки"
 
-msgid "Show fewer"
-msgstr "Показать меньше"
+msgid "Several cities"
+msgstr "Несколько городов"
 
-#. placeholder {0}: formatInt(s.n)
-msgid "Show only these: {0}"
-msgstr "Показать только их: {0}"
+msgid "Show more"
+msgstr "Показать ещё"
+
+#. placeholder {0}: formatInt(n)
+#. placeholder {1}: formatInt(all)
+msgid "Showing {0} of {1} cities"
+msgstr "Показано {0} из {1} городов"
+
+#. placeholder {0}: formatInt(n)
+#. placeholder {1}: formatInt(all)
+msgid "Showing {0} of {1} countries"
+msgstr "Показано {0} из {1} стран"
+
+#. placeholder {0}: formatInt(n)
+#. placeholder {1}: formatInt(all)
+msgid "Showing {0} of {1} hosting providers"
+msgstr "Показано {0} из {1} хостинг-провайдеров"
 
 msgid "The 300 latest masternode list changes, newest first, and when recording started."
 msgstr "300 последних изменений списка мастернод, новые сначала, и время начала записи."
@@ -598,14 +658,20 @@ msgstr "Единственная учтённая мастернода рабо�
 msgid "The only reachable address is in {where}"
 msgstr "Единственный доступный адрес находится в {where}"
 
+msgid "The rest"
+msgstr "Остальные"
+
 msgid "The site and the API are served from documents the crawler publishes after each crawl, so they stay up when the crawler doesn't."
 msgstr "Сайт и API отдаются из документов, которые краулер публикует после каждого обхода, поэтому они работают, даже когда краулер недоступен."
 
-msgid "The tick marks half of every reachable address."
-msgstr "Отметка показывает половину всех доступных адресов."
+msgid "The tick on each bar marks half of every reachable address."
+msgstr "Отметка на каждой полосе показывает половину всех доступных адресов."
 
-msgid "The tick marks half. Pick a country or a provider to see where its masternodes are."
-msgstr "Отметка показывает половину. Выберите страну или провайдера, чтобы увидеть, где его мастерноды."
+msgid "The tick on each bar marks half. Pick a city to ring it on the map, or a country or a provider to count only its masternodes."
+msgstr "Отметка на каждой полосе показывает половину. Выберите город, чтобы обвести его кольцом на карте, или страну либо провайдера, чтобы учитывать только их мастерноды."
+
+msgid "This block couldn’t be read."
+msgstr "Не удалось прочитать этот блок."
 
 msgid "This masternode"
 msgstr "Эта мастернода"
@@ -630,6 +696,9 @@ msgstr "Версия: {v}"
 
 msgid "Voting address"
 msgstr "Адрес голосования"
+
+msgid "Waiting for the chain’s tip…"
+msgstr "Ждём вершину цепочки…"
 
 msgid "What to count"
 msgstr "Что считать"

@@ -24,7 +24,23 @@ msgstr "{0, plural, one {No se cuenta # evonode vetado por PoSe: no presta servi
 msgid "{0, plural, one {# PoSe-banned masternode is not counted: it serves nothing until it is revived.} other {# PoSe-banned masternodes are not counted: they serve nothing until they are revived.}}"
 msgstr "{0, plural, one {No se cuenta # masternode vetado por PoSe: no presta servicio hasta que se reactive.} other {No se cuentan # masternodes vetados por PoSe: no prestan servicio hasta que se reactiven.}}"
 
-#. placeholder {0}: formatInt(Math.max(0, tip - c.last_paid_height))
+#. placeholder {0}: f.k
+msgid "{0, plural, one {Half in # city} other {Half in # cities}}"
+msgstr "{0, plural, one {La mitad en # ciudad} other {La mitad en # ciudades}}"
+
+#. placeholder {0}: f.k
+msgid "{0, plural, one {Half in # country} other {Half in # countries}}"
+msgstr "{0, plural, one {La mitad en # país} other {La mitad en # países}}"
+
+#. placeholder {0}: f.k
+msgid "{0, plural, one {Half with # provider} other {Half with # providers}}"
+msgstr "{0, plural, one {La mitad con # proveedor} other {La mitad con # proveedores}}"
+
+#. placeholder {0}: p.rows.length
+msgid "{0, plural, one {One of # masternodes paid at this address} other {One of # masternodes paid at this address}}"
+msgstr "{0, plural, one {Uno de # masternodes que cobran en esta dirección} other {Uno de # masternodes que cobran en esta dirección}}"
+
+#. placeholder {0}: formatInt(Math.max(0, tip - last))
 msgid "{0} blocks ago"
 msgstr "hace {0} bloques"
 
@@ -80,9 +96,6 @@ msgstr "{n, plural, one {# masternode} other {# masternodes}}"
 msgid "{n, plural, one {# reachable address} other {# reachable addresses}}"
 msgstr "{n, plural, one {# dirección accesible} other {# direcciones accesibles}}"
 
-msgid "{others, plural, one {# other} other {# others}}"
-msgstr "{others, plural, one {# más} other {# más}}"
-
 msgid "{others, plural, one {It shares {city} with # other counted masternode: {part} of the total run there.} other {It shares {city} with # other counted masternodes: {part} of the total run there.}}"
 msgstr "{others, plural, one {Comparte {city} con # masternode contado más: allí funciona el {part} del total.} other {Comparte {city} con # masternodes contados más: allí funciona el {part} del total.}}"
 
@@ -94,6 +107,9 @@ msgstr "El {pct} de los {tot} funciona en una sola ciudad: {where}"
 
 msgid "{pct} of these {tot} run in one city, {where}"
 msgstr "El {pct} de estos {tot} funciona en una sola ciudad: {where}"
+
+msgid "{since, plural, one {Radar’s list is # block behind the chain.} other {Radar’s list is # blocks behind the chain.}}"
+msgstr "{since, plural, one {La lista de Radar va # bloque por detrás de la cadena.} other {La lista de Radar va # bloques por detrás de la cadena.}}"
 
 msgid "{unplaced, plural, one {# has no location the crawl could find; the shares count it as unknown.} other {# have no location the crawl could find; the shares count them as unknown.}}"
 msgstr "{unplaced, plural, one {# no tiene una ubicación que el rastreo pudiera encontrar; las cuotas lo cuentan como desconocido.} other {# no tienen una ubicación que el rastreo pudiera encontrar; las cuotas los cuentan como desconocidos.}}"
@@ -158,9 +174,13 @@ msgstr "Expulsado en el bloque {0}"
 msgid "Block"
 msgstr "Bloque"
 
-#. placeholder {0}: formatInt(c.last_paid_height)
+#. placeholder {0}: formatInt(last)
 msgid "block {0}"
 msgstr "bloque {0}"
+
+#. placeholder {0}: formatInt(tip)
+msgid "Block {0}"
+msgstr "Bloque {0}"
 
 msgid "Both networks"
 msgstr "Ambas redes"
@@ -176,6 +196,9 @@ msgstr "Comprueba un masternode ahora con un handshake P2P a su dirección regis
 
 msgid "Cities"
 msgstr "Ciudades"
+
+msgid "Cities, countries and hosting providers"
+msgstr "Ciudades, países y proveedores de alojamiento"
 
 msgid "Cities, largest first"
 msgstr "Ciudades, de mayor a menor"
@@ -225,6 +248,9 @@ msgstr "Países"
 msgid "Countries and hosting providers"
 msgstr "Países y proveedores de alojamiento"
 
+msgid "Countries, largest first"
+msgstr "Países, de mayor a menor"
+
 #. placeholder {0}: countryName(c)
 msgid "Country: {0}"
 msgstr "País: {0}"
@@ -237,6 +263,9 @@ msgstr "No respondió al rastreo"
 
 msgid "DKG: {d}"
 msgstr "DKG: {d}"
+
+msgid "Each block pays one masternode. The newest one’s city is ringed on the map."
+msgstr "Cada bloque paga a un masternode. La ciudad del más reciente aparece rodeada con un anillo en el mapa."
 
 msgid "Enabled"
 msgstr "Habilitado"
@@ -283,29 +312,20 @@ msgstr "La mitad de las {tot} están en {cities}"
 msgid "Half of the {tot} run in {cities}"
 msgstr "La mitad de los {tot} funciona en {cities}"
 
-msgid "Half of the evonodes run in the cities above."
-msgstr "La mitad de los evonodes funciona en las ciudades de arriba."
-
-msgid "Half of the masternodes run in the cities above."
-msgstr "La mitad de los masternodes funciona en las ciudades de arriba."
-
-msgid "Half of the reachable addresses are in the cities above."
-msgstr "La mitad de las direcciones accesibles están en las ciudades de arriba."
+msgid "Half of the total above"
+msgstr "Por encima, la mitad del total"
 
 msgid "Half of these {tot} run in {cities}"
 msgstr "La mitad de estos {tot} funciona en {cities}"
-
-msgid "Half of these evonodes run in the cities above."
-msgstr "La mitad de estos evonodes funciona en las ciudades de arriba."
-
-msgid "Half of these masternodes run in the cities above."
-msgstr "La mitad de estos masternodes funciona en las ciudades de arriba."
 
 msgid "Hosting"
 msgstr "Alojamiento"
 
 msgid "Hosting providers"
 msgstr "Proveedores de alojamiento"
+
+msgid "Hosting providers, largest first"
+msgstr "Proveedores de alojamiento, de mayor a menor"
 
 #. placeholder {0}: hosts[h] ?? `AS${h}`
 msgid "Hosting: {0}"
@@ -337,6 +357,12 @@ msgstr "Tipo de cambio"
 
 msgid "Last paid"
 msgstr "Último pago"
+
+msgid "Latest blocks"
+msgstr "Últimos bloques"
+
+msgid "Latest blocks, newest first"
+msgstr "Últimos bloques, del más reciente al más antiguo"
 
 msgid "Latest masternode list changes"
 msgstr "Últimos cambios de la lista de masternodes"
@@ -387,6 +413,9 @@ msgstr "Los registros y pagos de masternodes provienen de nuestro propio nodo Da
 msgid "Masternodes"
 msgstr "Masternodes"
 
+msgid "More than half in one"
+msgstr "Más de la mitad en uno"
+
 msgid "Network"
 msgstr "Red"
 
@@ -413,6 +442,9 @@ msgstr "Sin ubicación (sobre todo Tor e I2P)"
 
 msgid "No masternode matches these filters."
 msgstr "Ningún masternode coincide con estos filtros."
+
+msgid "No place (mostly Tor and I2P)"
+msgstr "Sin lugar (sobre todo Tor e I2P)"
 
 msgid "No provider on record"
 msgstr "Sin proveedor registrado"
@@ -456,6 +488,9 @@ msgstr "Otras versiones"
 msgid "Owner address"
 msgstr "Dirección del propietario"
 
+msgid "Paid a masternode Radar’s list doesn’t have yet."
+msgstr "Pagó a un masternode que la lista de Radar aún no tiene."
+
 msgid "Payout address"
 msgstr "Dirección de pago"
 
@@ -492,6 +527,9 @@ msgstr "Solo vetados por PoSe"
 msgid "ProTx, IP, city or provider"
 msgstr "ProTx, IP, ciudad o proveedor"
 
+msgid "Providers"
+msgstr "Proveedores"
+
 msgid "Radar API"
 msgstr "API de Radar"
 
@@ -501,8 +539,17 @@ msgstr "Radar no rastrea las devnets."
 msgid "Radar's last crawl finished"
 msgstr "El último rastreo de Radar terminó"
 
+msgid "Radar’s masternode list couldn’t be read, so the payees aren’t named."
+msgstr "No se pudo leer la lista de masternodes de Radar, así que no se nombran los receptores."
+
+msgid "Ranking"
+msgstr "Clasificación"
+
 msgid "Reachable"
 msgstr "Accesible"
+
+msgid "Reading the block…"
+msgstr "Leyendo el bloque…"
 
 msgid "Region"
 msgstr "Región"
@@ -527,16 +574,29 @@ msgstr "Quitar el filtro {0}"
 msgid "Search: {0}"
 msgstr "Búsqueda: {0}"
 
-#. placeholder {0}: formatInt(places.length)
-msgid "Show all {0} cities"
-msgstr "Mostrar las {0} ciudades"
+msgid "Selection and latest blocks"
+msgstr "Selección y últimos bloques"
 
-msgid "Show fewer"
-msgstr "Mostrar menos"
+msgid "Several cities"
+msgstr "Varias ciudades"
 
-#. placeholder {0}: formatInt(s.n)
-msgid "Show only these: {0}"
-msgstr "Mostrar solo estos: {0}"
+msgid "Show more"
+msgstr "Mostrar más"
+
+#. placeholder {0}: formatInt(n)
+#. placeholder {1}: formatInt(all)
+msgid "Showing {0} of {1} cities"
+msgstr "Mostrando {0} de {1} ciudades"
+
+#. placeholder {0}: formatInt(n)
+#. placeholder {1}: formatInt(all)
+msgid "Showing {0} of {1} countries"
+msgstr "Mostrando {0} de {1} países"
+
+#. placeholder {0}: formatInt(n)
+#. placeholder {1}: formatInt(all)
+msgid "Showing {0} of {1} hosting providers"
+msgstr "Mostrando {0} de {1} proveedores de alojamiento"
 
 msgid "The 300 latest masternode list changes, newest first, and when recording started."
 msgstr "Los 300 últimos cambios de la lista de masternodes, los más recientes primero, y cuándo empezó el registro."
@@ -598,14 +658,20 @@ msgstr "El único masternode contado funciona en {where}"
 msgid "The only reachable address is in {where}"
 msgstr "La única dirección accesible está en {where}"
 
+msgid "The rest"
+msgstr "El resto"
+
 msgid "The site and the API are served from documents the crawler publishes after each crawl, so they stay up when the crawler doesn't."
 msgstr "El sitio y la API se sirven desde documentos que el rastreador publica tras cada rastreo, así que siguen disponibles aunque el rastreador no lo esté."
 
-msgid "The tick marks half of every reachable address."
-msgstr "La marca señala la mitad de todas las direcciones accesibles."
+msgid "The tick on each bar marks half of every reachable address."
+msgstr "La marca de cada barra señala la mitad de todas las direcciones accesibles."
 
-msgid "The tick marks half. Pick a country or a provider to see where its masternodes are."
-msgstr "La marca señala la mitad. Elige un país o un proveedor para ver dónde están sus masternodes."
+msgid "The tick on each bar marks half. Pick a city to ring it on the map, or a country or a provider to count only its masternodes."
+msgstr "La marca de cada barra señala la mitad. Elige una ciudad para rodearla con un anillo en el mapa, o un país o un proveedor para contar solo sus masternodes."
+
+msgid "This block couldn’t be read."
+msgstr "No se pudo leer este bloque."
 
 msgid "This masternode"
 msgstr "Este masternode"
@@ -630,6 +696,9 @@ msgstr "Versión: {v}"
 
 msgid "Voting address"
 msgstr "Dirección de voto"
+
+msgid "Waiting for the chain’s tip…"
+msgstr "Esperando la punta de la cadena…"
 
 msgid "What to count"
 msgstr "Qué contar"
