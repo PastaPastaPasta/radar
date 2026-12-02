@@ -45,6 +45,10 @@ msgstr "{0, plural, one {# país} other {# países}}"
 msgid "{0, plural, one {# fewer answering than a day ago} other {# fewer answering than a day ago}}"
 msgstr "{0, plural, one {# a menos respondendo do que há um dia} other {# a menos respondendo do que há um dia}}"
 
+#. placeholder {0}: q.keyless
+msgid "{0, plural, one {# has shared collateral, which no key of its own holds.} other {# have shared collateral, which no key of its own holds.}}"
+msgstr "{0, plural, one {# tem colateral partilhado, que nenhuma chave própria detém.} other {# têm colateral partilhado, que nenhuma chave própria detém.}}"
+
 #. placeholder {0}: n.masternodes
 msgid "{0, plural, one {# masternode answering} other {# masternodes answering}}"
 msgstr "{0, plural, one {# masternode responde} other {# masternodes respondem}}"
@@ -107,10 +111,6 @@ msgstr "{0} falham numa verificação que só a atualização não resolve."
 msgid "{0} fail only the version check and need just the upgrade. "
 msgstr "{0} falham apenas na verificação da versão e só precisam de atualizar. "
 
-#. placeholder {0}: formatInt(q.keyless)
-msgid "{0} have shared collateral, which no key of its own holds."
-msgstr "{0} têm colateral partilhado, que nenhuma chave própria detém."
-
 #. placeholder {0}: count(q.exposed, q.masternodes, 'exposed')
 msgid "{0} have their collateral’s public key on chain."
 msgstr "{0} têm a chave pública do seu colateral na cadeia."
@@ -121,7 +121,7 @@ msgstr "{0} masternodes"
 
 #. placeholder {0}: count(q.safe, q.masternodes, 'safe')
 msgid "{0} masternodes are quantum safe"
-msgstr "{0} masternodes estão seguros contra a quântica"
+msgstr "{0} masternodes são resistentes à quântica"
 
 #. placeholder {0}: formatInt(r.folded)
 msgid "{0} more versions"
@@ -317,11 +317,14 @@ msgstr "7 d"
 msgid "90 d"
 msgstr "90 d"
 
-msgid "A ProRegTx that names an existing output as its collateral is signed with that output’s key, and the signature gives the public key away"
-msgstr "Uma ProRegTx que indica uma saída existente como colateral é assinada com a chave dessa saída, e a assinatura revela a chave pública"
+msgid "A ProRegTx that names an existing output as its collateral is signed with that output’s key, and the signature gives the public key away. One such ProRegTx exposes every collateral at its address."
+msgstr "Uma ProRegTx que indica uma saída existente como colateral é assinada com a chave dessa saída, e a assinatura revela a chave pública. Uma só ProRegTx destas expõe todos os colaterais do seu endereço."
 
 msgid "A quantum computer could work a private key out from its public key, but not from an address, which is only a hash of it. A collateral key stays quantum safe while its public key has never been on chain."
-msgstr "Um computador quântico poderia deduzir uma chave privada a partir da sua chave pública, mas não de um endereço, que é apenas um hash dela. Uma chave de colateral continua segura contra a quântica enquanto a sua chave pública nunca tiver estado na cadeia."
+msgstr "Um computador quântico poderia deduzir uma chave privada a partir da sua chave pública, mas não de um endereço, que é apenas um hash dela. Uma chave de colateral continua resistente à quântica enquanto a sua chave pública nunca tiver estado na cadeia."
+
+msgid "A registration signed with the collateral key"
+msgstr "Um registo assinado com a chave do colateral"
 
 #. placeholder {0}: String(evo.params.bit)
 msgid "A second deployment, evo_shares (bit {0}), has the same window and thresholds, but Dash Core 24.0.0 doesn't sign its masternode signal, so it can't start until a later release does."
@@ -1096,8 +1099,8 @@ msgstr "No ritmo"
 msgid "Once every two weeks we download the latest 50,000 headers and the masternode list from every enabled masternode. {0} of the latest tests earned an A or B."
 msgstr "De duas em duas semanas, descarregamos os últimos 50 000 cabeçalhos e a lista de masternodes de cada masternode ativado. {0} dos testes mais recentes obtiveram A ou B."
 
-msgid "Only the chain counts: a key shown elsewhere, such as in a signed message, isn’t counted. A masternode registered with protx register_fund, which creates its collateral in the ProRegTx itself, at an address that has never spent, stays safe."
-msgstr "Só a cadeia conta: uma chave mostrada noutro sítio, como numa mensagem assinada, não é contada. Um masternode registado com protx register_fund, que cria o seu colateral na própria ProRegTx, num endereço que nunca gastou, continua seguro."
+msgid "Only the chain counts: a key shown elsewhere, such as in a signed message, isn’t counted. A masternode registered with protx register_fund, which creates its collateral in the ProRegTx itself, stays safe as long as its address never spends and its key serves no other masternode."
+msgstr "Só a cadeia conta: uma chave mostrada noutro sítio, como numa mensagem assinada, não é contada. Um masternode registado com protx register_fund, que cria o seu colateral na própria ProRegTx, continua seguro enquanto o seu endereço não gastar nada e a sua chave não servir outro masternode."
 
 msgid "Open the map"
 msgstr "Abrir o mapa"
@@ -1201,7 +1204,7 @@ msgid "Protocol version"
 msgstr "Versão do protocolo"
 
 msgid "Quantum-safe collateral"
-msgstr "Colateral seguro contra a quântica"
+msgstr "Colateral resistente à quântica"
 
 msgid "Quorum"
 msgstr "Quórum"
@@ -1265,9 +1268,6 @@ msgstr "Pronto para quóruns {release}"
 
 msgid "Registered"
 msgstr "Registrado"
-
-msgid "Registered with the collateral key’s signature"
-msgstr "Registado com a assinatura da chave do colateral"
 
 msgid "Regular · evonodes"
 msgstr "Regulares · evonodes"
@@ -1528,8 +1528,8 @@ msgstr "Os {0} blocos desta janela por pool."
 msgid "This window's {0} blocks: {1} signalled, {2} did not and {3} are left. {4} must signal; at today's pace about {5} do."
 msgstr "Os {0} blocos desta janela: {1} sinalizaram, {2} não e restam {3}. {4} precisam sinalizar; no ritmo de hoje, cerca de {5} sinalizam."
 
-msgid "Those keys sign on Core and Platform"
-msgstr "Essas chaves assinam no Core e na Platform"
+msgid "Those keys can sign on Core and Platform, so Radar counts the key as exposed"
+msgstr "Essas chaves podem assinar no Core e na Platform, por isso o Radar conta a chave como exposta"
 
 msgid "Threshold"
 msgstr "Limiar"
@@ -1641,7 +1641,7 @@ msgid "What masternodes were actually paid over the last {0} days, against their
 msgstr "O que os masternodes receberam realmente nos últimos {0} dias, em relação ao seu colateral, contando todos os masternodes ativados registados há pelo menos esse tempo."
 
 msgid "What quantum safe means"
-msgstr "O que significa seguro contra a quântica"
+msgstr "O que significa resistente à quântica"
 
 msgid "What they earn"
 msgstr "O que ganham"

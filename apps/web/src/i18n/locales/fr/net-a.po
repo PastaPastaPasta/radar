@@ -45,6 +45,10 @@ msgstr "{0, plural, one {# pays} other {# pays}}"
 msgid "{0, plural, one {# fewer answering than a day ago} other {# fewer answering than a day ago}}"
 msgstr "{0, plural, one {# répondant de moins qu’il y a un jour} other {# répondants de moins qu’il y a un jour}}"
 
+#. placeholder {0}: q.keyless
+msgid "{0, plural, one {# has shared collateral, which no key of its own holds.} other {# have shared collateral, which no key of its own holds.}}"
+msgstr "{0, plural, one {# a un collatéral partagé, qu’aucune clé propre ne détient.} other {# ont un collatéral partagé, qu’aucune clé propre ne détient.}}"
+
 #. placeholder {0}: n.masternodes
 msgid "{0, plural, one {# masternode answering} other {# masternodes answering}}"
 msgstr "{0, plural, one {# masternode répond} other {# masternodes répondent}}"
@@ -106,10 +110,6 @@ msgstr "{0} échouent à une vérification qu’une simple mise à jour ne corri
 #. placeholder {0}: formatInt(d.version_only)
 msgid "{0} fail only the version check and need just the upgrade. "
 msgstr "{0} n’échouent qu’au contrôle de version et n’ont besoin que de la mise à niveau. "
-
-#. placeholder {0}: formatInt(q.keyless)
-msgid "{0} have shared collateral, which no key of its own holds."
-msgstr "{0} ont un collatéral partagé, qu’aucune clé propre ne détient."
 
 #. placeholder {0}: count(q.exposed, q.masternodes, 'exposed')
 msgid "{0} have their collateral’s public key on chain."
@@ -317,11 +317,14 @@ msgstr "7 j"
 msgid "90 d"
 msgstr "90 j"
 
-msgid "A ProRegTx that names an existing output as its collateral is signed with that output’s key, and the signature gives the public key away"
-msgstr "Une ProRegTx qui désigne une sortie existante comme collatéral est signée avec la clé de cette sortie, et la signature révèle la clé publique"
+msgid "A ProRegTx that names an existing output as its collateral is signed with that output’s key, and the signature gives the public key away. One such ProRegTx exposes every collateral at its address."
+msgstr "Une ProRegTx qui désigne une sortie existante comme collatéral est signée avec la clé de cette sortie, et la signature révèle la clé publique. Une seule ProRegTx de ce type expose tous les collatéraux à son adresse."
 
 msgid "A quantum computer could work a private key out from its public key, but not from an address, which is only a hash of it. A collateral key stays quantum safe while its public key has never been on chain."
 msgstr "Un ordinateur quantique pourrait retrouver une clé privée à partir de sa clé publique, mais pas à partir d’une adresse, qui n’en est qu’un hachage. Une clé de collatéral reste sûre face au quantique tant que sa clé publique n’est jamais apparue sur la chaîne."
+
+msgid "A registration signed with the collateral key"
+msgstr "Un enregistrement signé avec la clé du collatéral"
 
 #. placeholder {0}: String(evo.params.bit)
 msgid "A second deployment, evo_shares (bit {0}), has the same window and thresholds, but Dash Core 24.0.0 doesn't sign its masternode signal, so it can't start until a later release does."
@@ -1096,8 +1099,8 @@ msgstr "Au rythme"
 msgid "Once every two weeks we download the latest 50,000 headers and the masternode list from every enabled masternode. {0} of the latest tests earned an A or B."
 msgstr "Toutes les deux semaines, nous téléchargeons les 50 000 derniers en-têtes et la liste des masternodes depuis chaque masternode activé. {0} des derniers tests ont obtenu un A ou un B."
 
-msgid "Only the chain counts: a key shown elsewhere, such as in a signed message, isn’t counted. A masternode registered with protx register_fund, which creates its collateral in the ProRegTx itself, at an address that has never spent, stays safe."
-msgstr "Seule la chaîne compte : une clé montrée ailleurs, par exemple dans un message signé, n’est pas comptée. Un masternode enregistré avec protx register_fund, qui crée son collatéral dans la ProRegTx elle-même, à une adresse qui n’a jamais rien dépensé, reste sûr."
+msgid "Only the chain counts: a key shown elsewhere, such as in a signed message, isn’t counted. A masternode registered with protx register_fund, which creates its collateral in the ProRegTx itself, stays safe as long as its address never spends and its key serves no other masternode."
+msgstr "Seule la chaîne compte : une clé montrée ailleurs, par exemple dans un message signé, n’est pas comptée. Un masternode enregistré avec protx register_fund, qui crée son collatéral dans la ProRegTx elle-même, reste sûr tant que son adresse ne dépense rien et que sa clé ne sert à aucun autre masternode."
 
 msgid "Open the map"
 msgstr "Ouvrir la carte"
@@ -1265,9 +1268,6 @@ msgstr "Prêts pour les quorums {release}"
 
 msgid "Registered"
 msgstr "Enregistré"
-
-msgid "Registered with the collateral key’s signature"
-msgstr "Enregistré avec la signature de la clé du collatéral"
 
 msgid "Regular · evonodes"
 msgstr "Standard · evonodes"
@@ -1528,8 +1528,8 @@ msgstr "Les {0} blocs de cette fenêtre par pool."
 msgid "This window's {0} blocks: {1} signalled, {2} did not and {3} are left. {4} must signal; at today's pace about {5} do."
 msgstr "Les {0} blocs de cette fenêtre : {1} ont signalé, {2} non et il en reste {3}. {4} doivent signaler ; au rythme d’aujourd’hui, environ {5} le font."
 
-msgid "Those keys sign on Core and Platform"
-msgstr "Ces clés signent sur Core et Platform"
+msgid "Those keys can sign on Core and Platform, so Radar counts the key as exposed"
+msgstr "Ces clés peuvent signer sur Core et Platform, Radar compte donc la clé comme exposée"
 
 msgid "Threshold"
 msgstr "Seuil"

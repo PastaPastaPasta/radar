@@ -45,6 +45,10 @@ msgstr "{0, plural, one {# ülke} other {# ülke}}"
 msgid "{0, plural, one {# fewer answering than a day ago} other {# fewer answering than a day ago}}"
 msgstr "{0, plural, one {bir gün öncesine göre # daha az yanıt veren} other {bir gün öncesine göre # daha az yanıt veren}}"
 
+#. placeholder {0}: q.keyless
+msgid "{0, plural, one {# has shared collateral, which no key of its own holds.} other {# have shared collateral, which no key of its own holds.}}"
+msgstr "{0, plural, one {# tanesinin, kendi anahtarının tutmadığı ortak teminatı var.} other {# tanesinin, kendi anahtarının tutmadığı ortak teminatı var.}}"
+
 #. placeholder {0}: n.masternodes
 msgid "{0, plural, one {# masternode answering} other {# masternodes answering}}"
 msgstr "{0, plural, one {# masternode yanıt veriyor} other {# masternode yanıt veriyor}}"
@@ -106,10 +110,6 @@ msgstr "{0} tanesi yalnızca güncellemeyle düzelmeyecek bir denetimden geçemi
 #. placeholder {0}: formatInt(d.version_only)
 msgid "{0} fail only the version check and need just the upgrade. "
 msgstr "{0} yalnızca sürüm kontrolünde başarısız ve yalnızca yükseltme gerekiyor. "
-
-#. placeholder {0}: formatInt(q.keyless)
-msgid "{0} have shared collateral, which no key of its own holds."
-msgstr "{0} tanesinin, kendi anahtarının tutmadığı ortak teminatı var."
 
 #. placeholder {0}: count(q.exposed, q.masternodes, 'exposed')
 msgid "{0} have their collateral’s public key on chain."
@@ -317,11 +317,14 @@ msgstr "7 g"
 msgid "90 d"
 msgstr "90 g"
 
-msgid "A ProRegTx that names an existing output as its collateral is signed with that output’s key, and the signature gives the public key away"
-msgstr "Mevcut bir çıktıyı teminat olarak gösteren bir ProRegTx o çıktının anahtarıyla imzalanır ve imza genel anahtarı açığa çıkarır"
+msgid "A ProRegTx that names an existing output as its collateral is signed with that output’s key, and the signature gives the public key away. One such ProRegTx exposes every collateral at its address."
+msgstr "Mevcut bir çıktıyı teminat olarak gösteren bir ProRegTx o çıktının anahtarıyla imzalanır ve imza genel anahtarı açığa çıkarır. Böyle tek bir ProRegTx, adresindeki tüm teminatları açığa çıkarır."
 
 msgid "A quantum computer could work a private key out from its public key, but not from an address, which is only a hash of it. A collateral key stays quantum safe while its public key has never been on chain."
 msgstr "Bir kuantum bilgisayar özel anahtarı genel anahtarından bulabilir, ama yalnızca onun özeti olan bir adresten bulamaz. Bir teminat anahtarı, genel anahtarı zincire hiç girmediği sürece kuantuma karşı güvenli kalır."
+
+msgid "A registration signed with the collateral key"
+msgstr "Teminat anahtarıyla imzalanmış bir kayıt"
 
 #. placeholder {0}: String(evo.params.bit)
 msgid "A second deployment, evo_shares (bit {0}), has the same window and thresholds, but Dash Core 24.0.0 doesn't sign its masternode signal, so it can't start until a later release does."
@@ -1096,8 +1099,8 @@ msgstr "Hız yeterli"
 msgid "Once every two weeks we download the latest 50,000 headers and the masternode list from every enabled masternode. {0} of the latest tests earned an A or B."
 msgstr "İki haftada bir, etkin her masternode’dan en son 50.000 başlığı ve masternode listesini indiriyoruz. Son testlerin {0} oranı A veya B aldı."
 
-msgid "Only the chain counts: a key shown elsewhere, such as in a signed message, isn’t counted. A masternode registered with protx register_fund, which creates its collateral in the ProRegTx itself, at an address that has never spent, stays safe."
-msgstr "Yalnızca zincir sayılır: imzalı bir mesaj gibi başka bir yerde gösterilen anahtar sayılmaz. Teminatını ProRegTx’in kendisinde oluşturan protx register_fund ile, hiç harcama yapmamış bir adreste kaydedilen bir masternode güvenli kalır."
+msgid "Only the chain counts: a key shown elsewhere, such as in a signed message, isn’t counted. A masternode registered with protx register_fund, which creates its collateral in the ProRegTx itself, stays safe as long as its address never spends and its key serves no other masternode."
+msgstr "Yalnızca zincir sayılır: imzalı bir mesaj gibi başka bir yerde gösterilen anahtar sayılmaz. Teminatını ProRegTx’in kendisinde oluşturan protx register_fund ile kaydedilen bir masternode, adresi hiç harcama yapmadığı ve anahtarı başka bir masternode’a hizmet etmediği sürece güvenli kalır."
 
 msgid "Open the map"
 msgstr "Haritayı aç"
@@ -1265,9 +1268,6 @@ msgstr "{release} quorum’larına hazır"
 
 msgid "Registered"
 msgstr "Kaydedildi"
-
-msgid "Registered with the collateral key’s signature"
-msgstr "Teminat anahtarının imzasıyla kaydedildi"
 
 msgid "Regular · evonodes"
 msgstr "Normal · evonode’lar"
@@ -1528,8 +1528,8 @@ msgstr "Bu pencerenin {0} bloğu, havuzlara göre."
 msgid "This window's {0} blocks: {1} signalled, {2} did not and {3} are left. {4} must signal; at today's pace about {5} do."
 msgstr "Bu pencerenin {0} bloğu: {1} sinyal verdi, {2} vermedi ve {3} kaldı. {4} bloğun sinyal vermesi gerekiyor; bugünkü hızla yaklaşık {5} veriyor."
 
-msgid "Those keys sign on Core and Platform"
-msgstr "Bu anahtarlar Core ve Platform’da imza atar"
+msgid "Those keys can sign on Core and Platform, so Radar counts the key as exposed"
+msgstr "Bu anahtarlar Core ve Platform’da imza atabilir, bu yüzden Radar anahtarı açıkta sayar"
 
 msgid "Threshold"
 msgstr "Eşik"

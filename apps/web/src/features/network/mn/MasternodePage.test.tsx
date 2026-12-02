@@ -168,12 +168,40 @@ describe('Masternode page', () => {
     })
     const row = within(card).getByText('Quantum safe').closest('div')!
     expect(row).toHaveTextContent('No')
-    expect(row).toHaveTextContent('Its ProRegTx is signed with the collateral key')
+    expect(row).toHaveTextContent('A ProRegTx signed with the collateral key')
     const address = within(card).getByText('Collateral address').closest('div')!
     expect(within(address).getByRole('link')).toHaveAttribute(
       'href',
       '/address/Xt77nU5qc5wquYng2om1fRSHsnmUB3WL1Z',
     )
+  })
+
+  it.each([
+    [{ safe: true, exposed_by: [] }, 'Yes', 'has never been on chain'],
+    [{ safe: null, exposed_by: [] }, 'Not known yet', 'no recent answer'],
+    [{ safe: null, exposed_by: [], keyless: true }, 'No key of its own', 'A shared collateral'],
+    [
+      { safe: false, exposed_by: ['spent', 'key_reuse'] },
+      'No',
+      'has spent, which shows the public key · The collateral key is also another masternode’s owner or voting key',
+    ],
+  ])('says %j as %s @RA-14', async (quantum, value, hint) => {
+    const body = await fixtureBody<Record<string, unknown>>(
+      'radar',
+      'mainnet',
+      `masternodes__${MAINNET.regular}`,
+    )
+    server.use(
+      http.get(`*/masternodes/${MAINNET.regular}`, () => HttpResponse.json({ ...body, quantum })),
+    )
+    renderAt(`/mn/${MAINNET.regular}`)
+    const row = await waitFor(() => {
+      const card = document.querySelector<HTMLElement>('#registration')
+      expect(card).not.toBeNull()
+      return within(card!).getByText('Quantum safe').closest('div')!
+    })
+    expect(row.querySelector('dd')!.firstChild).toHaveTextContent(value)
+    expect(row).toHaveTextContent(hint)
   })
 
   it('names Radar’s crawl once, in the record header, for every card under it @RA-30', async () => {

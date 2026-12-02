@@ -88,13 +88,13 @@ export function NodesPage() {
         <ReachCard {...props} census={census} />
         <div className="rx-cols" data-census-pair="masternodes">
           <ReadinessCard {...props} />
-          <QuantumCard {...props} />
           <YieldsCard {...props} />
         </div>
         <div className="rx-cols" data-census-pair="service">
           <SpeedCard {...props} census={census} />
           <PlatformHealthCard {...props} />
         </div>
+        <QuantumCard {...props} />
       </>
     )
   }

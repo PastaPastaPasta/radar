@@ -45,6 +45,10 @@ msgstr "{0, plural, one {# країна} few {# країни} many {# країн
 msgid "{0, plural, one {# fewer answering than a day ago} other {# fewer answering than a day ago}}"
 msgstr "{0, plural, one {відповідає на # менше, ніж добу тому} few {відповідають на # менше, ніж добу тому} many {відповідають на # менше, ніж добу тому} other {відповідають на # менше, ніж добу тому}}"
 
+#. placeholder {0}: q.keyless
+msgid "{0, plural, one {# has shared collateral, which no key of its own holds.} other {# have shared collateral, which no key of its own holds.}}"
+msgstr "{0, plural, one {# мастернода має спільну заставу, якою не володіє власний ключ.} few {# мастерноди мають спільну заставу, якою не володіє власний ключ.} many {# мастернод мають спільну заставу, якою не володіє власний ключ.} other {# мастерноди мають спільну заставу, якою не володіє власний ключ.}}"
+
 #. placeholder {0}: n.masternodes
 msgid "{0, plural, one {# masternode answering} other {# masternodes answering}}"
 msgstr "{0, plural, one {# мастернода відповідає} few {# мастерноди відповідають} many {# мастернод відповідають} other {# мастерноди відповідають}}"
@@ -106,10 +110,6 @@ msgstr "Не проходять перевірку, яку саме оновле
 #. placeholder {0}: formatInt(d.version_only)
 msgid "{0} fail only the version check and need just the upgrade. "
 msgstr "Не проходять лише перевірку версії й потребують тільки оновлення: {0}. "
-
-#. placeholder {0}: formatInt(q.keyless)
-msgid "{0} have shared collateral, which no key of its own holds."
-msgstr "{0} мають спільну заставу, якою не володіє власний ключ."
 
 #. placeholder {0}: count(q.exposed, q.masternodes, 'exposed')
 msgid "{0} have their collateral’s public key on chain."
@@ -317,11 +317,14 @@ msgstr "7 дн."
 msgid "90 d"
 msgstr "90 дн."
 
-msgid "A ProRegTx that names an existing output as its collateral is signed with that output’s key, and the signature gives the public key away"
-msgstr "ProRegTx, що вказує наявний вихід як заставу, підписана ключем цього виходу, і підпис розкриває відкритий ключ"
+msgid "A ProRegTx that names an existing output as its collateral is signed with that output’s key, and the signature gives the public key away. One such ProRegTx exposes every collateral at its address."
+msgstr "ProRegTx, що вказує наявний вихід як заставу, підписана ключем цього виходу, і підпис розкриває відкритий ключ. Одна така ProRegTx розкриває всі застави на своїй адресі."
 
 msgid "A quantum computer could work a private key out from its public key, but not from an address, which is only a hash of it. A collateral key stays quantum safe while its public key has never been on chain."
 msgstr "Квантовий комп’ютер міг би обчислити закритий ключ за відкритим ключем, але не за адресою, яка є лише його хешем. Ключ застави лишається квантово-безпечним, доки його відкритий ключ ніколи не потрапляв у ланцюжок."
+
+msgid "A registration signed with the collateral key"
+msgstr "Реєстрація, підписана ключем застави"
 
 #. placeholder {0}: String(evo.params.bit)
 msgid "A second deployment, evo_shares (bit {0}), has the same window and thresholds, but Dash Core 24.0.0 doesn't sign its masternode signal, so it can't start until a later release does."
@@ -1096,8 +1099,8 @@ msgstr "Темпу вистачає"
 msgid "Once every two weeks we download the latest 50,000 headers and the masternode list from every enabled masternode. {0} of the latest tests earned an A or B."
 msgstr "Раз на два тижні ми завантажуємо останні 50 000 заголовків і список мастернод з кожної увімкненої мастерноди. {0} останніх тестів отримали оцінку A або B."
 
-msgid "Only the chain counts: a key shown elsewhere, such as in a signed message, isn’t counted. A masternode registered with protx register_fund, which creates its collateral in the ProRegTx itself, at an address that has never spent, stays safe."
-msgstr "Враховується лише ланцюжок: ключ, показаний деінде, наприклад у підписаному повідомленні, не рахується. Мастернода, зареєстрована через protx register_fund, яка створює заставу в самій ProRegTx, на адресі, з якої нічого не витрачали, лишається в безпеці."
+msgid "Only the chain counts: a key shown elsewhere, such as in a signed message, isn’t counted. A masternode registered with protx register_fund, which creates its collateral in the ProRegTx itself, stays safe as long as its address never spends and its key serves no other masternode."
+msgstr "Враховується лише ланцюжок: ключ, показаний деінде, наприклад у підписаному повідомленні, не рахується. Мастернода, зареєстрована через protx register_fund, яка створює заставу в самій ProRegTx, лишається в безпеці, доки з її адреси нічого не витрачають і її ключ не служить іншій мастерноді."
 
 msgid "Open the map"
 msgstr "Відкрити карту"
@@ -1265,9 +1268,6 @@ msgstr "Готові до кворумів {release}"
 
 msgid "Registered"
 msgstr "Зареєстровано"
-
-msgid "Registered with the collateral key’s signature"
-msgstr "Зареєстровано з підписом ключа застави"
 
 msgid "Regular · evonodes"
 msgstr "Звичайні · евоноди"
@@ -1528,8 +1528,8 @@ msgstr "{0} блоків цього вікна за пулами."
 msgid "This window's {0} blocks: {1} signalled, {2} did not and {3} are left. {4} must signal; at today's pace about {5} do."
 msgstr "{0} блоків цього вікна: {1} із сигналом, {2} без сигналу, залишилось {3}. Сигналізувати мають {4}; за сьогоднішнього темпу сигналізують близько {5}."
 
-msgid "Those keys sign on Core and Platform"
-msgstr "Ці ключі підписують у Core і Platform"
+msgid "Those keys can sign on Core and Platform, so Radar counts the key as exposed"
+msgstr "Ці ключі можуть підписувати в Core і Platform, тому Radar вважає ключ розкритим"
 
 msgid "Threshold"
 msgstr "Поріг"

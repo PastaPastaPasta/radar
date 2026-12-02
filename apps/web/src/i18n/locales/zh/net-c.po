@@ -147,6 +147,9 @@ msgstr "24 小时"
 msgid "50k headers"
 msgstr "5 万个区块头"
 
+msgid "A ProRegTx signed with the collateral key, its own or another at the same address, gives the public key away"
+msgstr "用抵押品密钥签名的 ProRegTx（自身的或同一地址的其他 ProRegTx）会泄露公钥"
+
 msgid "A ProTx hash is 64 hexadecimal characters."
 msgstr "ProTx 哈希为 64 个十六进制字符。"
 
@@ -545,9 +548,6 @@ msgstr "它在上一纪元没有提议区块。"
 
 msgid "its identity’s balance, read"
 msgstr "其身份的余额，已读取"
-
-msgid "Its ProRegTx is signed with the collateral key, which gives the public key away"
-msgstr "其 ProRegTx 由抵押品密钥签名，泄露了公钥"
 
 #. placeholder {0}: formatInt(p.next.slots ?? 0)
 msgid "its turn is {0} blocks away; an estimate"
@@ -1051,14 +1051,14 @@ msgstr "Radar 不抓取开发网。"
 msgid "Radar has no checks for this node yet"
 msgstr "Radar 尚无此节点的检查记录"
 
+msgid "Radar has no recent answer on whether the collateral address has spent"
+msgstr "Radar 没有关于抵押品地址是否有过花费的最新答案"
+
 msgid "Radar has no reward record for this evonode yet."
 msgstr "Radar 尚无此 evonode 的奖励记录。"
 
 msgid "Radar has no uptime checks for this node yet."
 msgstr "Radar 尚无此节点的在线检查记录。"
-
-msgid "Radar hasn’t lately asked whether the collateral address has spent"
-msgstr "Radar 最近没有查询抵押品地址是否有过花费"
 
 msgid "Radar hasn’t located this node."
 msgstr "Radar 尚未定位此节点。"
@@ -1267,8 +1267,8 @@ msgstr "检查失败：{0}"
 msgid "The collateral address has spent, which shows the public key"
 msgstr "抵押品地址有过花费，暴露了公钥"
 
-msgid "The collateral key is also another masternode’s owner or voting key, which signs on chain"
-msgstr "抵押品密钥同时也是另一个主节点的所有者密钥或投票密钥，会在链上签名"
+msgid "The collateral key is also another masternode’s owner or voting key, which can sign on chain"
+msgstr "抵押品密钥同时也是另一个主节点的所有者密钥或投票密钥，可能会在链上签名"
 
 msgid "The collateral key’s public key has never been on chain"
 msgstr "抵押品密钥的公钥从未上链"

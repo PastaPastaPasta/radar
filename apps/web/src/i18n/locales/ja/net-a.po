@@ -45,6 +45,10 @@ msgstr "{0, plural, other {# か国}}"
 msgid "{0, plural, one {# fewer answering than a day ago} other {# fewer answering than a day ago}}"
 msgstr "{0, plural, other {応答数が 1 日前より # 少ない}}"
 
+#. placeholder {0}: q.keyless
+msgid "{0, plural, one {# has shared collateral, which no key of its own holds.} other {# have shared collateral, which no key of its own holds.}}"
+msgstr "{0, plural, other {# 件は共有担保で、固有の鍵では保有されていません。}}"
+
 #. placeholder {0}: n.masternodes
 msgid "{0, plural, one {# masternode answering} other {# masternodes answering}}"
 msgstr "{0, plural, other {応答中のマスターノード # 台}}"
@@ -106,10 +110,6 @@ msgstr "{0} はアップグレードだけでは解決しないチェックに�
 #. placeholder {0}: formatInt(d.version_only)
 msgid "{0} fail only the version check and need just the upgrade. "
 msgstr "{0} 台はバージョン確認のみ不合格で、アップグレードだけで済みます。"
-
-#. placeholder {0}: formatInt(q.keyless)
-msgid "{0} have shared collateral, which no key of its own holds."
-msgstr "{0} 件は共有担保で、固有の鍵では保有されていません。"
 
 #. placeholder {0}: count(q.exposed, q.masternodes, 'exposed')
 msgid "{0} have their collateral’s public key on chain."
@@ -317,11 +317,14 @@ msgstr "7日"
 msgid "90 d"
 msgstr "90日"
 
-msgid "A ProRegTx that names an existing output as its collateral is signed with that output’s key, and the signature gives the public key away"
-msgstr "既存の出力を担保に指定する ProRegTx はその出力の鍵で署名され、その署名から公開鍵がわかります"
+msgid "A ProRegTx that names an existing output as its collateral is signed with that output’s key, and the signature gives the public key away. One such ProRegTx exposes every collateral at its address."
+msgstr "既存の出力を担保に指定する ProRegTx はその出力の鍵で署名され、その署名から公開鍵がわかります。そうした ProRegTx が 1 つあれば、そのアドレスのすべての担保が露出します。"
 
 msgid "A quantum computer could work a private key out from its public key, but not from an address, which is only a hash of it. A collateral key stays quantum safe while its public key has never been on chain."
 msgstr "量子コンピューターは公開鍵から秘密鍵を割り出せますが、そのハッシュにすぎないアドレスからは割り出せません。担保の鍵は、公開鍵が一度もチェーンに載っていない限り量子安全です。"
+
+msgid "A registration signed with the collateral key"
+msgstr "担保の鍵で署名された登録"
 
 #. placeholder {0}: String(evo.params.bit)
 msgid "A second deployment, evo_shares (bit {0}), has the same window and thresholds, but Dash Core 24.0.0 doesn't sign its masternode signal, so it can't start until a later release does."
@@ -1096,8 +1099,8 @@ msgstr "ペース十分"
 msgid "Once every two weeks we download the latest 50,000 headers and the masternode list from every enabled masternode. {0} of the latest tests earned an A or B."
 msgstr "2週間に1回、有効なすべてのマスターノードから最新の 50,000 ヘッダーとマスターノードリストをダウンロードします。直近のテストの {0} が A または B の評価でした。"
 
-msgid "Only the chain counts: a key shown elsewhere, such as in a signed message, isn’t counted. A masternode registered with protx register_fund, which creates its collateral in the ProRegTx itself, at an address that has never spent, stays safe."
-msgstr "数えるのはチェーン上のものだけです。署名済みメッセージなどチェーン外で示された鍵は数えません。ProRegTx 自体の中で担保を作る protx register_fund で、一度も支出していないアドレスに登録したマスターノードは安全なままです。"
+msgid "Only the chain counts: a key shown elsewhere, such as in a signed message, isn’t counted. A masternode registered with protx register_fund, which creates its collateral in the ProRegTx itself, stays safe as long as its address never spends and its key serves no other masternode."
+msgstr "数えるのはチェーン上のものだけです。署名済みメッセージなどチェーン外で示された鍵は数えません。ProRegTx 自体の中で担保を作る protx register_fund で登録したマスターノードは、そのアドレスが一度も支出せず、その鍵が他のマスターノードに使われない限り安全です。"
 
 msgid "Open the map"
 msgstr "地図を開く"
@@ -1265,9 +1268,6 @@ msgstr "{release} のクォーラムに対応済み"
 
 msgid "Registered"
 msgstr "登録"
-
-msgid "Registered with the collateral key’s signature"
-msgstr "担保の鍵の署名付きで登録"
 
 msgid "Regular · evonodes"
 msgstr "通常 · Evonode"
@@ -1528,8 +1528,8 @@ msgstr "このウィンドウの {0} ブロック（プール別）。"
 msgid "This window's {0} blocks: {1} signalled, {2} did not and {3} are left. {4} must signal; at today's pace about {5} do."
 msgstr "このウィンドウの {0} ブロック：{1} がシグナル、{2} がシグナルなし、残り {3}。{4} のシグナルが必要で、今日のペースでは約 {5} です。"
 
-msgid "Those keys sign on Core and Platform"
-msgstr "これらの鍵は Core と Platform で署名します"
+msgid "Those keys can sign on Core and Platform, so Radar counts the key as exposed"
+msgstr "これらの鍵は Core と Platform で署名しうるため、Radar はその鍵を露出として数えます"
 
 msgid "Threshold"
 msgstr "しきい値"

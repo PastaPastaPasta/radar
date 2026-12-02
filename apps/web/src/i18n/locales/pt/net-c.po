@@ -147,6 +147,9 @@ msgstr "24 horas"
 msgid "50k headers"
 msgstr "50 mil cabeçalhos"
 
+msgid "A ProRegTx signed with the collateral key, its own or another at the same address, gives the public key away"
+msgstr "Uma ProRegTx assinada com a chave do colateral, a sua ou outra no mesmo endereço, revela a chave pública"
+
 msgid "A ProTx hash is 64 hexadecimal characters."
 msgstr "Um hash ProTx tem 64 caracteres hexadecimais."
 
@@ -545,9 +548,6 @@ msgstr "Não propôs blocos na última época."
 
 msgid "its identity’s balance, read"
 msgstr "o saldo da sua identidade, lido"
-
-msgid "Its ProRegTx is signed with the collateral key, which gives the public key away"
-msgstr "A sua ProRegTx é assinada com a chave do colateral, o que revela a chave pública"
 
 #. placeholder {0}: formatInt(p.next.slots ?? 0)
 msgid "its turn is {0} blocks away; an estimate"
@@ -1036,7 +1036,7 @@ msgid "ProTx (hex)"
 msgstr "ProTx (hex)"
 
 msgid "Quantum safe"
-msgstr "Seguro contra a quântica"
+msgstr "Resistente à quântica"
 
 msgctxt "withdrawal status"
 msgid "Queued"
@@ -1051,14 +1051,14 @@ msgstr "O Radar não rastreia devnets."
 msgid "Radar has no checks for this node yet"
 msgstr "O Radar ainda não tem verificações deste nó"
 
+msgid "Radar has no recent answer on whether the collateral address has spent"
+msgstr "O Radar não tem uma resposta recente sobre se o endereço do colateral já gastou"
+
 msgid "Radar has no reward record for this evonode yet."
 msgstr "O Radar ainda não tem registo de recompensas deste evonode."
 
 msgid "Radar has no uptime checks for this node yet."
 msgstr "O Radar ainda não tem verificações de disponibilidade deste nó."
-
-msgid "Radar hasn’t lately asked whether the collateral address has spent"
-msgstr "O Radar não verificou recentemente se o endereço do colateral já gastou"
 
 msgid "Radar hasn’t located this node."
 msgstr "O Radar não localizou este nó."
@@ -1267,8 +1267,8 @@ msgstr "A verificação falhou: {0}"
 msgid "The collateral address has spent, which shows the public key"
 msgstr "O endereço do colateral já gastou, o que mostra a chave pública"
 
-msgid "The collateral key is also another masternode’s owner or voting key, which signs on chain"
-msgstr "A chave do colateral é também a chave de proprietário ou de votação de outro masternode, que assina na cadeia"
+msgid "The collateral key is also another masternode’s owner or voting key, which can sign on chain"
+msgstr "A chave do colateral é também a chave de proprietário ou de votação de outro masternode, que pode assinar na cadeia"
 
 msgid "The collateral key’s public key has never been on chain"
 msgstr "A chave pública da chave do colateral nunca esteve na cadeia"

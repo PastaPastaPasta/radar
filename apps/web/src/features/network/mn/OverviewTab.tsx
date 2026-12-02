@@ -148,10 +148,10 @@ function RegistrationCard({ ctx }: { ctx: MnContext }) {
   const short = (v: string) => <Hash value={v} display="short" head={10} tail={6} copy={false} />
   const quantumItem = (q: RadarQuantum): Item => {
     const why: Record<string, string> = {
-      registration: t`Its ProRegTx is signed with the collateral key, which gives the public key away`,
+      registration: t`A ProRegTx signed with the collateral key, its own or another at the same address, gives the public key away`,
       spent: t`The collateral address has spent, which shows the public key`,
       p2pk: t`The collateral pays a bare public key`,
-      key_reuse: t`The collateral key is also another masternode’s owner or voting key, which signs on chain`,
+      key_reuse: t`The collateral key is also another masternode’s owner or voting key, which can sign on chain`,
     }
     return {
       label: t`Quantum safe`,
@@ -170,7 +170,7 @@ function RegistrationCard({ ctx }: { ctx: MnContext }) {
             ? q.exposed_by.map((e) => why[e] ?? e).join(' · ')
             : q.keyless
               ? t`A shared collateral, which no single key holds`
-              : t`Radar hasn’t lately asked whether the collateral address has spent`,
+              : t`Radar has no recent answer on whether the collateral address has spent`,
     }
   }
 

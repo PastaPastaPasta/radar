@@ -45,6 +45,10 @@ msgstr "{0, plural, other {# 个国家}}"
 msgid "{0, plural, one {# fewer answering than a day ago} other {# fewer answering than a day ago}}"
 msgstr "{0, plural, other {响应数比一天前少 #}}"
 
+#. placeholder {0}: q.keyless
+msgid "{0, plural, one {# has shared collateral, which no key of its own holds.} other {# have shared collateral, which no key of its own holds.}}"
+msgstr "{0, plural, other {# 个使用共享抵押品，不由自己的密钥持有。}}"
+
 #. placeholder {0}: n.masternodes
 msgid "{0, plural, one {# masternode answering} other {# masternodes answering}}"
 msgstr "{0, plural, other {# 个主节点有响应}}"
@@ -106,10 +110,6 @@ msgstr "{0} 个未通过一项仅靠升级无法解决的检查。"
 #. placeholder {0}: formatInt(d.version_only)
 msgid "{0} fail only the version check and need just the upgrade. "
 msgstr "{0} 个仅未通过版本检查，只需升级。 "
-
-#. placeholder {0}: formatInt(q.keyless)
-msgid "{0} have shared collateral, which no key of its own holds."
-msgstr "{0} 个使用共享抵押品，不由自己的密钥持有。"
 
 #. placeholder {0}: count(q.exposed, q.masternodes, 'exposed')
 msgid "{0} have their collateral’s public key on chain."
@@ -317,11 +317,14 @@ msgstr "7 天"
 msgid "90 d"
 msgstr "90 天"
 
-msgid "A ProRegTx that names an existing output as its collateral is signed with that output’s key, and the signature gives the public key away"
-msgstr "将已有输出指定为抵押品的 ProRegTx 由该输出的密钥签名，签名会泄露公钥"
+msgid "A ProRegTx that names an existing output as its collateral is signed with that output’s key, and the signature gives the public key away. One such ProRegTx exposes every collateral at its address."
+msgstr "将已有输出指定为抵押品的 ProRegTx 由该输出的密钥签名，签名会泄露公钥。只要有一笔这样的 ProRegTx，其地址上的所有抵押品都会暴露。"
 
 msgid "A quantum computer could work a private key out from its public key, but not from an address, which is only a hash of it. A collateral key stays quantum safe while its public key has never been on chain."
 msgstr "量子计算机可以从公钥推算出私钥，但无法从地址推算，地址只是公钥的哈希。只要公钥从未上链，抵押品密钥就保持抗量子安全。"
+
+msgid "A registration signed with the collateral key"
+msgstr "用抵押品密钥签名的注册"
 
 #. placeholder {0}: String(evo.params.bit)
 msgid "A second deployment, evo_shares (bit {0}), has the same window and thresholds, but Dash Core 24.0.0 doesn't sign its masternode signal, so it can't start until a later release does."
@@ -1096,8 +1099,8 @@ msgstr "速度达标"
 msgid "Once every two weeks we download the latest 50,000 headers and the masternode list from every enabled masternode. {0} of the latest tests earned an A or B."
 msgstr "每两周一次，我们会从每个已启用的主节点下载最新的 50,000 个区块头和主节点列表。在最近的测试中，{0} 获得了 A 或 B。"
 
-msgid "Only the chain counts: a key shown elsewhere, such as in a signed message, isn’t counted. A masternode registered with protx register_fund, which creates its collateral in the ProRegTx itself, at an address that has never spent, stays safe."
-msgstr "只计算链上的情况：在其他地方展示的密钥（例如签名消息中）不计算在内。使用 protx register_fund（在 ProRegTx 本身中创建抵押品）注册、且地址从未花费过的主节点保持安全。"
+msgid "Only the chain counts: a key shown elsewhere, such as in a signed message, isn’t counted. A masternode registered with protx register_fund, which creates its collateral in the ProRegTx itself, stays safe as long as its address never spends and its key serves no other masternode."
+msgstr "只计算链上的情况：在其他地方展示的密钥（例如签名消息中）不计算在内。使用 protx register_fund（在 ProRegTx 本身中创建抵押品）注册的主节点，只要其地址从不花费、其密钥不被其他主节点使用，就保持安全。"
 
 msgid "Open the map"
 msgstr "打开地图"
@@ -1265,9 +1268,6 @@ msgstr "已为 {release} 的 Quorum 做好准备"
 
 msgid "Registered"
 msgstr "注册"
-
-msgid "Registered with the collateral key’s signature"
-msgstr "以抵押品密钥的签名注册"
 
 msgid "Regular · evonodes"
 msgstr "普通 · evonode"
@@ -1528,8 +1528,8 @@ msgstr "本窗口的 {0} 个区块，按矿池划分。"
 msgid "This window's {0} blocks: {1} signalled, {2} did not and {3} are left. {4} must signal; at today's pace about {5} do."
 msgstr "本窗口的 {0} 个区块：{1} 个已发出信号，{2} 个未发出，剩余 {3} 个。需要 {4} 个发出信号；按今天的速度约 {5} 个。"
 
-msgid "Those keys sign on Core and Platform"
-msgstr "这些密钥会在 Core 和 Platform 上签名"
+msgid "Those keys can sign on Core and Platform, so Radar counts the key as exposed"
+msgstr "这些密钥可能在 Core 和 Platform 上签名，因此 Radar 将其计为已暴露"
 
 msgid "Threshold"
 msgstr "阈值"

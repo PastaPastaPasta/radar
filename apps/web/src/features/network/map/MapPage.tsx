@@ -635,7 +635,9 @@ function useChips(b: Board, filter: MnFilter): Chip[] {
           ? t`Quantum safe`
           : q === 'exposed'
             ? t`Public key on chain`
-            : t`Quantum safety unknown`,
+            : q === 'keyless'
+              ? t`No key of its own`
+              : t`Quantum safety unknown`,
     })
   if (filter.type?.length === 1 && filter.type[0] === 'regular')
     chips.push({ key: 'type', label: t`Regular masternodes only` })

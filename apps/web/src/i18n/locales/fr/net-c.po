@@ -147,6 +147,9 @@ msgstr "24 heures"
 msgid "50k headers"
 msgstr "50 k en-têtes"
 
+msgid "A ProRegTx signed with the collateral key, its own or another at the same address, gives the public key away"
+msgstr "Une ProRegTx signée avec la clé du collatéral, la sienne ou une autre à la même adresse, révèle la clé publique"
+
 msgid "A ProTx hash is 64 hexadecimal characters."
 msgstr "Un hash ProTx compte 64 caractères hexadécimaux."
 
@@ -545,9 +548,6 @@ msgstr "Il n’a proposé aucun bloc à la dernière époque."
 
 msgid "its identity’s balance, read"
 msgstr "le solde de son identité, lu"
-
-msgid "Its ProRegTx is signed with the collateral key, which gives the public key away"
-msgstr "Sa ProRegTx est signée avec la clé du collatéral, ce qui révèle la clé publique"
 
 #. placeholder {0}: formatInt(p.next.slots ?? 0)
 msgid "its turn is {0} blocks away; an estimate"
@@ -1051,14 +1051,14 @@ msgstr "Radar n’explore pas les devnets."
 msgid "Radar has no checks for this node yet"
 msgstr "Radar n’a pas encore de vérifications pour ce nœud"
 
+msgid "Radar has no recent answer on whether the collateral address has spent"
+msgstr "Radar n’a pas de réponse récente sur le fait que l’adresse du collatéral ait dépensé"
+
 msgid "Radar has no reward record for this evonode yet."
 msgstr "Radar n’a pas encore d’enregistrement de récompenses pour cet evonode."
 
 msgid "Radar has no uptime checks for this node yet."
 msgstr "Radar n’a pas encore de contrôles de disponibilité pour ce nœud."
-
-msgid "Radar hasn’t lately asked whether the collateral address has spent"
-msgstr "Radar n’a pas récemment vérifié si l’adresse du collatéral a dépensé"
 
 msgid "Radar hasn’t located this node."
 msgstr "Radar n’a pas localisé ce nœud."
@@ -1267,8 +1267,8 @@ msgstr "La vérification a échoué : {0}"
 msgid "The collateral address has spent, which shows the public key"
 msgstr "L’adresse du collatéral a dépensé, ce qui montre la clé publique"
 
-msgid "The collateral key is also another masternode’s owner or voting key, which signs on chain"
-msgstr "La clé du collatéral est aussi la clé de propriétaire ou de vote d’un autre masternode, qui signe sur la chaîne"
+msgid "The collateral key is also another masternode’s owner or voting key, which can sign on chain"
+msgstr "La clé du collatéral est aussi la clé de propriétaire ou de vote d’un autre masternode, qui peut signer sur la chaîne"
 
 msgid "The collateral key’s public key has never been on chain"
 msgstr "La clé publique de la clé du collatéral n’est jamais apparue sur la chaîne"

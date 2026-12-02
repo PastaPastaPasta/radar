@@ -378,6 +378,11 @@ test.describe('Network census', () => {
     await quantum.getByRole('link', { name: '2,979 of 3,009' }).click()
     await expect(page).toHaveURL(/\/masternodes\?quantum=exposed$/)
     await expect(page.getByRole('button', { name: /Public key on chain/ })).toBeVisible()
+
+    // Testnet's recorded summary predates the verdicts: no card, nothing in its place.
+    await page.goto('/nodes?network=testnet')
+    await expect(card(page, 'readiness')).toBeVisible()
+    await expect(card(page, 'quantum')).toHaveCount(0)
   })
 
   test('gives the median annual yield for regular masternodes and evonodes and how it is measured @RA-08', async ({

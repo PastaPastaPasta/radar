@@ -16,7 +16,7 @@ export const mnFilterSearch = z.object({
   version: zOpt(zCsv),
   host: zOpt(zCsv),
   dkg: zOpt(zCsv),
-  quantum: zOpt(zCsvEnum(['safe', 'exposed', 'unknown'])),
+  quantum: zOpt(zCsvEnum(['safe', 'exposed', 'unknown', 'keyless'])),
 })
 
 export type MnFilter = z.output<typeof mnFilterSearch>
@@ -33,11 +33,16 @@ const csv = (v: string | readonly string[] | undefined): ReadonlySet<string> | u
 const reachOf = (row: MnRow): 'reachable' | 'unreachable' | undefined =>
   row.crawl?.reachable == null ? undefined : row.crawl.reachable ? 'reachable' : 'unreachable'
 
-/** Whether the collateral key's public key is on chain, per the crawl; `unknown` until Radar has checked. */
-const quantumOf = (r: MnRow): 'safe' | 'exposed' | 'unknown' | undefined => {
+/**
+ * Whether the collateral key's public key is on chain, per the crawl: `unknown` until Radar has checked, `keyless` for
+ * a shared collateral, which no key of its own holds.
+ */
+const quantumOf = (r: MnRow): 'safe' | 'exposed' | 'unknown' | 'keyless' | undefined => {
   const q = r.crawl?.quantum
   if (!q) return undefined
-  return q.safe === true ? 'safe' : q.safe === false ? 'exposed' : 'unknown'
+  if (q.safe === true) return 'safe'
+  if (q.safe === false) return 'exposed'
+  return q.keyless ? 'keyless' : 'unknown'
 }
 
 const asnOf = (r: MnRow): string | undefined =>
