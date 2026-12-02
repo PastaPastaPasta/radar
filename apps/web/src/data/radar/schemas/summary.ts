@@ -122,9 +122,9 @@ export const RadarSummarySchema = z.object({
   /** Registered masternodes and their collateral by whether the collateral key's public key is on chain. */
   quantum: QuantumTallySchema.extend({
     exposed_by: z.object({
-      registration: z.number(),
-      spent: z.number(),
-      p2pk: z.number(),
+      registration: z.number().nullish(),
+      spent: z.number().nullish(),
+      p2pk: z.number().nullish(),
       key_reuse: z.number().nullish(),
     }),
     types: z.object({ Regular: QuantumTallySchema, Evo: QuantumTallySchema }),
