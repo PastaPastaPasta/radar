@@ -8,6 +8,7 @@ import type { MnRow } from '@/data/masternodes/rows'
 import { I18nProvider, i18n } from '@/i18n'
 import { FilterBar } from './FilterBar'
 import type { MnSearchControls } from './use-mn-search'
+import { QUANTUM_PREVIEW_KEY } from '@/lib/preview'
 
 const dkg = (overall: string, failing: string[] = []) => ({
   overall,
@@ -85,11 +86,18 @@ describe('the quantum safety filter @RA-14', () => {
     ({ ...r, crawl: { ...r.crawl, quantum } }) as unknown as MnRow
 
   it('is not offered while the crawl reports no verdicts', () => {
+    localStorage.setItem(QUANTUM_PREVIEW_KEY, '1')
     setup()
     expect(screen.queryAllByRole('button', { name: /^Quantum safety/ })).toHaveLength(0)
   })
 
+  it('is not offered without the preview, even with verdicts', () => {
+    setup([withQuantum(rows[0]!, { safe: true, exposed_by: [] })])
+    expect(screen.queryAllByRole('button', { name: /^Quantum safety/ })).toHaveLength(0)
+  })
+
   it('offers safe, exposed, unknown and keyless in that order, with the rows each holds', async () => {
+    localStorage.setItem(QUANTUM_PREVIEW_KEY, '1')
     const { user, filter } = setup([
       withQuantum(rows[0]!, { safe: false, exposed_by: ['registration'] }),
       withQuantum(rows[1]!, { safe: false, exposed_by: ['spent'] }),

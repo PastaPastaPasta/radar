@@ -7,6 +7,7 @@ import { core } from '@/data/core/client'
 import { NotInBuildError, SourceError } from '@/data/errors'
 import { fixtureBody } from '@/test/fixtures/load'
 import { server } from '@/test/server'
+import { QUANTUM_PREVIEW_KEY } from '@/lib/preview'
 
 vi.mock('@/ui/chart-view', () => ({ default: () => null }))
 
@@ -159,7 +160,19 @@ describe('Masternode page', () => {
     expect(card).toHaveTextContent('No penalty')
   })
 
+  it('keeps the quantum verdict hidden unless the preview is on @RA-14', async () => {
+    renderAt(`/mn/${MAINNET.regular}`)
+    const card = await waitFor(() => {
+      const el = document.querySelector<HTMLElement>('#registration')
+      expect(el).not.toBeNull()
+      return el!
+    })
+    await waitFor(() => expect(within(card).getByText('Collateral address')).toBeInTheDocument())
+    expect(within(card).queryByText('Quantum safe')).toBeNull()
+  })
+
   it('says whether the collateral key is quantum safe, and what put its public key on chain @RA-14', async () => {
+    localStorage.setItem(QUANTUM_PREVIEW_KEY, '1')
     renderAt(`/mn/${MAINNET.regular}`)
     const card = await waitFor(() => {
       const el = document.querySelector<HTMLElement>('#registration')
@@ -186,6 +199,7 @@ describe('Masternode page', () => {
       'has spent, which shows the public key · The collateral key is also another masternode’s owner or voting key',
     ],
   ])('says %j as %s @RA-14', async (quantum, value, hint) => {
+    localStorage.setItem(QUANTUM_PREVIEW_KEY, '1')
     const body = await fixtureBody<Record<string, unknown>>(
       'radar',
       'mainnet',

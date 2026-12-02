@@ -5,6 +5,7 @@ import type { SourceStamp } from '@/data/envelope'
 import type { RadarMasternodeDetail, RadarQuantum } from '@/data/radar/schemas'
 import { Entity } from '@/features/entity'
 import { formatInt, formatPercent } from '@/lib/format'
+import { quantumPreview } from '@/lib/preview'
 import { Amount, Card, Hash, KeyValue, Stat, Stats, Time } from '@/ui'
 import type { MnContext } from './mn-context'
 import {
@@ -306,7 +307,7 @@ function RegistrationCard({ ctx }: { ctx: MnContext }) {
             },
           ]
         : []),
-      ...(d.quantum ? [quantumItem(d.quantum)] : []),
+      ...(d.quantum && quantumPreview() ? [quantumItem(d.quantum)] : []),
       {
         label: t`Registered`,
         value: (

@@ -2,6 +2,7 @@ import { useLingui } from '@lingui/react/macro'
 import { useSearch } from '@tanstack/react-router'
 import { PageFrame, useNetwork } from '@/features/entity'
 import { isDevnet } from '@/lib/network'
+import { quantumPreview } from '@/lib/preview'
 import { Empty, SegFilter, Unavailable } from '@/ui'
 import { nodesClaim } from './claim'
 import { useCensus, useCrawlAvailable, useV24Pending } from './census-data'
@@ -94,7 +95,7 @@ export function NodesPage() {
           <SpeedCard {...props} census={census} />
           <PlatformHealthCard {...props} />
         </div>
-        <QuantumCard {...props} />
+        {quantumPreview() ? <QuantumCard {...props} /> : null}
       </>
     )
   }

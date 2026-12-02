@@ -363,6 +363,9 @@ test.describe('Network census', () => {
     page,
   }) => {
     await openNodes(page)
+    await expect(card(page, 'quantum'), 'hidden until ?quantum=1').toHaveCount(0)
+    await page.goto('/nodes?quantum=1')
+    await settled(page)
     const quantum = card(page, 'quantum')
     await expect(quantum.locator('.dh-pill')).toContainText('1.0% safe')
     await expect(quantum).toContainText('96,000 of 4,149,000 DASH safe')
@@ -504,7 +507,6 @@ test.describe('Network census', () => {
       'countries',
       'reach',
       'readiness',
-      'quantum',
       'yields',
       'platform',
       'speed',

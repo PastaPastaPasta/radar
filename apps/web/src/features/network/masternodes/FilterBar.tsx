@@ -5,6 +5,7 @@ import { mnFilterFacets, mnHostLabels } from '@/data/masternodes/facets'
 import type { MnFilter } from '@/data/masternodes/filter'
 import type { MnRow } from '@/data/masternodes/rows'
 import { formatInt } from '@/lib/format'
+import { quantumPreview } from '@/lib/preview'
 import { ActiveFilters, FilterButton, SearchField, SegFilter, TableTools } from '@/ui'
 import { useDebouncedQuery } from '../debounced-query'
 import { DKG_CHECK_IDS } from '../nodes/census-math'
@@ -213,11 +214,11 @@ export function FilterBar({ rows, matches, crawl, controls, sortOptions }: Filte
     )
   }
 
-  // The quantum verdict is newer than the crawl's other fields: offer it only once the crawl reports it.
+  // The quantum verdict is a preview (`?quantum=1`), offered only once the crawl reports it.
   const offered = (f: FacetId) =>
     f !== 'quantum' ||
-    Object.keys(facets.quantum).length > 0 ||
-    valuesOf(search, 'quantum').length > 0
+    (quantumPreview() &&
+      (Object.keys(facets.quantum).length > 0 || valuesOf(search, 'quantum').length > 0))
   const facetIds: FacetId[] = crawl ? ['status', ...CRAWL_FACETS.filter(offered)] : ['status']
   const fields: (FacetId | 'type')[] = ['type', ...facetIds]
   const active = fields.flatMap((facet) =>
