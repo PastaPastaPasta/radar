@@ -16,6 +16,20 @@ const PlatformSummarySchema = z.object({
   next: seconds.nullish(),
 })
 
+/**
+ * Whether the collateral key's public key has never been on chain (`safe`; null until Radar knows), and what put it
+ * there: `registration` (the ProRegTx is signed with the collateral key), `spent` (the address has spent), `p2pk`
+ * (the collateral pays a bare public key), `key_reuse` (the key is another masternode's owner or voting key).
+ * `keyless`: a shared collateral, which no key of its own holds.
+ */
+export const RadarQuantumSchema = z.object({
+  safe: z.boolean().nullable(),
+  exposed_by: z.array(z.string()),
+  keyless: z.boolean().nullish(),
+})
+
+export type RadarQuantum = z.output<typeof RadarQuantumSchema>
+
 export const RadarMasternodeSchema = z.object({
   protx: zHex64,
   type: z.enum(['Regular', 'Evo']),
@@ -48,6 +62,7 @@ export const RadarMasternodeSchema = z.object({
   as_org: z.string().nullable(),
   dkg_readiness: DkgReadinessSchema.nullish(),
   platform: PlatformSummarySchema.nullish(),
+  quantum: RadarQuantumSchema.nullish(),
 })
 
 export type RadarMasternode = z.output<typeof RadarMasternodeSchema>

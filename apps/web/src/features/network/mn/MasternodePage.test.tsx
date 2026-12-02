@@ -159,6 +159,23 @@ describe('Masternode page', () => {
     expect(card).toHaveTextContent('No penalty')
   })
 
+  it('says whether the collateral key is quantum safe, and what put its public key on chain @RA-14', async () => {
+    renderAt(`/mn/${MAINNET.regular}`)
+    const card = await waitFor(() => {
+      const el = document.querySelector<HTMLElement>('#registration')
+      expect(el).not.toBeNull()
+      return el!
+    })
+    const row = within(card).getByText('Quantum safe').closest('div')!
+    expect(row).toHaveTextContent('No')
+    expect(row).toHaveTextContent('Its ProRegTx is signed with the collateral key')
+    const address = within(card).getByText('Collateral address').closest('div')!
+    expect(within(address).getByRole('link')).toHaveAttribute(
+      'href',
+      '/address/Xt77nU5qc5wquYng2om1fRSHsnmUB3WL1Z',
+    )
+  })
+
   it('names Radar’s crawl once, in the record header, for every card under it @RA-30', async () => {
     renderAt(`/mn/${MAINNET.regular}`)
     await waitFor(() => expect(document.querySelector('#registration')).not.toBeNull())

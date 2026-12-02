@@ -150,6 +150,9 @@ msgstr "50 bin başlık"
 msgid "A ProTx hash is 64 hexadecimal characters."
 msgstr "ProTx karması 64 onaltılık karakterden oluşur."
 
+msgid "A shared collateral, which no single key holds"
+msgstr "Hiçbir tek anahtarın tutmadığı ortak bir teminat"
+
 msgid "About every two weeks, from each test location"
 msgstr "Her test konumundan yaklaşık iki haftada bir"
 
@@ -304,6 +307,9 @@ msgstr "Şimdi talep edilebilir"
 
 msgid "Collateral"
 msgstr "Teminat"
+
+msgid "Collateral address"
+msgstr "Teminat adresi"
 
 msgid "Combined from {answers, plural, one {# proof-checked answer} other {# proof-checked answers}}: the finalized epochs, the current epoch and this evonode’s proposed blocks."
 msgstr "{answers, plural, one {# kanıtla doğrulanmış yanıttan} other {# kanıtla doğrulanmış yanıttan}} birleştirildi: kesinleşmiş epoch’lar, güncel epoch ve bu evonode’un önerdiği bloklar."
@@ -540,6 +546,9 @@ msgstr "Geçen epoch’ta hiç blok önermedi."
 msgid "its identity’s balance, read"
 msgstr "kimliğinin bakiyesi, okundu"
 
+msgid "Its ProRegTx is signed with the collateral key, which gives the public key away"
+msgstr "ProRegTx’i teminat anahtarıyla imzalanmış; bu, genel anahtarı açığa çıkarır"
+
 #. placeholder {0}: formatInt(p.next.slots ?? 0)
 msgid "its turn is {0} blocks away; an estimate"
 msgstr "sırası {0} blok sonra; bir tahmin"
@@ -684,6 +693,9 @@ msgstr "Sonraki blok"
 msgid "Next epoch {0}"
 msgstr "Sonraki epoch {0}"
 
+msgid "No"
+msgstr "Hayır"
+
 msgid "No answer"
 msgstr "Yanıt yok"
 
@@ -707,6 +719,9 @@ msgstr "Geçen hafta Radar’ın tarayıcısıyla el sıkışma olmadı."
 
 msgid "no identity"
 msgstr "kimlik yok"
+
+msgid "No key of its own"
+msgstr "Kendi anahtarı yok"
 
 msgid "No masternode with this ProTx on {here}."
 msgstr "{here} üzerinde bu ProTx’e sahip masternode yok."
@@ -767,6 +782,9 @@ msgstr "Bir doğrulayıcı kümesinde değil"
 
 msgid "not in a validator set that takes turns now"
 msgstr "şu anda sırayla çalışan bir doğrulayıcı kümesinde değil"
+
+msgid "Not known yet"
+msgstr "Henüz bilinmiyor"
 
 msgid "not paid yet"
 msgstr "henüz ödeme alınmadı"
@@ -1017,6 +1035,9 @@ msgstr "ProTx (base58, kimliği)"
 msgid "ProTx (hex)"
 msgstr "ProTx (hex)"
 
+msgid "Quantum safe"
+msgstr "Kuantuma karşı güvenli"
+
 msgctxt "withdrawal status"
 msgid "Queued"
 msgstr "Kuyrukta"
@@ -1035,6 +1056,9 @@ msgstr "Radar’ın bu evonode için henüz ödül kaydı yok."
 
 msgid "Radar has no uptime checks for this node yet."
 msgstr "Radar’ın bu düğüm için henüz çalışma süresi kontrolü yok."
+
+msgid "Radar hasn’t lately asked whether the collateral address has spent"
+msgstr "Radar teminat adresinin harcama yapıp yapmadığını son zamanlarda sormadı"
 
 msgid "Radar hasn’t located this node."
 msgstr "Radar bu düğümün konumunu belirleyemedi."
@@ -1240,6 +1264,18 @@ msgstr "Bu bir ProTx karması değil."
 msgid "The check failed: {0}"
 msgstr "Kontrol başarısız oldu: {0}"
 
+msgid "The collateral address has spent, which shows the public key"
+msgstr "Teminat adresi harcama yaptı; bu, genel anahtarı gösterir"
+
+msgid "The collateral key is also another masternode’s owner or voting key, which signs on chain"
+msgstr "Teminat anahtarı aynı zamanda başka bir masternode’un zincirde imza atan sahip ya da oylama anahtarı"
+
+msgid "The collateral key’s public key has never been on chain"
+msgstr "Teminat anahtarının genel anahtarı zincire hiç girmedi"
+
+msgid "The collateral pays a bare public key"
+msgstr "Teminat çıplak bir genel anahtara ödeme yapıyor"
+
 msgid "the evonode’s identity balance"
 msgstr "evonode’un kimlik bakiyesi"
 
@@ -1412,3 +1448,6 @@ msgstr "Bu evonode’un kimliğinden yapılan çekimler"
 
 msgid "worked out from the epoch’s proven fees"
 msgstr "epoch’un kanıtlanmış ücretlerinden hesaplandı"
+
+msgid "Yes"
+msgstr "Evet"

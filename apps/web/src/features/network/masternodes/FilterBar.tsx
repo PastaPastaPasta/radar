@@ -11,11 +11,20 @@ import { DKG_CHECK_IDS } from '../nodes/census-math'
 import { countryName } from '../nodes/census-format'
 import type { MnSearchControls } from './use-mn-search'
 
-type FacetId = 'status' | 'reach' | 'version' | 'country' | 'host' | 'dkg'
-const CRAWL_FACETS: FacetId[] = ['reach', 'version', 'country', 'host', 'dkg']
+type FacetId = 'status' | 'reach' | 'version' | 'country' | 'host' | 'dkg' | 'quantum'
+const CRAWL_FACETS: FacetId[] = ['reach', 'version', 'country', 'host', 'dkg', 'quantum']
 /** The facets with enough options to need finding one by name. */
 const SEARCHABLE: FacetId[] = ['country', 'host']
-const ALL_FIELDS = ['type', 'status', 'reach', 'country', 'version', 'host', 'dkg'] as const
+const ALL_FIELDS = [
+  'type',
+  'status',
+  'reach',
+  'country',
+  'version',
+  'host',
+  'dkg',
+  'quantum',
+] as const
 
 interface Option {
   value: string
@@ -113,6 +122,7 @@ export function FilterBar({ rows, matches, crawl, controls, sortOptions }: Filte
     country: t`Country`,
     host: t`Hosting`,
     dkg: t`DKG readiness`,
+    quantum: t`Quantum safety`,
   }
   const dkgLabels: Record<string, string> = {
     pass: t`Passes every check`,
@@ -138,6 +148,12 @@ export function FilterBar({ rows, matches, crawl, controls, sortOptions }: Filte
         return countryName(value)
       case 'dkg':
         return dkgLabels[value] ?? value
+      case 'quantum':
+        return value === 'safe'
+          ? t`Quantum safe`
+          : value === 'exposed'
+            ? t`Public key on chain`
+            : t`Unknown`
       default:
         return value
     }

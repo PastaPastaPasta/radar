@@ -359,6 +359,27 @@ test.describe('Network census', () => {
     await expect(ready.locator('[data-dkg-check="relay"]')).toContainText('none fail')
   })
 
+  test('gives the quantum-safe share of masternodes and collateral and opens the safe ones @RA-14', async ({
+    page,
+  }) => {
+    await openNodes(page)
+    const quantum = card(page, 'quantum')
+    await expect(quantum.locator('.dh-pill')).toContainText('1.0% safe')
+    await expect(quantum).toContainText('96,000 of 4,149,000 DASH safe')
+    await expect(quantum).toContainText('22 of 380 safe')
+    await expect(quantum.locator('[data-quantum-reason="registration"]')).toContainText(
+      '2,975 exposed',
+    )
+    await expect(quantum.locator('[data-quantum-reason="p2pk"]')).toContainText('none')
+    await expect(quantum.getByRole('link', { name: '30 of 3,009' })).toHaveAttribute(
+      'href',
+      /\/masternodes\?quantum=safe$/,
+    )
+    await quantum.getByRole('link', { name: '2,979 of 3,009' }).click()
+    await expect(page).toHaveURL(/\/masternodes\?quantum=exposed$/)
+    await expect(page.getByRole('button', { name: /Public key on chain/ })).toBeVisible()
+  })
+
   test('gives the median annual yield for regular masternodes and evonodes and how it is measured @RA-08', async ({
     page,
   }) => {
@@ -478,6 +499,7 @@ test.describe('Network census', () => {
       'countries',
       'reach',
       'readiness',
+      'quantum',
       'yields',
       'platform',
       'speed',

@@ -2,7 +2,7 @@ import { plural } from '@lingui/core/macro'
 import { useLingui } from '@lingui/react/macro'
 import { useMemo, type ReactNode } from 'react'
 import type { SourceStamp } from '@/data/envelope'
-import type { RadarMasternodeDetail } from '@/data/radar/schemas'
+import type { RadarMasternodeDetail, RadarQuantum } from '@/data/radar/schemas'
 import { Entity } from '@/features/entity'
 import { formatInt, formatPercent } from '@/lib/format'
 import { Amount, Card, Hash, KeyValue, Stat, Stats, Time } from '@/ui'
@@ -146,6 +146,33 @@ function RegistrationCard({ ctx }: { ctx: MnContext }) {
       t`Listed by DAPI`
     )
   const short = (v: string) => <Hash value={v} display="short" head={10} tail={6} copy={false} />
+  const quantumItem = (q: RadarQuantum): Item => {
+    const why: Record<string, string> = {
+      registration: t`Its ProRegTx is signed with the collateral key, which gives the public key away`,
+      spent: t`The collateral address has spent, which shows the public key`,
+      p2pk: t`The collateral pays a bare public key`,
+      key_reuse: t`The collateral key is also another masternode’s owner or voting key, which signs on chain`,
+    }
+    return {
+      label: t`Quantum safe`,
+      value:
+        q.safe === true
+          ? t`Yes`
+          : q.safe === false
+            ? t`No`
+            : q.keyless
+              ? t`No key of its own`
+              : t`Not known yet`,
+      hint:
+        q.safe === true
+          ? t`The collateral key’s public key has never been on chain`
+          : q.safe === false
+            ? q.exposed_by.map((e) => why[e] ?? e).join(' · ')
+            : q.keyless
+              ? t`A shared collateral, which no single key holds`
+              : t`Radar hasn’t lately asked whether the collateral address has spent`,
+    }
+  }
 
   const items: Item[] = []
   if (f) {
@@ -271,6 +298,15 @@ function RegistrationCard({ ctx }: { ctx: MnContext }) {
         ),
         hint: isEvonode(d) ? t`Evonode collateral` : t`Masternode collateral`,
       },
+      ...(d.collateral_address
+        ? [
+            {
+              label: t`Collateral address`,
+              value: <Entity kind="address" id={d.collateral_address} />,
+            },
+          ]
+        : []),
+      ...(d.quantum ? [quantumItem(d.quantum)] : []),
       {
         label: t`Registered`,
         value: (

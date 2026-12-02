@@ -16,6 +16,7 @@ export function mnFilterFacets(rows: readonly MnRow[]): MnFacets {
     version: {},
     host: {},
     dkg: {},
+    quantum: {},
   }
   for (const row of rows)
     for (const k of Object.keys(facetValues) as (keyof typeof facetValues)[]) {

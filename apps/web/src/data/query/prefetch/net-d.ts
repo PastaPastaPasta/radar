@@ -25,6 +25,7 @@ export interface MapSearch extends RouteSearch {
   version?: string[] | undefined
   host?: string[] | undefined
   dkg?: string[] | undefined
+  quantum?: ('safe' | 'exposed' | 'unknown')[] | undefined
   layer: 'mn' | 'nodes'
   place?: string | undefined
   region?: 'europe' | 'americas' | 'asia' | undefined

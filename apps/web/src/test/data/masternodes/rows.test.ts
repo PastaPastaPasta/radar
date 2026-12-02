@@ -240,6 +240,21 @@ describe('filterMnRows and mnFilterFacets', () => {
     expect(ids(filterMnRows(dkgRows, { dkg: ['relay', 'unknown'] }))).toEqual([3, 4])
   })
 
+  it('reads quantum as safe, exposed or unknown, and counts each for the filter', () => {
+    const quantumRows = joinMnRows(
+      sourced('radar', [
+        crawled(1, { quantum: { safe: true, exposed_by: [] } }),
+        crawled(2, { quantum: { safe: false, exposed_by: ['registration'] } }),
+        crawled(3, { quantum: { safe: null, exposed_by: [] } }),
+        crawled(4, { quantum: null }),
+      ]),
+      sourced('dapi', new Map([1, 2, 3, 4].map((n) => [hex(n), entry({ proRegTxHash: hex(n) })]))),
+    )!.data.rows
+    expect(ids(filterMnRows(quantumRows, { quantum: ['safe'] }))).toEqual([1])
+    expect(ids(filterMnRows(quantumRows, { quantum: ['exposed', 'unknown'] }))).toEqual([2, 3])
+    expect(mnFilterFacets(quantumRows).quantum).toEqual({ safe: 1, exposed: 1, unknown: 1 })
+  })
+
   it('takes the search as words that a row must all hold, in any field', () => {
     expect(ids(filterMnRows(rows, { q: 'amazon' }))).toEqual([2])
     expect(ids(filterMnRows(rows, { q: 'Amazon US' }))).toEqual([2])
@@ -298,6 +313,7 @@ describe('filterMnRows and mnFilterFacets', () => {
       version: { '23.0.2': 2, '23.1.0': 1 },
       host: { '24940': 2, '16509': 1 },
       dkg: { ready: 2, behind: 1 },
+      quantum: {},
     })
   })
 })

@@ -150,6 +150,9 @@ msgstr "50.000 Header"
 msgid "A ProTx hash is 64 hexadecimal characters."
 msgstr "Ein ProTx-Hash besteht aus 64 Hexadezimalzeichen."
 
+msgid "A shared collateral, which no single key holds"
+msgstr "Ein geteiltes Collateral, das kein einzelner Schlüssel hält"
+
 msgid "About every two weeks, from each test location"
 msgstr "Etwa alle zwei Wochen, von jedem Teststandort"
 
@@ -304,6 +307,9 @@ msgstr "Jetzt einlösbar"
 
 msgid "Collateral"
 msgstr "Collateral"
+
+msgid "Collateral address"
+msgstr "Collateral-Adresse"
 
 msgid "Combined from {answers, plural, one {# proof-checked answer} other {# proof-checked answers}}: the finalized epochs, the current epoch and this evonode’s proposed blocks."
 msgstr "Zusammengesetzt aus {answers, plural, one {# beweisgeprüften Antwort} other {# beweisgeprüften Antworten}}: den abgeschlossenen Epochen, der aktuellen Epoche und den vorgeschlagenen Blöcken dieses Evonodes."
@@ -540,6 +546,9 @@ msgstr "Er hat in der letzten Epoche keine Blöcke vorgeschlagen."
 msgid "its identity’s balance, read"
 msgstr "das gelesene Guthaben seiner Identität"
 
+msgid "Its ProRegTx is signed with the collateral key, which gives the public key away"
+msgstr "Seine ProRegTx ist mit dem Collateral-Schlüssel signiert, was den öffentlichen Schlüssel verrät"
+
 #. placeholder {0}: formatInt(p.next.slots ?? 0)
 msgid "its turn is {0} blocks away; an estimate"
 msgstr "er ist in {0} Blöcken an der Reihe; eine Schätzung"
@@ -684,6 +693,9 @@ msgstr "Nächster Block"
 msgid "Next epoch {0}"
 msgstr "Nächste Epoche {0}"
 
+msgid "No"
+msgstr "Nein"
+
 msgid "No answer"
 msgstr "Keine Antwort"
 
@@ -707,6 +719,9 @@ msgstr "Kein Handshake mit dem Crawler von Radar in der letzten Woche."
 
 msgid "no identity"
 msgstr "keine Identität"
+
+msgid "No key of its own"
+msgstr "Kein eigener Schlüssel"
 
 msgid "No masternode with this ProTx on {here}."
 msgstr "Kein Masternode mit diesem ProTx auf {here}."
@@ -767,6 +782,9 @@ msgstr "Nicht in einer Validatorenmenge"
 
 msgid "not in a validator set that takes turns now"
 msgstr "nicht in einer Validatorenmenge, die jetzt an der Reihe ist"
+
+msgid "Not known yet"
+msgstr "Noch nicht bekannt"
 
 msgid "not paid yet"
 msgstr "noch nicht bezahlt"
@@ -1017,6 +1035,9 @@ msgstr "ProTx (Base58, seine Identität)"
 msgid "ProTx (hex)"
 msgstr "ProTx (Hex)"
 
+msgid "Quantum safe"
+msgstr "Quantensicher"
+
 msgctxt "withdrawal status"
 msgid "Queued"
 msgstr "In der Warteschlange"
@@ -1035,6 +1056,9 @@ msgstr "Radar hat noch keinen Belohnungseintrag für diesen Evonode."
 
 msgid "Radar has no uptime checks for this node yet."
 msgstr "Radar hat für diesen Node noch keine Verfügbarkeitsprüfungen."
+
+msgid "Radar hasn’t lately asked whether the collateral address has spent"
+msgstr "Radar hat in letzter Zeit nicht abgefragt, ob die Collateral-Adresse etwas ausgegeben hat"
 
 msgid "Radar hasn’t located this node."
 msgstr "Radar hat diesen Node noch nicht lokalisiert."
@@ -1240,6 +1264,18 @@ msgstr "Das ist kein ProTx-Hash."
 msgid "The check failed: {0}"
 msgstr "Die Prüfung ist fehlgeschlagen: {0}"
 
+msgid "The collateral address has spent, which shows the public key"
+msgstr "Die Collateral-Adresse hat etwas ausgegeben, was den öffentlichen Schlüssel zeigt"
+
+msgid "The collateral key is also another masternode’s owner or voting key, which signs on chain"
+msgstr "Der Collateral-Schlüssel ist auch der Eigentümer- oder Abstimmungsschlüssel eines anderen Masternodes, der auf der Chain signiert"
+
+msgid "The collateral key’s public key has never been on chain"
+msgstr "Der öffentliche Schlüssel des Collateral-Schlüssels stand nie auf der Chain"
+
+msgid "The collateral pays a bare public key"
+msgstr "Das Collateral zahlt an einen nackten öffentlichen Schlüssel"
+
 msgid "the evonode’s identity balance"
 msgstr "das Guthaben der Identität des Evonodes"
 
@@ -1412,3 +1448,6 @@ msgstr "Auszahlungen von der Identität dieses Evonodes"
 
 msgid "worked out from the epoch’s proven fees"
 msgstr "berechnet aus den bewiesenen Gebühren der Epoche"
+
+msgid "Yes"
+msgstr "Ja"

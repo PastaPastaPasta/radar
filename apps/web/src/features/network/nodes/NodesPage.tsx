@@ -12,7 +12,7 @@ import { ReachCard } from './ReachCard'
 import { SCOPE_LABEL } from './scope-text'
 import { StaleCrawl } from './StaleCrawl'
 import { useCensusSearch } from './shared'
-import { PlatformHealthCard, ReadinessCard, SpeedCard, YieldsCard } from './FleetCards'
+import { PlatformHealthCard, QuantumCard, ReadinessCard, SpeedCard, YieldsCard } from './FleetCards'
 import { VersionsCard } from './VersionsCard'
 import { WhereCards } from './WhereCards'
 
@@ -88,6 +88,7 @@ export function NodesPage() {
         <ReachCard {...props} census={census} />
         <div className="rx-cols" data-census-pair="masternodes">
           <ReadinessCard {...props} />
+          <QuantumCard {...props} />
           <YieldsCard {...props} />
         </div>
         <div className="rx-cols" data-census-pair="service">

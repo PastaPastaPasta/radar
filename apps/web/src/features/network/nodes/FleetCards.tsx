@@ -130,6 +130,147 @@ export function ReadinessCard({ summary }: SectionProps) {
   )
 }
 
+const QUANTUM_REASONS = ['registration', 'spent', 'p2pk', 'key_reuse'] as const
+
+/** How many masternodes, and how much of their collateral, have a collateral key whose public key has never been on chain. */
+export function QuantumCard({ summary }: SectionProps) {
+  const { t } = useLingui()
+  const q = summary.data?.data.quantum
+  if (summary.data && !q?.masternodes) return null
+  const share = (n: number, of: number) => (of > 0 ? formatPercent(n / of, 1) : '–')
+  const dash = q
+    ? q.collateral.safe + q.collateral.exposed + q.collateral.unknown + (q.collateral.keyless ?? 0)
+    : 0
+  const safeShare = q ? q.safe / q.masternodes : undefined
+  const count = (n: number, of: number, quantum: 'safe' | 'exposed') =>
+    n > 0 ? (
+      <Link to="/masternodes" search={{ quantum: [quantum] }}>
+        {t`${formatInt(n)} of ${formatInt(of)}`}
+      </Link>
+    ) : (
+      t`${formatInt(n)} of ${formatInt(of)}`
+    )
+  const labels: Record<(typeof QUANTUM_REASONS)[number], [string, string]> = {
+    registration: [
+      t`Registered with the collateral key’s signature`,
+      t`A ProRegTx that names an existing output as its collateral is signed with that output’s key, and the signature gives the public key away`,
+    ],
+    spent: [t`The collateral address has spent`, t`Spending shows the public key`],
+    p2pk: [t`The collateral pays a bare public key`, t`The output itself holds the public key`],
+    key_reuse: [
+      t`The collateral key is another masternode’s owner or voting key`,
+      t`Those keys sign on Core and Platform`,
+    ],
+  }
+  return (
+    <Card
+      level="section"
+      title={t`Quantum-safe collateral`}
+      id="quantum"
+      layer="network"
+      subtitle={
+        <>
+          {t`Collateral keys whose public key has never been on chain`}{' '}
+          <InfoTip label={t`What quantum safe means`}>
+            <p className="m-0">
+              {t`A quantum computer could work a private key out from its public key, but not from an address, which is only a hash of it. A collateral key stays quantum safe while its public key has never been on chain.`}
+            </p>
+            <p className="m-0 mt-2">
+              {t`Only the chain counts: a key shown elsewhere, such as in a signed message, isn’t counted. A masternode registered with protx register_fund, which creates its collateral in the ProRegTx itself, at an address that has never spent, stays safe.`}
+            </p>
+          </InfoTip>
+        </>
+      }
+      source={stampsOf(summary.data)}
+      state={loadState(summary)}
+      error={summary.error}
+      onRetry={() => void summary.refetch()}
+    >
+      {q ? (
+        <div className="grid gap-4" data-quantum>
+          <Answer
+            tone={
+              safeShare === undefined
+                ? 'neutral'
+                : shareTone(safeShare) === 'bad'
+                  ? 'warn'
+                  : shareTone(safeShare)
+            }
+            pill={safeShare === undefined ? '–' : t`${formatPercent(safeShare, 1)} safe`}
+          >
+            <span className="rx-nanswer__line">
+              <Trans>{count(q.safe, q.masternodes, 'safe')} masternodes are quantum safe</Trans>
+              {q.unknown > 0 ? t`, ${formatInt(q.unknown)} not checked yet` : null}
+            </span>
+            <span className="rx-nanswer__line">
+              <Trans>
+                {count(q.exposed, q.masternodes, 'exposed')} have their collateral’s public key on
+                chain.
+              </Trans>
+            </span>
+          </Answer>
+          <FigureGrid columns={3}>
+            <Figure
+              label={t`Collateral`}
+              value={share(q.collateral.safe, dash)}
+              note={t`${formatInt(q.collateral.safe)} of ${formatInt(dash)} DASH safe`}
+            />
+            <Figure
+              label={t`Regular masternodes`}
+              value={share(q.types.Regular.safe, q.types.Regular.masternodes)}
+              note={t`${formatInt(q.types.Regular.safe)} of ${formatInt(q.types.Regular.masternodes)} safe`}
+            />
+            <Figure
+              label={t`Evonodes`}
+              value={share(q.types.Evo.safe, q.types.Evo.masternodes)}
+              note={t`${formatInt(q.types.Evo.safe)} of ${formatInt(q.types.Evo.masternodes)} safe`}
+            />
+          </FigureGrid>
+          <ul className="rx-ncheck">
+            {QUANTUM_REASONS.map((id) => {
+              const n = q.exposed_by[id] ?? 0
+              const tone = n > 0 ? 'warn' : 'good'
+              const [label, note] = labels[id]
+              return (
+                <li key={id}>
+                  <span className="rx-ncheck__mark" data-tone={tone} aria-hidden="true">
+                    <Icon name={tone === 'warn' ? 'alert' : 'check'} size="sm" />
+                  </span>
+                  <span className="min-w-0">
+                    {label}
+                    <small>{note}</small>
+                  </span>
+                  <b className="rx-ncheck__pct" data-tone={tone}>
+                    {share(n, q.masternodes)}
+                  </b>
+                  <span className="rx-ncheck__out" data-quantum-reason={id}>
+                    {n > 0 ? t`${formatInt(n)} exposed` : t`none`}
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
+          <p className="rx-nfoot">
+            {q.keyless ? (
+              <>
+                {t`${formatInt(q.keyless)} have shared collateral, which no key of its own holds.`}{' '}
+              </>
+            ) : null}
+            {q.checked ? (
+              <>
+                <Trans>
+                  Whether an address has spent comes from Hyphen’s address index; the oldest answer
+                  counted is from <Time ms={q.checked} mode="relative" live />.
+                </Trans>
+              </>
+            ) : null}
+          </p>
+        </div>
+      ) : null}
+    </Card>
+  )
+}
+
 /** The median annual yield of regular masternodes and evonodes, drawn on one scale; how it is measured on demand. */
 export function YieldsCard({ summary }: SectionProps) {
   const { t } = useLingui()

@@ -150,6 +150,9 @@ msgstr "50k headers"
 msgid "A ProTx hash is 64 hexadecimal characters."
 msgstr "A ProTx hash is 64 hexadecimal characters."
 
+msgid "A shared collateral, which no single key holds"
+msgstr "A shared collateral, which no single key holds"
+
 msgid "About every two weeks, from each test location"
 msgstr "About every two weeks, from each test location"
 
@@ -304,6 +307,9 @@ msgstr "Claimable now"
 
 msgid "Collateral"
 msgstr "Collateral"
+
+msgid "Collateral address"
+msgstr "Collateral address"
 
 msgid "Combined from {answers, plural, one {# proof-checked answer} other {# proof-checked answers}}: the finalized epochs, the current epoch and this evonode’s proposed blocks."
 msgstr "Combined from {answers, plural, one {# proof-checked answer} other {# proof-checked answers}}: the finalized epochs, the current epoch and this evonode’s proposed blocks."
@@ -540,6 +546,9 @@ msgstr "It proposed no blocks last epoch."
 msgid "its identity’s balance, read"
 msgstr "its identity’s balance, read"
 
+msgid "Its ProRegTx is signed with the collateral key, which gives the public key away"
+msgstr "Its ProRegTx is signed with the collateral key, which gives the public key away"
+
 #. placeholder {0}: formatInt(p.next.slots ?? 0)
 msgid "its turn is {0} blocks away; an estimate"
 msgstr "its turn is {0} blocks away; an estimate"
@@ -684,6 +693,9 @@ msgstr "Next block"
 msgid "Next epoch {0}"
 msgstr "Next epoch {0}"
 
+msgid "No"
+msgstr "No"
+
 msgid "No answer"
 msgstr "No answer"
 
@@ -707,6 +719,9 @@ msgstr "No handshake with Radar’s crawler in the past week."
 
 msgid "no identity"
 msgstr "no identity"
+
+msgid "No key of its own"
+msgstr "No key of its own"
 
 msgid "No masternode with this ProTx on {here}."
 msgstr "No masternode with this ProTx on {here}."
@@ -767,6 +782,9 @@ msgstr "Not in a validator set"
 
 msgid "not in a validator set that takes turns now"
 msgstr "not in a validator set that takes turns now"
+
+msgid "Not known yet"
+msgstr "Not known yet"
 
 msgid "not paid yet"
 msgstr "not paid yet"
@@ -1017,6 +1035,9 @@ msgstr "ProTx (base58, its identity)"
 msgid "ProTx (hex)"
 msgstr "ProTx (hex)"
 
+msgid "Quantum safe"
+msgstr "Quantum safe"
+
 msgctxt "withdrawal status"
 msgid "Queued"
 msgstr "Queued"
@@ -1035,6 +1056,9 @@ msgstr "Radar has no reward record for this evonode yet."
 
 msgid "Radar has no uptime checks for this node yet."
 msgstr "Radar has no uptime checks for this node yet."
+
+msgid "Radar hasn’t lately asked whether the collateral address has spent"
+msgstr "Radar hasn’t lately asked whether the collateral address has spent"
 
 msgid "Radar hasn’t located this node."
 msgstr "Radar hasn’t located this node."
@@ -1240,6 +1264,18 @@ msgstr "That isn’t a ProTx hash."
 msgid "The check failed: {0}"
 msgstr "The check failed: {0}"
 
+msgid "The collateral address has spent, which shows the public key"
+msgstr "The collateral address has spent, which shows the public key"
+
+msgid "The collateral key is also another masternode’s owner or voting key, which signs on chain"
+msgstr "The collateral key is also another masternode’s owner or voting key, which signs on chain"
+
+msgid "The collateral key’s public key has never been on chain"
+msgstr "The collateral key’s public key has never been on chain"
+
+msgid "The collateral pays a bare public key"
+msgstr "The collateral pays a bare public key"
+
 msgid "the evonode’s identity balance"
 msgstr "the evonode’s identity balance"
 
@@ -1412,3 +1448,6 @@ msgstr "Withdrawals from this evonode’s identity"
 
 msgid "worked out from the epoch’s proven fees"
 msgstr "worked out from the epoch’s proven fees"
+
+msgid "Yes"
+msgstr "Yes"

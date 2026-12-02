@@ -14,6 +14,10 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: @lingui/cli\n"
 
+#. placeholder {0}: formatInt(q.unknown)
+msgid ", {0} not checked yet"
+msgstr "，{0} 个尚未检查"
+
 #. placeholder {0}: formatInt(c.unknown)
 #. placeholder {0}: formatInt(d.overall.unknown)
 msgid ", {0} unknown"
@@ -87,6 +91,10 @@ msgstr "{0} 在上次抓取中响应"
 msgid "{0} answering masternodes in {1} places"
 msgstr "{1} 个地点的 {0} 个响应中的主节点"
 
+#. placeholder {0}: formatInt(n)
+msgid "{0} exposed"
+msgstr "{0} 个已暴露"
+
 #. placeholder {0}: formatInt(c.fail)
 msgid "{0} fail"
 msgstr "{0} 个未通过"
@@ -99,9 +107,21 @@ msgstr "{0} 个未通过一项仅靠升级无法解决的检查。"
 msgid "{0} fail only the version check and need just the upgrade. "
 msgstr "{0} 个仅未通过版本检查，只需升级。 "
 
+#. placeholder {0}: formatInt(q.keyless)
+msgid "{0} have shared collateral, which no key of its own holds."
+msgstr "{0} 个使用共享抵押品，不由自己的密钥持有。"
+
+#. placeholder {0}: count(q.exposed, q.masternodes, 'exposed')
+msgid "{0} have their collateral’s public key on chain."
+msgstr "{0} 个的抵押品公钥已上链。"
+
 #. placeholder {0}: formatInt(p.masternodes)
 msgid "{0} masternodes"
 msgstr "{0} 个主节点"
+
+#. placeholder {0}: count(q.safe, q.masternodes, 'safe')
+msgid "{0} masternodes are quantum safe"
+msgstr "{0} 个主节点抗量子"
 
 #. placeholder {0}: formatInt(r.folded)
 msgid "{0} more versions"
@@ -126,10 +146,10 @@ msgstr "{0} 现在"
 
 #. placeholder {0}: formatInt(answered.n)
 #. placeholder {0}: formatInt(d.overall.pass)
-#. placeholder {0}: formatInt(q.valid)
+#. placeholder {0}: formatInt(n)
 #. placeholder {1}: formatInt(answered.of)
 #. placeholder {1}: formatInt(d.masternodes)
-#. placeholder {1}: formatInt(p.window)
+#. placeholder {1}: formatInt(of)
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
@@ -159,6 +179,11 @@ msgstr "目前已挖出 {1} 个区块，其中 {0} 个发出信号；窗口需�
 msgid "{0} of {1} blocks, on attempt {2}"
 msgstr "{1} 个区块中的 {0} 个，第 {2} 次尝试"
 
+#. placeholder {0}: formatInt(q.collateral.safe)
+#. placeholder {1}: formatInt(dash)
+msgid "{0} of {1} DASH safe"
+msgstr "{1} DASH 中 {0} 安全"
+
 #. placeholder {0}: formatPercent(p.healthy / p.checked, 1)
 #. placeholder {1}: formatInt(p.checked)
 msgid "{0} of {1} enabled evonodes passed our latest Platform check: their Tenderdash P2P port was open and their DAPI answered over valid TLS."
@@ -168,6 +193,13 @@ msgstr "{1} 个已启用的 evonode 中，{0} 通过了我们最近一次 Platfo
 #. placeholder {1}: formatInt(p.checked)
 msgid "{0} of {1} healthy"
 msgstr "{1} 个中 {0} 个健康"
+
+#. placeholder {0}: formatInt(q.types.Evo.safe)
+#. placeholder {0}: formatInt(q.types.Regular.safe)
+#. placeholder {1}: formatInt(q.types.Evo.masternodes)
+#. placeholder {1}: formatInt(q.types.Regular.masternodes)
+msgid "{0} of {1} safe"
+msgstr "{1} 个中 {0} 个安全"
 
 #. placeholder {0}: share(answered.n, answered.of)
 msgid "{0} of enabled {noun} answered"
@@ -202,6 +234,10 @@ msgstr "另有 {0} 个 Core {1} 发布版本"
 #. placeholder {0}: formatPercent(ready, 1)
 msgid "{0} ready"
 msgstr "{0} 已就绪"
+
+#. placeholder {0}: formatPercent(safeShare, 1)
+msgid "{0} safe"
+msgstr "{0} 安全"
 
 #. placeholder {0}: formatInt(v.tested)
 #. placeholder {1}: formatInt(Math.round(median(v.headers_per_sec) ?? 0))
@@ -280,6 +316,12 @@ msgstr "7 天"
 
 msgid "90 d"
 msgstr "90 天"
+
+msgid "A ProRegTx that names an existing output as its collateral is signed with that output’s key, and the signature gives the public key away"
+msgstr "将已有输出指定为抵押品的 ProRegTx 由该输出的密钥签名，签名会泄露公钥"
+
+msgid "A quantum computer could work a private key out from its public key, but not from an address, which is only a hash of it. A collateral key stays quantum safe while its public key has never been on chain."
+msgstr "量子计算机可以从公钥推算出私钥，但无法从地址推算，地址只是公钥的哈希。只要公钥从未上链，抵押品密钥就保持抗量子安全。"
 
 #. placeholder {0}: String(evo.params.bit)
 msgid "A second deployment, evo_shares (bit {0}), has the same window and thresholds, but Dash Core 24.0.0 doesn't sign its masternode signal, so it can't start until a later release does."
@@ -493,6 +535,12 @@ msgstr "CJDNS"
 
 msgid "Client"
 msgstr "客户端"
+
+msgid "Collateral"
+msgstr "抵押品"
+
+msgid "Collateral keys whose public key has never been on chain"
+msgstr "公钥从未上链的抵押品密钥"
 
 msgid "Compact block filters"
 msgstr "紧凑区块过滤器"
@@ -976,6 +1024,9 @@ msgstr "暂无可显示的窗口。"
 msgid "Nodes"
 msgstr "节点"
 
+msgid "none"
+msgstr "无"
+
 msgid "none fail"
 msgstr "无未通过项"
 
@@ -1044,6 +1095,9 @@ msgstr "速度达标"
 #. placeholder {0}: formatPercent(goodShare, 0)
 msgid "Once every two weeks we download the latest 50,000 headers and the masternode list from every enabled masternode. {0} of the latest tests earned an A or B."
 msgstr "每两周一次，我们会从每个已启用的主节点下载最新的 50,000 个区块头和主节点列表。在最近的测试中，{0} 获得了 A 或 B。"
+
+msgid "Only the chain counts: a key shown elsewhere, such as in a signed message, isn’t counted. A masternode registered with protx register_fund, which creates its collateral in the ProRegTx itself, at an address that has never spent, stays safe."
+msgstr "只计算链上的情况：在其他地方展示的密钥（例如签名消息中）不计算在内。使用 protx register_fund（在 ProRegTx 本身中创建抵押品）注册、且地址从未花费过的主节点保持安全。"
 
 msgid "Open the map"
 msgstr "打开地图"
@@ -1146,6 +1200,9 @@ msgstr "协议"
 msgid "Protocol version"
 msgstr "协议版本"
 
+msgid "Quantum-safe collateral"
+msgstr "抗量子抵押品"
+
 msgid "Quorum"
 msgstr "Quorum"
 
@@ -1208,6 +1265,9 @@ msgstr "已为 {release} 的 Quorum 做好准备"
 
 msgid "Registered"
 msgstr "注册"
+
+msgid "Registered with the collateral key’s signature"
+msgstr "以抵押品密钥的签名注册"
 
 msgid "Regular · evonodes"
 msgstr "普通 · evonode"
@@ -1313,6 +1373,9 @@ msgstr "来源，Dash Core v24.0.0："
 msgid "Speed-test grades, {0}"
 msgstr "速度测试评级，{0}"
 
+msgid "Spending shows the public key"
+msgstr "花费会暴露公钥"
+
 #. placeholder {0}: when(p.start_time)
 msgid "start time {0}"
 msgstr "开始时间 {0}"
@@ -1347,6 +1410,15 @@ msgstr "激活跟踪器读取 Radar 对主网和测试网的视图。"
 
 msgid "The census comes from Radar's crawl of mainnet and testnet."
 msgstr "普查数据来自 Radar 对主网和测试网的抓取。"
+
+msgid "The collateral address has spent"
+msgstr "抵押品地址有过花费"
+
+msgid "The collateral key is another masternode’s owner or voting key"
+msgstr "抵押品密钥是另一个主节点的所有者密钥或投票密钥"
+
+msgid "The collateral pays a bare public key"
+msgstr "抵押品直接支付给裸公钥"
 
 msgid "The crawl is stale."
 msgstr "抓取数据已过期。"
@@ -1384,6 +1456,9 @@ msgstr "节点数量和地图需要 Radar 爬虫"
 
 msgid "The node map"
 msgstr "节点地图"
+
+msgid "The output itself holds the public key"
+msgstr "输出本身包含公钥"
 
 msgid "The Platform SDK isn't answering"
 msgstr "Platform SDK 没有响应"
@@ -1452,6 +1527,9 @@ msgstr "本窗口的 {0} 个区块，按矿池划分。"
 #. placeholder {5}: formatInt(projected)
 msgid "This window's {0} blocks: {1} signalled, {2} did not and {3} are left. {4} must signal; at today's pace about {5} do."
 msgstr "本窗口的 {0} 个区块：{1} 个已发出信号，{2} 个未发出，剩余 {3} 个。需要 {4} 个发出信号；按今天的速度约 {5} 个。"
+
+msgid "Those keys sign on Core and Platform"
+msgstr "这些密钥会在 Core 和 Platform 上签名"
 
 msgid "Threshold"
 msgstr "阈值"
@@ -1562,6 +1640,9 @@ msgstr "“健康”的含义"
 msgid "What masternodes were actually paid over the last {0} days, against their collateral, counting every enabled masternode registered for at least that long."
 msgstr "过去 {0} 天内主节点实际获得的付款相对其抵押品的比例，统计所有已注册至少这么久的已启用主节点。"
 
+msgid "What quantum safe means"
+msgstr "抗量子是什么意思"
+
 msgid "What they earn"
 msgstr "收益"
 
@@ -1573,6 +1654,9 @@ msgstr "Dash Core 24 激活进展：本窗口能否锁定、哪些矿池发出�
 
 msgid "Where it stands"
 msgstr "当前进展"
+
+msgid "Whether an address has spent comes from Hyphen’s address index; the oldest answer counted is from <0/>."
+msgstr "地址是否有过花费来自 Hyphen 的地址索引；计入的最早回答来自 <0/>。"
 
 msgid "Which nodes"
 msgstr "哪些节点"

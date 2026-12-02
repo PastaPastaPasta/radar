@@ -150,6 +150,9 @@ msgstr "50 тыс. заголовков"
 msgid "A ProTx hash is 64 hexadecimal characters."
 msgstr "Хеш ProTx состоит из 64 шестнадцатеричных символов."
 
+msgid "A shared collateral, which no single key holds"
+msgstr "Общий залог, которым не владеет ни один отдельный ключ"
+
 msgid "About every two weeks, from each test location"
 msgstr "Примерно раз в две недели, из каждой тестовой локации"
 
@@ -304,6 +307,9 @@ msgstr "Можно забрать сейчас"
 
 msgid "Collateral"
 msgstr "Залог"
+
+msgid "Collateral address"
+msgstr "Адрес залога"
 
 msgid "Combined from {answers, plural, one {# proof-checked answer} other {# proof-checked answers}}: the finalized epochs, the current epoch and this evonode’s proposed blocks."
 msgstr "Объединено из {answers, plural, one {# ответа с проверкой доказательства} few {# ответов с проверкой доказательств} many {# ответов с проверкой доказательств} other {# ответа с проверкой доказательств}}: завершённые эпохи, текущая эпоха и блоки, предложенные этой эвонодой."
@@ -540,6 +546,9 @@ msgstr "В прошлую эпоху она не предлагала блоко
 msgid "its identity’s balance, read"
 msgstr "баланс её идентичности, прочитан"
 
+msgid "Its ProRegTx is signed with the collateral key, which gives the public key away"
+msgstr "Его ProRegTx подписана ключом залога, что выдаёт открытый ключ"
+
 #. placeholder {0}: formatInt(p.next.slots ?? 0)
 msgid "its turn is {0} blocks away; an estimate"
 msgstr "её очередь через {0} блоков; оценка"
@@ -684,6 +693,9 @@ msgstr "Следующий блок"
 msgid "Next epoch {0}"
 msgstr "Следующая эпоха {0}"
 
+msgid "No"
+msgstr "Нет"
+
 msgid "No answer"
 msgstr "Нет ответа"
 
@@ -707,6 +719,9 @@ msgstr "За последнюю неделю рукопожатий с крау�
 
 msgid "no identity"
 msgstr "нет идентичности"
+
+msgid "No key of its own"
+msgstr "Нет собственного ключа"
 
 msgid "No masternode with this ProTx on {here}."
 msgstr "В сети {here} нет мастерноды с таким ProTx."
@@ -767,6 +782,9 @@ msgstr "Не в наборе валидаторов"
 
 msgid "not in a validator set that takes turns now"
 msgstr "не в наборе валидаторов, который сейчас работает по очереди"
+
+msgid "Not known yet"
+msgstr "Пока неизвестно"
 
 msgid "not paid yet"
 msgstr "выплат ещё не было"
@@ -1017,6 +1035,9 @@ msgstr "ProTx (base58, её идентичность)"
 msgid "ProTx (hex)"
 msgstr "ProTx (hex)"
 
+msgid "Quantum safe"
+msgstr "Квантово-безопасен"
+
 msgctxt "withdrawal status"
 msgid "Queued"
 msgstr "В очереди"
@@ -1035,6 +1056,9 @@ msgstr "У Radar пока нет записи о наградах этой эв�
 
 msgid "Radar has no uptime checks for this node yet."
 msgstr "У Radar пока нет проверок доступности этого узла."
+
+msgid "Radar hasn’t lately asked whether the collateral address has spent"
+msgstr "Radar давно не проверял, тратили ли с адреса залога"
 
 msgid "Radar hasn’t located this node."
 msgstr "Radar не определил местоположение этого узла."
@@ -1240,6 +1264,18 @@ msgstr "Это не хеш ProTx."
 msgid "The check failed: {0}"
 msgstr "Проверка не удалась: {0}"
 
+msgid "The collateral address has spent, which shows the public key"
+msgstr "С адреса залога тратили, что показывает открытый ключ"
+
+msgid "The collateral key is also another masternode’s owner or voting key, which signs on chain"
+msgstr "Ключ залога — также ключ владельца или голосования другой мастерноды, который подписывает в цепочке"
+
+msgid "The collateral key’s public key has never been on chain"
+msgstr "Открытый ключ ключа залога ни разу не был в цепочке"
+
+msgid "The collateral pays a bare public key"
+msgstr "Залог выплачен на голый открытый ключ"
+
 msgid "the evonode’s identity balance"
 msgstr "баланс идентичности эвоноды"
 
@@ -1412,3 +1448,6 @@ msgstr "Выводы с идентичности этой эвоноды"
 
 msgid "worked out from the epoch’s proven fees"
 msgstr "посчитано по подтверждённым комиссиям эпохи"
+
+msgid "Yes"
+msgstr "Да"

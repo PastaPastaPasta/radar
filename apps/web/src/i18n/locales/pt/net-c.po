@@ -150,6 +150,9 @@ msgstr "50 mil cabeçalhos"
 msgid "A ProTx hash is 64 hexadecimal characters."
 msgstr "Um hash ProTx tem 64 caracteres hexadecimais."
 
+msgid "A shared collateral, which no single key holds"
+msgstr "Um colateral partilhado, que nenhuma chave sozinha detém"
+
 msgid "About every two weeks, from each test location"
 msgstr "Aproximadamente a cada duas semanas, a partir de cada local de teste"
 
@@ -304,6 +307,9 @@ msgstr "Reivindicável agora"
 
 msgid "Collateral"
 msgstr "Colateral"
+
+msgid "Collateral address"
+msgstr "Endereço do colateral"
 
 msgid "Combined from {answers, plural, one {# proof-checked answer} other {# proof-checked answers}}: the finalized epochs, the current epoch and this evonode’s proposed blocks."
 msgstr "Combinado a partir de {answers, plural, one {# resposta verificada por prova} other {# respostas verificadas por prova}}: as épocas finalizadas, a época atual e os blocos propostos por este evonode."
@@ -540,6 +546,9 @@ msgstr "Não propôs blocos na última época."
 msgid "its identity’s balance, read"
 msgstr "o saldo da sua identidade, lido"
 
+msgid "Its ProRegTx is signed with the collateral key, which gives the public key away"
+msgstr "A sua ProRegTx é assinada com a chave do colateral, o que revela a chave pública"
+
 #. placeholder {0}: formatInt(p.next.slots ?? 0)
 msgid "its turn is {0} blocks away; an estimate"
 msgstr "o seu turno está a {0} blocos de distância; uma estimativa"
@@ -684,6 +693,9 @@ msgstr "Próximo bloco"
 msgid "Next epoch {0}"
 msgstr "Próxima época {0}"
 
+msgid "No"
+msgstr "Não"
+
 msgid "No answer"
 msgstr "Sem resposta"
 
@@ -707,6 +719,9 @@ msgstr "Sem handshake com o rastreador do Radar na última semana."
 
 msgid "no identity"
 msgstr "sem identidade"
+
+msgid "No key of its own"
+msgstr "Sem chave própria"
 
 msgid "No masternode with this ProTx on {here}."
 msgstr "Nenhum masternode com este ProTx em {here}."
@@ -767,6 +782,9 @@ msgstr "Fora de um conjunto de validadores"
 
 msgid "not in a validator set that takes turns now"
 msgstr "fora de um conjunto de validadores que faz turnos agora"
+
+msgid "Not known yet"
+msgstr "Ainda não se sabe"
 
 msgid "not paid yet"
 msgstr "ainda não pago"
@@ -1017,6 +1035,9 @@ msgstr "ProTx (base58, a sua identidade)"
 msgid "ProTx (hex)"
 msgstr "ProTx (hex)"
 
+msgid "Quantum safe"
+msgstr "Seguro contra a quântica"
+
 msgctxt "withdrawal status"
 msgid "Queued"
 msgstr "Em fila"
@@ -1035,6 +1056,9 @@ msgstr "O Radar ainda não tem registo de recompensas deste evonode."
 
 msgid "Radar has no uptime checks for this node yet."
 msgstr "O Radar ainda não tem verificações de disponibilidade deste nó."
+
+msgid "Radar hasn’t lately asked whether the collateral address has spent"
+msgstr "O Radar não verificou recentemente se o endereço do colateral já gastou"
 
 msgid "Radar hasn’t located this node."
 msgstr "O Radar não localizou este nó."
@@ -1240,6 +1264,18 @@ msgstr "Isso não é um hash ProTx."
 msgid "The check failed: {0}"
 msgstr "A verificação falhou: {0}"
 
+msgid "The collateral address has spent, which shows the public key"
+msgstr "O endereço do colateral já gastou, o que mostra a chave pública"
+
+msgid "The collateral key is also another masternode’s owner or voting key, which signs on chain"
+msgstr "A chave do colateral é também a chave de proprietário ou de votação de outro masternode, que assina na cadeia"
+
+msgid "The collateral key’s public key has never been on chain"
+msgstr "A chave pública da chave do colateral nunca esteve na cadeia"
+
+msgid "The collateral pays a bare public key"
+msgstr "O colateral paga a uma chave pública simples"
+
 msgid "the evonode’s identity balance"
 msgstr "o saldo da identidade do evonode"
 
@@ -1412,3 +1448,6 @@ msgstr "Saques da identidade deste evonode"
 
 msgid "worked out from the epoch’s proven fees"
 msgstr "calculado a partir das taxas comprovadas da época"
+
+msgid "Yes"
+msgstr "Sim"

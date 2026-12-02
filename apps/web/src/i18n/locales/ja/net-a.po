@@ -14,6 +14,10 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: @lingui/cli\n"
 
+#. placeholder {0}: formatInt(q.unknown)
+msgid ", {0} not checked yet"
+msgstr "、{0} 件は未確認"
+
 #. placeholder {0}: formatInt(c.unknown)
 #. placeholder {0}: formatInt(d.overall.unknown)
 msgid ", {0} unknown"
@@ -87,6 +91,10 @@ msgstr "{0} が直近のクロールに応答"
 msgid "{0} answering masternodes in {1} places"
 msgstr "{1} か所で応答中のマスターノード {0} 台"
 
+#. placeholder {0}: formatInt(n)
+msgid "{0} exposed"
+msgstr "{0} 件が露出"
+
 #. placeholder {0}: formatInt(c.fail)
 msgid "{0} fail"
 msgstr "不合格 {0}"
@@ -99,9 +107,21 @@ msgstr "{0} はアップグレードだけでは解決しないチェックに�
 msgid "{0} fail only the version check and need just the upgrade. "
 msgstr "{0} 台はバージョン確認のみ不合格で、アップグレードだけで済みます。"
 
+#. placeholder {0}: formatInt(q.keyless)
+msgid "{0} have shared collateral, which no key of its own holds."
+msgstr "{0} 件は共有担保で、固有の鍵では保有されていません。"
+
+#. placeholder {0}: count(q.exposed, q.masternodes, 'exposed')
+msgid "{0} have their collateral’s public key on chain."
+msgstr "{0} 件は担保の公開鍵がチェーン上にあります。"
+
 #. placeholder {0}: formatInt(p.masternodes)
 msgid "{0} masternodes"
 msgstr "マスターノード {0} 台"
+
+#. placeholder {0}: count(q.safe, q.masternodes, 'safe')
+msgid "{0} masternodes are quantum safe"
+msgstr "{0} 件のマスターノードが量子安全です"
 
 #. placeholder {0}: formatInt(r.folded)
 msgid "{0} more versions"
@@ -126,10 +146,10 @@ msgstr "{0} 現在"
 
 #. placeholder {0}: formatInt(answered.n)
 #. placeholder {0}: formatInt(d.overall.pass)
-#. placeholder {0}: formatInt(q.valid)
+#. placeholder {0}: formatInt(n)
 #. placeholder {1}: formatInt(answered.of)
 #. placeholder {1}: formatInt(d.masternodes)
-#. placeholder {1}: formatInt(p.window)
+#. placeholder {1}: formatInt(of)
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
@@ -159,6 +179,11 @@ msgstr "これまでの {1} ブロック中 {0} がシグナルを発信。こ�
 msgid "{0} of {1} blocks, on attempt {2}"
 msgstr "{1} ブロック中 {0}、{2} 回目の試行"
 
+#. placeholder {0}: formatInt(q.collateral.safe)
+#. placeholder {1}: formatInt(dash)
+msgid "{0} of {1} DASH safe"
+msgstr "{1} DASH のうち {0} が安全"
+
 #. placeholder {0}: formatPercent(p.healthy / p.checked, 1)
 #. placeholder {1}: formatInt(p.checked)
 msgid "{0} of {1} enabled evonodes passed our latest Platform check: their Tenderdash P2P port was open and their DAPI answered over valid TLS."
@@ -168,6 +193,13 @@ msgstr "有効な {1} 台の Evonode のうち {0} が直近の Platform 確認�
 #. placeholder {1}: formatInt(p.checked)
 msgid "{0} of {1} healthy"
 msgstr "{1} 台中 {0} 台が正常"
+
+#. placeholder {0}: formatInt(q.types.Evo.safe)
+#. placeholder {0}: formatInt(q.types.Regular.safe)
+#. placeholder {1}: formatInt(q.types.Evo.masternodes)
+#. placeholder {1}: formatInt(q.types.Regular.masternodes)
+msgid "{0} of {1} safe"
+msgstr "{1} 件中 {0} 件が安全"
 
 #. placeholder {0}: share(answered.n, answered.of)
 msgid "{0} of enabled {noun} answered"
@@ -202,6 +234,10 @@ msgstr "ほか {0} の Core {1} リリース"
 #. placeholder {0}: formatPercent(ready, 1)
 msgid "{0} ready"
 msgstr "{0} が対応済み"
+
+#. placeholder {0}: formatPercent(safeShare, 1)
+msgid "{0} safe"
+msgstr "{0} が安全"
 
 #. placeholder {0}: formatInt(v.tested)
 #. placeholder {1}: formatInt(Math.round(median(v.headers_per_sec) ?? 0))
@@ -280,6 +316,12 @@ msgstr "7日"
 
 msgid "90 d"
 msgstr "90日"
+
+msgid "A ProRegTx that names an existing output as its collateral is signed with that output’s key, and the signature gives the public key away"
+msgstr "既存の出力を担保に指定する ProRegTx はその出力の鍵で署名され、その署名から公開鍵がわかります"
+
+msgid "A quantum computer could work a private key out from its public key, but not from an address, which is only a hash of it. A collateral key stays quantum safe while its public key has never been on chain."
+msgstr "量子コンピューターは公開鍵から秘密鍵を割り出せますが、そのハッシュにすぎないアドレスからは割り出せません。担保の鍵は、公開鍵が一度もチェーンに載っていない限り量子安全です。"
 
 #. placeholder {0}: String(evo.params.bit)
 msgid "A second deployment, evo_shares (bit {0}), has the same window and thresholds, but Dash Core 24.0.0 doesn't sign its masternode signal, so it can't start until a later release does."
@@ -493,6 +535,12 @@ msgstr "CJDNS"
 
 msgid "Client"
 msgstr "クライアント"
+
+msgid "Collateral"
+msgstr "担保"
+
+msgid "Collateral keys whose public key has never been on chain"
+msgstr "公開鍵が一度もチェーンに載っていない担保の鍵"
 
 msgid "Compact block filters"
 msgstr "コンパクトブロックフィルター"
@@ -976,6 +1024,9 @@ msgstr "表示できるウィンドウはまだありません。"
 msgid "Nodes"
 msgstr "ノード"
 
+msgid "none"
+msgstr "なし"
+
 msgid "none fail"
 msgstr "不合格なし"
 
@@ -1044,6 +1095,9 @@ msgstr "ペース十分"
 #. placeholder {0}: formatPercent(goodShare, 0)
 msgid "Once every two weeks we download the latest 50,000 headers and the masternode list from every enabled masternode. {0} of the latest tests earned an A or B."
 msgstr "2週間に1回、有効なすべてのマスターノードから最新の 50,000 ヘッダーとマスターノードリストをダウンロードします。直近のテストの {0} が A または B の評価でした。"
+
+msgid "Only the chain counts: a key shown elsewhere, such as in a signed message, isn’t counted. A masternode registered with protx register_fund, which creates its collateral in the ProRegTx itself, at an address that has never spent, stays safe."
+msgstr "数えるのはチェーン上のものだけです。署名済みメッセージなどチェーン外で示された鍵は数えません。ProRegTx 自体の中で担保を作る protx register_fund で、一度も支出していないアドレスに登録したマスターノードは安全なままです。"
 
 msgid "Open the map"
 msgstr "地図を開く"
@@ -1146,6 +1200,9 @@ msgstr "プロトコル"
 msgid "Protocol version"
 msgstr "プロトコルバージョン"
 
+msgid "Quantum-safe collateral"
+msgstr "量子安全な担保"
+
 msgid "Quorum"
 msgstr "クォーラム"
 
@@ -1208,6 +1265,9 @@ msgstr "{release} のクォーラムに対応済み"
 
 msgid "Registered"
 msgstr "登録"
+
+msgid "Registered with the collateral key’s signature"
+msgstr "担保の鍵の署名付きで登録"
 
 msgid "Regular · evonodes"
 msgstr "通常 · Evonode"
@@ -1313,6 +1373,9 @@ msgstr "出典、Dash Core v24.0.0:"
 msgid "Speed-test grades, {0}"
 msgstr "速度テストの評価、{0}"
 
+msgid "Spending shows the public key"
+msgstr "支出すると公開鍵が見えます"
+
 #. placeholder {0}: when(p.start_time)
 msgid "start time {0}"
 msgstr "開始時刻 {0}"
@@ -1347,6 +1410,15 @@ msgstr "有効化トラッカーは、Radar が把握しているメインネッ
 
 msgid "The census comes from Radar's crawl of mainnet and testnet."
 msgstr "調査結果は、Radar によるメインネットとテストネットのクロールに基づきます。"
+
+msgid "The collateral address has spent"
+msgstr "担保アドレスから支出あり"
+
+msgid "The collateral key is another masternode’s owner or voting key"
+msgstr "担保の鍵が別のマスターノードのオーナー鍵または投票鍵"
+
+msgid "The collateral pays a bare public key"
+msgstr "担保が公開鍵そのものに支払っています"
 
 msgid "The crawl is stale."
 msgstr "クロールが古くなっています。"
@@ -1384,6 +1456,9 @@ msgstr "ノード数とマップには Radar のクローラーが必要です"
 
 msgid "The node map"
 msgstr "ノードマップ"
+
+msgid "The output itself holds the public key"
+msgstr "出力そのものに公開鍵が入っています"
 
 msgid "The Platform SDK isn't answering"
 msgstr "Platform SDK が応答していません"
@@ -1452,6 +1527,9 @@ msgstr "このウィンドウの {0} ブロック（プール別）。"
 #. placeholder {5}: formatInt(projected)
 msgid "This window's {0} blocks: {1} signalled, {2} did not and {3} are left. {4} must signal; at today's pace about {5} do."
 msgstr "このウィンドウの {0} ブロック：{1} がシグナル、{2} がシグナルなし、残り {3}。{4} のシグナルが必要で、今日のペースでは約 {5} です。"
+
+msgid "Those keys sign on Core and Platform"
+msgstr "これらの鍵は Core と Platform で署名します"
 
 msgid "Threshold"
 msgstr "しきい値"
@@ -1562,6 +1640,9 @@ msgstr "「正常」の意味"
 msgid "What masternodes were actually paid over the last {0} days, against their collateral, counting every enabled masternode registered for at least that long."
 msgstr "直近 {0} 日間にマスターノードへ実際に支払われた額を担保額に対して示したものです。その期間以上登録されている有効なマスターノードをすべて対象としています。"
 
+msgid "What quantum safe means"
+msgstr "量子安全とは"
+
 msgid "What they earn"
 msgstr "収益"
 
@@ -1573,6 +1654,9 @@ msgstr "Dash Core 24 の有効化の状況：このウィンドウがロック�
 
 msgid "Where it stands"
 msgstr "現在の状況"
+
+msgid "Whether an address has spent comes from Hyphen’s address index; the oldest answer counted is from <0/>."
+msgstr "アドレスが支出したかどうかは Hyphen のアドレスインデックスによるもので、数えている最も古い回答は <0/> のものです。"
 
 msgid "Which nodes"
 msgstr "対象のノード"
