@@ -483,6 +483,7 @@ const clearedFilters = (scope: Scope) =>
     version: undefined,
     host: undefined,
     dkg: undefined,
+    quantum: undefined,
     type: scope === 'evo' ? (['evo'] as ['evo']) : undefined,
     color: undefined,
     hide: undefined,
@@ -626,6 +627,18 @@ function useChips(b: Board, filter: MnFilter): Chip[] {
       label: filter.status.includes('enabled') ? t`PoSe-banned counted too` : t`PoSe-banned only`,
     })
   for (const d of filter.dkg ?? []) chips.push({ key: 'dkg', label: t`DKG: ${d}` })
+  for (const q of filter.quantum ?? [])
+    chips.push({
+      key: 'quantum',
+      label:
+        q === 'safe'
+          ? t`Quantum safe`
+          : q === 'exposed'
+            ? t`Public key on chain`
+            : q === 'keyless'
+              ? t`No key of its own`
+              : t`Quantum safety unknown`,
+    })
   if (filter.type?.length === 1 && filter.type[0] === 'regular')
     chips.push({ key: 'type', label: t`Regular masternodes only` })
   if (b.legacy) {

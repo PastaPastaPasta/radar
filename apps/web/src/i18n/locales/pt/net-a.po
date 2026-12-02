@@ -14,6 +14,10 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: @lingui/cli\n"
 
+#. placeholder {0}: formatInt(q.unknown)
+msgid ", {0} not checked yet"
+msgstr ", {0} ainda não verificados"
+
 #. placeholder {0}: formatInt(c.unknown)
 #. placeholder {0}: formatInt(d.overall.unknown)
 msgid ", {0} unknown"
@@ -40,6 +44,10 @@ msgstr "{0, plural, one {# país} other {# países}}"
 #. placeholder {0}: -diff
 msgid "{0, plural, one {# fewer answering than a day ago} other {# fewer answering than a day ago}}"
 msgstr "{0, plural, one {# a menos respondendo do que há um dia} other {# a menos respondendo do que há um dia}}"
+
+#. placeholder {0}: q.keyless
+msgid "{0, plural, one {# has shared collateral, which no key of its own holds.} other {# have shared collateral, which no key of its own holds.}}"
+msgstr "{0, plural, one {# tem colateral partilhado, que nenhuma chave própria detém.} other {# têm colateral partilhado, que nenhuma chave própria detém.}}"
 
 #. placeholder {0}: n.masternodes
 msgid "{0, plural, one {# masternode answering} other {# masternodes answering}}"
@@ -87,6 +95,10 @@ msgstr "{0} responderam ao último rastreio"
 msgid "{0} answering masternodes in {1} places"
 msgstr "{0} masternodes que respondem em {1} locais"
 
+#. placeholder {0}: formatInt(n)
+msgid "{0} exposed"
+msgstr "{0} expostos"
+
 #. placeholder {0}: formatInt(c.fail)
 msgid "{0} fail"
 msgstr "{0} falham"
@@ -99,9 +111,17 @@ msgstr "{0} falham numa verificação que só a atualização não resolve."
 msgid "{0} fail only the version check and need just the upgrade. "
 msgstr "{0} falham apenas na verificação da versão e só precisam de atualizar. "
 
+#. placeholder {0}: count(q.exposed, q.masternodes, 'exposed')
+msgid "{0} have their collateral’s public key on chain."
+msgstr "{0} têm a chave pública do seu colateral na cadeia."
+
 #. placeholder {0}: formatInt(p.masternodes)
 msgid "{0} masternodes"
 msgstr "{0} masternodes"
+
+#. placeholder {0}: count(q.safe, q.masternodes, 'safe')
+msgid "{0} masternodes are quantum safe"
+msgstr "{0} masternodes são resistentes à quântica"
 
 #. placeholder {0}: formatInt(r.folded)
 msgid "{0} more versions"
@@ -126,10 +146,10 @@ msgstr "{0} agora"
 
 #. placeholder {0}: formatInt(answered.n)
 #. placeholder {0}: formatInt(d.overall.pass)
-#. placeholder {0}: formatInt(q.valid)
+#. placeholder {0}: formatInt(n)
 #. placeholder {1}: formatInt(answered.of)
 #. placeholder {1}: formatInt(d.masternodes)
-#. placeholder {1}: formatInt(p.window)
+#. placeholder {1}: formatInt(of)
 msgid "{0} of {1}"
 msgstr "{0} de {1}"
 
@@ -159,6 +179,11 @@ msgstr "Até agora, {0} de {1} blocos sinalizaram; a janela precisa de {2} de {3
 msgid "{0} of {1} blocks, on attempt {2}"
 msgstr "{0} de {1} blocos, na tentativa {2}"
 
+#. placeholder {0}: formatInt(q.collateral.safe)
+#. placeholder {1}: formatInt(dash)
+msgid "{0} of {1} DASH safe"
+msgstr "{0} de {1} DASH seguros"
+
 #. placeholder {0}: formatPercent(p.healthy / p.checked, 1)
 #. placeholder {1}: formatInt(p.checked)
 msgid "{0} of {1} enabled evonodes passed our latest Platform check: their Tenderdash P2P port was open and their DAPI answered over valid TLS."
@@ -168,6 +193,13 @@ msgstr "{0} dos {1} evonodes ativados passaram na nossa última verificação da
 #. placeholder {1}: formatInt(p.checked)
 msgid "{0} of {1} healthy"
 msgstr "{0} de {1} saudáveis"
+
+#. placeholder {0}: formatInt(q.types.Evo.safe)
+#. placeholder {0}: formatInt(q.types.Regular.safe)
+#. placeholder {1}: formatInt(q.types.Evo.masternodes)
+#. placeholder {1}: formatInt(q.types.Regular.masternodes)
+msgid "{0} of {1} safe"
+msgstr "{0} de {1} seguros"
 
 #. placeholder {0}: share(answered.n, answered.of)
 msgid "{0} of enabled {noun} answered"
@@ -202,6 +234,10 @@ msgstr "{0} outros lançamentos do Core {1}"
 #. placeholder {0}: formatPercent(ready, 1)
 msgid "{0} ready"
 msgstr "{0} prontos"
+
+#. placeholder {0}: formatPercent(safeShare, 1)
+msgid "{0} safe"
+msgstr "{0} seguros"
 
 #. placeholder {0}: formatInt(v.tested)
 #. placeholder {1}: formatInt(Math.round(median(v.headers_per_sec) ?? 0))
@@ -280,6 +316,15 @@ msgstr "7 d"
 
 msgid "90 d"
 msgstr "90 d"
+
+msgid "A ProRegTx that names an existing output as its collateral is signed with that output’s key, and the signature gives the public key away. One such ProRegTx exposes every collateral at its address."
+msgstr "Uma ProRegTx que indica uma saída existente como colateral é assinada com a chave dessa saída, e a assinatura revela a chave pública. Uma só ProRegTx destas expõe todos os colaterais do seu endereço."
+
+msgid "A quantum computer could work a private key out from its public key, but not from an address, which is only a hash of it. A collateral key stays quantum safe while its public key has never been on chain."
+msgstr "Um computador quântico poderia deduzir uma chave privada a partir da sua chave pública, mas não de um endereço, que é apenas um hash dela. Uma chave de colateral continua resistente à quântica enquanto a sua chave pública nunca tiver estado na cadeia."
+
+msgid "A registration signed with the collateral key"
+msgstr "Um registo assinado com a chave do colateral"
 
 #. placeholder {0}: String(evo.params.bit)
 msgid "A second deployment, evo_shares (bit {0}), has the same window and thresholds, but Dash Core 24.0.0 doesn't sign its masternode signal, so it can't start until a later release does."
@@ -493,6 +538,12 @@ msgstr "CJDNS"
 
 msgid "Client"
 msgstr "Cliente"
+
+msgid "Collateral"
+msgstr "Colateral"
+
+msgid "Collateral keys whose public key has never been on chain"
+msgstr "Chaves de colateral cuja chave pública nunca esteve na cadeia"
 
 msgid "Compact block filters"
 msgstr "Filtros de blocos compactos"
@@ -976,6 +1027,9 @@ msgstr "Ainda não há nenhuma janela para mostrar."
 msgid "Nodes"
 msgstr "Nós"
 
+msgid "none"
+msgstr "nenhum"
+
 msgid "none fail"
 msgstr "nenhum falha"
 
@@ -1044,6 +1098,9 @@ msgstr "No ritmo"
 #. placeholder {0}: formatPercent(goodShare, 0)
 msgid "Once every two weeks we download the latest 50,000 headers and the masternode list from every enabled masternode. {0} of the latest tests earned an A or B."
 msgstr "De duas em duas semanas, descarregamos os últimos 50 000 cabeçalhos e a lista de masternodes de cada masternode ativado. {0} dos testes mais recentes obtiveram A ou B."
+
+msgid "Only the chain counts: a key shown elsewhere, such as in a signed message, isn’t counted. A masternode registered with protx register_fund, which creates its collateral in the ProRegTx itself, stays safe as long as its address never spends and its key serves no other masternode."
+msgstr "Só a cadeia conta: uma chave mostrada noutro sítio, como numa mensagem assinada, não é contada. Um masternode registado com protx register_fund, que cria o seu colateral na própria ProRegTx, continua seguro enquanto o seu endereço não gastar nada e a sua chave não servir outro masternode."
 
 msgid "Open the map"
 msgstr "Abrir o mapa"
@@ -1145,6 +1202,9 @@ msgstr "Protocolo"
 
 msgid "Protocol version"
 msgstr "Versão do protocolo"
+
+msgid "Quantum-safe collateral"
+msgstr "Colateral resistente à quântica"
 
 msgid "Quorum"
 msgstr "Quórum"
@@ -1313,6 +1373,9 @@ msgstr "Fontes, Dash Core v24.0.0:"
 msgid "Speed-test grades, {0}"
 msgstr "Notas dos testes de velocidade, {0}"
 
+msgid "Spending shows the public key"
+msgstr "Gastar mostra a chave pública"
+
 #. placeholder {0}: when(p.start_time)
 msgid "start time {0}"
 msgstr "hora de início {0}"
@@ -1347,6 +1410,15 @@ msgstr "O rastreador de ativação lê a visão do Radar sobre a mainnet e a tes
 
 msgid "The census comes from Radar's crawl of mainnet and testnet."
 msgstr "O censo vem do rastreio do Radar da mainnet e da testnet."
+
+msgid "The collateral address has spent"
+msgstr "O endereço do colateral já gastou"
+
+msgid "The collateral key is another masternode’s owner or voting key"
+msgstr "A chave do colateral é a chave de proprietário ou de votação de outro masternode"
+
+msgid "The collateral pays a bare public key"
+msgstr "O colateral paga a uma chave pública simples"
 
 msgid "The crawl is stale."
 msgstr "O rastreio está desatualizado."
@@ -1384,6 +1456,9 @@ msgstr "A contagem de nós e o mapa precisam do rastreador do Radar"
 
 msgid "The node map"
 msgstr "O mapa de nós"
+
+msgid "The output itself holds the public key"
+msgstr "A própria saída contém a chave pública"
 
 msgid "The Platform SDK isn't answering"
 msgstr "O SDK da Platform não responde"
@@ -1452,6 +1527,9 @@ msgstr "Os {0} blocos desta janela por pool."
 #. placeholder {5}: formatInt(projected)
 msgid "This window's {0} blocks: {1} signalled, {2} did not and {3} are left. {4} must signal; at today's pace about {5} do."
 msgstr "Os {0} blocos desta janela: {1} sinalizaram, {2} não e restam {3}. {4} precisam sinalizar; no ritmo de hoje, cerca de {5} sinalizam."
+
+msgid "Those keys can sign on Core and Platform, so Radar counts the key as exposed"
+msgstr "Essas chaves podem assinar no Core e na Platform, por isso o Radar conta a chave como exposta"
 
 msgid "Threshold"
 msgstr "Limiar"
@@ -1562,6 +1640,9 @@ msgstr "O que significa saudável"
 msgid "What masternodes were actually paid over the last {0} days, against their collateral, counting every enabled masternode registered for at least that long."
 msgstr "O que os masternodes receberam realmente nos últimos {0} dias, em relação ao seu colateral, contando todos os masternodes ativados registados há pelo menos esse tempo."
 
+msgid "What quantum safe means"
+msgstr "O que significa resistente à quântica"
+
 msgid "What they earn"
 msgstr "O que ganham"
 
@@ -1573,6 +1654,9 @@ msgstr "Onde está a ativação do Dash Core 24: se esta janela pode ser consoli
 
 msgid "Where it stands"
 msgstr "Em que ponto está"
+
+msgid "Whether an address has spent comes from Hyphen’s address index; the oldest answer counted is from <0/>."
+msgstr "Se um endereço já gastou vem do índice de endereços do Hyphen; a resposta mais antiga contada é de <0/>."
 
 msgid "Which nodes"
 msgstr "Que nós"

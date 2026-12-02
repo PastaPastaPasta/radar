@@ -45,6 +45,21 @@ const DkgCheckSchema = z.object({
 
 const RadarVersionCountsSchema = z.array(z.tuple([z.string(), z.number()]))
 
+const QuantumTallySchema = z.object({
+  masternodes: z.number(),
+  safe: z.number(),
+  exposed: z.number(),
+  unknown: z.number(),
+  keyless: z.number().nullish(),
+  /** DASH. */
+  collateral: z.object({
+    safe: z.number(),
+    exposed: z.number(),
+    unknown: z.number(),
+    keyless: z.number().nullish(),
+  }),
+})
+
 export const RadarSummarySchema = z.object({
   crawl: RadarCrawlSchema,
   day_ago: RadarCrawlSchema.nullish(),
@@ -104,6 +119,17 @@ export const RadarSummarySchema = z.object({
       tenderdash: RadarVersionCountsSchema,
     })
     .nullish(),
+  /** Registered masternodes and their collateral by whether the collateral key's public key is on chain. */
+  quantum: QuantumTallySchema.extend({
+    exposed_by: z.object({
+      registration: z.number().nullish(),
+      spent: z.number().nullish(),
+      p2pk: z.number().nullish(),
+      key_reuse: z.number().nullish(),
+    }),
+    types: z.object({ Regular: QuantumTallySchema, Evo: QuantumTallySchema }),
+    checked: seconds.nullish(),
+  }).nullish(),
 })
 
 export type RadarSummary = z.output<typeof RadarSummarySchema>

@@ -5,17 +5,27 @@ import { mnFilterFacets, mnHostLabels } from '@/data/masternodes/facets'
 import type { MnFilter } from '@/data/masternodes/filter'
 import type { MnRow } from '@/data/masternodes/rows'
 import { formatInt } from '@/lib/format'
+import { quantumPreview } from '@/lib/preview'
 import { ActiveFilters, FilterButton, SearchField, SegFilter, TableTools } from '@/ui'
 import { useDebouncedQuery } from '../debounced-query'
 import { DKG_CHECK_IDS } from '../nodes/census-math'
 import { countryName } from '../nodes/census-format'
 import type { MnSearchControls } from './use-mn-search'
 
-type FacetId = 'status' | 'reach' | 'version' | 'country' | 'host' | 'dkg'
-const CRAWL_FACETS: FacetId[] = ['reach', 'version', 'country', 'host', 'dkg']
+type FacetId = 'status' | 'reach' | 'version' | 'country' | 'host' | 'dkg' | 'quantum'
+const CRAWL_FACETS: FacetId[] = ['reach', 'version', 'country', 'host', 'dkg', 'quantum']
 /** The facets with enough options to need finding one by name. */
 const SEARCHABLE: FacetId[] = ['country', 'host']
-const ALL_FIELDS = ['type', 'status', 'reach', 'country', 'version', 'host', 'dkg'] as const
+const ALL_FIELDS = [
+  'type',
+  'status',
+  'reach',
+  'country',
+  'version',
+  'host',
+  'dkg',
+  'quantum',
+] as const
 
 interface Option {
   value: string
@@ -113,6 +123,7 @@ export function FilterBar({ rows, matches, crawl, controls, sortOptions }: Filte
     country: t`Country`,
     host: t`Hosting`,
     dkg: t`DKG readiness`,
+    quantum: t`Quantum safety`,
   }
   const dkgLabels: Record<string, string> = {
     pass: t`Passes every check`,
@@ -138,6 +149,14 @@ export function FilterBar({ rows, matches, crawl, controls, sortOptions }: Filte
         return countryName(value)
       case 'dkg':
         return dkgLabels[value] ?? value
+      case 'quantum':
+        return value === 'safe'
+          ? t`Quantum safe`
+          : value === 'exposed'
+            ? t`Public key on chain`
+            : value === 'keyless'
+              ? t`No key of its own`
+              : t`Unknown`
       default:
         return value
     }
@@ -149,6 +168,10 @@ export function FilterBar({ rows, matches, crawl, controls, sortOptions }: Filte
       label: optionLabel(facet, value),
       count: facets[facet][value] ?? 0,
     }))
+    if (facet === 'quantum') {
+      const order = ['safe', 'exposed', 'unknown', 'keyless']
+      return options.sort((a, b) => order.indexOf(a.value) - order.indexOf(b.value))
+    }
     if (facet === 'dkg') {
       const order = ['pass', 'fail', 'unknown', ...DKG_CHECK_IDS] as string[]
       const at = (v: string) => (order.includes(v) ? order.indexOf(v) : order.length)
@@ -191,7 +214,12 @@ export function FilterBar({ rows, matches, crawl, controls, sortOptions }: Filte
     )
   }
 
-  const facetIds: FacetId[] = crawl ? ['status', ...CRAWL_FACETS] : ['status']
+  // The quantum verdict is a preview (`?quantum=1`), offered only once the crawl reports it.
+  const offered = (f: FacetId) =>
+    f !== 'quantum' ||
+    (quantumPreview() &&
+      (Object.keys(facets.quantum).length > 0 || valuesOf(search, 'quantum').length > 0))
+  const facetIds: FacetId[] = crawl ? ['status', ...CRAWL_FACETS.filter(offered)] : ['status']
   const fields: (FacetId | 'type')[] = ['type', ...facetIds]
   const active = fields.flatMap((facet) =>
     valuesOf(search, facet).map((value) => ({

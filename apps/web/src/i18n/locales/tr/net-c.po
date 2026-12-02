@@ -147,8 +147,14 @@ msgstr "24 saat"
 msgid "50k headers"
 msgstr "50 bin başlık"
 
+msgid "A ProRegTx signed with the collateral key, its own or another at the same address, gives the public key away"
+msgstr "Teminat anahtarıyla imzalanmış bir ProRegTx, kendisininki ya da aynı adresteki başka biri, genel anahtarı açığa çıkarır"
+
 msgid "A ProTx hash is 64 hexadecimal characters."
 msgstr "ProTx karması 64 onaltılık karakterden oluşur."
+
+msgid "A shared collateral, which no single key holds"
+msgstr "Hiçbir tek anahtarın tutmadığı ortak bir teminat"
 
 msgid "About every two weeks, from each test location"
 msgstr "Her test konumundan yaklaşık iki haftada bir"
@@ -304,6 +310,9 @@ msgstr "Şimdi talep edilebilir"
 
 msgid "Collateral"
 msgstr "Teminat"
+
+msgid "Collateral address"
+msgstr "Teminat adresi"
 
 msgid "Combined from {answers, plural, one {# proof-checked answer} other {# proof-checked answers}}: the finalized epochs, the current epoch and this evonode’s proposed blocks."
 msgstr "{answers, plural, one {# kanıtla doğrulanmış yanıttan} other {# kanıtla doğrulanmış yanıttan}} birleştirildi: kesinleşmiş epoch’lar, güncel epoch ve bu evonode’un önerdiği bloklar."
@@ -684,6 +693,9 @@ msgstr "Sonraki blok"
 msgid "Next epoch {0}"
 msgstr "Sonraki epoch {0}"
 
+msgid "No"
+msgstr "Hayır"
+
 msgid "No answer"
 msgstr "Yanıt yok"
 
@@ -707,6 +719,9 @@ msgstr "Geçen hafta Radar’ın tarayıcısıyla el sıkışma olmadı."
 
 msgid "no identity"
 msgstr "kimlik yok"
+
+msgid "No key of its own"
+msgstr "Kendi anahtarı yok"
 
 msgid "No masternode with this ProTx on {here}."
 msgstr "{here} üzerinde bu ProTx’e sahip masternode yok."
@@ -767,6 +782,9 @@ msgstr "Bir doğrulayıcı kümesinde değil"
 
 msgid "not in a validator set that takes turns now"
 msgstr "şu anda sırayla çalışan bir doğrulayıcı kümesinde değil"
+
+msgid "Not known yet"
+msgstr "Henüz bilinmiyor"
 
 msgid "not paid yet"
 msgstr "henüz ödeme alınmadı"
@@ -1017,6 +1035,9 @@ msgstr "ProTx (base58, kimliği)"
 msgid "ProTx (hex)"
 msgstr "ProTx (hex)"
 
+msgid "Quantum safe"
+msgstr "Kuantuma karşı güvenli"
+
 msgctxt "withdrawal status"
 msgid "Queued"
 msgstr "Kuyrukta"
@@ -1029,6 +1050,9 @@ msgstr "Radar devnet’leri taramaz."
 
 msgid "Radar has no checks for this node yet"
 msgstr "Radar’ın bu düğüm için henüz kontrolü yok"
+
+msgid "Radar has no recent answer on whether the collateral address has spent"
+msgstr "Radar’ın teminat adresinin harcama yapıp yapmadığına dair güncel bir yanıtı yok"
 
 msgid "Radar has no reward record for this evonode yet."
 msgstr "Radar’ın bu evonode için henüz ödül kaydı yok."
@@ -1240,6 +1264,18 @@ msgstr "Bu bir ProTx karması değil."
 msgid "The check failed: {0}"
 msgstr "Kontrol başarısız oldu: {0}"
 
+msgid "The collateral address has spent, which shows the public key"
+msgstr "Teminat adresi harcama yaptı; bu, genel anahtarı gösterir"
+
+msgid "The collateral key is also another masternode’s owner or voting key, which can sign on chain"
+msgstr "Teminat anahtarı aynı zamanda başka bir masternode’un zincirde imza atabilen sahip ya da oylama anahtarı"
+
+msgid "The collateral key’s public key has never been on chain"
+msgstr "Teminat anahtarının genel anahtarı zincire hiç girmedi"
+
+msgid "The collateral pays a bare public key"
+msgstr "Teminat çıplak bir genel anahtara ödeme yapıyor"
+
 msgid "the evonode’s identity balance"
 msgstr "evonode’un kimlik bakiyesi"
 
@@ -1412,3 +1448,6 @@ msgstr "Bu evonode’un kimliğinden yapılan çekimler"
 
 msgid "worked out from the epoch’s proven fees"
 msgstr "epoch’un kanıtlanmış ücretlerinden hesaplandı"
+
+msgid "Yes"
+msgstr "Evet"

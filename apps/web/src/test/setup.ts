@@ -9,6 +9,7 @@ import { resendRefusedBeforeWrite } from './msw/resend-refused'
 import { installFixtureSdk } from './msw/sdk-transport'
 import { takeFixtureMisses } from './msw/handlers'
 import { server } from './server'
+import { QUANTUM_PREVIEW_KEY } from '@/lib/preview'
 
 // Pages mount behind lazy route chunks that vite transforms on first import; on a cold, loaded runner that outlasts the 1 s default.
 configure({ asyncUtilTimeout: 15000 })
@@ -36,6 +37,8 @@ beforeEach(() => {
   // A test that switched Decentralized only mode on must not leave it on for the next one.
   writeSourceMode('all')
   setSourceModeFromLink(undefined)
+  // Nor the quantum preview (`?quantum=1`).
+  localStorage.removeItem(QUANTUM_PREVIEW_KEY)
 })
 afterEach(() => {
   cleanup()

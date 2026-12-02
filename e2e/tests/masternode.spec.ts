@@ -100,7 +100,7 @@ test.describe('masternode page', () => {
       await expect(registration).toContainText(label)
     }
     await expect(
-      registration.locator('a[href="/address/Xt77nU5qc5wquYng2om1fRSHsnmUB3WL1Z"]'),
+      registration.locator('a[href="/address/Xt77nU5qc5wquYng2om1fRSHsnmUB3WL1Z"]').first(),
     ).toBeVisible()
     await expect(header.locator('[data-section-sources] [data-source="radar"]')).toHaveCount(1)
     await expect(header.locator('[data-section-sources] [data-source="radar"]')).toBeVisible()

@@ -122,6 +122,15 @@ stories:
     prod:
       - https://radar.dashhq.org/
     phone: true
+  - id: RA-14
+    group: 'Radar (RA): compare with radar.dashhq.org'
+    shard: S1
+    story: As a network watcher I want to know how much of the network's collateral is quantum safe
+    acceptance: Share of masternodes and of collateral whose collateral key's public key has never been on chain, per type, with how many each kind of exposure reaches; the safe and exposed counts open the masternode list filtered to them; each masternode's registration says whether its collateral is quantum safe and why not; all of it hidden until `?quantum=1`
+    radar_start: /nodes
+    prod:
+      - https://radar.dashhq.org/api
+    phone: false
   - id: RA-20
     group: 'Radar (RA): compare with radar.dashhq.org'
     shard: S1

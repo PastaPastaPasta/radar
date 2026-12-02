@@ -44,6 +44,7 @@ export function isNarrowed(filter: MnFilter): boolean {
     filter.version !== undefined ||
     filter.host !== undefined ||
     filter.dkg !== undefined ||
+    filter.quantum !== undefined ||
     (filter.type?.length === 1 && filter.type[0] === 'regular')
   )
 }

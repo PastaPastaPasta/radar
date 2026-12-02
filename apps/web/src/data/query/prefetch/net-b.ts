@@ -12,6 +12,7 @@ export interface MasternodesSearch extends RouteSearch {
   version?: string[] | undefined
   host?: string[] | undefined
   dkg?: string[] | undefined
+  quantum?: ('safe' | 'exposed' | 'unknown' | 'keyless')[] | undefined
   sort: string
   view: 'list' | 'platform'
   pf: 'all' | 'proposed' | 'not-in-set' | 'vote-not-counted'

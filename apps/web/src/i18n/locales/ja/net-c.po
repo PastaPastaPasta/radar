@@ -147,8 +147,14 @@ msgstr "24 時間"
 msgid "50k headers"
 msgstr "5 万ヘッダー"
 
+msgid "A ProRegTx signed with the collateral key, its own or another at the same address, gives the public key away"
+msgstr "担保の鍵で署名された ProRegTx（自身のもの、または同じアドレスの別のもの）から公開鍵がわかります"
+
 msgid "A ProTx hash is 64 hexadecimal characters."
 msgstr "ProTx ハッシュは 16 進数 64 文字です。"
+
+msgid "A shared collateral, which no single key holds"
+msgstr "共有担保で、単一の鍵では保有されていません"
 
 msgid "About every two weeks, from each test location"
 msgstr "各テスト拠点から約 2 週間ごと"
@@ -304,6 +310,9 @@ msgstr "今すぐ請求可能"
 
 msgid "Collateral"
 msgstr "担保"
+
+msgid "Collateral address"
+msgstr "担保アドレス"
 
 msgid "Combined from {answers, plural, one {# proof-checked answer} other {# proof-checked answers}}: the finalized epochs, the current epoch and this evonode’s proposed blocks."
 msgstr "{answers, plural, other {証明で検証済みの応答 # 件}}を統合: 確定済みエポック、現在のエポック、この evonode が提案したブロック。"
@@ -684,6 +693,9 @@ msgstr "次のブロック"
 msgid "Next epoch {0}"
 msgstr "次のエポック {0}"
 
+msgid "No"
+msgstr "いいえ"
+
 msgid "No answer"
 msgstr "応答なし"
 
@@ -707,6 +719,9 @@ msgstr "過去 1 週間、Radar のクローラーとのハンドシェイクは
 
 msgid "no identity"
 msgstr "アイデンティティなし"
+
+msgid "No key of its own"
+msgstr "固有の鍵なし"
 
 msgid "No masternode with this ProTx on {here}."
 msgstr "{here} にこの ProTx のマスターノードはありません。"
@@ -767,6 +782,9 @@ msgstr "バリデーターセットに未所属"
 
 msgid "not in a validator set that takes turns now"
 msgstr "現在ターン制のバリデーターセットに入っていません"
+
+msgid "Not known yet"
+msgstr "まだ不明"
 
 msgid "not paid yet"
 msgstr "まだ支払いなし"
@@ -1017,6 +1035,9 @@ msgstr "ProTx（base58、そのアイデンティティ）"
 msgid "ProTx (hex)"
 msgstr "ProTx（hex）"
 
+msgid "Quantum safe"
+msgstr "量子安全"
+
 msgctxt "withdrawal status"
 msgid "Queued"
 msgstr "待機中"
@@ -1029,6 +1050,9 @@ msgstr "Radar は devnet をクロールしません。"
 
 msgid "Radar has no checks for this node yet"
 msgstr "Radar にはこのノードの確認結果がまだありません"
+
+msgid "Radar has no recent answer on whether the collateral address has spent"
+msgstr "担保アドレスが支出したかどうかについて、Radar には最近の回答がありません"
 
 msgid "Radar has no reward record for this evonode yet."
 msgstr "Radar にはこの evonode の報酬記録がまだありません。"
@@ -1240,6 +1264,18 @@ msgstr "ProTx ハッシュではありません。"
 msgid "The check failed: {0}"
 msgstr "確認に失敗しました: {0}"
 
+msgid "The collateral address has spent, which shows the public key"
+msgstr "担保アドレスから支出があり、公開鍵が見えています"
+
+msgid "The collateral key is also another masternode’s owner or voting key, which can sign on chain"
+msgstr "担保の鍵は別のマスターノードのオーナー鍵または投票鍵でもあり、チェーン上で署名することがあります"
+
+msgid "The collateral key’s public key has never been on chain"
+msgstr "担保の鍵の公開鍵は一度もチェーンに載っていません"
+
+msgid "The collateral pays a bare public key"
+msgstr "担保が公開鍵そのものに支払っています"
+
 msgid "the evonode’s identity balance"
 msgstr "evonode のアイデンティティ残高"
 
@@ -1412,3 +1448,6 @@ msgstr "この evonode のアイデンティティからの出金"
 
 msgid "worked out from the epoch’s proven fees"
 msgstr "そのエポックの検証済み手数料から算出"
+
+msgid "Yes"
+msgstr "はい"

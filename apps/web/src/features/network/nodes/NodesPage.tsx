@@ -2,6 +2,7 @@ import { useLingui } from '@lingui/react/macro'
 import { useSearch } from '@tanstack/react-router'
 import { PageFrame, useNetwork } from '@/features/entity'
 import { isDevnet } from '@/lib/network'
+import { quantumPreview } from '@/lib/preview'
 import { Empty, SegFilter, Unavailable } from '@/ui'
 import { nodesClaim } from './claim'
 import { useCensus, useCrawlAvailable, useV24Pending } from './census-data'
@@ -12,7 +13,7 @@ import { ReachCard } from './ReachCard'
 import { SCOPE_LABEL } from './scope-text'
 import { StaleCrawl } from './StaleCrawl'
 import { useCensusSearch } from './shared'
-import { PlatformHealthCard, ReadinessCard, SpeedCard, YieldsCard } from './FleetCards'
+import { PlatformHealthCard, QuantumCard, ReadinessCard, SpeedCard, YieldsCard } from './FleetCards'
 import { VersionsCard } from './VersionsCard'
 import { WhereCards } from './WhereCards'
 
@@ -94,6 +95,7 @@ export function NodesPage() {
           <SpeedCard {...props} census={census} />
           <PlatformHealthCard {...props} />
         </div>
+        {quantumPreview() ? <QuantumCard {...props} /> : null}
       </>
     )
   }
