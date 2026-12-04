@@ -77,7 +77,7 @@ export function BlockPage({ id, page = 1 }: { id: string; page?: number }) {
   }
   if (block.isError && !block.data) {
     return (
-      <div className="dh-container" style={{ paddingBlock: '48px 80px' }}>
+      <div style={{ paddingBlock: '48px 80px' }}>
         <Card
           layer="core"
           source={undefined}
@@ -301,7 +301,7 @@ function BlockView({
         </div>
       </CoreBand>
 
-      <div className="dh-container" style={{ paddingBlock: '28px 64px' }}>
+      <div style={{ paddingBlock: '28px 64px' }}>
         <SectionIndex
           sections={[
             { id: 'header', label: t`Header` },

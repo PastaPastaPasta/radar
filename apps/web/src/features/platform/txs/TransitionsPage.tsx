@@ -77,34 +77,36 @@ function TransitionsList() {
     <Card layer="platform" source={list.stamps[0]}>
       <TableTools>
         <StatusFilter value={search.status} onChange={controls.filter} />
-        <label className="flex items-center gap-2 text-sm">
-          <span className="whitespace-nowrap">{t`Sort by`}</span>
-          <select
-            className="dh-select dh-select--sm"
-            value={SORTS.find((s) => s === sortField) ?? 'time'}
-            onChange={(e) => {
-              controls.filter({ sort: desc ? `-${e.target.value}` : e.target.value })
+        <div className="inline-flex flex-nowrap items-center gap-2">
+          <label className="flex items-center gap-2 text-sm">
+            <span className="whitespace-nowrap">{t`Sort by`}</span>
+            <select
+              className="dh-select dh-select--sm"
+              value={SORTS.find((s) => s === sortField) ?? 'time'}
+              onChange={(e) => {
+                controls.filter({ sort: desc ? `-${e.target.value}` : e.target.value })
+              }}
+            >
+              {SORTS.map((s) => (
+                <option key={s} value={s}>
+                  {sortLabels[s]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="button"
+            className="dh-btn dh-btn--sm"
+            aria-label={
+              desc ? t`Descending. Switch to ascending` : t`Ascending. Switch to descending`
+            }
+            onClick={() => {
+              controls.filter({ sort: desc ? sortField : `-${sortField}` })
             }}
           >
-            {SORTS.map((s) => (
-              <option key={s} value={s}>
-                {sortLabels[s]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button
-          type="button"
-          className="dh-btn dh-btn--sm"
-          aria-label={
-            desc ? t`Descending. Switch to ascending` : t`Ascending. Switch to descending`
-          }
-          onClick={() => {
-            controls.filter({ sort: desc ? sortField : `-${sortField}` })
-          }}
-        >
-          {desc ? '↓' : '↑'}
-        </button>
+            {desc ? '↓' : '↑'}
+          </button>
+        </div>
       </TableTools>
       <FilterPanel count={active.length}>
         <TransitionFilterFields value={search} onChange={controls.filter} />

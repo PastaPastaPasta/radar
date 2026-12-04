@@ -149,16 +149,14 @@ function BlocksList() {
             controls.filter({ txs })
           }}
         />
-        <div className="[&_input[type=date]]:w-[9.5rem]">
-          <DateRangeFilter
-            label={t`Date`}
-            from={search.from}
-            to={search.to}
-            onChange={({ from, to }) => {
-              controls.filter({ from, to })
-            }}
-          />
-        </div>
+        <DateRangeFilter
+          label={t`Date`}
+          from={search.from}
+          to={search.to}
+          onChange={({ from, to }) => {
+            controls.filter({ from, to })
+          }}
+        />
         <TextFilter
           label={t`Proposer`}
           placeholder={t`ProTxHash of an evonode`}

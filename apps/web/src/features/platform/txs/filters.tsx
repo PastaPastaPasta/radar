@@ -107,16 +107,14 @@ export function TransitionFilterFields({
           onChange({ gas })
         }}
       />
-      <div className="[&_input[type=date]]:w-[9.5rem]">
-        <DateRangeFilter
-          label={t`Date`}
-          from={value.from}
-          to={value.to}
-          onChange={({ from, to }) => {
-            onChange({ from, to })
-          }}
-        />
-      </div>
+      <DateRangeFilter
+        label={t`Date`}
+        from={value.from}
+        to={value.to}
+        onChange={({ from, to }) => {
+          onChange({ from, to })
+        }}
+      />
     </>
   )
 }

@@ -2786,7 +2786,7 @@ html[data-scroll-gutter] {
   color: var(--rx-l-text);
   font-weight: var(--dh-w-strong);
 }
-.rx-page__band .rx-rec__kicker {
+.rx-page__band .rx-rec__kicker[data-record-kind] {
   display: block;
 }
 /* an identity's own face, where another record has its kind glyph */
@@ -3744,4 +3744,44 @@ html[data-scroll-gutter] {
     grid-column: 2 / -1;
     text-align: left;
   }
+}
+
+.rx-disclosure {
+  border-top: 1px solid var(--dh-line);
+  padding-top: 12px;
+}
+.rx-disclosure__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--dh-fs-sm);
+  font-weight: var(--dh-w-strong);
+  color: var(--dh-ink-2);
+  user-select: none;
+}
+.rx-disclosure__summary::-webkit-details-marker {
+  display: none;
+}
+.rx-disclosure__summary::before {
+  content: '▸';
+  font-size: 11px;
+  line-height: 1;
+  transition: transform 140ms ease;
+}
+.rx-disclosure[open] > .rx-disclosure__summary::before {
+  transform: rotate(90deg);
+}
+.rx-disclosure__summary:hover {
+  color: var(--dh-ink);
+}
+.rx-disclosure__summary:focus-visible {
+  outline: var(--dh-ring-w) solid var(--dh-focus);
+  outline-offset: 2px;
+  border-radius: var(--dh-r1);
+}
+.rx-note .dh-spin {
+  flex: none;
+  display: inline-block;
 }

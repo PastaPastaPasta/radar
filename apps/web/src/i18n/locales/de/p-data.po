@@ -148,6 +148,9 @@ msgstr "Als Link ist dieser Vertrag zu lang für Bridge (Länge {0}, Grenze {1})
 msgid "at block {height}"
 msgstr "bei Block {height}"
 
+msgid "Average gas per document or contract change"
+msgstr "Durchschnittliches Gas pro Dokument- oder Vertragsänderung"
+
 msgid "Back to the contract"
 msgstr "Zurück zum Vertrag"
 
@@ -319,6 +322,9 @@ msgstr "Dokumente dieses Vertrags"
 msgid "Documents of type {type}"
 msgstr "Dokumente vom Typ {type}"
 
+msgid "Each document or token transition in a batch counts once."
+msgstr "Jede Dokument- oder Token-Transition in einem Batch zählt einzeln."
+
 msgid "Featured contracts"
 msgstr "Ausgewählte Verträge"
 
@@ -330,6 +336,9 @@ msgstr "Filter"
 
 msgid "From an existing contract"
 msgstr "Aus einem bestehenden Vertrag"
+
+msgid "Gas on documents and contract changes"
+msgstr "Gas für Dokumente und Vertragsänderungen"
 
 msgid "Group"
 msgstr "Gruppe"
@@ -451,6 +460,10 @@ msgstr "Keine Transitionen gefunden."
 msgid "Nobody has created a document of this type yet."
 msgstr "Noch hat niemand ein Dokument dieses Typs erstellt."
 
+msgctxt "top identity"
+msgid "None"
+msgstr "Keine"
+
 msgid "Not kept"
 msgstr "Nicht geführt"
 
@@ -471,6 +484,9 @@ msgstr "Nur ein Vertrag, der Gruppen definiert, meist für seine Tokens, hat wel
 
 msgid "Only one property may have a range (<, ≤, >, ≥, starts with): “{field}” and “{other}” both do."
 msgstr "Nur eine Eigenschaft darf einen Bereich haben (<, ≤, >, ≥, beginnt mit): „{field}“ und „{other}“ haben beide einen."
+
+msgid "Only this contract’s registration and updates: token transitions aren’t counted."
+msgstr "Nur Registrierung und Updates dieses Vertrags: Token-Transitionen werden nicht gezählt."
 
 msgid "Open"
 msgstr "Öffnen"
@@ -544,6 +560,9 @@ msgstr "Platform Explorer hat nicht geantwortet, daher ist die Transition unbeka
 msgid "Platform Explorer doesn’t cover devnets."
 msgstr "Platform Explorer deckt keine Devnets ab."
 
+msgid "Platform Explorer has no record of this contract yet."
+msgstr "Platform Explorer hat noch keinen Eintrag zu diesem Vertrag."
+
 msgid "Platform Explorer has no record of this document yet."
 msgstr "Platform Explorer hat noch keinen Eintrag zu diesem Dokument."
 
@@ -591,6 +610,9 @@ msgstr "Abfrage"
 
 msgid "Radar can’t tell what they do here, so it won’t open Bridge with them. Copy the JSON, replace each one with your own identity or remove it in Bridge’s contract step, then register."
 msgstr "Radar kann nicht erkennen, wozu sie hier dienen, und öffnet Bridge deshalb nicht mit ihnen. Kopieren Sie das JSON, ersetzen Sie im Vertragsschritt von Bridge jede durch Ihre eigene Identität oder entfernen Sie sie, und registrieren Sie dann."
+
+msgid "Ranked by the documents it has written to this contract."
+msgstr "Geordnet nach den Dokumenten, die sie in diesen Vertrag geschrieben hat."
 
 msgid "Read-only"
 msgstr "Schreibgeschützt"
@@ -775,14 +797,23 @@ msgstr "Token-ID"
 msgid "token position {tokenPosition}"
 msgstr "Token-Position {tokenPosition}"
 
+msgid "Token transitions aren’t counted."
+msgstr "Token-Transitionen werden nicht gezählt."
+
 msgid "Tokens"
 msgstr "Tokens"
 
 msgid "Tokens of this contract"
 msgstr "Tokens dieses Vertrags"
 
+msgid "Top identity"
+msgstr "Top-Identität"
+
 msgid "Total power"
 msgstr "Gesamtgewicht"
+
+msgid "Total transitions"
+msgstr "Transitionen gesamt"
 
 msgid "Transferred"
 msgstr "Übertragen"

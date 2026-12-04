@@ -21,6 +21,12 @@ export function usePeEnabled(net: NetworkId): boolean {
   return !off && !isDevnet(net)
 }
 
+export const TRANSITIONS_PAGE_SIZE = 25
+
+/** One page of the contract's transitions, newest first; the overview reads the first page's total from the same cache entry. */
+export const contractTransitionsPage = (net: NetworkId, id: string, page = 1) =>
+  peQueries.dataContractTransactions(net, id, { page, limit: TRANSITIONS_PAGE_SIZE, order: 'desc' })
+
 export function usePeContract(net: NetworkId, id: string) {
   const enabled = usePeEnabled(net) && isPlatformId(id)
   return useQuery({ ...peQueries.dataContract(net, id), enabled })
