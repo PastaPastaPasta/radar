@@ -18,6 +18,7 @@ msgid "“{part}” is neither an identity ID nor a name."
 msgstr "“{part}” ne bir kimlik ID’si ne de bir ad."
 
 #. placeholder {0}: formatInt(found.balance)
+#. placeholder {0}: formatInt(gas)
 msgid "{0} credits"
 msgstr "{0} kredi"
 
@@ -106,6 +107,9 @@ msgstr "Temel arz"
 msgid "Burn"
 msgstr "Yakma"
 
+msgid "Burn transitions"
+msgstr "Yakma geçişleri"
+
 msgid "Burning"
 msgstr "Yakma"
 
@@ -155,6 +159,12 @@ msgstr "Sözleşme sahibi"
 msgid "Contract: {0}…"
 msgstr "Sözleşme: {0}…"
 
+msgid "Created"
+msgstr "Oluşturuldu"
+
+msgid "Creator"
+msgstr "Oluşturan"
+
 msgid "Decimals"
 msgstr "Ondalık basamak"
 
@@ -191,11 +201,17 @@ msgstr "Platform Explorer’ın dizinlediği tüm token’lar; arzı, fiyatı ve
 msgid "Freeze a balance"
 msgstr "Bir bakiyeyi dondur"
 
+msgid "Freeze transitions"
+msgstr "Dondurma geçişleri"
+
 msgid "Freezing"
 msgstr "Dondurma"
 
 msgid "From"
 msgstr "Gönderen"
+
+msgid "From Platform Explorer"
+msgstr "Platform Explorer'dan"
 
 msgid "Frozen"
 msgstr "Dondurulmuş"
@@ -394,6 +410,9 @@ msgstr "Genel bakış"
 
 msgid "Owner"
 msgstr "Sahip"
+
+msgid "Owner of the contract that defines the token"
+msgstr "Token'ı tanımlayan sözleşmenin sahibi"
 
 #. placeholder {0}: search.owner.slice(0, 8)
 msgid "Owner: {0}…"
@@ -599,6 +618,9 @@ msgstr "Token’lar"
 
 msgid "Tokens with the most recent transitions"
 msgstr "En son geçişlere sahip token’lar"
+
+msgid "Total gas spent"
+msgstr "Harcanan toplam gas"
 
 msgid "Total supply"
 msgstr "Toplam arz"

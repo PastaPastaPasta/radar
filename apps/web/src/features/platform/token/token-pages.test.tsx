@@ -1,9 +1,13 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { http, HttpResponse } from 'msw'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { sdk } from '@/data/sdk'
 import { writeSourceMode } from '@/lib/source-mode'
+import { SourceError } from '@/data/errors'
+import { server } from '@/test/server'
 import { renderAt } from '../identity/test-utils'
+import peToken from '@/test/fixtures/http/pe/mainnet/token__AxAYWyXV6mrm8Sq7vc7wEM18wtL8a8rgj64SM3SDmzsB.json'
 
 const TOKEN = 'AxAYWyXV6mrm8Sq7vc7wEM18wtL8a8rgj64SM3SDmzsB'
 const ABSENT = '7fTiLgNCANR7Wf4D7ZuHBje9nrbrgnZpTDXuRdVdv5Ds'
@@ -81,6 +85,139 @@ describe('Token page @NX-30', () => {
     await waitFor(() => {
       expect(document.querySelectorAll('[data-unavailable="mode"]').length).toBe(1)
     })
+  })
+})
+
+const CREATOR = '3sL6q6eVCR6y8Ld6Gr14cedhJWNBPmBp3S5VtRcckxzE'
+const CONTRACT = 'ENDv6HL8MrkAhotcM5vBDaTy4ameZzyHN4MWB7mp13TR'
+const CREATED_IN = '3d05d9031e629867d91122a39c6c5eb617f6bb3ddeb38b55b78b1c231bf92203'
+
+const digest = async () => {
+  const card = await waitFor(() => {
+    const el = document.getElementById('token-activity-note')
+    expect(el?.getAttribute('aria-busy')).toBeNull()
+    expect(el?.textContent).not.toContain('Loading…')
+    return el!
+  })
+  const row = (label: string) => {
+    const dt = within(card).getByText(label, { selector: 'dt' })
+    return dt.nextElementSibling as HTMLElement
+  }
+  return { card, row }
+}
+
+describe('Token digest @PE-25', () => {
+  it('shows the gas, burns, freezes, creation and the proved creator @PE-25', async () => {
+    renderAt(`/token/${TOKEN}`)
+    const { card, row } = await digest()
+    expect(row('Transitions recorded').textContent).toContain('252')
+    expect(row('Burn transitions').textContent).toBe('0')
+    expect(row('Freeze transitions').textContent).toBe('0')
+    expect(row('Total gas spent').textContent?.replace(/\s/g, ' ')).toContain('0.1835 DASH')
+    expect(row('Total gas spent').textContent).toContain('18,345,124,599 credits')
+    expect(row('Created').querySelector('time')).not.toBeNull()
+    await waitFor(() => {
+      expect(card.querySelector(`a[href*="${CREATED_IN}"]`)).not.toBeNull()
+    })
+    expect(row('Creator').querySelector(`a[href*="${CREATOR}"]`)).not.toBeNull()
+    expect(card.textContent).toContain('Owner of the contract that defines the token')
+  })
+
+  it('shows a dash, never zero, for a digest Platform Explorer left out @PE-25', async () => {
+    server.use(
+      http.get(`https://api.pe.dashhq.org/token/${TOKEN}`, () =>
+        HttpResponse.json({
+          ...peToken.body,
+          totalGasUsed: null,
+          totalBurnTransitionsCount: null,
+          totalFreezeTransitionsCount: null,
+          timestamp: null,
+        }),
+      ),
+    )
+    renderAt(`/token/${TOKEN}`)
+    const { row } = await digest()
+    expect(row('Burn transitions').textContent).toBe('—')
+    expect(row('Freeze transitions').textContent).toBe('—')
+    expect(row('Total gas spent').textContent).toBe('—')
+    expect(row('Created').textContent).toContain('—')
+  })
+
+  it('names Platform Explorer as the source of the creator when the SDK cannot read the contract @PE-25', async () => {
+    const real = sdk.call.bind(sdk)
+    vi.spyOn(sdk, 'call').mockImplementation((net, method, args, signal) =>
+      method === 'contracts.fetch'
+        ? Promise.reject(new SourceError({ source: 'sdk', kind: 'unavailable', message: 'down' }))
+        : real(net, method, args, signal),
+    )
+    renderAt(`/token/${TOKEN}`)
+    const { row } = await digest()
+    await waitFor(() => {
+      expect(row('Creator').querySelector(`a[href*="${CREATOR}"]`)).not.toBeNull()
+    })
+    expect(row('Creator').textContent).toContain('From Platform Explorer')
+  })
+
+  it('keeps the proved creator and asks Platform Explorer nothing, in Decentralized only mode @PE-25', async () => {
+    writeSourceMode('decentralized')
+    const asked: string[] = []
+    const onStart = ({ request }: { request: Request }) => {
+      asked.push(request.url)
+    }
+    server.events.on('request:start', onStart)
+    try {
+      renderAt(`/token/${TOKEN}`)
+      const { card, row } = await digest()
+      await waitFor(() => {
+        expect(row('Creator').querySelector(`a[href*="${CREATOR}"]`)).not.toBeNull()
+      })
+      expect(card.querySelector('[data-unavailable="mode"]')).not.toBeNull()
+      expect(within(card).queryByText('Burn transitions')).toBeNull()
+      expect(asked.filter((u) => u.startsWith('https://api.pe.dashhq.org/'))).toEqual([])
+    } finally {
+      server.events.removeListener('request:start', onStart)
+    }
+  })
+
+  it('says Platform Explorer failed, offers a retry and keeps the proved creator @PE-25', async () => {
+    server.use(
+      http.get(`https://api.pe.dashhq.org/token/${TOKEN}`, () =>
+        HttpResponse.json({ error: 'down' }, { status: 500 }),
+      ),
+    )
+    renderAt(`/token/${TOKEN}`)
+    const card = await waitFor(
+      () => {
+        const el = document.getElementById('token-activity-note')
+        expect(el?.querySelector('[role="alert"][data-source="pe"]')).toBeTruthy()
+        return el!
+      },
+      { timeout: 10_000 },
+    )
+    expect(within(card).getByRole('button', { name: 'Retry' })).toBeInTheDocument()
+    const burns = within(card).getByText('Burn transitions', { selector: 'dt' })
+    expect(burns.nextElementSibling?.textContent).toBe('Not available right now')
+    await waitFor(() => {
+      expect(card.querySelector(`a[href*="${CREATOR}"]`)).not.toBeNull()
+    })
+  })
+
+  it('links no creating transition once the contract has been updated @PE-25', async () => {
+    const body = (await (
+      await fetch(`https://api.pe.dashhq.org/dataContract/${CONTRACT}`)
+    ).json()) as Record<string, unknown>
+    server.use(
+      http.get(`https://api.pe.dashhq.org/dataContract/${CONTRACT}`, () =>
+        HttpResponse.json({ ...body, version: 2 }),
+      ),
+    )
+    renderAt(`/token/${TOKEN}`)
+    const { card, row } = await digest()
+    await waitFor(() => {
+      expect(row('Created').textContent).not.toContain('\u00a0')
+    })
+    expect(row('Created').querySelector('time')).not.toBeNull()
+    expect(card.querySelector(`a[href*="${CREATED_IN}"]`)).toBeNull()
   })
 })
 

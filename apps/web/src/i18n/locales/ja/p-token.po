@@ -18,6 +18,7 @@ msgid "“{part}” is neither an identity ID nor a name."
 msgstr "「{part}」はアイデンティティ ID でも名前でもありません。"
 
 #. placeholder {0}: formatInt(found.balance)
+#. placeholder {0}: formatInt(gas)
 msgid "{0} credits"
 msgstr "{0} クレジット"
 
@@ -106,6 +107,9 @@ msgstr "基本供給量"
 msgid "Burn"
 msgstr "バーン"
 
+msgid "Burn transitions"
+msgstr "バーンのトランジション"
+
 msgid "Burning"
 msgstr "バーン"
 
@@ -155,6 +159,12 @@ msgstr "コントラクトのオーナー"
 msgid "Contract: {0}…"
 msgstr "コントラクト: {0}…"
 
+msgid "Created"
+msgstr "作成"
+
+msgid "Creator"
+msgstr "作成者"
+
 msgid "Decimals"
 msgstr "小数桁数"
 
@@ -191,11 +201,17 @@ msgstr "Platform Explorer がインデックスしたすべてのトークンを
 msgid "Freeze a balance"
 msgstr "残高を凍結"
 
+msgid "Freeze transitions"
+msgstr "凍結のトランジション"
+
 msgid "Freezing"
 msgstr "凍結"
 
 msgid "From"
 msgstr "送信元"
+
+msgid "From Platform Explorer"
+msgstr "Platform Explorer から"
 
 msgid "Frozen"
 msgstr "凍結"
@@ -394,6 +410,9 @@ msgstr "概要"
 
 msgid "Owner"
 msgstr "オーナー"
+
+msgid "Owner of the contract that defines the token"
+msgstr "このトークンを定義するコントラクトのオーナー"
 
 #. placeholder {0}: search.owner.slice(0, 8)
 msgid "Owner: {0}…"
@@ -599,6 +618,9 @@ msgstr "トークン"
 
 msgid "Tokens with the most recent transitions"
 msgstr "最新のトランジションがあるトークン"
+
+msgid "Total gas spent"
+msgstr "消費ガスの合計"
 
 msgid "Total supply"
 msgstr "総供給量"

@@ -17,6 +17,7 @@ msgid "“{part}” is neither an identity ID nor a name."
 msgstr "“{part}” is neither an identity ID nor a name."
 
 #. placeholder {0}: formatInt(found.balance)
+#. placeholder {0}: formatInt(gas)
 msgid "{0} credits"
 msgstr "{0} credits"
 
@@ -105,6 +106,9 @@ msgstr "Base supply"
 msgid "Burn"
 msgstr "Burn"
 
+msgid "Burn transitions"
+msgstr "Burn transitions"
+
 msgid "Burning"
 msgstr "Burning"
 
@@ -154,6 +158,12 @@ msgstr "Contract owner"
 msgid "Contract: {0}…"
 msgstr "Contract: {0}…"
 
+msgid "Created"
+msgstr "Created"
+
+msgid "Creator"
+msgstr "Creator"
+
 msgid "Decimals"
 msgstr "Decimals"
 
@@ -190,11 +200,17 @@ msgstr "Every token Platform Explorer has indexed, with its supply, price and co
 msgid "Freeze a balance"
 msgstr "Freeze a balance"
 
+msgid "Freeze transitions"
+msgstr "Freeze transitions"
+
 msgid "Freezing"
 msgstr "Freezing"
 
 msgid "From"
 msgstr "From"
+
+msgid "From Platform Explorer"
+msgstr "From Platform Explorer"
 
 msgid "Frozen"
 msgstr "Frozen"
@@ -393,6 +409,9 @@ msgstr "Overview"
 
 msgid "Owner"
 msgstr "Owner"
+
+msgid "Owner of the contract that defines the token"
+msgstr "Owner of the contract that defines the token"
 
 #. placeholder {0}: search.owner.slice(0, 8)
 msgid "Owner: {0}…"
@@ -598,6 +617,9 @@ msgstr "Tokens"
 
 msgid "Tokens with the most recent transitions"
 msgstr "Tokens with the most recent transitions"
+
+msgid "Total gas spent"
+msgstr "Total gas spent"
 
 msgid "Total supply"
 msgstr "Total supply"

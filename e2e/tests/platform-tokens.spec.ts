@@ -18,6 +18,7 @@ const NET = {
     paddr: 'dash1kpn8c0q9rpz09k8cy6pgzyqhln7yy00cdue3kgjx',
     symbol: 'SANS',
     owner: '3sL6q6eVCR6y8Ld6Gr14cedhJWNBPmBp3S5VtRcckxzE',
+    creator: '3sL6q6eVCR6y8Ld6Gr14cedhJWNBPmBp3S5VtRcckxzE',
   },
   testnet: {
     token: '9YxdbQUjJmQsmVPen95HjAU3Esj7tVkWSY2EQWT84ZQP',
@@ -28,6 +29,7 @@ const NET = {
     paddr: 'tdash1kpgz9hk6tkn5zj3653s8qkjmk9439qkf0gt229dv',
     symbol: 'token',
     owner: '',
+    creator: '8eTDkBhpQjHeqgbVeriwLeZr1tCa6yBGw76SckvD1cwc',
   },
 } as const
 type Net = keyof typeof NET
@@ -274,8 +276,29 @@ test.describe('Token page', () => {
   })
 })
 
+const digestRow = (page: Page, label: string) =>
+  page.locator('#token-activity-note dt', { hasText: new RegExp(`^${label}$`) }).locator('+ dd')
+
 test.describe('Token activity and holders from Platform Explorer', () => {
   for (const net of ['mainnet', 'testnet'] as const) {
+    test(`${net} shows the gas, burns, freezes, creation and creator of the token @PE-25`, async ({
+      page,
+    }) => {
+      await open(page, tokenUrl(net), TOKEN_H1)
+      const card = page.locator('#token-activity-note')
+      await expect(digestRow(page, 'Burn transitions')).toHaveText(/^\d[\d,]*$/)
+      await expect(digestRow(page, 'Freeze transitions')).toHaveText(/^\d[\d,]*$/)
+      await expect(digestRow(page, 'Total gas spent')).toContainText(/\d[\d,]* credits/)
+      await expect(digestRow(page, 'Created').locator('time')).toBeVisible()
+      await expect(digestRow(page, 'Created').locator('a[href*="/tx/"]')).toBeVisible()
+      await expect(
+        digestRow(page, 'Creator').locator(`a[href*="${NET[net].creator}"]`),
+      ).toBeVisible()
+      await expect(card).toContainText('Owner of the contract that defines the token')
+      await expect(sourceLineOf(card).getByText('Platform Explorer').first()).toBeVisible()
+      await expectAccessible(page)
+    })
+
     test(`${net} lists the token's transitions with their action, amount and time @PE-25`, async ({
       page,
     }) => {
@@ -571,6 +594,13 @@ test.describe('Decentralized only mode', () => {
     await settled(page)
     await expect(page.locator('[data-token-supply]')).toBeVisible()
     await expect(page.locator(MODE)).toHaveCount(1)
+    await expect(
+      digestRow(page, 'Creator').locator(`a[href*="${M.creator}"]`),
+      'the proved creator stays',
+    ).toBeVisible()
+    await expect(
+      page.locator('#token-activity-note dt', { hasText: 'Burn transitions' }),
+    ).toHaveCount(0)
     for (const tab of ['activity', 'holders']) {
       await page.goto(only(tokenUrl('mainnet', { tab })))
       await settled(page)

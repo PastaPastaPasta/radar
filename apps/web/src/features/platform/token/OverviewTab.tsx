@@ -1,13 +1,14 @@
+import type { ReactNode } from 'react'
 import { useLingui } from '@lingui/react/macro'
 import { useQuery } from '@tanstack/react-query'
 import { stampOf, type SourceStamp } from '@/data/envelope'
 import { useDecentralizedOnly } from '@/data/health'
 import { peQueries } from '@/data/pe/queries'
 import { sdkBatchers, sdkQueries } from '@/data/sdk/queries'
-import { Entity, PageLink } from '@/features/entity'
+import { Entity, IdentityRef, PageLink } from '@/features/entity'
 import { isDevnet } from '@/lib/network'
 import { formatInt } from '@/lib/format'
-import { Amount, Badge, Card, Empty, KeyValue, Unavailable } from '@/ui'
+import { Amount, Badge, Card, Empty, ErrorState, KeyValue, Time, Unavailable } from '@/ui'
 import { loadState } from '../identity/common'
 import { ByContractForm } from './ByContractForm'
 import type { TokenView } from './use-token'
@@ -100,47 +101,81 @@ export function OverviewTab({ token }: { token: TokenView }) {
   )
 }
 
-/** Holders and activity come from Platform Explorer's index, which Decentralized only mode keeps off. */
+/**
+ * Holders, activity and the token's digest come from Platform Explorer's index, which Decentralized only mode keeps
+ * off and devnets lack. The creator is the defining contract's owner, proved by the SDK, with PE's owner as fallback.
+ */
 function ActivityNote({ token }: { token: TokenView }) {
   const { t } = useLingui()
   const decentralized = useDecentralizedOnly()
-  const indexed = useQuery({
-    ...peQueries.token(token.net, token.id),
-    enabled: !decentralized && !isDevnet(token.net),
+  const peOn = !decentralized && !isDevnet(token.net)
+  const indexed = useQuery({ ...peQueries.token(token.net, token.id), enabled: peOn })
+  const record = indexed.data?.data ?? undefined
+  const contractId = token.origin?.contractId ?? ''
+  const peContract = useQuery({
+    ...peQueries.dataContract(token.net, contractId),
+    enabled: peOn && contractId !== '',
   })
-  if (decentralized) {
+  const created = peContract.data?.data?.version === 1 ? peContract.data : undefined
+  const proved = token.contract.data?.data?.ownerId
+  const sdkWaiting = token.contract.isPending
+  const creatorId = proved ?? (sdkWaiting ? undefined : record?.owner?.identifier)
+  const stamps: SourceStamp[] = [
+    ...(peOn && indexed.data ? [stampOf(indexed.data)] : []),
+    ...(created?.data?.txHash ? [stampOf(created)] : []),
+    ...(proved && token.contract.data ? [stampOf(token.contract.data)] : []),
+  ]
+  const creator = {
+    label: t`Creator`,
+    value: creatorId ? (
+      <IdentityRef id={creatorId} />
+    ) : sdkWaiting || (peOn && indexed.isPending) ? (
+      t`Loading…`
+    ) : (
+      t`Not available right now`
+    ),
+    hint: proved
+      ? t`Owner of the contract that defines the token`
+      : creatorId
+        ? t`From Platform Explorer`
+        : undefined,
+  }
+  if (!peOn) {
     return (
-      <Card title={t`Holders and activity`} layer="platform" id="token-activity-note">
-        <Unavailable
-          source="pe"
-          title={t`Platform keeps no list of a token's holders or transfers; this needs Platform Explorer's index`}
-        />
+      <Card
+        title={t`Holders and activity`}
+        layer="platform"
+        id="token-activity-note"
+        source={stamps}
+      >
+        <KeyValue items={[creator]} />
+        {decentralized ? (
+          <Unavailable
+            source="pe"
+            title={t`Platform keeps no list of a token's holders or transfers; this needs Platform Explorer's index`}
+          />
+        ) : (
+          <Empty kind="unsupported-network" title={t`Platform Explorer doesn't index devnets`} />
+        )}
       </Card>
     )
   }
-  if (isDevnet(token.net)) {
-    return (
-      <Card title={t`Holders and activity`} layer="platform" id="token-activity-note">
-        <Empty kind="unsupported-network" title={t`Platform Explorer doesn't index devnets`} />
-      </Card>
-    )
-  }
-  const count = indexed.data?.data?.totalTransitionsCount
+  const pending = indexed.isPending
+  const failed = indexed.isError
+  const pe = (value: ReactNode, known: boolean) =>
+    pending ? t`Loading…` : failed ? t`Not available right now` : known ? value : '—'
+  const count = (n: number | null | undefined) => pe(formatInt(n ?? 0), n != null)
+  const gas = record?.totalGasUsed
+  const txHash = created?.data?.txHash
+  const reserved = '\u00a0'
   return (
-    <Card
-      title={t`Holders and activity`}
-      layer="platform"
-      id="token-activity-note"
-      source={indexed.data ? stampOf(indexed.data) : undefined}
-      state={loadState(indexed)}
-      error={indexed.error}
-      onRetry={() => void indexed.refetch()}
-    >
+    <Card title={t`Holders and activity`} layer="platform" id="token-activity-note" source={stamps}>
       <KeyValue
+        columns={2}
         items={[
           {
             label: t`Transitions recorded`,
-            value: count === undefined || count === null ? '—' : formatInt(count),
+            value: count(record?.totalTransitionsCount),
             hint: (
               <>
                 <PageLink to={`/token/${token.id}`} search={{ tab: 'activity' }}>
@@ -153,8 +188,40 @@ function ActivityNote({ token }: { token: TokenView }) {
               </>
             ),
           },
+          {
+            label: t`Total gas spent`,
+            value: pe(gas != null ? <Amount value={gas} kind="credits" /> : null, gas != null),
+            hint: pending
+              ? reserved
+              : gas != null && !failed
+                ? t`${formatInt(gas)} credits`
+                : undefined,
+          },
+          { label: t`Burn transitions`, value: count(record?.totalBurnTransitionsCount) },
+          { label: t`Freeze transitions`, value: count(record?.totalFreezeTransitionsCount) },
+          {
+            label: t`Created`,
+            value: pe(
+              record?.timestamp != null ? <Time ms={record.timestamp} mode="both" /> : null,
+              record?.timestamp != null,
+            ),
+            hint: txHash ? (
+              <Entity kind="transition" id={txHash} />
+            ) : peContract.isPending && contractId !== '' ? (
+              reserved
+            ) : undefined,
+          },
+          creator,
         ]}
       />
+      {failed ? (
+        <ErrorState
+          error={indexed.error}
+          source="pe"
+          onRetry={() => void indexed.refetch()}
+          compact
+        />
+      ) : null}
     </Card>
   )
 }

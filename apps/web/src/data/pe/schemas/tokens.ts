@@ -8,6 +8,11 @@ const TokenLocalizationSchema = z.object({
   shouldCapitalize: z.boolean().nullish(),
 })
 
+/** Credits PE sends as digits or as a JSON number, which past 2^53 is read as near as JSON holds it rather than refused. */
+const zCredits = z
+  .union([z.string().regex(/^\d+$/), z.number().refine((n) => Number.isInteger(n) && n >= 0)])
+  .transform((v) => BigInt(v))
+
 export const PeTokenSchema = z.object({
   identifier: z.string(),
   position: z.number().nullish(),
@@ -27,7 +32,9 @@ export const PeTokenSchema = z.object({
   dataContractIdentifier: z.string(),
   decimals: z.number().nullish(),
   totalTransitionsCount: z.number().nullish(),
-  totalGasUsed: z.number().nullish(),
+  totalFreezeTransitionsCount: z.number().nullish(),
+  totalBurnTransitionsCount: z.number().nullish(),
+  totalGasUsed: zCredits.nullish(),
   balance: zBigint.nullish(),
 })
 

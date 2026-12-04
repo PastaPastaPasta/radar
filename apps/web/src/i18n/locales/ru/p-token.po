@@ -18,8 +18,9 @@ msgid "“{part}” is neither an identity ID nor a name."
 msgstr "«{part}» — это не ID идентичности и не имя."
 
 #. placeholder {0}: formatInt(found.balance)
+#. placeholder {0}: formatInt(gas)
 msgid "{0} credits"
-msgstr "{0} кредитов"
+msgstr "Кредиты: {0}"
 
 #. placeholder {0}: formatInt(totals.incomingTxs ?? 0)
 msgid "{0} incoming"
@@ -106,6 +107,9 @@ msgstr "Базовое предложение"
 msgid "Burn"
 msgstr "Сжигание"
 
+msgid "Burn transitions"
+msgstr "Переходы сжигания"
+
 msgid "Burning"
 msgstr "Сжигание"
 
@@ -155,6 +159,12 @@ msgstr "Владелец контракта"
 msgid "Contract: {0}…"
 msgstr "Контракт: {0}…"
 
+msgid "Created"
+msgstr "Создано"
+
+msgid "Creator"
+msgstr "Создатель"
+
 msgid "Decimals"
 msgstr "Десятичные знаки"
 
@@ -191,11 +201,17 @@ msgstr "Все токены, проиндексированные Platform Explo
 msgid "Freeze a balance"
 msgstr "Заморозить баланс"
 
+msgid "Freeze transitions"
+msgstr "Переходы заморозки"
+
 msgid "Freezing"
 msgstr "Заморозка"
 
 msgid "From"
 msgstr "От"
+
+msgid "From Platform Explorer"
+msgstr "Из Platform Explorer"
 
 msgid "Frozen"
 msgstr "Заморожен"
@@ -394,6 +410,9 @@ msgstr "Обзор"
 
 msgid "Owner"
 msgstr "Владелец"
+
+msgid "Owner of the contract that defines the token"
+msgstr "Владелец контракта, который определяет токен"
 
 #. placeholder {0}: search.owner.slice(0, 8)
 msgid "Owner: {0}…"
@@ -599,6 +618,9 @@ msgstr "Токены"
 
 msgid "Tokens with the most recent transitions"
 msgstr "Токены с самыми свежими переходами"
+
+msgid "Total gas spent"
+msgstr "Всего потрачено газа"
 
 msgid "Total supply"
 msgstr "Общее предложение"

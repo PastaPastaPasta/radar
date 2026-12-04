@@ -18,6 +18,7 @@ msgid "“{part}” is neither an identity ID nor a name."
 msgstr "« {part} » n’est ni un ID d’identité ni un nom."
 
 #. placeholder {0}: formatInt(found.balance)
+#. placeholder {0}: formatInt(gas)
 msgid "{0} credits"
 msgstr "{0} crédits"
 
@@ -106,6 +107,9 @@ msgstr "Offre de base"
 msgid "Burn"
 msgstr "Brûler"
 
+msgid "Burn transitions"
+msgstr "Transitions de brûlage"
+
 msgid "Burning"
 msgstr "Brûlage"
 
@@ -155,6 +159,12 @@ msgstr "Propriétaire du contrat"
 msgid "Contract: {0}…"
 msgstr "Contrat : {0}…"
 
+msgid "Created"
+msgstr "Créé"
+
+msgid "Creator"
+msgstr "Créateur"
+
 msgid "Decimals"
 msgstr "Décimales"
 
@@ -191,11 +201,17 @@ msgstr "Tous les jetons indexés par Platform Explorer, avec leur offre, leur pr
 msgid "Freeze a balance"
 msgstr "Geler un solde"
 
+msgid "Freeze transitions"
+msgstr "Transitions de gel"
+
 msgid "Freezing"
 msgstr "Gel"
 
 msgid "From"
 msgstr "De"
+
+msgid "From Platform Explorer"
+msgstr "Depuis Platform Explorer"
 
 msgid "Frozen"
 msgstr "Gelé"
@@ -394,6 +410,9 @@ msgstr "Aperçu"
 
 msgid "Owner"
 msgstr "Propriétaire"
+
+msgid "Owner of the contract that defines the token"
+msgstr "Propriétaire du contrat qui définit le jeton"
 
 #. placeholder {0}: search.owner.slice(0, 8)
 msgid "Owner: {0}…"
@@ -599,6 +618,9 @@ msgstr "Jetons"
 
 msgid "Tokens with the most recent transitions"
 msgstr "Jetons avec les transitions les plus récentes"
+
+msgid "Total gas spent"
+msgstr "Gaz total dépensé"
 
 msgid "Total supply"
 msgstr "Offre totale"

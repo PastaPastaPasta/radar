@@ -18,6 +18,7 @@ msgid "“{part}” is neither an identity ID nor a name."
 msgstr "“{part}” não é nem um ID de identidade nem um nome."
 
 #. placeholder {0}: formatInt(found.balance)
+#. placeholder {0}: formatInt(gas)
 msgid "{0} credits"
 msgstr "{0} créditos"
 
@@ -106,6 +107,9 @@ msgstr "Fornecimento base"
 msgid "Burn"
 msgstr "Queimar"
 
+msgid "Burn transitions"
+msgstr "Transições de queima"
+
 msgid "Burning"
 msgstr "Queima"
 
@@ -155,6 +159,12 @@ msgstr "Proprietário do contrato"
 msgid "Contract: {0}…"
 msgstr "Contrato: {0}…"
 
+msgid "Created"
+msgstr "Criado"
+
+msgid "Creator"
+msgstr "Criador"
+
 msgid "Decimals"
 msgstr "Casas decimais"
 
@@ -191,11 +201,17 @@ msgstr "Todos os tokens que o Platform Explorer indexou, com suprimento, preço 
 msgid "Freeze a balance"
 msgstr "Congelar um saldo"
 
+msgid "Freeze transitions"
+msgstr "Transições de congelamento"
+
 msgid "Freezing"
 msgstr "Congelamento"
 
 msgid "From"
 msgstr "De"
+
+msgid "From Platform Explorer"
+msgstr "Do Platform Explorer"
 
 msgid "Frozen"
 msgstr "Congelado"
@@ -394,6 +410,9 @@ msgstr "Visão geral"
 
 msgid "Owner"
 msgstr "Proprietário"
+
+msgid "Owner of the contract that defines the token"
+msgstr "Proprietário do contrato que define o token"
 
 #. placeholder {0}: search.owner.slice(0, 8)
 msgid "Owner: {0}…"
@@ -599,6 +618,9 @@ msgstr "Tokens"
 
 msgid "Tokens with the most recent transitions"
 msgstr "Tokens com as transições mais recentes"
+
+msgid "Total gas spent"
+msgstr "Gás total gasto"
 
 msgid "Total supply"
 msgstr "Suprimento total"
