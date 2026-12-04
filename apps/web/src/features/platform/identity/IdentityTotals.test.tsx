@@ -38,22 +38,24 @@ const field = (card: HTMLElement, name: string) =>
   card.querySelector<HTMLElement>(`[data-field="${name}"]`)
 
 describe('Identity activity totals', () => {
-  it('shows the top-ups, withdrawals and gas Platform Explorer indexed, stamped with it @NX-10', async () => {
+  it('shows the credits received, withdrawals and gas Platform Explorer indexed, stamped with it @NX-10', async () => {
     renderAt(`/identity/${M}`)
     const card = await totalsCard('Average gas spent')
-    await waitFor(() => expect(field(card, 'top-ups')).not.toBeNull())
-    expect(field(card, 'top-ups')).toHaveTextContent('DASH')
-    expect(card).toHaveTextContent('1,059,100,100,000 credits')
+    await waitFor(() => expect(field(card, 'received')).not.toBeNull())
+    expect(field(card, 'received')).toHaveTextContent('DASH')
+    expect(field(card, 'received')?.querySelector('[data-amount="1059100100000"]')).not.toBeNull()
+    expect(card).toHaveTextContent('Includes its funding and incoming transfers')
+    expect(card.querySelector('.rx-fiat'), 'no lifetime total is priced at today’s rate').toBeNull()
     expect(field(card, 'withdrawals')).toHaveTextContent('None')
     expect(field(card, 'last-withdrawal')).toHaveTextContent('None')
-    expect(card).toHaveTextContent('Never withdrew')
+    expect(card.textContent?.split('Never withdrew')).toHaveLength(2)
     expect(field(card, 'gas-total')).toHaveTextContent('1,089,100,821 credits')
     expect(field(card, 'gas-average')).toHaveTextContent('49,504,583 credits')
     expect(card).toHaveAttribute('data-reports', 'pe')
     expect(document.getElementById('identity-summary')).not.toBeNull()
   })
 
-  it('links the last withdrawal to its state transition, with its time when indexed @NX-10', async () => {
+  it('links the last withdrawal to its state transition, with the transition’s own time @NX-10', async () => {
     answer({
       totalTopUpsAmount: 0,
       totalWithdrawalsAmount: '2857221397949',
@@ -62,24 +64,38 @@ describe('Identity activity totals', () => {
     })
     renderAt(`/identity/${M}`)
     const card = await totalsCard('2,857,221,397,949 credits')
-    expect(field(card, 'top-ups')).toHaveTextContent('None')
-    expect(card).toHaveTextContent('Never topped up')
+    expect(field(card, 'received')).toHaveTextContent('None')
+    expect(card).toHaveTextContent('Never received credits')
     const link = within(field(card, 'last-withdrawal')!).getByRole('link')
     expect(link).toHaveAttribute(
       'href',
       expect.stringContaining(`/platform/tx/${WITHDRAWAL.toLowerCase()}`),
     )
-    expect(card.querySelector('time')).not.toBeNull()
+    await waitFor(() =>
+      expect(card.querySelector('time')).toHaveAttribute(
+        'datetime',
+        expect.stringContaining('2026-12-04'),
+      ),
+    )
   })
 
-  it('says when the last withdrawal’s time isn’t indexed @NX-10', async () => {
-    answer({
-      totalWithdrawalsAmount: 5000,
-      lastWithdrawalHash: WITHDRAWAL,
-      lastWithdrawalTimestamp: null,
-    })
+  it('says when Platform Explorer has no record of the last withdrawal’s transition @NX-10', async () => {
+    answer({ totalWithdrawalsAmount: 5000, lastWithdrawalHash: WITHDRAWAL })
+    server.use(
+      http.get(`*/transaction/${WITHDRAWAL.toLowerCase()}`, () =>
+        HttpResponse.json({ message: 'not found' }, { status: 404 }),
+      ),
+    )
     renderAt(`/identity/${M}`)
     await totalsCard('Time not indexed')
+  })
+
+  it('marks a total past 2^53 as approximate @NX-10', async () => {
+    answer({ totalWithdrawalsAmount: 2 ** 60 })
+    renderAt(`/identity/${M}`)
+    const card = await totalsCard('Average gas spent')
+    await waitFor(() => expect(field(card, 'withdrawals')).toHaveTextContent('≈'))
+    expect(field(card, 'gas-total')).not.toHaveTextContent('≈')
   })
 
   it('shows a dash and “Not indexed” for totals Platform Explorer leaves out @NX-10', async () => {
@@ -92,7 +108,7 @@ describe('Identity activity totals', () => {
     renderAt(`/identity/${M}`)
     const card = await totalsCard('Not indexed')
     await waitFor(() => expect(field(card, 'gas-total')).not.toBeNull())
-    for (const name of ['top-ups', 'withdrawals', 'gas-total', 'gas-average']) {
+    for (const name of ['received', 'withdrawals', 'gas-total', 'gas-average']) {
       expect(field(card, name)).toHaveTextContent('—')
     }
   })
@@ -120,10 +136,10 @@ describe('Identity activity totals', () => {
       }),
     )
     renderAt(`/identity/${M}`)
-    const card = await totalsCard('Total top-ups')
+    const card = await totalsCard('Total credits received')
     expect(card.querySelectorAll('dt')).toHaveLength(5)
     expect(card.querySelectorAll('[data-skeleton]')).toHaveLength(10)
-    expect(field(card, 'top-ups')).toBeNull()
+    expect(field(card, 'received')).toBeNull()
   })
 
   it('says Platform Explorer has no record of an identity it hasn’t indexed @NX-10', async () => {

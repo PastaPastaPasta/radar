@@ -36,7 +36,7 @@ const PublicKeySchema = z.object({
   securityLevel: z.string(),
   readOnly: z.boolean().nullish(),
   publicKeyHash: z.string().nullish(),
-  disabledAt: zCount.nullish().catch(null),
+  disabledAt: zCount.nullish().catch(undefined),
 })
 
 /** An indexer total: null when PE leaves it out or sends something unreadable, so the rest of the identity still parses. */
@@ -71,7 +71,6 @@ export const PeIdentitySchema = z.object({
   totalTopUpsAmount: digest(zTotal),
   totalWithdrawalsAmount: digest(zTotal),
   lastWithdrawalHash: digest(zHex64),
-  lastWithdrawalTimestamp: digest(zIsoDate),
   publicKeys: z
     .array(PublicKeySchema)
     .nullish()

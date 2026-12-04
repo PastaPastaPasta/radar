@@ -13,7 +13,6 @@ describe('PeIdentitySchema totals', () => {
       totalTopUpsAmount: 5076341000,
       totalWithdrawalsAmount: '2857221397949',
       lastWithdrawalHash: HASH,
-      lastWithdrawalTimestamp: '2026-11-30T10:00:00.000Z',
     })
     expect(out).toMatchObject({
       totalGasSpent: 12467374939n,
@@ -21,8 +20,15 @@ describe('PeIdentitySchema totals', () => {
       totalTopUpsAmount: 5076341000n,
       totalWithdrawalsAmount: 2857221397949n,
       lastWithdrawalHash: HASH.toLowerCase(),
-      lastWithdrawalTimestamp: Date.parse('2026-11-30T10:00:00.000Z'),
     })
+  })
+
+  it('leaves out PE’s last withdrawal time, which is the identity’s latest revision time', () => {
+    const out = PeIdentitySchema.parse({
+      identifier: ID,
+      lastWithdrawalTimestamp: '2026-11-30T10:00:00.000Z',
+    })
+    expect(out).not.toHaveProperty('lastWithdrawalTimestamp')
   })
 
   it('reads a missing or null total as null', () => {
@@ -37,7 +43,6 @@ describe('PeIdentitySchema totals', () => {
       totalTopUpsAmount: null,
       totalWithdrawalsAmount: null,
       lastWithdrawalHash: null,
-      lastWithdrawalTimestamp: null,
     })
   })
 
@@ -48,7 +53,6 @@ describe('PeIdentitySchema totals', () => {
       totalGasSpent: 1.5,
       totalTopUpsAmount: 'lots',
       lastWithdrawalHash: 'not-a-hash',
-      lastWithdrawalTimestamp: 'yesterday',
     })
     expect(out.balance).toBe(719071699n)
     expect(out).toMatchObject({
@@ -56,7 +60,6 @@ describe('PeIdentitySchema totals', () => {
       averageGasSpent: null,
       totalTopUpsAmount: null,
       lastWithdrawalHash: null,
-      lastWithdrawalTimestamp: null,
     })
   })
 
@@ -78,7 +81,7 @@ describe('PeIdentitySchema totals', () => {
         },
       ],
     })
-    expect(out.publicKeys[0]?.disabledAt).toBeNull()
+    expect(out.publicKeys[0]?.disabledAt).toBeUndefined()
   })
 
   it('reads a key’s disabledAt sent as a string, as PE now does', () => {
