@@ -109,7 +109,12 @@ const toggle = async (page: Page, name: string) => {
 function hostedRequests(page: Page): Request[] {
   const seen: Request[] = []
   page.on('request', (r) => {
-    if (/radar\.dashhq\.org|platform-explorer|hyphen|insight|kw\.vg/.test(r.url())) seen.push(r)
+    if (
+      /radar\.dashhq\.org|api\.(testnet\.)?pe\.dashhq\.org|platform-explorer|hyphen|insight|kw\.vg/.test(
+        r.url(),
+      )
+    )
+      seen.push(r)
   })
   return seen
 }

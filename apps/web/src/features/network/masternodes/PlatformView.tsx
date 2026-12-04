@@ -68,14 +68,17 @@ const proposedOf = (results: readonly UseQueryResult<Sourced<Map<string, bigint>
   pending: firstReadPending(results),
 })
 
-/** How far Platform Explorer's list of active validators goes: a list cut at its page size does not tell the set apart. */
+const ACTIVE_LIMIT = 100
+
+/** How far Platform Explorer's list of active validators goes: a full page with no total may be cut short. */
 function activeSetState(
   q: UseQueryResult<Sourced<{ items: readonly PeValidator[]; total?: number | undefined }>>,
 ): ReadState {
   if (failedOutright(q)) return 'error'
   if (!q.data) return 'pending'
   const { items, total } = q.data.data
-  return total !== undefined && total <= items.length ? 'done' : 'partial'
+  if (total !== undefined) return total <= items.length ? 'done' : 'partial'
+  return items.length < ACTIVE_LIMIT ? 'done' : 'partial'
 }
 
 export function PlatformView({ data, net, controls, indexers }: PlatformViewProps) {
@@ -83,7 +86,7 @@ export function PlatformView({ data, net, controls, indexers }: PlatformViewProp
   const { search } = controls
   const platform = useQuery({ ...radarQueries.platform(net), enabled: indexers })
   const validators = useQuery({
-    ...peQueries.validators(net, { isActive: true, limit: 100 }),
+    ...peQueries.validators(net, { isActive: true, limit: ACTIVE_LIMIT }),
     enabled: indexers,
   })
   const tip = useQuery(platformTipQuery(net))
