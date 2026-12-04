@@ -16,6 +16,7 @@ const NET = {
     other: '81x7N39zKLhYDpYg6vk9AUjapc8VMxuDDZGHSMxPna5m',
     name: 'pshenmic',
     paddr: 'dash1kpn8c0q9rpz09k8cy6pgzyqhln7yy00cdue3kgjx',
+    paddrBase58: 'Xk2janGSZx58dKxmhVjFRGG4wATMuEVU13',
     symbol: 'SANS',
     owner: '3sL6q6eVCR6y8Ld6Gr14cedhJWNBPmBp3S5VtRcckxzE',
     creator: '3sL6q6eVCR6y8Ld6Gr14cedhJWNBPmBp3S5VtRcckxzE',
@@ -27,6 +28,7 @@ const NET = {
     other: 'PJUBWbXWmzEYCs99rAAbnCiHRzrnhKLQrXbmSsuPBYB',
     name: 'therealslimshaddy5',
     paddr: 'tdash1kpgz9hk6tkn5zj3653s8qkjmk9439qkf0gt229dv',
+    paddrBase58: 'yTdAgPuFgiByksqV1Hhwgxbw3EdJRKQBwb',
     symbol: 'token',
     owner: '',
     creator: '8eTDkBhpQjHeqgbVeriwLeZr1tCa6yBGw76SckvD1cwc',
@@ -542,6 +544,18 @@ test.describe('Platform address', () => {
       await expectAccessible(page)
     })
 
+    test(`${net} opens the base58 form of an address at its bech32m address @PE-26`, async ({
+      page,
+    }) => {
+      await open(page, url(`/platform-address/${NET[net].paddrBase58}`, net), 'Platform address')
+      await expect(page).toHaveURL(
+        new RegExp(
+          `/platform-address/${NET[net].paddr}${net === 'testnet' ? '\\?network=testnet' : '$'}`,
+        ),
+      )
+      await expect(page.locator('#paddr-summary [data-paddr-balance]')).toContainText(/DASH/)
+    })
+
     test(`${net} lists the address's transitions, paged @PE-26`, async ({ page }) => {
       await open(page, url(`/platform-address/${NET[net].paddr}`, net), 'Platform address')
       const list = page.locator('#paddr-transitions')
@@ -575,6 +589,16 @@ test.describe('Platform address', () => {
     await expect(page.getByRole('link', { name: 'Open it on testnet' })).toHaveAttribute(
       'href',
       new RegExp(`network=testnet`),
+    )
+  })
+
+  test('says the base58 form of a testnet address belongs to testnet @PE-26', async ({ page }) => {
+    await page.goto(`/platform-address/${NET.testnet.paddrBase58}`)
+    await expect(page.getByText('This is a testnet address.')).toBeVisible()
+    await expect(page).toHaveURL(new RegExp(`/platform-address/${NET.testnet.paddr}$`))
+    await expect(page.getByRole('link', { name: 'Open it on testnet' })).toHaveAttribute(
+      'href',
+      new RegExp(`/platform-address/${NET.testnet.paddr}\\?network=testnet`),
     )
   })
 
