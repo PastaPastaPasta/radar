@@ -21,14 +21,19 @@ export function usePeScroll<Row, K extends QueryKey>(opts: {
   getRowId: (row: Row) => string
   /** Rows of a page that are shown, for a filter Platform Explorer can't apply. */
   keep?: (row: Row) => boolean
+  /** Reorders rows within each page, preserving page boundaries for scroll anchoring and URL state. */
+  order?: (rows: readonly Row[]) => readonly Row[]
   enabled?: boolean
 }): PeScroll<Row> {
-  const { limit, keep } = opts
+  const { limit, keep, order } = opts
   const chain = usePageChain({
     listKey: `${opts.listKey}\u0000${limit}`,
     start: Math.max(1, opts.start),
     query: opts.page,
-    rows: (p: Sourced<Page<Row>>) => (keep ? p.data.items.filter(keep) : p.data.items),
+    rows: (p: Sourced<Page<Row>>) => {
+      const kept = keep ? p.data.items.filter(keep) : p.data.items
+      return order ? order(kept) : kept
+    },
     getRowId: opts.getRowId,
     next: (p, n) =>
       (p.data.total === undefined ? p.data.items.length >= limit : n * limit < p.data.total)

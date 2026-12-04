@@ -17,9 +17,9 @@ const hasTimestamp = (row: PeIdentity): row is PeIdentity & { timestamp: number 
  * `timestamp: null`) between dated regular identities. For `created` sorts, keep dated rows in
  * chronological order and place undated rows last in both directions.
  */
-export function sortIdentityRows(rows: readonly PeIdentity[], sort: string): PeIdentity[] {
+export function sortIdentityRows(rows: readonly PeIdentity[], sort: string): readonly PeIdentity[] {
   const { id, desc } = parseIdentitySort(sort)
-  if (id !== 'created') return rows as PeIdentity[]
+  if (id !== 'created') return rows
   return [...rows].sort((a, b) => {
     const aHas = hasTimestamp(a)
     const bHas = hasTimestamp(b)

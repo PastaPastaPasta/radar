@@ -1,10 +1,19 @@
 import type { MessageDescriptor } from '@lingui/core'
-import { msg } from '@lingui/core/macro'
+import { msg, plural } from '@lingui/core/macro'
 import { useLingui } from '@lingui/react/macro'
 import { useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import type { ColumnDef } from '@tanstack/react-table'
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
 import { useDecentralizedOnly } from '@/data/health'
 import { peQueries } from '@/data/pe/queries'
 import type { PeIdentity } from '@/data/pe/schemas'
@@ -94,9 +103,9 @@ function IdentityList({ search }: { search: IdentitiesFilters }) {
     page: (page) => peQueries.identities(net, peIdentitiesQuery(search, page)),
     getRowId: (r: PeIdentity) => r.identifier,
     keep: (r) => inDateRange(r, search.from, search.to),
+    order: (items) => sortIdentityRows(items, search.sort),
   })
   const { rows, total, stamps } = list
-  const sortedRows = useMemo(() => sortIdentityRows(rows, search.sort), [rows, search.sort])
 
   const columns = useMemo<ColumnDef<PeIdentity>[]>(
     () => [
@@ -136,7 +145,7 @@ function IdentityList({ search }: { search: IdentitiesFilters }) {
           align: 'end',
           numeric: true,
           phone: 'secondary',
-          phoneUnit: (r) => ((r.totalTxs ?? 0) === 1 ? t`transition` : t`transitions`),
+          phoneUnit: (r) => plural(r.totalTxs ?? 0, { one: 'transition', other: 'transitions' }),
         },
       },
       {
@@ -246,7 +255,7 @@ function IdentityList({ search }: { search: IdentitiesFilters }) {
       </div>
       {tokens.length > 0 ? (
         <ActiveFilters
-          matches={total ?? sortedRows.length}
+          matches={total ?? rows.length}
           tokens={tokens}
           onRemove={clear}
           onClear={() => {
@@ -269,7 +278,7 @@ function IdentityList({ search }: { search: IdentitiesFilters }) {
           <DataTable
             caption={t`Identities`}
             columns={columns}
-            rows={sortedRows}
+            rows={rows}
             getRowId={list.getRowId}
             rowLink={(r) => ({ to: '/identity/$id', params: { id: r.identifier } }) as never}
             state={list.state}
@@ -296,30 +305,63 @@ function MoreFilters({ count, children }: { count: number; children: ReactNode }
   const panelId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    const panel = panelRef.current
+    if (!open || !panel) return
+    const update = () => {
+      const btn = buttonRef.current?.getBoundingClientRect()
+      if (!btn) return
+      const width = panel.getBoundingClientRect().width
+      const margin = 16
+      const overflowsRight = btn.left + width > window.innerWidth - margin
+      const fitsLeft = btn.right - width >= margin
+      if (overflowsRight && fitsLeft) panel.dataset.align = 'end'
+      else delete panel.dataset.align
+    }
+    update()
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('resize', update)
+      delete panel.dataset.align
+    }
+  }, [open])
 
   useEffect(() => {
-    if (!open) return
+    const root = rootRef.current
+    if (!open || !root) return
     const onClick = (e: MouseEvent) => {
       const target = e.target
       if (!(target instanceof Node) || !target.isConnected) return
-      if (rootRef.current?.contains(target)) return
+      if (root.contains(target)) return
       setOpen(false)
     }
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
+      e.stopPropagation()
       setOpen(false)
       buttonRef.current?.focus()
     }
     document.addEventListener('click', onClick)
-    document.addEventListener('keydown', onKeyDown)
+    root.addEventListener('keydown', onKeyDown)
     return () => {
       document.removeEventListener('click', onClick)
-      document.removeEventListener('keydown', onKeyDown)
+      root.removeEventListener('keydown', onKeyDown)
     }
   }, [open])
 
   return (
-    <div ref={rootRef} className="rx-moref">
+    <div
+      ref={rootRef}
+      className="rx-moref"
+      onBlur={(e) => {
+        const next = e.relatedTarget
+        if (open && next instanceof Node && !rootRef.current?.contains(next)) {
+          setOpen(false)
+        }
+      }}
+    >
       <button
         ref={buttonRef}
         type="button"
@@ -333,7 +375,12 @@ function MoreFilters({ count, children }: { count: number; children: ReactNode }
         {t`More filters`}
         {count > 0 ? <span className="rx-count"> {count}</span> : null}
       </button>
-      <div id={panelId} className="rx-moref__panel" data-open={open ? '' : undefined}>
+      <div
+        ref={panelRef}
+        id={panelId}
+        className="rx-moref__panel"
+        data-open={open ? '' : undefined}
+      >
         {children}
       </div>
     </div>

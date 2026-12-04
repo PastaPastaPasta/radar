@@ -21,6 +21,10 @@ msgstr "{0, plural, other {コントラクトに関係する種類の直近 # �
 msgid "{0, plural, one {From its one transition of a type that acts on a contract.} other {From all # of its transitions of the types that act on a contract.}}"
 msgstr "{0, plural, other {コントラクトに関係する種類の全 # 件のトランジションから。}}"
 
+#. placeholder {0}: r.totalTxs ?? 0
+msgid "{0, plural, one {transition} other {transitions}}"
+msgstr "{0, plural, other {トランジション}}"
+
 #. placeholder {0}: formatInt(found.balance)
 #. placeholder {0}: formatInt(n)
 msgid "{0} credits"
@@ -584,13 +588,7 @@ msgstr "投票先"
 msgid "Transfers"
 msgstr "送金"
 
-msgid "transition"
-msgstr "トランジション"
-
 msgid "Transition"
-msgstr "トランジション"
-
-msgid "transitions"
 msgstr "トランジション"
 
 msgid "Transitions"

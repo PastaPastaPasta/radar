@@ -1294,22 +1294,23 @@ button.rx-src--proof:hover {
   margin-top: 6px;
   display: grid;
   gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
   padding: 12px;
   border: 1px solid var(--dh-line-2);
   border-radius: var(--dh-r2);
   background: var(--dh-surface);
   box-shadow: 0 10px 25px rgb(0 0 0 / 0.14);
 }
-@media (min-width: 1024px) {
-  .rx-moref__panel[data-open] {
-    left: auto;
-    right: 0;
-  }
+.rx-moref__panel[data-open][data-align='end'] {
+  left: auto;
+  right: 0;
 }
 @media (max-width: 640px) {
   .rx-moref,
   .rx-moref__panel,
-  .rx-moref__panel[data-open] {
+  .rx-moref__panel[data-open],
+  .rx-moref__panel[data-open][data-align='end'] {
     display: contents;
   }
 }

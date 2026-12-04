@@ -32,7 +32,26 @@ function lingui(...args) {
 
 /** The variables and tags a message uses; a translation must use exactly the same ones. */
 function placeholders(text) {
-  const names = [...text.matchAll(/\{\s*(\w+)\s*[,}]/g)].map((m) => m[1])
+  const names = []
+  const stack = []
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i]
+    if (ch === '{') {
+      if (stack[stack.length - 1] === 'plural') {
+        stack.push('branch')
+        continue
+      }
+      const m = text.slice(i).match(/^\{\s*(\w+)\s*(?:,\s*(plural|selectordinal|select)\b|[,}])/)
+      if (m) {
+        names.push(m[1])
+        stack.push(m[2] ? 'plural' : 'arg')
+      } else {
+        stack.push('arg')
+      }
+    } else if (ch === '}' && stack.length > 0) {
+      stack.pop()
+    }
+  }
   const tags = [...text.matchAll(/<\/?(\d+)\s*\/?>/g)].map((m) => m[0])
   return [...new Set(names), ...new Set(tags)].sort().join(' ')
 }

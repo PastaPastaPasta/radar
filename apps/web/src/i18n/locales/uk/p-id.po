@@ -21,6 +21,10 @@ msgstr "{0, plural, one {Останні переходи типів, що сто
 msgid "{0, plural, one {From its one transition of a type that acts on a contract.} other {From all # of its transitions of the types that act on a contract.}}"
 msgstr "{0, plural, one {Усі переходи типів, що стосуються контракту: #.} few {Усі переходи типів, що стосуються контракту: #.} many {Усі переходи типів, що стосуються контракту: #.} other {Усі переходи типів, що стосуються контракту: #.}}"
 
+#. placeholder {0}: r.totalTxs ?? 0
+msgid "{0, plural, one {transition} other {transitions}}"
+msgstr "{0, plural, one {перехід} few {переходи} many {переходів} other {переходів}}"
+
 #. placeholder {0}: formatInt(found.balance)
 #. placeholder {0}: formatInt(n)
 msgid "{0} credits"
@@ -584,14 +588,8 @@ msgstr "За"
 msgid "Transfers"
 msgstr "Перекази"
 
-msgid "transition"
-msgstr "перехід"
-
 msgid "Transition"
 msgstr "Перехід"
-
-msgid "transitions"
-msgstr "переходів"
 
 msgid "Transitions"
 msgstr "Переходи"

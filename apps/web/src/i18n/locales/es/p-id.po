@@ -21,6 +21,10 @@ msgstr "{0, plural, one {De su última transición de un tipo que actúa sobre u
 msgid "{0, plural, one {From its one transition of a type that acts on a contract.} other {From all # of its transitions of the types that act on a contract.}}"
 msgstr "{0, plural, one {De su única transición de un tipo que actúa sobre un contrato.} other {De sus # transiciones de los tipos que actúan sobre un contrato.}}"
 
+#. placeholder {0}: r.totalTxs ?? 0
+msgid "{0, plural, one {transition} other {transitions}}"
+msgstr "{0, plural, one {transición} other {transiciones}}"
+
 #. placeholder {0}: formatInt(found.balance)
 #. placeholder {0}: formatInt(n)
 msgid "{0} credits"
@@ -584,14 +588,8 @@ msgstr "Hacia"
 msgid "Transfers"
 msgstr "Transferencias"
 
-msgid "transition"
-msgstr "transición"
-
 msgid "Transition"
 msgstr "Transición"
-
-msgid "transitions"
-msgstr "transiciones"
 
 msgid "Transitions"
 msgstr "Transiciones"
