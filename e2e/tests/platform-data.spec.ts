@@ -303,6 +303,46 @@ test.describe('documents browser', () => {
   })
 })
 
+test.describe('document by its ID alone', () => {
+  const DOC = 'FXyN2NZAdRFADgBQfb1XM1Qq7pWoEcgSWj1GaiQJqcrS'
+  const UNKNOWN = {
+    mainnet: '5DbLwAxGBzUzo81VewMUwn4b5P4bpv9FNFybi25XB5Bk',
+    testnet: 'BjixEUbqeUZK7BRdqtLgjzwFBovx4BRwS2iwhMriiYqp',
+  } as const
+
+  for (const net of ['mainnet', 'testnet'] as const) {
+    test(`${net}: a Platform Explorer document link opens the document page @PE-18`, async ({
+      page,
+    }) => {
+      await page.goto(withQuery(`/document/${DOC}`, networkQuery(net), 'tab=meta'))
+      await expect(page).toHaveURL(new RegExp(`/document/${DPNS}/domain/${DOC}\\?`))
+      const search = searchOf(page)
+      expect(search.get('tab')).toBe('meta')
+      expect(search.get('network')).toBe(net === 'mainnet' ? null : net)
+      await expect(page.getByRole('heading', { level: 1, name: 'domain' })).toBeVisible()
+      await settled(page)
+      await expectAccessible(page)
+    })
+
+    test(`${net}: an ID Platform Explorer has no document for says so @PE-18`, async ({ page }) => {
+      await go(page, `/document/${UNKNOWN[net]}`, net)
+      await expect(page.getByText('Platform Explorer has no document with this ID.')).toBeVisible()
+      await expect(page).toHaveURL(new RegExp(`/document/${UNKNOWN[net]}`))
+      await expect(page.getByRole('link', { name: /Search for this ID/ })).toBeVisible()
+      await expectAccessible(page)
+    })
+  }
+
+  test('mainnet: in Decentralized only mode the page says the contract and type are needed @PE-18', async ({
+    page,
+  }) => {
+    await go(page, `/document/${DOC}`, 'mainnet', 'sources=decentralized')
+    await expect(page.getByText(/Opening a document needs its contract and type/)).toBeVisible()
+    await expect(page).toHaveURL(new RegExp(`/document/${DOC}`))
+    await expectAccessible(page)
+  })
+})
+
 test.describe('document page', () => {
   test('mainnet: a document shows its data and its metadata @NX-23', async ({ page }) => {
     await go(
