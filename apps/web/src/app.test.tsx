@@ -134,6 +134,19 @@ describe('legacy and alias paths', () => {
     await waitFor(() => expect(byHash.location.pathname).toBe(`/block/${hash}`))
   })
 
+  it('opens a Platform Explorer address on testnet', async () => {
+    const history = renderAt('/developers/broadcast?network=testnet&op=x')
+    await waitFor(() => expect(history.location.pathname).toBe('/tools/transition'))
+    expect(history.location.search).toBe('?network=testnet')
+  })
+
+  it('shows Not found for a Platform Explorer document with only its id', async () => {
+    renderAt('/document/GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec')
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Page not found' }),
+    ).toBeInTheDocument()
+  })
+
   it('keeps the day when it opens an Insight blocks list', async () => {
     const history = renderAt('/insight/blocks?blockDate=2026-10-01')
     await waitFor(() => expect(history.location.pathname).toBe('/blocks'))

@@ -295,6 +295,39 @@ test.describe('old paths', () => {
   })
 })
 
+test.describe('Platform Explorer addresses', () => {
+  // The landing pages read ids no recording has; only the address they land on is checked.
+  test.use({ allowFixtureMisses: true })
+
+  const PE_HASH = '9FA47B96FA20065706715DD54D1D67F354F89CD06358B004FB99DD7DA3E7EDE1'
+  const PE_ID = 'GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec'
+  const PE_URLS: [string, string][] = [
+    [`/transaction/${PE_HASH}`, `/platform/tx/${PE_HASH}`],
+    [`/dataContract/${PE_ID}?tab=schema`, `/contract/${PE_ID}?tab=schema`],
+    [`/validator/${PE_HASH}`, `/mn/${PE_HASH}?tab=platform`],
+    ['/masternodeVotes', '/votes'],
+    [`/contestedResource/${btoa('["dash","market"]')}`, '/contest/market'],
+  ]
+
+  for (const net of ['mainnet', 'testnet'] as const) {
+    test(`${net} Platform Explorer addresses open the same page on Radar`, async ({ page }) => {
+      for (const [from, to] of PE_URLS) {
+        await page.goto(withQuery(from, networkQuery(net)))
+        const want = new URL(withQuery(to, networkQuery(net)), 'http://x')
+        want.searchParams.sort()
+        await expect(page).toHaveURL(
+          (url) => url.pathname + url.search === want.pathname + want.search,
+        )
+      }
+    })
+  }
+
+  test('a Platform Explorer document with only its id is not found', async ({ page }) => {
+    await page.goto(`/document/${PE_ID}`)
+    await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible()
+  })
+})
+
 test.describe('phone navigation', () => {
   test.skip(({ viewport }) => (viewport?.width ?? 0) > 600, 'phone layout only')
 
