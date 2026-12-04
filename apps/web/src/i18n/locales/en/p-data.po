@@ -82,9 +82,6 @@ msgstr "A contract ID"
 msgid "A contract ID is 44 base58 characters or fewer."
 msgstr "A contract ID is 44 base58 characters or fewer."
 
-msgid "A copy of the document types, tokens and groups of <0>{id}</0>."
-msgstr "A copy of the document types, tokens and groups of <0>{id}</0>."
-
 msgid "A data contract defines what an application stores on Platform: its document types, their indices and any tokens. Pick a starting point here, then edit, sign and register it in Bridge."
 msgstr "A data contract defines what an application stores on Platform: its document types, their indices and any tokens. Pick a starting point here, then edit, sign and register it in Bridge."
 
@@ -169,8 +166,14 @@ msgstr "Bridge estimates the fee from the contract’s document types, indices a
 msgid "Bridge opens {net} only if you have added it in Bridge under that name. Otherwise Bridge registers the contract on testnet."
 msgstr "Bridge opens {net} only if you have added it in Bridge under that name. Otherwise Bridge registers the contract on testnet."
 
+msgid "Bridge reads numbers as JavaScript numbers, so these integers above 9,007,199,254,740,991 would change. Check them in Bridge before you register."
+msgstr "Bridge reads numbers as JavaScript numbers, so these integers above 9,007,199,254,740,991 would change. Check them in Bridge before you register."
+
 msgid "Bridge signs in your browser. Radar never asks for a key."
 msgstr "Bridge signs in your browser. Radar never asks for a key."
+
+msgid "Bridge would round some numbers"
+msgstr "Bridge would round some numbers"
 
 msgid "Browse documents"
 msgstr "Browse documents"
@@ -186,6 +189,9 @@ msgstr "Change or clear the filters to see more."
 
 msgid "Changed"
 msgstr "Changed"
+
+msgid "Changed so that your identity controls the copy"
+msgstr "Changed so that your identity controls the copy"
 
 msgid "Changes"
 msgstr "Changes"
@@ -240,6 +246,9 @@ msgstr "Copied"
 
 msgid "Copy contract JSON"
 msgstr "Copy contract JSON"
+
+msgid "Couldn’t copy. Select the JSON below and copy it yourself."
+msgstr "Couldn’t copy. Select the JSON below and copy it yourself."
 
 msgid "Create a contract"
 msgstr "Create a contract"
@@ -328,6 +337,9 @@ msgstr "Group"
 msgid "Groups"
 msgstr "Groups"
 
+msgid "Groups are left out: their members are identities of the original contract."
+msgstr "Groups are left out: their members are identities of the original contract."
+
 msgid "Groups of this contract"
 msgstr "Groups of this contract"
 
@@ -354,9 +366,6 @@ msgstr "Index {index} has no property “{field}” to order by."
 
 msgid "Indices of {type}"
 msgstr "Indices of {type}"
-
-msgid "Its tokens and groups still name the original contract’s identities: group members, who may mint, freeze or change rules, and who receives new tokens. Replace them with your own in Bridge before you register, or they control your contract’s tokens."
-msgstr "Its tokens and groups still name the original contract’s identities: group members, who may mint, freeze or change rules, and who receives new tokens. Replace them with your own in Bridge before you register, or they control your contract’s tokens."
 
 msgid "Keeps history"
 msgstr "Keeps history"
@@ -393,6 +402,9 @@ msgstr "Name"
 
 msgid "Never"
 msgstr "Never"
+
+msgid "New tokens no longer go to a fixed identity of the original contract: whoever mints chooses where they go."
+msgstr "New tokens no longer go to a fixed identity of the original contract: whoever mints chooses where they go."
 
 msgid "No"
 msgstr "No"
@@ -517,6 +529,9 @@ msgstr "Owner and date narrow the rows as they load; Platform Explorer lists the
 msgid "Owner names are unavailable: the Platform SDK didn’t answer."
 msgstr "Owner names are unavailable: the Platform SDK didn’t answer."
 
+msgid "Permissions held by an identity or a group of the original contract now belong to the contract owner."
+msgstr "Permissions held by an identity or a group of the original contract now belong to the contract owner."
+
 msgid "Platform"
 msgstr "Platform"
 
@@ -550,6 +565,9 @@ msgstr "Power"
 msgid "power {power}"
 msgstr "power {power}"
 
+msgid "Pre-programmed distributions to identities of the original contract are left out."
+msgstr "Pre-programmed distributions to identities of the original contract are left out."
+
 msgid "Primary key ($id)"
 msgstr "Primary key ($id)"
 
@@ -570,6 +588,9 @@ msgstr "Provenance"
 
 msgid "Query"
 msgstr "Query"
+
+msgid "Radar can’t tell what they do here, so it won’t open Bridge with them. Copy the JSON, replace each one with your own identity or remove it in Bridge’s contract step, then register."
+msgstr "Radar can’t tell what they do here, so it won’t open Bridge with them. Copy the JSON, replace each one with your own identity or remove it in Bridge’s contract step, then register."
 
 msgid "Read-only"
 msgstr "Read-only"
@@ -643,6 +664,9 @@ msgstr "Start from"
 msgid "Start from scratch in Bridge"
 msgstr "Start from scratch in Bridge"
 
+msgid "Starts from the document types, settings and tokens of <0>{id}</0>."
+msgstr "Starts from the document types, settings and tokens of <0>{id}</0>."
+
 msgid "starts with"
 msgstr "starts with"
 
@@ -694,8 +718,14 @@ msgstr "The list of every contract needs Platform Explorer"
 msgid "The order must include “{field}”, which has an in or range clause."
 msgstr "The order must include “{field}”, which has an in or range clause."
 
+msgid "The perpetual distribution now pays the contract owner instead of an identity of the original contract."
+msgstr "The perpetual distribution now pays the contract owner instead of an identity of the original contract."
+
 msgid "The smallest valid contract: one document type with one property, to rename and grow."
 msgstr "The smallest valid contract: one document type with one property, to rename and grow."
+
+msgid "The tokens’ main control group is removed, since groups are left out."
+msgstr "The tokens’ main control group is removed, since groups are left out."
 
 msgid "The values of the “in” clause on “{field}” must all be different."
 msgstr "The values of the “in” clause on “{field}” must all be different."
@@ -726,6 +756,9 @@ msgstr "This contract has no groups."
 
 msgid "This contract has no version {wantedVersion}."
 msgstr "This contract has no version {wantedVersion}."
+
+msgid "This copy still names identities of the original contract"
+msgstr "This copy still names identities of the original contract"
 
 msgid "This document type doesn’t keep its history."
 msgstr "This document type doesn’t keep its history."

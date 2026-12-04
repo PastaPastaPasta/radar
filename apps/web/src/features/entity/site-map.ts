@@ -752,8 +752,13 @@ export const SITE_GROUPS: Record<SiteGroup, { title: MessageDescriptor; pages: s
 
 const BY_PATH = new Map(SITE_MAP.map((p) => [p.path, p]))
 
+/**
+ * A route id as the site map writes it: no trailing slash, and no trailing `_` on a segment (`/contracts_/new`, the
+ * route file that sits beside `/contracts` instead of inside it, is `/contracts/new`).
+ */
 export function normalizeRoutePath(path: string): string {
-  return path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path
+  const plain = path.replace(/([^/])_(?=\/|$)/g, '$1')
+  return plain.length > 1 && plain.endsWith('/') ? plain.slice(0, -1) : plain
 }
 
 export function findPage(routeId: string): SitePage | undefined {

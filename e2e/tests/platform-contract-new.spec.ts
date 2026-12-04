@@ -7,6 +7,8 @@ const expect = baseExpect.configure({ timeout: 15_000 })
 
 const DPNS = 'GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec'
 const LARGE_TESTNET = '5ofyNoMo8YriuoEFW4aTt1vkhyecurXso1Yyif324rfV'
+const GROUP_TOKEN = '49PJEnNx7ReCitzkLdkDNr4s6RScGsnNexcdSZJ1ph5N'
+const GROUP_MEMBER = '5DbLwAxGBzUzo81VewMUwn4b5P4bpv9FNFybi25XB5Bk'
 const H1 = 'Create a data contract'
 
 /** What a Bridge link carries, decoded the way Bridge's `?contract=` deep link decodes it. */
@@ -58,6 +60,18 @@ test.describe('create a data contract', () => {
     const draft = await handOff(page, '[data-open-bridge]')
     expect(draft.network).toBe('testnet')
     expect(Object.keys(draft.contract!.documentSchemas)).toEqual(['domain', 'preorder'])
+  })
+
+  test('a copied token contract answers to its new owner @X-11', async ({ page }) => {
+    await page.goto(`/contracts/new?from=${GROUP_TOKEN}&network=testnet`)
+    await expect(page.locator('[data-claimed]')).toBeVisible()
+    await expect(page.locator('[data-claim="groups"]')).toBeVisible()
+    await expect(page.locator('[data-section-nav="platform"] [aria-current="page"]')).toHaveText(
+      'Contracts',
+    )
+    const draft = await handOff(page, '[data-open-bridge]')
+    expect(draft.contract).not.toHaveProperty('groups')
+    expect(JSON.stringify(draft.contract)).not.toContain(GROUP_MEMBER)
   })
 
   test('a contract too long for a link is copied instead', async ({ page }) => {

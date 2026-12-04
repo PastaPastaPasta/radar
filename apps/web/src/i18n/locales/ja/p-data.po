@@ -82,9 +82,6 @@ msgstr "コントラクト ID"
 msgid "A contract ID is 44 base58 characters or fewer."
 msgstr "コントラクト ID は base58 で 44 文字以内です。"
 
-msgid "A copy of the document types, tokens and groups of <0>{id}</0>."
-msgstr "<0>{id}</0> のドキュメントの種類、トークン、グループのコピーです。"
-
 msgid "A data contract defines what an application stores on Platform: its document types, their indices and any tokens. Pick a starting point here, then edit, sign and register it in Bridge."
 msgstr "データコントラクトは、アプリケーションが Platform に保存する内容（ドキュメントの種類、そのインデックス、トークン）を定義します。ここで出発点を選び、Bridge で編集、署名、登録します。"
 
@@ -169,8 +166,14 @@ msgstr "署名の前に、Bridge がコントラクトのドキュメントの�
 msgid "Bridge opens {net} only if you have added it in Bridge under that name. Otherwise Bridge registers the contract on testnet."
 msgstr "Bridge が {net} を開くのは、その名前で Bridge に追加済みの場合だけです。そうでなければ、Bridge はコントラクトを testnet に登録します。"
 
+msgid "Bridge reads numbers as JavaScript numbers, so these integers above 9,007,199,254,740,991 would change. Check them in Bridge before you register."
+msgstr "Bridge は数値を JavaScript の数値として読むため、9,007,199,254,740,991 を超えるこれらの整数は値が変わります。登録前に Bridge で確認してください。"
+
 msgid "Bridge signs in your browser. Radar never asks for a key."
 msgstr "署名はブラウザ内の Bridge で行います。Radar が鍵を求めることはありません。"
+
+msgid "Bridge would round some numbers"
+msgstr "Bridge で一部の数値が丸められます"
 
 msgid "Browse documents"
 msgstr "ドキュメントを見る"
@@ -186,6 +189,9 @@ msgstr "フィルターを変更またはクリアすると、さらに表示さ
 
 msgid "Changed"
 msgstr "変更"
+
+msgid "Changed so that your identity controls the copy"
+msgstr "あなたのアイデンティティがコピーを管理できるよう変更しました"
 
 msgid "Changes"
 msgstr "変更"
@@ -240,6 +246,9 @@ msgstr "コピーしました"
 
 msgid "Copy contract JSON"
 msgstr "コントラクトの JSON をコピー"
+
+msgid "Couldn’t copy. Select the JSON below and copy it yourself."
+msgstr "コピーできませんでした。下の JSON を選択して手動でコピーしてください。"
 
 msgid "Create a contract"
 msgstr "コントラクトを作成"
@@ -328,6 +337,9 @@ msgstr "グループ"
 msgid "Groups"
 msgstr "グループ"
 
+msgid "Groups are left out: their members are identities of the original contract."
+msgstr "グループは含めません。メンバーが元のコントラクトのアイデンティティだからです。"
+
 msgid "Groups of this contract"
 msgstr "このコントラクトのグループ"
 
@@ -354,9 +366,6 @@ msgstr "インデックス {index} には並べ替えに使えるプロパティ
 
 msgid "Indices of {type}"
 msgstr "{type} のインデックス"
-
-msgid "Its tokens and groups still name the original contract’s identities: group members, who may mint, freeze or change rules, and who receives new tokens. Replace them with your own in Bridge before you register, or they control your contract’s tokens."
-msgstr "このトークンとグループには、元のコントラクトのアイデンティティ（グループのメンバー、発行・凍結・ルール変更ができる者、新しいトークンの受取人）がそのまま残っています。登録前に Bridge で自分のものに置き換えてください。そうしないと、あなたのコントラクトのトークンを彼らが管理することになります。"
 
 msgid "Keeps history"
 msgstr "履歴を保持"
@@ -393,6 +402,9 @@ msgstr "名前"
 
 msgid "Never"
 msgstr "なし"
+
+msgid "New tokens no longer go to a fixed identity of the original contract: whoever mints chooses where they go."
+msgstr "新しいトークンは元のコントラクトの固定アイデンティティには送られなくなり、発行する人が送り先を選びます。"
 
 msgid "No"
 msgstr "いいえ"
@@ -517,6 +529,9 @@ msgstr "所有者と日付は、読み込まれた行を順に絞り込みます
 msgid "Owner names are unavailable: the Platform SDK didn’t answer."
 msgstr "オーナー名を取得できません。Platform SDK が応答しませんでした。"
 
+msgid "Permissions held by an identity or a group of the original contract now belong to the contract owner."
+msgstr "元のコントラクトのアイデンティティやグループが持っていた権限は、コントラクトのオーナーに移りました。"
+
 msgid "Platform"
 msgstr "Platform"
 
@@ -550,6 +565,9 @@ msgstr "重み"
 msgid "power {power}"
 msgstr "重み {power}"
 
+msgid "Pre-programmed distributions to identities of the original contract are left out."
+msgstr "元のコントラクトのアイデンティティへの事前にプログラムされた配布は含めません。"
+
 msgid "Primary key ($id)"
 msgstr "プライマリキー（$id）"
 
@@ -570,6 +588,9 @@ msgstr "出所"
 
 msgid "Query"
 msgstr "クエリ"
+
+msgid "Radar can’t tell what they do here, so it won’t open Bridge with them. Copy the JSON, replace each one with your own identity or remove it in Bridge’s contract step, then register."
+msgstr "Radar にはここでの役割が判断できないため、これらを含んだまま Bridge は開きません。JSON をコピーし、Bridge のコントラクト手順でそれぞれを自分のアイデンティティに置き換えるか削除してから登録してください。"
 
 msgid "Read-only"
 msgstr "読み取り専用"
@@ -643,6 +664,9 @@ msgstr "出発点"
 msgid "Start from scratch in Bridge"
 msgstr "Bridge でゼロから始める"
 
+msgid "Starts from the document types, settings and tokens of <0>{id}</0>."
+msgstr "<0>{id}</0> のドキュメントの種類、設定、トークンから始めます。"
+
 msgid "starts with"
 msgstr "で始まる"
 
@@ -694,8 +718,14 @@ msgstr "すべてのコントラクトの一覧には Platform Explorer が必�
 msgid "The order must include “{field}”, which has an in or range clause."
 msgstr "並べ替えには、in 条件または範囲条件を持つ「{field}」を含める必要があります。"
 
+msgid "The perpetual distribution now pays the contract owner instead of an identity of the original contract."
+msgstr "継続的な配布の受取人は、元のコントラクトのアイデンティティではなくコントラクトのオーナーになりました。"
+
 msgid "The smallest valid contract: one document type with one property, to rename and grow."
 msgstr "最小の有効なコントラクト。プロパティが 1 つのドキュメントの種類が 1 つで、名前を変えて拡張できます。"
+
+msgid "The tokens’ main control group is removed, since groups are left out."
+msgstr "グループを含めないため、トークンのメインコントロールグループは削除しました。"
 
 msgid "The values of the “in” clause on “{field}” must all be different."
 msgstr "「{field}」の「in」条件の値はすべて異なる必要があります。"
@@ -726,6 +756,9 @@ msgstr "このコントラクトにはグループがありません。"
 
 msgid "This contract has no version {wantedVersion}."
 msgstr "このコントラクトにはバージョン {wantedVersion} がありません。"
+
+msgid "This copy still names identities of the original contract"
+msgstr "このコピーには元のコントラクトのアイデンティティがまだ含まれています"
 
 msgid "This document type doesn’t keep its history."
 msgstr "この種類のドキュメントは履歴を保持しません。"

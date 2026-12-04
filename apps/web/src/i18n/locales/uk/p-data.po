@@ -82,9 +82,6 @@ msgstr "ID контракту"
 msgid "A contract ID is 44 base58 characters or fewer."
 msgstr "ID контракту — не більше 44 символів base58."
 
-msgid "A copy of the document types, tokens and groups of <0>{id}</0>."
-msgstr "Копія типів документів, токенів і груп контракту <0>{id}</0>."
-
 msgid "A data contract defines what an application stores on Platform: its document types, their indices and any tokens. Pick a starting point here, then edit, sign and register it in Bridge."
 msgstr "Контракт даних визначає, що застосунок зберігає в Platform: типи документів, їхні індекси та токени, якщо вони є. Виберіть тут відправну точку, а потім відредагуйте, підпишіть і зареєструйте контракт у Bridge."
 
@@ -169,8 +166,14 @@ msgstr "Перед підписом Bridge оцінює комісію за ти
 msgid "Bridge opens {net} only if you have added it in Bridge under that name. Otherwise Bridge registers the contract on testnet."
 msgstr "Bridge відкриє {net}, лише якщо ви додали її в Bridge під цією назвою. Інакше Bridge зареєструє контракт у testnet."
 
+msgid "Bridge reads numbers as JavaScript numbers, so these integers above 9,007,199,254,740,991 would change. Check them in Bridge before you register."
+msgstr "Bridge читає числа як числа JavaScript, тому ці цілі числа, більші за 9 007 199 254 740 991, зміняться. Перевірте їх у Bridge до реєстрації."
+
 msgid "Bridge signs in your browser. Radar never asks for a key."
 msgstr "Bridge підписує у вашому браузері. Radar ніколи не просить ключ."
+
+msgid "Bridge would round some numbers"
+msgstr "Bridge округлить деякі числа"
 
 msgid "Browse documents"
 msgstr "Переглянути документи"
@@ -186,6 +189,9 @@ msgstr "Змініть або скиньте фільтри, щоб побачи
 
 msgid "Changed"
 msgstr "Змінено"
+
+msgid "Changed so that your identity controls the copy"
+msgstr "Змінено, щоб копією керувала ваша ідентичність"
 
 msgid "Changes"
 msgstr "Зміни"
@@ -240,6 +246,9 @@ msgstr "Скопійовано"
 
 msgid "Copy contract JSON"
 msgstr "Копіювати JSON контракту"
+
+msgid "Couldn’t copy. Select the JSON below and copy it yourself."
+msgstr "Не вдалося скопіювати. Виділіть JSON нижче й скопіюйте його самі."
 
 msgid "Create a contract"
 msgstr "Створити контракт"
@@ -328,6 +337,9 @@ msgstr "Група"
 msgid "Groups"
 msgstr "Групи"
 
+msgid "Groups are left out: their members are identities of the original contract."
+msgstr "Групи не включено: їхні учасники — ідентичності вихідного контракту."
+
 msgid "Groups of this contract"
 msgstr "Групи цього контракту"
 
@@ -354,9 +366,6 @@ msgstr "В індексі {index} немає властивості «{field}» 
 
 msgid "Indices of {type}"
 msgstr "Індекси {type}"
-
-msgid "Its tokens and groups still name the original contract’s identities: group members, who may mint, freeze or change rules, and who receives new tokens. Replace them with your own in Bridge before you register, or they control your contract’s tokens."
-msgstr "У його токенах і групах досі вказано ідентичності вихідного контракту: учасники груп, ті, хто може випускати, заморожувати токени чи змінювати правила, і отримувачі нових токенів. Замініть їх своїми в Bridge до реєстрації, інакше токенами вашого контракту керуватимуть вони."
 
 msgid "Keeps history"
 msgstr "Зберігає історію"
@@ -393,6 +402,9 @@ msgstr "Ім’я"
 
 msgid "Never"
 msgstr "Ніколи"
+
+msgid "New tokens no longer go to a fixed identity of the original contract: whoever mints chooses where they go."
+msgstr "Нові токени більше не надходять фіксованій ідентичності вихідного контракту: куди їх спрямувати, обирає той, хто їх випускає."
 
 msgid "No"
 msgstr "Ні"
@@ -517,6 +529,9 @@ msgstr "Власник і дата звужують рядки в міру за�
 msgid "Owner names are unavailable: the Platform SDK didn’t answer."
 msgstr "Імена власників недоступні: Platform SDK не відповів."
 
+msgid "Permissions held by an identity or a group of the original contract now belong to the contract owner."
+msgstr "Права, якими володіли ідентичність або група вихідного контракту, тепер належать власнику контракту."
+
 msgid "Platform"
 msgstr "Platform"
 
@@ -550,6 +565,9 @@ msgstr "Вага"
 msgid "power {power}"
 msgstr "вага {power}"
 
+msgid "Pre-programmed distributions to identities of the original contract are left out."
+msgstr "Запрограмовані дистрибуції ідентичностям вихідного контракту не включено."
+
 msgid "Primary key ($id)"
 msgstr "Первинний ключ ($id)"
 
@@ -570,6 +588,9 @@ msgstr "Походження"
 
 msgid "Query"
 msgstr "Запит"
+
+msgid "Radar can’t tell what they do here, so it won’t open Bridge with them. Copy the JSON, replace each one with your own identity or remove it in Bridge’s contract step, then register."
+msgstr "Radar не може визначити, яку роль вони тут відіграють, тому не відкриє з ними Bridge. Скопіюйте JSON, на кроці контракту в Bridge замініть кожну своєю ідентичністю або видаліть її, а потім зареєструйте."
 
 msgid "Read-only"
 msgstr "Лише читання"
@@ -643,6 +664,9 @@ msgstr "Відправна точка"
 msgid "Start from scratch in Bridge"
 msgstr "Почати з нуля в Bridge"
 
+msgid "Starts from the document types, settings and tokens of <0>{id}</0>."
+msgstr "Засновано на типах документів, налаштуваннях і токенах контракту <0>{id}</0>."
+
 msgid "starts with"
 msgstr "починається з"
 
@@ -694,8 +718,14 @@ msgstr "Список усіх контрактів потребує Platform Exp
 msgid "The order must include “{field}”, which has an in or range clause."
 msgstr "У сортування потрібно включити «{field}», який має умову in або діапазон."
 
+msgid "The perpetual distribution now pays the contract owner instead of an identity of the original contract."
+msgstr "Безстрокова дистрибуція тепер виплачує власнику контракту, а не ідентичності вихідного контракту."
+
 msgid "The smallest valid contract: one document type with one property, to rename and grow."
 msgstr "Найменший коректний контракт: один тип документів з однією властивістю, щоб перейменувати й доповнити."
+
+msgid "The tokens’ main control group is removed, since groups are left out."
+msgstr "Основну контрольну групу токенів вилучено, бо групи не включено."
 
 msgid "The values of the “in” clause on “{field}” must all be different."
 msgstr "Значення умови «in» за «{field}» мають бути всі різними."
@@ -726,6 +756,9 @@ msgstr "У цьому контракті немає груп."
 
 msgid "This contract has no version {wantedVersion}."
 msgstr "У цього контракту немає версії {wantedVersion}."
+
+msgid "This copy still names identities of the original contract"
+msgstr "У цій копії досі вказано ідентичності вихідного контракту"
 
 msgid "This document type doesn’t keep its history."
 msgstr "Цей тип документа не зберігає свою історію."

@@ -144,10 +144,33 @@ export function draftFromContract(contract: ContractFullDto): ContractDraft {
   }
 }
 
-/** JSON text of a draft. A bigint the SDK handed over becomes a number, as Bridge's JSON.parse would read it. */
-export const draftJson = (draft: ContractDraft, space?: number): string =>
-  JSON.stringify(
+const BIG = '\u0000big'
+
+/** JSON text of a draft. Every integer the SDK handed over as a bigint is written with all its digits. */
+export function draftJson(draft: ContractDraft, space?: number): string {
+  const big: string[] = []
+  const text = JSON.stringify(
     draft,
-    (_key, value: unknown) => (typeof value === 'bigint' ? Number(value) : value),
+    (_key, value: unknown) => {
+      if (typeof value !== 'bigint') return value
+      if (Number.isSafeInteger(Number(value))) return Number(value)
+      big.push(value.toString())
+      return `${BIG}${big.length - 1}`
+    },
     space,
   )
+  return big.length === 0
+    ? text
+    : text.replace(/"\\u0000big(\d+)"/g, (_m, i: string) => big[Number(i)]!)
+}
+
+/** Where a draft holds an integer past 2^53, which Bridge's JSON.parse reads back rounded. */
+export function unsafeIntegers(value: unknown, path = ''): string[] {
+  if (typeof value === 'bigint') return Number.isSafeInteger(Number(value)) ? [] : [path]
+  if (typeof value === 'number')
+    return Number.isInteger(value) && !Number.isSafeInteger(value) ? [path] : []
+  if (Array.isArray(value)) return value.flatMap((v, i) => unsafeIntegers(v, `${path}[${i}]`))
+  if (value && typeof value === 'object')
+    return Object.entries(value).flatMap(([k, v]) => unsafeIntegers(v, path ? `${path}.${k}` : k))
+  return []
+}

@@ -1,9 +1,10 @@
 import { createMemoryHistory } from '@tanstack/react-router'
-import { render, waitFor } from '@testing-library/react'
+import { fireEvent, render, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type * as ClientModule from '@/data/core/client'
 import { App } from '@/app'
-import { installFixtureSdk } from '@/test/msw/sdk-transport'
+import type { ContractFullDto } from '@/data/sdk/methods'
+import { FixtureSdkTransport, installFixtureSdk } from '@/test/msw/sdk-transport'
 import { TEMPLATES, type ContractDraft } from './templates'
 
 vi.mock('@/data/core/client', async (original) => {
@@ -13,6 +14,9 @@ vi.mock('@/data/core/client', async (original) => {
 })
 
 const DPNS = 'GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec'
+const GROUP_TOKEN = '49PJEnNx7ReCitzkLdkDNr4s6RScGsnNexcdSZJ1ph5N'
+const OTHER_GROUP_TOKEN = '8vLiDsbJXzJUjHGmgrGMw1VQryLW8Tsc8Mn2PaXq6FBt'
+const STRANGER = 'BjixEUbqeUZK7BRdqtLgjzwFBovx4BRwS2iwhMriiYqp'
 const LARGE_TESTNET = '5ofyNoMo8YriuoEFW4aTt1vkhyecurXso1Yyif324rfV'
 
 const renderAt = (url: string) => {
@@ -35,6 +39,7 @@ function handOff(selector: string) {
 }
 
 afterEach(async () => {
+  vi.restoreAllMocks()
   await installFixtureSdk()
 })
 
@@ -86,14 +91,45 @@ describe('the create-a-contract page', () => {
     expect(contract).not.toHaveProperty('ownerId')
   })
 
-  it('warns that a copied token contract still names the original identities', async () => {
+  it('hands a copied token contract to its new owner and says what changed', async () => {
     await installFixtureSdk()
-    renderAt('/contracts/new?from=49PJEnNx7ReCitzkLdkDNr4s6RScGsnNexcdSZJ1ph5N&network=testnet')
+    renderAt(`/contracts/new?from=${GROUP_TOKEN}&network=testnet`)
     await waitFor(() => {
-      expect(document.querySelector('[data-foreign-identities]')).not.toBeNull()
+      expect(anchor('[data-open-bridge]')).not.toBeNull()
     })
+    const said = [...document.querySelectorAll('[data-claim]')].map((e) =>
+      e.getAttribute('data-claim'),
+    )
+    expect(said).toEqual(['groups', 'mainControlGroup', 'takers', 'destination'])
+    expect(document.querySelector('[data-foreign-identities]')).toBeNull()
     const { contract } = handOff('[data-open-bridge]')
-    expect(Object.keys(contract!.groups ?? {})).toEqual(['0'])
+    expect(contract!.groups).toBeUndefined()
+    expect(JSON.stringify(contract)).not.toContain('5DbLwAxGBzUzo81VewMUwn4b5P4bpv9FNFybi25XB5Bk')
+  })
+
+  it('keeps a copy that still names an identity out of the link and lists it', async () => {
+    await installFixtureSdk()
+    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with the instance below
+    const original = FixtureSdkTransport.prototype.call
+    vi.spyOn(FixtureSdkTransport.prototype, 'call').mockImplementation(async function (
+      this: FixtureSdkTransport,
+      net,
+      method,
+      args,
+    ) {
+      const answer = await original.call(this, net, method, args)
+      if (method !== 'contracts.fetch' || !answer.ok || !answer.data) return answer
+      const data = structuredClone(answer.data) as ContractFullDto
+      data.tokens[0]!.config.futureRule = { holders: [STRANGER] }
+      return { ...answer, data }
+    })
+    renderAt(`/contracts/new?from=${OTHER_GROUP_TOKEN}&network=testnet`)
+    await waitFor(() => {
+      expect(document.querySelector('[data-foreign-identities]')).toHaveTextContent(STRANGER)
+    })
+    expect(anchor('[data-open-bridge]')).toBeNull()
+    expect(document.querySelector('[data-handoff]')).toHaveAttribute('data-handoff', 'paste')
+    expect(document.querySelector('[data-copy-contract]')).not.toBeNull()
   })
 
   it('does not warn about identities for a contract without tokens or groups', async () => {
@@ -103,6 +139,7 @@ describe('the create-a-contract page', () => {
       expect(anchor('[data-open-bridge]')).not.toBeNull()
     })
     expect(document.querySelector('[data-foreign-identities]')).toBeNull()
+    expect(document.querySelector('[data-claimed]')).toBeNull()
     expect(anchor('[data-open-bridge]')).toHaveTextContent('Open in Bridge with this contract')
   })
 
@@ -115,6 +152,12 @@ describe('the create-a-contract page', () => {
     expect(document.querySelector('[data-handoff]')).toHaveAttribute('data-handoff', 'paste')
     expect(anchor('[data-open-bridge]')).toBeNull()
     expect(document.querySelector('[data-copy-contract]')).toHaveTextContent('Copy contract JSON')
+    Object.defineProperty(document, 'execCommand', { configurable: true, value: () => false })
+    fireEvent.click(document.querySelector('[data-copy-contract]')!)
+    await waitFor(() => {
+      expect(document.querySelector('[data-copy-failed]')).toHaveTextContent('Couldn’t copy')
+    })
+    Reflect.deleteProperty(document, 'execCommand')
     expect(handOff('[data-blank-bridge]')).toEqual({
       mode: 'contract',
       network: 'testnet',
@@ -133,6 +176,16 @@ describe('the create-a-contract page', () => {
 })
 
 describe('ways in', () => {
+  it('marks Contracts in the Platform rail', async () => {
+    await installFixtureSdk()
+    renderAt('/contracts/new')
+    await waitFor(() => {
+      expect(
+        document.querySelector('[data-section-nav="platform"] [aria-current="page"]'),
+      ).toHaveTextContent('Contracts')
+    })
+  })
+
   it('links the contract list and a contract’s schema to the page', async () => {
     await installFixtureSdk()
     renderAt(`/contract/${DPNS}?tab=schema`)

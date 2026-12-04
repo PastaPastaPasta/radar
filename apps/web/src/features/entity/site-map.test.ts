@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { i18n } from '@lingui/core'
-import { railEntries, SITE_GROUPS, SITE_MAP, findPage, type SiteSection } from './site-map'
+import {
+  railEntries,
+  SITE_GROUPS,
+  SITE_MAP,
+  findPage,
+  normalizeRoutePath,
+  type SiteSection,
+} from './site-map'
 import { PAGE_STORIES } from './site-map-stories'
 
 const labels = (section: SiteSection) =>
@@ -82,6 +89,14 @@ describe('where a page sits in its rail', () => {
     expect(entryOf('/tx/$txid')[0]?.to).toBe('/blocks')
     expect(entryOf('/contest/$label')[0]?.key).toBe('group:voting')
     expect(entryOf('/quorums')[0]?.key).toBe('group:chain')
+  })
+
+  it('finds a page whose route file sits beside its parent (a segment ending in _)', () => {
+    expect(normalizeRoutePath('/contracts_/new')).toBe('/contracts/new')
+    expect(normalizeRoutePath('/contract/$id/')).toBe('/contract/$id')
+    expect(normalizeRoutePath('/__kit')).toBe('/__kit')
+    expect(findPage('/contracts_/new')?.path).toBe('/contracts/new')
+    expect(entryOf('/contracts/new')[0]?.to).toBe('/contracts')
   })
 
   it('names only rail pages of the same section as a parent', () => {

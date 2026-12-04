@@ -82,9 +82,6 @@ msgstr "Bir sözleşme kimliği"
 msgid "A contract ID is 44 base58 characters or fewer."
 msgstr "Bir sözleşme kimliği en fazla 44 base58 karakterdir."
 
-msgid "A copy of the document types, tokens and groups of <0>{id}</0>."
-msgstr "<0>{id}</0> sözleşmesinin belge türleri, token’ları ve gruplarının bir kopyası."
-
 msgid "A data contract defines what an application stores on Platform: its document types, their indices and any tokens. Pick a starting point here, then edit, sign and register it in Bridge."
 msgstr "Bir veri sözleşmesi, bir uygulamanın Platform’da neyi sakladığını tanımlar: belge türleri, bunların indeksleri ve varsa token’lar. Burada bir başlangıç noktası seçin, ardından Bridge’de düzenleyin, imzalayın ve kaydedin."
 
@@ -169,8 +166,14 @@ msgstr "Siz imzalamadan önce Bridge, ücreti sözleşmenin belge türleri, inde
 msgid "Bridge opens {net} only if you have added it in Bridge under that name. Otherwise Bridge registers the contract on testnet."
 msgstr "Bridge {net} ağını yalnızca onu Bridge’e bu adla eklediyseniz açar. Aksi hâlde Bridge sözleşmeyi testnet’e kaydeder."
 
+msgid "Bridge reads numbers as JavaScript numbers, so these integers above 9,007,199,254,740,991 would change. Check them in Bridge before you register."
+msgstr "Bridge sayıları JavaScript sayısı olarak okur; bu yüzden 9.007.199.254.740.991’den büyük bu tam sayılar değişir. Kaydetmeden önce bunları Bridge’de kontrol edin."
+
 msgid "Bridge signs in your browser. Radar never asks for a key."
 msgstr "Bridge tarayıcınızda imzalar. Radar hiçbir zaman anahtar istemez."
+
+msgid "Bridge would round some numbers"
+msgstr "Bridge bazı sayıları yuvarlar"
 
 msgid "Browse documents"
 msgstr "Belgelere göz at"
@@ -186,6 +189,9 @@ msgstr "Daha fazlasını görmek için filtreleri değiştirin veya temizleyin."
 
 msgid "Changed"
 msgstr "Değişti"
+
+msgid "Changed so that your identity controls the copy"
+msgstr "Kopyayı kimliğiniz yönetsin diye değiştirildi"
 
 msgid "Changes"
 msgstr "Değişiklikler"
@@ -240,6 +246,9 @@ msgstr "Kopyalandı"
 
 msgid "Copy contract JSON"
 msgstr "Sözleşme JSON’unu kopyala"
+
+msgid "Couldn’t copy. Select the JSON below and copy it yourself."
+msgstr "Kopyalanamadı. Aşağıdaki JSON’u seçip kendiniz kopyalayın."
 
 msgid "Create a contract"
 msgstr "Sözleşme oluştur"
@@ -328,6 +337,9 @@ msgstr "Grup"
 msgid "Groups"
 msgstr "Gruplar"
 
+msgid "Groups are left out: their members are identities of the original contract."
+msgstr "Gruplar dışarıda bırakıldı: üyeleri orijinal sözleşmenin kimlikleri."
+
 msgid "Groups of this contract"
 msgstr "Bu sözleşmenin grupları"
 
@@ -354,9 +366,6 @@ msgstr "{index} dizininde sıralanacak “{field}” özelliği yok."
 
 msgid "Indices of {type}"
 msgstr "{type} dizinleri"
-
-msgid "Its tokens and groups still name the original contract’s identities: group members, who may mint, freeze or change rules, and who receives new tokens. Replace them with your own in Bridge before you register, or they control your contract’s tokens."
-msgstr "Token’ları ve grupları hâlâ orijinal sözleşmenin kimliklerini gösteriyor: grup üyeleri, basma, dondurma veya kural değiştirme yetkisi olanlar ve yeni token’ları alanlar. Kaydetmeden önce Bridge’de bunları kendi kimliklerinizle değiştirin; yoksa sözleşmenizin token’larını onlar yönetir."
 
 msgid "Keeps history"
 msgstr "Geçmişi tutar"
@@ -393,6 +402,9 @@ msgstr "Ad"
 
 msgid "Never"
 msgstr "Hiçbir zaman"
+
+msgid "New tokens no longer go to a fixed identity of the original contract: whoever mints chooses where they go."
+msgstr "Yeni token’lar artık orijinal sözleşmenin sabit bir kimliğine gitmiyor: nereye gideceklerini basan kişi seçer."
 
 msgid "No"
 msgstr "Hayır"
@@ -517,6 +529,9 @@ msgstr "Sahip ve tarih satırları yüklendikçe daraltır; Platform Explorer s�
 msgid "Owner names are unavailable: the Platform SDK didn’t answer."
 msgstr "Sahip adları kullanılamıyor: Platform SDK yanıt vermedi."
 
+msgid "Permissions held by an identity or a group of the original contract now belong to the contract owner."
+msgstr "Orijinal sözleşmenin bir kimliğinin veya grubunun sahip olduğu yetkiler artık sözleşme sahibinin."
+
 msgid "Platform"
 msgstr "Platform"
 
@@ -550,6 +565,9 @@ msgstr "Ağırlık"
 msgid "power {power}"
 msgstr "ağırlık {power}"
 
+msgid "Pre-programmed distributions to identities of the original contract are left out."
+msgstr "Orijinal sözleşmenin kimliklerine önceden programlanmış dağıtımlar dışarıda bırakıldı."
+
 msgid "Primary key ($id)"
 msgstr "Birincil anahtar ($id)"
 
@@ -570,6 +588,9 @@ msgstr "Köken"
 
 msgid "Query"
 msgstr "Sorgu"
+
+msgid "Radar can’t tell what they do here, so it won’t open Bridge with them. Copy the JSON, replace each one with your own identity or remove it in Bridge’s contract step, then register."
+msgstr "Radar bunların burada ne işe yaradığını anlayamıyor; bu yüzden Bridge’i onlarla açmıyor. JSON’u kopyalayın, Bridge’in sözleşme adımında her birini kendi kimliğinizle değiştirin ya da kaldırın, sonra kaydedin."
 
 msgid "Read-only"
 msgstr "Salt okunur"
@@ -643,6 +664,9 @@ msgstr "Başlangıç noktası"
 msgid "Start from scratch in Bridge"
 msgstr "Bridge’de sıfırdan başla"
 
+msgid "Starts from the document types, settings and tokens of <0>{id}</0>."
+msgstr "<0>{id}</0> sözleşmesinin belge türleri, ayarları ve token’larından başlar."
+
 msgid "starts with"
 msgstr "ile başlar"
 
@@ -694,8 +718,14 @@ msgstr "Tüm sözleşmelerin listesi için Platform Explorer gerekir"
 msgid "The order must include “{field}”, which has an in or range clause."
 msgstr "Sıralamada in veya aralık koşulu olan “{field}” bulunmalıdır."
 
+msgid "The perpetual distribution now pays the contract owner instead of an identity of the original contract."
+msgstr "Sürekli dağıtım artık orijinal sözleşmenin bir kimliği yerine sözleşme sahibine ödeme yapıyor."
+
 msgid "The smallest valid contract: one document type with one property, to rename and grow."
 msgstr "Geçerli en küçük sözleşme: tek özellikli tek bir belge türü; yeniden adlandırıp genişletmek için."
+
+msgid "The tokens’ main control group is removed, since groups are left out."
+msgstr "Gruplar dışarıda bırakıldığı için token’ların ana kontrol grubu kaldırıldı."
 
 msgid "The values of the “in” clause on “{field}” must all be different."
 msgstr "“{field}” üzerindeki “in” koşulunun değerlerinin hepsi farklı olmalıdır."
@@ -726,6 +756,9 @@ msgstr "Bu sözleşmede grup yok."
 
 msgid "This contract has no version {wantedVersion}."
 msgstr "Bu sözleşmenin {wantedVersion} sürümü yok."
+
+msgid "This copy still names identities of the original contract"
+msgstr "Bu kopya hâlâ orijinal sözleşmenin kimliklerini içeriyor"
 
 msgid "This document type doesn’t keep its history."
 msgstr "Bu belge türü geçmişini tutmuyor."
