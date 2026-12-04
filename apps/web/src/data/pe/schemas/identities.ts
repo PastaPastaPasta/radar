@@ -36,8 +36,15 @@ const PublicKeySchema = z.object({
   securityLevel: z.string(),
   readOnly: z.boolean().nullish(),
   publicKeyHash: z.string().nullish(),
-  disabledAt: z.number().nullish(),
+  disabledAt: zCount.nullish(),
 })
+
+/** An indexer total: null when PE leaves it out or sends something unreadable, so the rest of the identity still parses. */
+const digest = <T extends z.ZodType>(schema: T) =>
+  schema
+    .nullish()
+    .catch(null)
+    .transform((v) => v ?? null)
 
 export const PeIdentitySchema = z.object({
   identifier: z.string(),
@@ -54,11 +61,12 @@ export const PeIdentitySchema = z.object({
     .array(PeAliasSchema)
     .nullish()
     .transform((v) => v ?? []),
-  totalGasSpent: z.number().nullish(),
-  totalTopUpsAmount: zBigint.nullish(),
-  totalWithdrawalsAmount: zBigint.nullish(),
-  lastWithdrawalHash: zHex64.nullish(),
-  lastWithdrawalTimestamp: zIsoDate.nullish(),
+  totalGasSpent: digest(zBigint),
+  averageGasSpent: digest(zBigint),
+  totalTopUpsAmount: digest(zBigint),
+  totalWithdrawalsAmount: digest(zBigint),
+  lastWithdrawalHash: digest(zHex64),
+  lastWithdrawalTimestamp: digest(zIsoDate),
   publicKeys: z
     .array(PublicKeySchema)
     .nullish()

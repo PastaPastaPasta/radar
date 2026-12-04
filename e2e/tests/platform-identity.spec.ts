@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test'
 import { expectAccessible } from '../helpers/a11y'
 import { horizontalOverflow, settled } from '../helpers/settled'
 import { expect as baseExpect, test } from '../helpers/test'
-import { sourceLineOf } from '../helpers/sources'
+import { expectReports, sourceLineOf } from '../helpers/sources'
 import { scrollNearEnd, scrollToEnd } from '../helpers/scroll'
 
 const expect = baseExpect.configure({ timeout: 15_000 })
@@ -467,6 +467,36 @@ test.describe('History tabs', () => {
   })
 })
 
+test.describe('Activity totals', () => {
+  test('shows the top-ups, withdrawals and gas Platform Explorer indexed, on mainnet @PE-15', async ({
+    page,
+  }) => {
+    await openIdentity(page, M)
+    const card = page.locator('#identity-totals')
+    await expect(card.locator('[data-field="top-ups"]')).toContainText('DASH')
+    await expect(card).toContainText('1,059,100,100,000 credits')
+    await expect(card.locator('[data-field="withdrawals"]')).toHaveText('None')
+    await expect(card.locator('[data-field="last-withdrawal"]')).toHaveText('None')
+    await expect(card.locator('[data-field="gas-total"]')).toHaveText('1,089,100,821 credits')
+    await expect(card.locator('[data-field="gas-average"]')).toHaveText('49,504,583 credits')
+    await expectReports(card, 'pe')
+    await expect(sourceLineOf(card).locator('[data-source="pe"]')).toHaveCount(1)
+    await expectAccessible(page)
+  })
+
+  test('links the last withdrawal to its state transition, on testnet @PE-15', async ({ page }) => {
+    await openIdentity(page, T, {}, 'testnet')
+    const card = page.locator('#identity-totals')
+    await expect(card).toContainText('100,010,190,000 credits')
+    const last = card.locator('[data-field="last-withdrawal"]').getByRole('link')
+    await expect(last).toHaveAttribute(
+      'href',
+      /\/platform\/tx\/789a2a4dd91fb23fd9defc33939a7ca5ff064bd4eb788601b9f732a6fce99c1c/,
+    )
+    await expect(card.locator('time')).toBeVisible()
+  })
+})
+
 test.describe('Fiat estimates', () => {
   test('shows a USD estimate beside a mainnet identity’s balance, to three significant figures @PE-37', async ({
     page,
@@ -696,14 +726,16 @@ test.describe('Decentralized only mode', () => {
     await expect(page.locator(MODE)).toHaveCount(1)
   })
 
-  test('keeps the SDK facts on the overview and says the funding transaction needs an indexer @NX-10 @PE-15', async ({
+  test('keeps the SDK facts on the overview and says the funding transaction and totals need an indexer @NX-10 @PE-15', async ({
     page,
   }) => {
     await page.goto(only(identityUrl(M)))
     await settled(page)
     await expect(page.locator(`${FACTS} [data-field="balance"]`)).toBeVisible()
     await expect(page.locator(FACTS)).toContainText('1,013,248,617,912 credits')
-    await expect(page.locator(MODE)).toHaveCount(1)
+    await expect(page.locator(`#identity-summary ${MODE}`)).toHaveCount(1)
+    await expect(page.locator(`#identity-totals ${MODE}`)).toHaveCount(1)
+    await expect(page.locator(MODE)).toHaveCount(2)
   })
 
   for (const tab of ['transactions', 'contracts', 'documents', 'transfers'] as const) {

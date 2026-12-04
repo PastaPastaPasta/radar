@@ -22,6 +22,7 @@ msgid "{0, plural, one {From its one transition of a type that acts on a contrac
 msgstr "{0, plural, one {Sözleşmeyle ilgili türdeki tek geçişinden.} other {Sözleşmeyle ilgili türlerdeki tüm # geçişinden.}}"
 
 #. placeholder {0}: formatInt(found.balance)
+#. placeholder {0}: formatInt(n)
 msgid "{0} credits"
 msgstr "{0} kredi"
 
@@ -43,6 +44,9 @@ msgstr "Çekimser"
 msgctxt "identity key status"
 msgid "Active"
 msgstr "Etkin"
+
+msgid "Activity totals"
+msgstr "Etkinlik toplamları"
 
 msgid "Add"
 msgstr "Ekle"
@@ -67,6 +71,9 @@ msgstr "Bir kimlik ID’si 43 veya 44 base58 karakterinden ya da 64 onaltılık 
 
 msgid "Apply"
 msgstr "Uygula"
+
+msgid "Average gas spent"
+msgstr "Ortalama harcanan gas"
 
 msgid "Balance"
 msgstr "Bakiye"
@@ -247,6 +254,9 @@ msgstr "Anahtarlar"
 msgid "Keys bound to the contract"
 msgstr "Sözleşmeye bağlı anahtarlar"
 
+msgid "Last withdrawal"
+msgstr "Son çekim"
+
 msgid "Loading…"
 msgstr "Yükleniyor…"
 
@@ -270,6 +280,12 @@ msgstr "Adlar"
 
 msgid "Names aren’t available right now"
 msgstr "Adlar şu anda kullanılamıyor"
+
+msgid "Never topped up"
+msgstr "Hiç bakiye yüklenmedi"
+
+msgid "Never withdrew"
+msgstr "Hiç çekim yapılmadı"
 
 msgid "No {type} documents from this identity."
 msgstr "Bu kimlikten {type} belgesi yok."
@@ -319,6 +335,9 @@ msgstr "Kullanılamıyor"
 msgid "Not frozen"
 msgstr "Dondurulmamış"
 
+msgid "Not indexed"
+msgstr "Dizinlenmedi"
+
 msgid "Not on this network"
 msgstr "Bu ağda yok"
 
@@ -349,6 +368,9 @@ msgstr "Genel bakış"
 msgid "Paste the HASH160 of a public key to find the identity that holds it."
 msgstr "Açık anahtarın HASH160 değerini yapıştırarak onu tutan kimliği bulun."
 
+msgid "Per transition"
+msgstr "Geçiş başına"
+
 msgid "Platform"
 msgstr "Platform"
 
@@ -361,11 +383,17 @@ msgstr "Platform Explorer sözleşmeye göre filtreleyemez; bu yüzden Radar ge�
 msgid "Platform Explorer did not answer."
 msgstr "Platform Explorer yanıt vermedi."
 
+msgid "Platform Explorer doesn't index devnets"
+msgstr "Platform Explorer devnet’leri dizinlemez"
+
 msgid "Platform Explorer has no identity with this ID on {net}."
 msgstr "Platform Explorer’da {net} üzerinde bu ID’ye sahip kimlik yok."
 
 msgid "Platform Explorer has no record of it"
 msgstr "Platform Explorer’da bunun kaydı yok"
+
+msgid "Platform Explorer has no record of this identity yet."
+msgstr "Platform Explorer’da bu kimliğe ait henüz bir kayıt yok."
 
 msgid "Platform Explorer has no tokens for this identity."
 msgstr "Platform Explorer’da bu kimlik için token yok."
@@ -465,6 +493,9 @@ msgstr "Ad şu anda sorgulanamadı."
 msgid "The tokens Platform Explorer has indexed for this identity need an indexer"
 msgstr "Platform Explorer’ın bu kimlik için dizinlediği tokenlar bir dizinleyici gerektirir"
 
+msgid "These totals need Platform Explorer’s index"
+msgstr "Bu toplamlar için Platform Explorer’ın dizini gerekir"
+
 msgid "This identity has created no contracts."
 msgstr "Bu kimlik hiç sözleşme oluşturmadı."
 
@@ -504,6 +535,9 @@ msgstr "Bu kimliğin geçişleri bir dizinleyici gerektirir"
 msgid "Time"
 msgstr "Zaman"
 
+msgid "Time not indexed"
+msgstr "Zaman dizinlenmedi"
+
 msgid "To"
 msgstr "Alıcı"
 
@@ -518,6 +552,15 @@ msgstr "Token’lar"
 
 msgid "Tokens Platform Explorer has seen this identity hold."
 msgstr "Platform Explorer’ın bu kimliğin elinde gördüğü tokenlar."
+
+msgid "Total gas spent"
+msgstr "Toplam harcanan gas"
+
+msgid "Total top-ups"
+msgstr "Toplam bakiye yükleme"
+
+msgid "Total withdrawals"
+msgstr "Toplam çekim"
 
 msgid "Towards"
 msgstr "Lehine"

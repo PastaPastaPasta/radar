@@ -22,6 +22,7 @@ msgid "{0, plural, one {From its one transition of a type that acts on a contrac
 msgstr "{0, plural, one {Da sua única transição de um tipo que atua sobre um contrato.} other {De todas as suas # transições dos tipos que atuam sobre um contrato.}}"
 
 #. placeholder {0}: formatInt(found.balance)
+#. placeholder {0}: formatInt(n)
 msgid "{0} credits"
 msgstr "{0} créditos"
 
@@ -43,6 +44,9 @@ msgstr "Abstenção"
 msgctxt "identity key status"
 msgid "Active"
 msgstr "Ativa"
+
+msgid "Activity totals"
+msgstr "Totais de atividade"
 
 msgid "Add"
 msgstr "Adicionar"
@@ -67,6 +71,9 @@ msgstr "Um ID de identidade tem 43 ou 44 caracteres base58, ou 64 caracteres hex
 
 msgid "Apply"
 msgstr "Aplicar"
+
+msgid "Average gas spent"
+msgstr "Gás médio gasto"
 
 msgid "Balance"
 msgstr "Saldo"
@@ -247,6 +254,9 @@ msgstr "Chaves"
 msgid "Keys bound to the contract"
 msgstr "Chaves vinculadas ao contrato"
 
+msgid "Last withdrawal"
+msgstr "Último saque"
+
 msgid "Loading…"
 msgstr "A carregar…"
 
@@ -270,6 +280,12 @@ msgstr "Nomes"
 
 msgid "Names aren’t available right now"
 msgstr "Os nomes não estão disponíveis agora"
+
+msgid "Never topped up"
+msgstr "Nunca recarregada"
+
+msgid "Never withdrew"
+msgstr "Nunca sacou"
 
 msgid "No {type} documents from this identity."
 msgstr "Nenhum documento {type} desta identidade."
@@ -319,6 +335,9 @@ msgstr "Indisponível"
 msgid "Not frozen"
 msgstr "Não congelado"
 
+msgid "Not indexed"
+msgstr "Não indexado"
+
 msgid "Not on this network"
 msgstr "Não está nesta rede"
 
@@ -349,6 +368,9 @@ msgstr "Visão geral"
 msgid "Paste the HASH160 of a public key to find the identity that holds it."
 msgstr "Cole o HASH160 de uma chave pública para encontrar a identidade que a possui."
 
+msgid "Per transition"
+msgstr "Por transição"
+
 msgid "Platform"
 msgstr "Platform"
 
@@ -361,11 +383,17 @@ msgstr "O Platform Explorer não filtra por contrato, por isso o Radar lê 100 t
 msgid "Platform Explorer did not answer."
 msgstr "O Platform Explorer não respondeu."
 
+msgid "Platform Explorer doesn't index devnets"
+msgstr "O Platform Explorer não indexa devnets"
+
 msgid "Platform Explorer has no identity with this ID on {net}."
 msgstr "O Platform Explorer não tem nenhuma identidade com este ID em {net}."
 
 msgid "Platform Explorer has no record of it"
 msgstr "O Platform Explorer não tem registro disso"
+
+msgid "Platform Explorer has no record of this identity yet."
+msgstr "O Platform Explorer ainda não tem registro desta identidade."
 
 msgid "Platform Explorer has no tokens for this identity."
 msgstr "O Platform Explorer não tem tokens para esta identidade."
@@ -465,6 +493,9 @@ msgstr "Não foi possível pesquisar o nome agora."
 msgid "The tokens Platform Explorer has indexed for this identity need an indexer"
 msgstr "Os tokens indexados pelo Platform Explorer para esta identidade precisam de um indexador"
 
+msgid "These totals need Platform Explorer’s index"
+msgstr "Estes totais precisam do índice do Platform Explorer"
+
 msgid "This identity has created no contracts."
 msgstr "Esta identidade não criou nenhum contrato."
 
@@ -504,6 +535,9 @@ msgstr "As transições desta identidade precisam de um indexador"
 msgid "Time"
 msgstr "Hora"
 
+msgid "Time not indexed"
+msgstr "Hora não indexada"
+
 msgid "To"
 msgstr "Para"
 
@@ -518,6 +552,15 @@ msgstr "Tokens"
 
 msgid "Tokens Platform Explorer has seen this identity hold."
 msgstr "Tokens que o Platform Explorer viu esta identidade possuir."
+
+msgid "Total gas spent"
+msgstr "Gás total gasto"
+
+msgid "Total top-ups"
+msgstr "Total de recargas"
+
+msgid "Total withdrawals"
+msgstr "Total de saques"
 
 msgid "Towards"
 msgstr "Para"

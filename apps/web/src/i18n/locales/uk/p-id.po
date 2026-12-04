@@ -22,6 +22,7 @@ msgid "{0, plural, one {From its one transition of a type that acts on a contrac
 msgstr "{0, plural, one {Усі переходи типів, що стосуються контракту: #.} few {Усі переходи типів, що стосуються контракту: #.} many {Усі переходи типів, що стосуються контракту: #.} other {Усі переходи типів, що стосуються контракту: #.}}"
 
 #. placeholder {0}: formatInt(found.balance)
+#. placeholder {0}: formatInt(n)
 msgid "{0} credits"
 msgstr "{0} кредитів"
 
@@ -43,6 +44,9 @@ msgstr "Утриматися"
 msgctxt "identity key status"
 msgid "Active"
 msgstr "Активний"
+
+msgid "Activity totals"
+msgstr "Підсумки активності"
 
 msgid "Add"
 msgstr "Додати"
@@ -67,6 +71,9 @@ msgstr "ID ідентичності — 43 або 44 символи base58 чи 
 
 msgid "Apply"
 msgstr "Застосувати"
+
+msgid "Average gas spent"
+msgstr "Середні витрати газу"
 
 msgid "Balance"
 msgstr "Баланс"
@@ -247,6 +254,9 @@ msgstr "Ключі"
 msgid "Keys bound to the contract"
 msgstr "Ключі, прив’язані до контракту"
 
+msgid "Last withdrawal"
+msgstr "Останнє виведення"
+
 msgid "Loading…"
 msgstr "Завантаження…"
 
@@ -270,6 +280,12 @@ msgstr "Імена"
 
 msgid "Names aren’t available right now"
 msgstr "Імена зараз недоступні"
+
+msgid "Never topped up"
+msgstr "Поповнень не було"
+
+msgid "Never withdrew"
+msgstr "Виведень не було"
 
 msgid "No {type} documents from this identity."
 msgstr "Немає документів {type} від цієї ідентичності."
@@ -319,6 +335,9 @@ msgstr "Недоступно"
 msgid "Not frozen"
 msgstr "Не заморожений"
 
+msgid "Not indexed"
+msgstr "Не проіндексовано"
+
 msgid "Not on this network"
 msgstr "Немає в цій мережі"
 
@@ -349,6 +368,9 @@ msgstr "Огляд"
 msgid "Paste the HASH160 of a public key to find the identity that holds it."
 msgstr "Вставте HASH160 відкритого ключа, щоб знайти ідентичність, якій він належить."
 
+msgid "Per transition"
+msgstr "На перехід"
+
 msgid "Platform"
 msgstr "Platform"
 
@@ -361,11 +383,17 @@ msgstr "Platform Explorer не вміє фільтрувати за контра
 msgid "Platform Explorer did not answer."
 msgstr "Platform Explorer не відповів."
 
+msgid "Platform Explorer doesn't index devnets"
+msgstr "Platform Explorer не індексує devnet"
+
 msgid "Platform Explorer has no identity with this ID on {net}."
 msgstr "У Platform Explorer немає ідентичності з таким ID у мережі {net}."
 
 msgid "Platform Explorer has no record of it"
 msgstr "У Platform Explorer немає запису про це"
+
+msgid "Platform Explorer has no record of this identity yet."
+msgstr "У Platform Explorer поки немає запису про цю ідентичність."
 
 msgid "Platform Explorer has no tokens for this identity."
 msgstr "У Platform Explorer немає токенів для цієї ідентичності."
@@ -465,6 +493,9 @@ msgstr "Зараз не вдалося знайти ім’я."
 msgid "The tokens Platform Explorer has indexed for this identity need an indexer"
 msgstr "Для токенів, які Platform Explorer проіндексував для цієї ідентичності, потрібен індексатор"
 
+msgid "These totals need Platform Explorer’s index"
+msgstr "Для цих підсумків потрібен індекс Platform Explorer"
+
 msgid "This identity has created no contracts."
 msgstr "Ця ідентичність не створювала контрактів."
 
@@ -504,6 +535,9 @@ msgstr "Для переходів цієї ідентичності потріб
 msgid "Time"
 msgstr "Час"
 
+msgid "Time not indexed"
+msgstr "Час не проіндексовано"
+
 msgid "To"
 msgstr "Кому"
 
@@ -518,6 +552,15 @@ msgstr "Токени"
 
 msgid "Tokens Platform Explorer has seen this identity hold."
 msgstr "Токени, які, за даними Platform Explorer, утримує ця ідентичність."
+
+msgid "Total gas spent"
+msgstr "Усього витрачено газу"
+
+msgid "Total top-ups"
+msgstr "Усього поповнень"
+
+msgid "Total withdrawals"
+msgstr "Усього виведень"
 
 msgid "Towards"
 msgstr "За"
