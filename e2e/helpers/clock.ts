@@ -98,3 +98,22 @@ export async function pinClockToPolls(page: Page): Promise<Date> {
   await page.clock.install({ time })
   return time
 }
+
+/**
+ * Starts the page's clock when the Platform charts' longest window ("All") was recorded. Its bucket count follows the
+ * days since the first block, so it is found only at the clock it was recorded at, not at the newest recording of all.
+ */
+export async function pinClockToCharts(page: Page): Promise<Date> {
+  const dir = path.join(FIXTURES, 'pe', 'mainnet')
+  const span = (f: string) => Number(/span-(\d+)h\.json$/.exec(f)?.[1] ?? 0)
+  const longest = readdirSync(dir)
+    .filter((f) => f.startsWith('transactions__history--'))
+    .sort((a, b) => span(b) - span(a))[0]
+  if (!longest) throw new Error(`no transitions history recording under ${dir}`)
+  const { recordedAt } = JSON.parse(readFileSync(path.join(dir, longest), 'utf8')) as {
+    recordedAt: string
+  }
+  const time = new Date(recordedAt)
+  await page.clock.install({ time })
+  return time
+}
