@@ -344,8 +344,8 @@
     gap: 2px;
   }
   .rx-hdrtip__link {
-    padding: 4px 6px;
-    gap: 8px;
+    padding: 4px;
+    gap: 6px;
   }
   .rx-hdrtip:not([data-connection='live']) .rx-hdrtip__lock {
     display: none;
@@ -369,11 +369,6 @@
   }
   .rx-hdrtip[data-connection='stopped'] .rx-hdrtip__short::before {
     background: currentColor;
-  }
-}
-@media (max-width: 379px) {
-  .rx-hdrtip__link {
-    gap: 5px;
   }
 }
 
