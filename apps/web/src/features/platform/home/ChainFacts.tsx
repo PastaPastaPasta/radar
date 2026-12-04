@@ -145,9 +145,14 @@ export function ContractsCard({ active }: { active: boolean }) {
       subtitle={t`The system contracts every network ships with.`}
       source={stampsOf(...metas.map((m) => m.data))}
       actions={
-        <PageLink to="/contracts" className="rx-go">
-          {t`All contracts`}
-        </PageLink>
+        <>
+          <PageLink to="/contracts/new" className="rx-go" data-create-contract>
+            {t`Create a contract`}
+          </PageLink>
+          <PageLink to="/contracts" className="rx-go">
+            {t`All contracts`}
+          </PageLink>
+        </>
       }
     >
       <ul className="grid gap-3">

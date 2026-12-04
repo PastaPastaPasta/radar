@@ -40,6 +40,9 @@ msgstr "“{field}” true veya false alır."
 msgid "“starts with” works on text, and “{field}” isn’t text."
 msgstr "“ile başlar” metinler için çalışır ve “{field}” metin değildir."
 
+msgid "(opens in a new tab)"
+msgstr "(yeni sekmede açılır)"
+
 msgid "{changeCount, plural, one {# change} other {# changes}}"
 msgstr "{changeCount, plural, one {# değişiklik} other {# değişiklik}}"
 
@@ -79,6 +82,12 @@ msgstr "Bir sözleşme kimliği"
 msgid "A contract ID is 44 base58 characters or fewer."
 msgstr "Bir sözleşme kimliği en fazla 44 base58 karakterdir."
 
+msgid "A copy of the document types, tokens and groups of <0>{id}</0>."
+msgstr "<0>{id}</0> sözleşmesinin belge türleri, token’ları ve gruplarının bir kopyası."
+
+msgid "A data contract defines what an application stores on Platform: its document types, their indices and any tokens. Pick a starting point here, then edit, sign and register it in Bridge."
+msgstr "Bir veri sözleşmesi, bir uygulamanın Platform’da neyi sakladığını tanımlar: belge türleri, bunların indeksleri ve varsa token’lar. Burada bir başlangıç noktası seçin, ardından Bridge’de düzenleyin, imzalayın ve kaydedin."
+
 msgid "A group lists identities and the power each holds; a decision needs enough power to reach the group’s threshold."
 msgstr "Bir grup, kimlikleri ve her birinin ağırlığını listeler; bir karar için ağırlığın grubun eşiğine ulaşması gerekir."
 
@@ -87,6 +96,9 @@ msgstr "Bir sorguda yalnızca bir “in” koşulu olabilir."
 
 msgid "A range (<, ≤, >, ≥, starts with) on “{field}” must be on the last property you filter on in index {index}, but “{other}” comes after it."
 msgstr "“{field}” üzerindeki bir aralık (<, ≤, >, ≥, ile başlar), {index} dizininde süzdüğünüz son özellikte olmalı; ama “{other}” ondan sonra geliyor."
+
+msgid "A registry where each name can exist once, pointing at an identity."
+msgstr "Her adın yalnızca bir kez bulunabildiği ve bir kimliği gösterdiği bir kayıt."
 
 msgid "a, b, c"
 msgstr "a, b, c"
@@ -122,11 +134,19 @@ msgstr "Tüm sözleşmeler"
 msgid "All types"
 msgstr "Tüm türler"
 
+msgid "An identity with a Platform balance pays for the registration. Bridge can create and fund one if you have none."
+msgstr "Kaydın ücretini Platform bakiyesi olan bir kimlik öder. Hiç kimliğiniz yoksa Bridge bir tane oluşturup bakiye yükleyebilir."
+
 msgid "Any index"
 msgstr "Herhangi bir dizin"
 
 msgid "Apply"
 msgstr "Uygula"
+
+#. placeholder {0}: formatInt(url.length)
+#. placeholder {1}: formatInt(BRIDGE_URL_LIMIT)
+msgid "As a link this contract is too long for Bridge (length {0}, limit {1}). Copy its JSON and paste it into Bridge’s contract step."
+msgstr "Bağlantı olarak bu sözleşme Bridge için fazla uzun (uzunluk {0}, sınır {1}). JSON’unu kopyalayıp Bridge’in sözleşme adımına yapıştırın."
 
 msgid "at block {height}"
 msgstr "{height} numaralı blokta"
@@ -136,6 +156,21 @@ msgstr "Sözleşmeye dön"
 
 msgid "Base supply"
 msgstr "Temel arz"
+
+msgid "Blank"
+msgstr "Boş"
+
+msgid "Bridge checks it against Platform’s current rules, so a contract registered under older rules may need changes first."
+msgstr "Bridge bunu Platform’un güncel kurallarına göre denetler; eski kurallarla kaydedilmiş bir sözleşmenin önce değiştirilmesi gerekebilir."
+
+msgid "Bridge estimates the fee from the contract’s document types, indices and tokens before you sign."
+msgstr "Siz imzalamadan önce Bridge, ücreti sözleşmenin belge türleri, indeksleri ve token’larından tahmin eder."
+
+msgid "Bridge opens {net} only if you have added it in Bridge under that name. Otherwise Bridge registers the contract on testnet."
+msgstr "Bridge {net} ağını yalnızca onu Bridge’e bu adla eklediyseniz açar. Aksi hâlde Bridge sözleşmeyi testnet’e kaydeder."
+
+msgid "Bridge signs in your browser. Radar never asks for a key."
+msgstr "Bridge tarayıcınızda imzalar. Radar hiçbir zaman anahtar istemez."
 
 msgid "Browse documents"
 msgstr "Belgelere göz at"
@@ -194,8 +229,23 @@ msgstr "Sözleşme"
 msgid "Contract activity needs Platform Explorer"
 msgstr "Bir sözleşmenin etkinliği için Platform Explorer gerekir"
 
+msgid "Contract JSON"
+msgstr "Sözleşme JSON’u"
+
 msgid "Contracts"
 msgstr "Sözleşmeler"
+
+msgid "Copied"
+msgstr "Kopyalandı"
+
+msgid "Copy contract JSON"
+msgstr "Sözleşme JSON’unu kopyala"
+
+msgid "Create a contract"
+msgstr "Sözleşme oluştur"
+
+msgid "Create a data contract"
+msgstr "Veri sözleşmesi oluştur"
 
 msgid "Created"
 msgstr "Oluşturuldu"
@@ -269,6 +319,9 @@ msgstr "Belgeleri süz"
 msgid "Filters"
 msgstr "Filtreler"
 
+msgid "From an existing contract"
+msgstr "Mevcut bir sözleşmeden"
+
 msgid "Group"
 msgstr "Grup"
 
@@ -301,6 +354,9 @@ msgstr "{index} dizininde sıralanacak “{field}” özelliği yok."
 
 msgid "Indices of {type}"
 msgstr "{type} dizinleri"
+
+msgid "Its tokens and groups still name the original contract’s identities: group members, who may mint, freeze or change rules, and who receives new tokens. Replace them with your own in Bridge before you register, or they control your contract’s tokens."
+msgstr "Token’ları ve grupları hâlâ orijinal sözleşmenin kimliklerini gösteriyor: grup üyeleri, basma, dondurma veya kural değiştirme yetkisi olanlar ve yeni token’ları alanlar. Kaydetmeden önce Bridge’de bunları kendi kimliklerinizle değiştirin; yoksa sözleşmenizin token’larını onlar yönetir."
 
 msgid "Keeps history"
 msgstr "Geçmişi tutar"
@@ -386,8 +442,17 @@ msgstr "Bu türde henüz kimse belge oluşturmadı."
 msgid "Not kept"
 msgstr "Tutulmuyor"
 
+msgid "Notes"
+msgstr "Notlar"
+
 msgid "Of the required"
 msgstr "Gerekenin"
+
+msgid "One document type for short posts, listed per author, newest last."
+msgstr "Kısa gönderiler için yazara göre listelenen, en yenisi en sonda olan tek bir belge türü."
+
+msgid "One profile per identity, found by its owner or by its display name."
+msgstr "Kimlik başına bir profil; sahibine veya görünen adına göre bulunur."
 
 msgid "Only a contract that defines groups, usually for its tokens, has any."
 msgstr "Yalnızca grup tanımlayan, çoğunlukla token’ları için tanımlayan sözleşmelerde grup bulunur."
@@ -410,8 +475,17 @@ msgstr "Yukarıdan bir sözleşmeyi kimliğiyle açın."
 msgid "Open a part of this schema"
 msgstr "Bu şemanın bir bölümünü aç"
 
+msgid "Open Bridge’s contract step"
+msgstr "Bridge’in sözleşme adımını aç"
+
 msgid "Open groups page"
 msgstr "Gruplar sayfasını aç"
+
+msgid "Open in Bridge with this contract"
+msgstr "Bu sözleşmeyle Bridge’de aç"
+
+msgid "Open in Bridge with this template"
+msgstr "Bu şablonla Bridge’de aç"
 
 msgid "Open in Platform Explorer"
 msgstr "Platform Explorer’da aç"
@@ -478,6 +552,9 @@ msgstr "ağırlık {power}"
 
 msgid "Primary key ($id)"
 msgstr "Birincil anahtar ($id)"
+
+msgid "Profile"
+msgstr "Profil"
 
 msgid "Properties, in order"
 msgstr "Özellikler, sırayla"
@@ -560,6 +637,12 @@ msgstr "İmzalayanları göster"
 msgid "Showing the first {MAX_CHANGES}."
 msgstr "İlk {MAX_CHANGES} gösteriliyor."
 
+msgid "Start from"
+msgstr "Başlangıç noktası"
+
+msgid "Start from scratch in Bridge"
+msgstr "Bridge’de sıfırdan başla"
+
 msgid "starts with"
 msgstr "ile başlar"
 
@@ -599,6 +682,9 @@ msgstr "“{field}” üzerindeki “in” koşulu en fazla 100 değer alır."
 msgid "The contract couldn’t be read, so whether its history is kept isn’t known."
 msgstr "Sözleşme okunamadığı için geçmişinin tutulup tutulmadığı bilinmiyor."
 
+msgid "The contract gets a new ID and your identity as its owner. Later versions can add to it but not take anything away."
+msgstr "Sözleşme yeni bir kimlik numarası alır ve sahibi sizin kimliğiniz olur. Sonraki sürümler ekleme yapabilir ama hiçbir şeyi kaldıramaz."
+
 msgid "The document’s data and metadata above come straight from Platform."
 msgstr "Yukarıdaki belgenin verisi ve üst verisi doğrudan Platform’dan gelir."
 
@@ -607,6 +693,9 @@ msgstr "Tüm sözleşmelerin listesi için Platform Explorer gerekir"
 
 msgid "The order must include “{field}”, which has an in or range clause."
 msgstr "Sıralamada in veya aralık koşulu olan “{field}” bulunmalıdır."
+
+msgid "The smallest valid contract: one document type with one property, to rename and grow."
+msgstr "Geçerli en küçük sözleşme: tek özellikli tek bir belge türü; yeniden adlandırıp genişletmek için."
 
 msgid "The values of the “in” clause on “{field}” must all be different."
 msgstr "“{field}” üzerindeki “in” koşulunun değerlerinin hepsi farklı olmalıdır."
@@ -683,11 +772,17 @@ msgstr "Türler"
 msgid "Unique"
 msgstr "Benzersiz"
 
+msgid "Unique names"
+msgstr "Benzersiz adlar"
+
 msgid "units"
 msgstr "birim"
 
 msgid "Updated"
 msgstr "Güncellendi"
+
+msgid "Use as a template"
+msgstr "Şablon olarak kullan"
 
 msgid "Use the documents browser to read this contract’s documents."
 msgstr "Bu sözleşmenin belgelerini okumak için belge tarayıcısını kullanın."
@@ -718,6 +813,9 @@ msgstr "Sürüm geçmişi"
 
 msgid "Versions of this contract"
 msgstr "Bu sözleşmenin sürümleri"
+
+msgid "What registering needs"
+msgstr "Kayıt için gerekenler"
 
 msgid "Which transition wrote a document needs Platform Explorer"
 msgstr "Bir belgeyi hangi geçişin yazdığını görmek için Platform Explorer gerekir"

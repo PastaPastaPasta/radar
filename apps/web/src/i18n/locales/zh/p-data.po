@@ -40,6 +40,9 @@ msgstr "“{field}”需要 true 或 false。"
 msgid "“starts with” works on text, and “{field}” isn’t text."
 msgstr "“开头为”适用于文本，而“{field}”不是文本。"
 
+msgid "(opens in a new tab)"
+msgstr "（在新标签页中打开）"
+
 msgid "{changeCount, plural, one {# change} other {# changes}}"
 msgstr "{changeCount, plural, other {# 项变更}}"
 
@@ -79,6 +82,12 @@ msgstr "合约 ID"
 msgid "A contract ID is 44 base58 characters or fewer."
 msgstr "合约 ID 最多为 44 个 base58 字符。"
 
+msgid "A copy of the document types, tokens and groups of <0>{id}</0>."
+msgstr "<0>{id}</0> 的文档类型、代币和群组的副本。"
+
+msgid "A data contract defines what an application stores on Platform: its document types, their indices and any tokens. Pick a starting point here, then edit, sign and register it in Bridge."
+msgstr "数据合约定义应用在 Platform 上存储什么：文档类型、其索引以及代币。在这里选择一个起点，然后在 Bridge 中编辑、签名并注册。"
+
 msgid "A group lists identities and the power each holds; a decision needs enough power to reach the group’s threshold."
 msgstr "群组列出各身份及其权重；一项决定需要权重达到群组的阈值。"
 
@@ -87,6 +96,9 @@ msgstr "一次查询只能有一个“in”条件。"
 
 msgid "A range (<, ≤, >, ≥, starts with) on “{field}” must be on the last property you filter on in index {index}, but “{other}” comes after it."
 msgstr "“{field}”上的范围条件（<、≤、>、≥、开头为）必须用在索引 {index} 中最后一个被筛选的属性上，但“{other}”排在它后面。"
+
+msgid "A registry where each name can exist once, pointing at an identity."
+msgstr "每个名称只能存在一次并指向一个身份的注册表。"
 
 msgid "a, b, c"
 msgstr "a, b, c"
@@ -122,11 +134,19 @@ msgstr "所有合约"
 msgid "All types"
 msgstr "所有类型"
 
+msgid "An identity with a Platform balance pays for the registration. Bridge can create and fund one if you have none."
+msgstr "注册费用由有 Platform 余额的身份支付。如果你还没有，Bridge 可以创建一个并充值。"
+
 msgid "Any index"
 msgstr "任意索引"
 
 msgid "Apply"
 msgstr "应用"
+
+#. placeholder {0}: formatInt(url.length)
+#. placeholder {1}: formatInt(BRIDGE_URL_LIMIT)
+msgid "As a link this contract is too long for Bridge (length {0}, limit {1}). Copy its JSON and paste it into Bridge’s contract step."
+msgstr "作为链接，此合约对 Bridge 来说太长（长度 {0}，上限 {1}）。请复制其 JSON 并粘贴到 Bridge 的合约步骤中。"
 
 msgid "at block {height}"
 msgstr "区块 {height}"
@@ -136,6 +156,21 @@ msgstr "返回合约"
 
 msgid "Base supply"
 msgstr "基础供应量"
+
+msgid "Blank"
+msgstr "空白"
+
+msgid "Bridge checks it against Platform’s current rules, so a contract registered under older rules may need changes first."
+msgstr "Bridge 会按 Platform 的现行规则检查它，因此按旧规则注册的合约可能需要先修改。"
+
+msgid "Bridge estimates the fee from the contract’s document types, indices and tokens before you sign."
+msgstr "在你签名之前，Bridge 会根据合约的文档类型、索引和代币估算费用。"
+
+msgid "Bridge opens {net} only if you have added it in Bridge under that name. Otherwise Bridge registers the contract on testnet."
+msgstr "只有在你已在 Bridge 中以该名称添加 {net} 时，Bridge 才会打开它。否则 Bridge 会在 testnet 上注册该合约。"
+
+msgid "Bridge signs in your browser. Radar never asks for a key."
+msgstr "Bridge 在你的浏览器中签名。Radar 从不索要密钥。"
 
 msgid "Browse documents"
 msgstr "浏览文档"
@@ -194,8 +229,23 @@ msgstr "合约"
 msgid "Contract activity needs Platform Explorer"
 msgstr "合约活动需要 Platform Explorer"
 
+msgid "Contract JSON"
+msgstr "合约 JSON"
+
 msgid "Contracts"
 msgstr "合约"
+
+msgid "Copied"
+msgstr "已复制"
+
+msgid "Copy contract JSON"
+msgstr "复制合约 JSON"
+
+msgid "Create a contract"
+msgstr "创建合约"
+
+msgid "Create a data contract"
+msgstr "创建数据合约"
 
 msgid "Created"
 msgstr "创建时间"
@@ -269,6 +319,9 @@ msgstr "筛选文档"
 msgid "Filters"
 msgstr "筛选"
 
+msgid "From an existing contract"
+msgstr "基于现有合约"
+
 msgid "Group"
 msgstr "群组"
 
@@ -301,6 +354,9 @@ msgstr "索引 {index} 没有可用于排序的属性“{field}”。"
 
 msgid "Indices of {type}"
 msgstr "{type} 的索引"
+
+msgid "Its tokens and groups still name the original contract’s identities: group members, who may mint, freeze or change rules, and who receives new tokens. Replace them with your own in Bridge before you register, or they control your contract’s tokens."
+msgstr "其代币和群组仍指向原合约的身份：群组成员、可铸造、冻结或更改规则的人，以及接收新代币的人。注册前请在 Bridge 中替换为你自己的身份，否则他们将控制你合约的代币。"
 
 msgid "Keeps history"
 msgstr "保留历史"
@@ -386,8 +442,17 @@ msgstr "还没有人创建过此类型的文档。"
 msgid "Not kept"
 msgstr "不保留"
 
+msgid "Notes"
+msgstr "笔记"
+
 msgid "Of the required"
 msgstr "占所需比例"
+
+msgid "One document type for short posts, listed per author, newest last."
+msgstr "一种用于短帖的文档类型，按作者列出，最新的排在最后。"
+
+msgid "One profile per identity, found by its owner or by its display name."
+msgstr "每个身份一个资料，可按所有者或显示名称查找。"
 
 msgid "Only a contract that defines groups, usually for its tokens, has any."
 msgstr "只有定义了群组（通常用于其代币）的合约才有群组。"
@@ -410,8 +475,17 @@ msgstr "请在上方按 ID 打开合约。"
 msgid "Open a part of this schema"
 msgstr "打开此模式的一部分"
 
+msgid "Open Bridge’s contract step"
+msgstr "打开 Bridge 的合约步骤"
+
 msgid "Open groups page"
 msgstr "打开群组页面"
+
+msgid "Open in Bridge with this contract"
+msgstr "用此合约在 Bridge 中打开"
+
+msgid "Open in Bridge with this template"
+msgstr "用此模板在 Bridge 中打开"
 
 msgid "Open in Platform Explorer"
 msgstr "在 Platform Explorer 中打开"
@@ -478,6 +552,9 @@ msgstr "权重 {power}"
 
 msgid "Primary key ($id)"
 msgstr "主键（$id）"
+
+msgid "Profile"
+msgstr "个人资料"
 
 msgid "Properties, in order"
 msgstr "属性（按顺序）"
@@ -560,6 +637,12 @@ msgstr "显示签名者"
 msgid "Showing the first {MAX_CHANGES}."
 msgstr "显示前 {MAX_CHANGES} 项。"
 
+msgid "Start from"
+msgstr "起点"
+
+msgid "Start from scratch in Bridge"
+msgstr "在 Bridge 中从头开始"
+
 msgid "starts with"
 msgstr "开头为"
 
@@ -599,6 +682,9 @@ msgstr "“{field}”上的“in”条件最多可含 100 个值。"
 msgid "The contract couldn’t be read, so whether its history is kept isn’t known."
 msgstr "无法读取该合约，因此不知道它是否保留历史。"
 
+msgid "The contract gets a new ID and your identity as its owner. Later versions can add to it but not take anything away."
+msgstr "合约会获得新的 ID，并以你的身份作为所有者。之后的版本可以添加内容，但不能删除任何内容。"
+
 msgid "The document’s data and metadata above come straight from Platform."
 msgstr "上方文档的数据和元数据直接来自 Platform。"
 
@@ -607,6 +693,9 @@ msgstr "所有合约的列表需要 Platform Explorer"
 
 msgid "The order must include “{field}”, which has an in or range clause."
 msgstr "排序必须包含带有 in 或范围条件的“{field}”。"
+
+msgid "The smallest valid contract: one document type with one property, to rename and grow."
+msgstr "最小的有效合约：一种只有一个属性的文档类型，可重命名并扩展。"
 
 msgid "The values of the “in” clause on “{field}” must all be different."
 msgstr "“{field}”上“in”条件的值必须各不相同。"
@@ -683,11 +772,17 @@ msgstr "类型"
 msgid "Unique"
 msgstr "唯一"
 
+msgid "Unique names"
+msgstr "唯一名称"
+
 msgid "units"
 msgstr "单位"
 
 msgid "Updated"
 msgstr "更新时间"
+
+msgid "Use as a template"
+msgstr "用作模板"
 
 msgid "Use the documents browser to read this contract’s documents."
 msgstr "请用文档浏览器查看此合约的文档。"
@@ -718,6 +813,9 @@ msgstr "版本历史"
 
 msgid "Versions of this contract"
 msgstr "此合约的版本"
+
+msgid "What registering needs"
+msgstr "注册需要什么"
 
 msgid "Which transition wrote a document needs Platform Explorer"
 msgstr "查看是哪个状态转换写入了文档需要 Platform Explorer"

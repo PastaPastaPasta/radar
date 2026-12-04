@@ -388,6 +388,18 @@ export const SITE_MAP: SitePage[] = [
     keywords: ['data contracts'],
   }),
   page({
+    path: '/contracts/new',
+    under: '/contracts',
+    title: msg`Create a data contract`,
+    section: 'platform',
+    layer: 'platform',
+    summary: msg`Start a data contract from a template or an existing contract and register it in Bridge.`,
+    sources: ['local', 'sdk'],
+    nav: true,
+    rail: false,
+    keywords: ['new contract', 'register contract', 'deploy contract', 'data contract template'],
+  }),
+  page({
     path: '/contract/$id',
     under: '/contracts',
     title: msg`Contract`,

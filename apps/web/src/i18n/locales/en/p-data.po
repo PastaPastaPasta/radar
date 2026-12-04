@@ -40,6 +40,9 @@ msgstr "“{field}” takes true or false."
 msgid "“starts with” works on text, and “{field}” isn’t text."
 msgstr "“starts with” works on text, and “{field}” isn’t text."
 
+msgid "(opens in a new tab)"
+msgstr "(opens in a new tab)"
+
 msgid "{changeCount, plural, one {# change} other {# changes}}"
 msgstr "{changeCount, plural, one {# change} other {# changes}}"
 
@@ -79,6 +82,12 @@ msgstr "A contract ID"
 msgid "A contract ID is 44 base58 characters or fewer."
 msgstr "A contract ID is 44 base58 characters or fewer."
 
+msgid "A copy of the document types, tokens and groups of <0>{id}</0>."
+msgstr "A copy of the document types, tokens and groups of <0>{id}</0>."
+
+msgid "A data contract defines what an application stores on Platform: its document types, their indices and any tokens. Pick a starting point here, then edit, sign and register it in Bridge."
+msgstr "A data contract defines what an application stores on Platform: its document types, their indices and any tokens. Pick a starting point here, then edit, sign and register it in Bridge."
+
 msgid "A group lists identities and the power each holds; a decision needs enough power to reach the group’s threshold."
 msgstr "A group lists identities and the power each holds; a decision needs enough power to reach the group’s threshold."
 
@@ -87,6 +96,9 @@ msgstr "A query can have only one “in” clause."
 
 msgid "A range (<, ≤, >, ≥, starts with) on “{field}” must be on the last property you filter on in index {index}, but “{other}” comes after it."
 msgstr "A range (<, ≤, >, ≥, starts with) on “{field}” must be on the last property you filter on in index {index}, but “{other}” comes after it."
+
+msgid "A registry where each name can exist once, pointing at an identity."
+msgstr "A registry where each name can exist once, pointing at an identity."
 
 msgid "a, b, c"
 msgstr "a, b, c"
@@ -122,11 +134,19 @@ msgstr "All contracts"
 msgid "All types"
 msgstr "All types"
 
+msgid "An identity with a Platform balance pays for the registration. Bridge can create and fund one if you have none."
+msgstr "An identity with a Platform balance pays for the registration. Bridge can create and fund one if you have none."
+
 msgid "Any index"
 msgstr "Any index"
 
 msgid "Apply"
 msgstr "Apply"
+
+#. placeholder {0}: formatInt(url.length)
+#. placeholder {1}: formatInt(BRIDGE_URL_LIMIT)
+msgid "As a link this contract is too long for Bridge (length {0}, limit {1}). Copy its JSON and paste it into Bridge’s contract step."
+msgstr "As a link this contract is too long for Bridge (length {0}, limit {1}). Copy its JSON and paste it into Bridge’s contract step."
 
 msgid "at block {height}"
 msgstr "at block {height}"
@@ -136,6 +156,21 @@ msgstr "Back to the contract"
 
 msgid "Base supply"
 msgstr "Base supply"
+
+msgid "Blank"
+msgstr "Blank"
+
+msgid "Bridge checks it against Platform’s current rules, so a contract registered under older rules may need changes first."
+msgstr "Bridge checks it against Platform’s current rules, so a contract registered under older rules may need changes first."
+
+msgid "Bridge estimates the fee from the contract’s document types, indices and tokens before you sign."
+msgstr "Bridge estimates the fee from the contract’s document types, indices and tokens before you sign."
+
+msgid "Bridge opens {net} only if you have added it in Bridge under that name. Otherwise Bridge registers the contract on testnet."
+msgstr "Bridge opens {net} only if you have added it in Bridge under that name. Otherwise Bridge registers the contract on testnet."
+
+msgid "Bridge signs in your browser. Radar never asks for a key."
+msgstr "Bridge signs in your browser. Radar never asks for a key."
 
 msgid "Browse documents"
 msgstr "Browse documents"
@@ -194,8 +229,23 @@ msgstr "Contract"
 msgid "Contract activity needs Platform Explorer"
 msgstr "Contract activity needs Platform Explorer"
 
+msgid "Contract JSON"
+msgstr "Contract JSON"
+
 msgid "Contracts"
 msgstr "Contracts"
+
+msgid "Copied"
+msgstr "Copied"
+
+msgid "Copy contract JSON"
+msgstr "Copy contract JSON"
+
+msgid "Create a contract"
+msgstr "Create a contract"
+
+msgid "Create a data contract"
+msgstr "Create a data contract"
 
 msgid "Created"
 msgstr "Created"
@@ -269,6 +319,9 @@ msgstr "Filter documents"
 msgid "Filters"
 msgstr "Filters"
 
+msgid "From an existing contract"
+msgstr "From an existing contract"
+
 msgid "Group"
 msgstr "Group"
 
@@ -301,6 +354,9 @@ msgstr "Index {index} has no property “{field}” to order by."
 
 msgid "Indices of {type}"
 msgstr "Indices of {type}"
+
+msgid "Its tokens and groups still name the original contract’s identities: group members, who may mint, freeze or change rules, and who receives new tokens. Replace them with your own in Bridge before you register, or they control your contract’s tokens."
+msgstr "Its tokens and groups still name the original contract’s identities: group members, who may mint, freeze or change rules, and who receives new tokens. Replace them with your own in Bridge before you register, or they control your contract’s tokens."
 
 msgid "Keeps history"
 msgstr "Keeps history"
@@ -386,8 +442,17 @@ msgstr "Nobody has created a document of this type yet."
 msgid "Not kept"
 msgstr "Not kept"
 
+msgid "Notes"
+msgstr "Notes"
+
 msgid "Of the required"
 msgstr "Of the required"
+
+msgid "One document type for short posts, listed per author, newest last."
+msgstr "One document type for short posts, listed per author, newest last."
+
+msgid "One profile per identity, found by its owner or by its display name."
+msgstr "One profile per identity, found by its owner or by its display name."
 
 msgid "Only a contract that defines groups, usually for its tokens, has any."
 msgstr "Only a contract that defines groups, usually for its tokens, has any."
@@ -410,8 +475,17 @@ msgstr "Open a contract by its ID above."
 msgid "Open a part of this schema"
 msgstr "Open a part of this schema"
 
+msgid "Open Bridge’s contract step"
+msgstr "Open Bridge’s contract step"
+
 msgid "Open groups page"
 msgstr "Open groups page"
+
+msgid "Open in Bridge with this contract"
+msgstr "Open in Bridge with this contract"
+
+msgid "Open in Bridge with this template"
+msgstr "Open in Bridge with this template"
 
 msgid "Open in Platform Explorer"
 msgstr "Open in Platform Explorer"
@@ -478,6 +552,9 @@ msgstr "power {power}"
 
 msgid "Primary key ($id)"
 msgstr "Primary key ($id)"
+
+msgid "Profile"
+msgstr "Profile"
 
 msgid "Properties, in order"
 msgstr "Properties, in order"
@@ -560,6 +637,12 @@ msgstr "Show signers"
 msgid "Showing the first {MAX_CHANGES}."
 msgstr "Showing the first {MAX_CHANGES}."
 
+msgid "Start from"
+msgstr "Start from"
+
+msgid "Start from scratch in Bridge"
+msgstr "Start from scratch in Bridge"
+
 msgid "starts with"
 msgstr "starts with"
 
@@ -599,6 +682,9 @@ msgstr "The “in” clause on “{field}” takes at most 100 values."
 msgid "The contract couldn’t be read, so whether its history is kept isn’t known."
 msgstr "The contract couldn’t be read, so whether its history is kept isn’t known."
 
+msgid "The contract gets a new ID and your identity as its owner. Later versions can add to it but not take anything away."
+msgstr "The contract gets a new ID and your identity as its owner. Later versions can add to it but not take anything away."
+
 msgid "The document’s data and metadata above come straight from Platform."
 msgstr "The document’s data and metadata above come straight from Platform."
 
@@ -607,6 +693,9 @@ msgstr "The list of every contract needs Platform Explorer"
 
 msgid "The order must include “{field}”, which has an in or range clause."
 msgstr "The order must include “{field}”, which has an in or range clause."
+
+msgid "The smallest valid contract: one document type with one property, to rename and grow."
+msgstr "The smallest valid contract: one document type with one property, to rename and grow."
 
 msgid "The values of the “in” clause on “{field}” must all be different."
 msgstr "The values of the “in” clause on “{field}” must all be different."
@@ -683,11 +772,17 @@ msgstr "Types"
 msgid "Unique"
 msgstr "Unique"
 
+msgid "Unique names"
+msgstr "Unique names"
+
 msgid "units"
 msgstr "units"
 
 msgid "Updated"
 msgstr "Updated"
+
+msgid "Use as a template"
+msgstr "Use as a template"
 
 msgid "Use the documents browser to read this contract’s documents."
 msgstr "Use the documents browser to read this contract’s documents."
@@ -718,6 +813,9 @@ msgstr "Version history"
 
 msgid "Versions of this contract"
 msgstr "Versions of this contract"
+
+msgid "What registering needs"
+msgstr "What registering needs"
 
 msgid "Which transition wrote a document needs Platform Explorer"
 msgstr "Which transition wrote a document needs Platform Explorer"

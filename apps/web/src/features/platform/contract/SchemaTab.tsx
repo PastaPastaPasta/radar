@@ -48,7 +48,22 @@ export function SchemaTab({ ctx }: { ctx: ContractContext }) {
   }
   const children = isContainer(node) ? Object.entries(node).filter(([, v]) => isContainer(v)) : []
   return (
-    <Card title={t`Schema`} layer="platform" source={stamp} id="schema">
+    <Card
+      title={t`Schema`}
+      layer="platform"
+      source={stamp}
+      id="schema"
+      actions={
+        <Link
+          to="/contracts/new"
+          search={{ from: id }}
+          className="dh-btn dh-btn--sm"
+          data-use-template
+        >
+          {t`Use as a template`}
+        </Link>
+      }
+    >
       <div className="grid gap-4">
         <nav aria-label={t`Schema path`} data-schema-path>
           <ol className="flex flex-wrap items-center gap-1 font-mono">
