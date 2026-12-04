@@ -8,6 +8,7 @@ import { base58Decode, isBase58 } from '@/lib/base58'
 import { bytesToHex } from '@/lib/hex'
 
 const MN_TABS = ['overview', 'network', 'platform', 'history', 'payments'] as const
+const MN_ACTIVITY = ['blocks', 'votes', 'transitions'] as const
 
 /** An evonode's Platform identity id is its ProTx in base58: the hex of a 32-byte id, or null. */
 function protxFromBase58(value: string): string | null {
@@ -20,6 +21,7 @@ const masternodeSearch = z.object({
   tab: zOpt(z.enum(MN_TABS)),
   epoch: zOpt(zInt),
   before: zOpt(zInt),
+  activity: zOpt(z.enum(MN_ACTIVITY)),
 })
 
 export const Route = createFileRoute('/mn/$protx')({
@@ -35,6 +37,8 @@ export const Route = createFileRoute('/mn/$protx')({
 
 function MasternodeRoute() {
   const { protx } = Route.useParams()
-  const { tab, epoch, before } = Route.useSearch()
-  return <MasternodePage protx={protx} tab={tab} epoch={epoch} before={before} />
+  const { tab, epoch, before, activity } = Route.useSearch()
+  return (
+    <MasternodePage protx={protx} tab={tab} epoch={epoch} before={before} activity={activity} />
+  )
 }

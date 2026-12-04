@@ -1,26 +1,8 @@
 {
   "mainnet": [
-    [
-      "identities.balances",
-      {
-        "ids": ["DEYt9zNpCuA1GPrRNbSKqWFdBzE4t4sSkMd36cQxKk7p"]
-      }
-    ],
-    [
-      "epoch.finalizedInfos",
-      {
-        "startEpoch": 76,
-        "count": 12,
-        "ascending": true
-      }
-    ],
-    [
-      "protocol.versionUpgradeVoteStatus",
-      {
-        "startProTxHash": "{mn_evo}",
-        "count": 1
-      }
-    ],
+    ["identities.balances", { "ids": ["DEYt9zNpCuA1GPrRNbSKqWFdBzE4t4sSkMd36cQxKk7p"] }],
+    ["epoch.finalizedInfos", { "startEpoch": 76, "count": 12, "ascending": true }],
+    ["protocol.versionUpgradeVoteStatus", { "startProTxHash": "{mn_evo}", "count": 1 }],
     [
       "documents.query",
       {
@@ -33,30 +15,52 @@
         ],
         "limit": 100
       }
+    ],
+    [
+      "documents.query",
+      {
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "where": [
+          [
+            "records.identity",
+            "in",
+            [
+              "3E94yFcVUvecuS9eHQrwdzxVScmD1RBZvZRLS2GiaiH8",
+              "4DsEoZ1fiAW9z2QAsKUjH1JjDEsgy663WJmjxS3HQzKW",
+              "4f9QpnmAGZwVDQ2QxREkBjoLenyaSSntpYfQTRmSJcjJ",
+              "6pGLmDd84F5HPAtWkz1iTfpgFGVhdV4W1DqEwrbKX29D",
+              "7FfS68UTzjAiTNdRQhHEEZMNX2NThoj28chdPLecbMLU",
+              "7iFK7mhMRAfoM5NaCag6J7i4UsXQ4gysDdgomAzi5rRw",
+              "7shZvit25iytew9VqJEbGwj6GdcJHUKipLXiYwn2VFXT",
+              "8PwGHVKgd9BdF6vFMde3UCr3Up2PEzUH7yAe9f1E8WxP",
+              "8gv2T2EmsKYiFt6AG3CmDUXiJSyX6rpvk7u3oe5qcsB2",
+              "8yyvTxrDCdWNoUChPeuJUYWv6w32cu9rTgVCtVHy2SWv",
+              "99bjnZqHHzA1kgUd9B3pSTadsK3MXba9TBYcQfmDcVTz",
+              "9cSTZG9ahW3uVryussA9H1nfrDk6oSM2z7MVsawKe711",
+              "ADN7gA5MagTabqfek7U4BQECtSUFxQ1j19REPofsFZaS",
+              "BdmJNxShzmR3cY49sCeqqBqdMHNAB8Jp5jrE2zSeXM56",
+              "CTJQbvaNccee5bSea53Ub9XphBgwsGHesDeFFZWFS4vV",
+              "DEYt9zNpCuA1GPrRNbSKqWFdBzE4t4sSkMd36cQxKk7p",
+              "DQL7p6M8AnzBBYahv9mMYnjeoDbRcFjfzfSpYf76m1e6",
+              "DwBW6UNTDwtQJTtZAmo2a9uJDZMP1QS11juk5biTHVS8",
+              "EETWqAFiGxRriJZM7zjups9nQSAEsVifcJA4dj8GnbJF",
+              "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN",
+              "H8RvjxqyPq6EgYWYQsyQvRCtVRyRxbt2P4iZNBrqis1G",
+              "e73ZaW2airbBZ7saALtPDJEjpWHGn3Fx4FjzDf5Fwvz",
+              "nZRss6b2sL7d2gSdHq84fYkA4kfSXQeWiqMWnCzaC3h"
+            ]
+          ]
+        ],
+        "orderBy": [["records.identity", "asc"]],
+        "limit": 100
+      }
     ]
   ],
   "testnet": [
-    [
-      "identities.balances",
-      {
-        "ids": ["7Dg4dyMVohWSHvwHfXQdTQqJkP1Qiy5Fi7w1uMfoRzkM"]
-      }
-    ],
-    [
-      "epoch.finalizedInfos",
-      {
-        "startEpoch": 20261,
-        "count": 12,
-        "ascending": true
-      }
-    ],
-    [
-      "protocol.versionUpgradeVoteStatus",
-      {
-        "startProTxHash": "{mn_evo}",
-        "count": 1
-      }
-    ],
+    ["identities.balances", { "ids": ["7Dg4dyMVohWSHvwHfXQdTQqJkP1Qiy5Fi7w1uMfoRzkM"] }],
+    ["epoch.finalizedInfos", { "startEpoch": 20261, "count": 12, "ascending": true }],
+    ["protocol.versionUpgradeVoteStatus", { "startProTxHash": "{mn_evo}", "count": 1 }],
     [
       "documents.query",
       {
@@ -70,11 +74,24 @@
         "limit": 100
       }
     ],
+    ["epoch.evonodesProposedBlocksByIds", { "epoch": 20273, "proTxHashes": ["{mn_evo}"] }],
     [
-      "epoch.evonodesProposedBlocksByIds",
+      "documents.query",
       {
-        "epoch": 20273,
-        "proTxHashes": ["{mn_evo}"]
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "where": [
+          [
+            "records.identity",
+            "in",
+            [
+              "7Dg4dyMVohWSHvwHfXQdTQqJkP1Qiy5Fi7w1uMfoRzkM",
+              "9RCSJbC3kAVZeVQJReWYKu5Kv7HNHbQyRLo1MbKNcvWt"
+            ]
+          ]
+        ],
+        "orderBy": [["records.identity", "asc"]],
+        "limit": 100
       }
     ]
   ]

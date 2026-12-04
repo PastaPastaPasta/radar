@@ -317,6 +317,20 @@ export const pe = {
     return getOrNull(net, `/validator/${seg(proTxHash)}`, PeValidatorSchema, signal)
   },
 
+  validatorBlocks(
+    net: NetworkId,
+    proTxHash: string,
+    q: PeQuery = {},
+    signal?: AbortSignal,
+  ): Promise<Sourced<Page<PeBlockSummary>>> {
+    return get(
+      net,
+      `/validator/${seg(proTxHash)}/blocks${search(q)}`,
+      peList(PeBlockSummarySchema),
+      signal,
+    )
+  },
+
   validatorEarnings(
     net: NetworkId,
     proTxHash: string,

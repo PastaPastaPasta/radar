@@ -159,6 +159,9 @@ msgstr "Спільна застава, якою не володіє жоден �
 msgid "About every two weeks, from each test location"
 msgstr "Приблизно раз на два тижні, з кожного тестового розташування"
 
+msgid "Activity"
+msgstr "Активність"
+
 msgid "Address type"
 msgstr "Тип адреси"
 
@@ -329,6 +332,9 @@ msgstr "Підключення"
 msgid "Connect and handshake"
 msgstr "Підключення й рукостискання"
 
+msgid "Contested-resource votes cast as its voting identity <0/>. That identity comes from the current voting key, so votes cast with an earlier key aren’t listed."
+msgstr "Голоси щодо спірних ресурсів, подані від його голосуючої ідентичності <0/>. Ця ідентичність виводиться з поточного ключа голосування, тому голоси, подані попереднім ключем, не показано."
+
 msgid "Core P2P"
 msgstr "Core P2P"
 
@@ -470,6 +476,9 @@ msgstr "з {0}"
 #. placeholder {0}: returns?.window_days ?? 90
 msgid "from its payments over {0} days"
 msgstr "за його виплатами за {0} дн."
+
+msgid "From Platform Explorer’s index of Platform."
+msgstr "З індексу Platform від Platform Explorer."
 
 msgid "from Radar’s count"
 msgstr "за підрахунками Radar"
@@ -1048,6 +1057,9 @@ msgstr "Перевірки готовності до кворумів"
 msgid "Radar doesn’t crawl devnets."
 msgstr "Radar не обходить devnet."
 
+msgid "Radar doesn’t know this evonode’s voting key, so it can’t name the identity it votes as."
+msgstr "Radar не знає ключа голосування цієї евоноди, тому не може назвати ідентичність, від якої вона голосує."
+
 msgid "Radar has no checks for this node yet"
 msgstr "У Radar поки немає перевірок цього вузла"
 
@@ -1170,8 +1182,8 @@ msgstr "використано з"
 msgid "Revived at block {0}"
 msgstr "Відновлено на блоці {0}"
 
-msgid "Reward estimates, endpoint health and Platform Explorer’s record need indexers"
-msgstr "Для оцінок нагород, стану кінцевих точок і запису Platform Explorer потрібні індексатори"
+msgid "Reward estimates, endpoint health, and Platform Explorer’s record and activity lists need indexers"
+msgstr "Для оцінок нагород, стану кінцевих точок, а також запису й списків активності Platform Explorer потрібні індексатори"
 
 msgid "Rewards"
 msgstr "Нагороди"
@@ -1294,6 +1306,9 @@ msgstr "Вузол відповів."
 msgid "The node did not answer."
 msgstr "Вузол не відповів."
 
+msgid "The Platform blocks this evonode proposed, newest first."
+msgstr "Блоки Platform, які запропонувала ця евонода, спершу нові."
+
 msgid "The port check, location, speed test and endpoint health need Radar’s crawl"
 msgstr "Для перевірки порту, розташування, тесту швидкості та стану кінцевих точок потрібен обхід Radar"
 
@@ -1315,6 +1330,15 @@ msgstr "Ця епоха, блоки"
 
 msgid "This evonode"
 msgstr "Ця евонода"
+
+msgid "This evonode hasn’t proposed a block yet."
+msgstr "Ця евонода ще не пропонувала блоків."
+
+msgid "This evonode hasn’t voted on a contested resource."
+msgstr "Ця евонода не голосувала щодо спірних ресурсів."
+
+msgid "This evonode’s identity has no transitions yet."
+msgstr "Ідентичність цієї евоноди ще не має переходів."
 
 msgid "This masternode is no longer on the masternode list, so it isn’t paid and can’t vote."
 msgstr "Цієї мастерноди більше немає у списку мастернод, тож вона не отримує виплат і не може голосувати."
@@ -1345,6 +1369,12 @@ msgstr "Транзакція"
 
 msgid "Transaction relay"
 msgstr "Ретрансляція транзакцій"
+
+msgid "Transitions"
+msgstr "Переходи"
+
+msgid "Transitions its Platform identity <0/> sent or received. Platform credits its rewards without a transition, so they aren’t listed here."
+msgstr "Переходи, які її ідентичність Platform <0/> надіслала або отримала. Platform нараховує нагороди без переходу, тому їх тут немає."
 
 msgid "Type"
 msgstr "Тип"
@@ -1403,6 +1433,9 @@ msgstr "Версії, які оголошувала ця мастернода"
 
 msgid "Vote in Governance"
 msgstr "Голосувати в Governance"
+
+msgid "Votes"
+msgstr "Голоси"
 
 msgid "votes are not kept per epoch"
 msgstr "голоси не зберігаються за епохами"

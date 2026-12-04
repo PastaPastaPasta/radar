@@ -43,6 +43,7 @@ const CLIENT_CALLS: Record<keyof typeof pe, Call> = {
   activeIdentities: (s) => pe.activeIdentities('mainnet', {}, s),
   validators: (s) => pe.validators('mainnet', {}, s),
   validator: (s) => pe.validator('mainnet', HASH, s),
+  validatorBlocks: (s) => pe.validatorBlocks('mainnet', HASH, {}, s),
   validatorEarnings: (s) => pe.validatorEarnings('mainnet', HASH, '30d', s),
   validatorBlockStats: (s) => pe.validatorBlockStats('mainnet', HASH, '24h', s),
   validatorRewardStats: (s) => pe.validatorRewardStats('mainnet', HASH, '24h', s),

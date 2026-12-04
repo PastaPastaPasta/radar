@@ -159,6 +159,9 @@ msgstr "共有担保で、単一の鍵では保有されていません"
 msgid "About every two weeks, from each test location"
 msgstr "各テスト拠点から約 2 週間ごと"
 
+msgid "Activity"
+msgstr "アクティビティ"
+
 msgid "Address type"
 msgstr "アドレスの種類"
 
@@ -329,6 +332,9 @@ msgstr "接続"
 msgid "Connect and handshake"
 msgstr "接続とハンドシェイク"
 
+msgid "Contested-resource votes cast as its voting identity <0/>. That identity comes from the current voting key, so votes cast with an earlier key aren’t listed."
+msgstr "投票用アイデンティティ <0/> として行った競合リソースへの投票です。このアイデンティティは現在の投票キーから決まるため、以前のキーで行った投票は表示されません。"
+
 msgid "Core P2P"
 msgstr "Core P2P"
 
@@ -470,6 +476,9 @@ msgstr "{0} から"
 #. placeholder {0}: returns?.window_days ?? 90
 msgid "from its payments over {0} days"
 msgstr "{0} 日間の支払いから"
+
+msgid "From Platform Explorer’s index of Platform."
+msgstr "Platform Explorer による Platform のインデックスから。"
 
 msgid "from Radar’s count"
 msgstr "Radar の集計から"
@@ -1048,6 +1057,9 @@ msgstr "クォーラム対応の確認"
 msgid "Radar doesn’t crawl devnets."
 msgstr "Radar は devnet をクロールしません。"
 
+msgid "Radar doesn’t know this evonode’s voting key, so it can’t name the identity it votes as."
+msgstr "Radar はこのエボノードの投票キーを把握していないため、投票に使うアイデンティティを示せません。"
+
 msgid "Radar has no checks for this node yet"
 msgstr "Radar にはこのノードの確認結果がまだありません"
 
@@ -1170,8 +1182,8 @@ msgstr "再利用元"
 msgid "Revived at block {0}"
 msgstr "ブロック {0} で復帰"
 
-msgid "Reward estimates, endpoint health and Platform Explorer’s record need indexers"
-msgstr "報酬の推定、エンドポイントの稼働状況、Platform Explorer の記録にはインデクサーが必要です"
+msgid "Reward estimates, endpoint health, and Platform Explorer’s record and activity lists need indexers"
+msgstr "報酬の推定、エンドポイントの稼働状況、Platform Explorer の記録とアクティビティ一覧にはインデクサーが必要です"
 
 msgid "Rewards"
 msgstr "報酬"
@@ -1294,6 +1306,9 @@ msgstr "ノードが応答しました。"
 msgid "The node did not answer."
 msgstr "ノードが応答しませんでした。"
 
+msgid "The Platform blocks this evonode proposed, newest first."
+msgstr "このエボノードが提案した Platform ブロック（新しい順）。"
+
 msgid "The port check, location, speed test and endpoint health need Radar’s crawl"
 msgstr "ポート確認、所在地、速度テスト、エンドポイントの稼働状況には Radar のクロールが必要です"
 
@@ -1315,6 +1330,15 @@ msgstr "このエポック、ブロック"
 
 msgid "This evonode"
 msgstr "この evonode"
+
+msgid "This evonode hasn’t proposed a block yet."
+msgstr "このエボノードはまだブロックを提案していません。"
+
+msgid "This evonode hasn’t voted on a contested resource."
+msgstr "このエボノードは競合リソースに投票していません。"
+
+msgid "This evonode’s identity has no transitions yet."
+msgstr "このエボノードのアイデンティティにはまだトランジションがありません。"
 
 msgid "This masternode is no longer on the masternode list, so it isn’t paid and can’t vote."
 msgstr "このマスターノードはもうマスターノードリストにないため、支払いを受けず、投票もできません。"
@@ -1345,6 +1369,12 @@ msgstr "トランザクション"
 
 msgid "Transaction relay"
 msgstr "トランザクションリレー"
+
+msgid "Transitions"
+msgstr "トランジション"
+
+msgid "Transitions its Platform identity <0/> sent or received. Platform credits its rewards without a transition, so they aren’t listed here."
+msgstr "Platform アイデンティティ <0/> が送信または受信したトランジションです。Platform は報酬をトランジションなしで付与するため、報酬はここに表示されません。"
 
 msgid "Type"
 msgstr "種類"
@@ -1403,6 +1433,9 @@ msgstr "このマスターノードが通知したバージョン"
 
 msgid "Vote in Governance"
 msgstr "Governance で投票"
+
+msgid "Votes"
+msgstr "投票数"
 
 msgid "votes are not kept per epoch"
 msgstr "投票はエポックごとには保持されません"

@@ -159,6 +159,9 @@ msgstr "Ein geteiltes Collateral, das kein einzelner Schlüssel hält"
 msgid "About every two weeks, from each test location"
 msgstr "Etwa alle zwei Wochen, von jedem Teststandort"
 
+msgid "Activity"
+msgstr "Aktivität"
+
 msgid "Address type"
 msgstr "Adresstyp"
 
@@ -329,6 +332,9 @@ msgstr "Verbinden"
 msgid "Connect and handshake"
 msgstr "Verbinden und Handshake"
 
+msgid "Contested-resource votes cast as its voting identity <0/>. That identity comes from the current voting key, so votes cast with an earlier key aren’t listed."
+msgstr "Stimmen zu umstrittenen Ressourcen, abgegeben als seine Abstimmungsidentität <0/>. Diese Identität ergibt sich aus dem aktuellen Abstimmungsschlüssel, daher fehlen Stimmen, die mit einem früheren Schlüssel abgegeben wurden."
+
 msgid "Core P2P"
 msgstr "Core-P2P"
 
@@ -470,6 +476,9 @@ msgstr "von {0}"
 #. placeholder {0}: returns?.window_days ?? 90
 msgid "from its payments over {0} days"
 msgstr "aus seinen Zahlungen der letzten {0} Tage"
+
+msgid "From Platform Explorer’s index of Platform."
+msgstr "Aus dem Platform-Index von Platform Explorer."
 
 msgid "from Radar’s count"
 msgstr "aus der Zählung von Radar"
@@ -1048,6 +1057,9 @@ msgstr "Prüfungen der Quorum-Bereitschaft"
 msgid "Radar doesn’t crawl devnets."
 msgstr "Radar crawlt keine Devnets."
 
+msgid "Radar doesn’t know this evonode’s voting key, so it can’t name the identity it votes as."
+msgstr "Radar kennt den Abstimmungsschlüssel dieses Evonodes nicht und kann daher die Identität, mit der er abstimmt, nicht nennen."
+
 msgid "Radar has no checks for this node yet"
 msgstr "Radar hat für diesen Node noch keine Prüfungen"
 
@@ -1170,8 +1182,8 @@ msgstr "wiederverwendet von"
 msgid "Revived at block {0}"
 msgstr "Bei Block {0} reaktiviert"
 
-msgid "Reward estimates, endpoint health and Platform Explorer’s record need indexers"
-msgstr "Belohnungsschätzungen, Endpunkt-Zustand und der Eintrag von Platform Explorer brauchen Indexer"
+msgid "Reward estimates, endpoint health, and Platform Explorer’s record and activity lists need indexers"
+msgstr "Belohnungsschätzungen, Endpunkt-Zustand sowie der Eintrag und die Aktivitätslisten von Platform Explorer brauchen Indexer"
 
 msgid "Rewards"
 msgstr "Belohnungen"
@@ -1294,6 +1306,9 @@ msgstr "Der Node hat geantwortet."
 msgid "The node did not answer."
 msgstr "Der Node hat nicht geantwortet."
 
+msgid "The Platform blocks this evonode proposed, newest first."
+msgstr "Die Platform-Blöcke, die dieser Evonode vorgeschlagen hat, die neuesten zuerst."
+
 msgid "The port check, location, speed test and endpoint health need Radar’s crawl"
 msgstr "Port-Prüfung, Standort, Geschwindigkeitstest und Endpunkt-Zustand brauchen den Crawl von Radar"
 
@@ -1315,6 +1330,15 @@ msgstr "Diese Epoche, Blöcke"
 
 msgid "This evonode"
 msgstr "Dieser Evonode"
+
+msgid "This evonode hasn’t proposed a block yet."
+msgstr "Dieser Evonode hat noch keinen Block vorgeschlagen."
+
+msgid "This evonode hasn’t voted on a contested resource."
+msgstr "Dieser Evonode hat über keine umstrittene Ressource abgestimmt."
+
+msgid "This evonode’s identity has no transitions yet."
+msgstr "Die Identität dieses Evonodes hat noch keine Transitionen."
 
 msgid "This masternode is no longer on the masternode list, so it isn’t paid and can’t vote."
 msgstr "Diese Masternode steht nicht mehr in der Masternode-Liste, wird also nicht bezahlt und kann nicht abstimmen."
@@ -1345,6 +1369,12 @@ msgstr "Transaktion"
 
 msgid "Transaction relay"
 msgstr "Transaktions-Relay"
+
+msgid "Transitions"
+msgstr "Transitionen"
+
+msgid "Transitions its Platform identity <0/> sent or received. Platform credits its rewards without a transition, so they aren’t listed here."
+msgstr "Transitionen, die seine Platform-Identität <0/> gesendet oder empfangen hat. Platform schreibt die Belohnungen ohne Transition gut, daher stehen sie nicht hier."
 
 msgid "Type"
 msgstr "Typ"
@@ -1403,6 +1433,9 @@ msgstr "Versionen, die dieser Masternode angekündigt hat"
 
 msgid "Vote in Governance"
 msgstr "In Governance abstimmen"
+
+msgid "Votes"
+msgstr "Stimmen"
 
 msgid "votes are not kept per epoch"
 msgstr "Stimmen werden nicht pro Epoche gespeichert"

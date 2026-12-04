@@ -143,6 +143,7 @@ export const peQueries = {
       queryFn: ({ signal }) => pe.validatorEarnings(net, proTxHash, timeframe, signal),
       ...dataClass('index'),
     }),
+  validatorBlocks: child('validator-blocks', (n, id, q, sig) => pe.validatorBlocks(n, id, q, sig)),
   validatorBlockStats: (net: NetworkId, proTxHash: string, timeframe: PeTimeframe) =>
     queryOptions({
       queryKey: peKeys(net, 'validator-block-stats', {

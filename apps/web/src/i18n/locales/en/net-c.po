@@ -159,6 +159,9 @@ msgstr "A shared collateral, which no single key holds"
 msgid "About every two weeks, from each test location"
 msgstr "About every two weeks, from each test location"
 
+msgid "Activity"
+msgstr "Activity"
+
 msgid "Address type"
 msgstr "Address type"
 
@@ -329,6 +332,9 @@ msgstr "Connect"
 msgid "Connect and handshake"
 msgstr "Connect and handshake"
 
+msgid "Contested-resource votes cast as its voting identity <0/>. That identity comes from the current voting key, so votes cast with an earlier key aren’t listed."
+msgstr "Contested-resource votes cast as its voting identity <0/>. That identity comes from the current voting key, so votes cast with an earlier key aren’t listed."
+
 msgid "Core P2P"
 msgstr "Core P2P"
 
@@ -470,6 +476,9 @@ msgstr "from {0}"
 #. placeholder {0}: returns?.window_days ?? 90
 msgid "from its payments over {0} days"
 msgstr "from its payments over {0} days"
+
+msgid "From Platform Explorer’s index of Platform."
+msgstr "From Platform Explorer’s index of Platform."
 
 msgid "from Radar’s count"
 msgstr "from Radar’s count"
@@ -1048,6 +1057,9 @@ msgstr "Quorum readiness checks"
 msgid "Radar doesn’t crawl devnets."
 msgstr "Radar doesn’t crawl devnets."
 
+msgid "Radar doesn’t know this evonode’s voting key, so it can’t name the identity it votes as."
+msgstr "Radar doesn’t know this evonode’s voting key, so it can’t name the identity it votes as."
+
 msgid "Radar has no checks for this node yet"
 msgstr "Radar has no checks for this node yet"
 
@@ -1170,8 +1182,8 @@ msgstr "reused from"
 msgid "Revived at block {0}"
 msgstr "Revived at block {0}"
 
-msgid "Reward estimates, endpoint health and Platform Explorer’s record need indexers"
-msgstr "Reward estimates, endpoint health and Platform Explorer’s record need indexers"
+msgid "Reward estimates, endpoint health, and Platform Explorer’s record and activity lists need indexers"
+msgstr "Reward estimates, endpoint health, and Platform Explorer’s record and activity lists need indexers"
 
 msgid "Rewards"
 msgstr "Rewards"
@@ -1294,6 +1306,9 @@ msgstr "The node answered."
 msgid "The node did not answer."
 msgstr "The node did not answer."
 
+msgid "The Platform blocks this evonode proposed, newest first."
+msgstr "The Platform blocks this evonode proposed, newest first."
+
 msgid "The port check, location, speed test and endpoint health need Radar’s crawl"
 msgstr "The port check, location, speed test and endpoint health need Radar’s crawl"
 
@@ -1315,6 +1330,15 @@ msgstr "This epoch, blocks"
 
 msgid "This evonode"
 msgstr "This evonode"
+
+msgid "This evonode hasn’t proposed a block yet."
+msgstr "This evonode hasn’t proposed a block yet."
+
+msgid "This evonode hasn’t voted on a contested resource."
+msgstr "This evonode hasn’t voted on a contested resource."
+
+msgid "This evonode’s identity has no transitions yet."
+msgstr "This evonode’s identity has no transitions yet."
 
 msgid "This masternode is no longer on the masternode list, so it isn’t paid and can’t vote."
 msgstr "This masternode is no longer on the masternode list, so it isn’t paid and can’t vote."
@@ -1345,6 +1369,12 @@ msgstr "Transaction"
 
 msgid "Transaction relay"
 msgstr "Transaction relay"
+
+msgid "Transitions"
+msgstr "Transitions"
+
+msgid "Transitions its Platform identity <0/> sent or received. Platform credits its rewards without a transition, so they aren’t listed here."
+msgstr "Transitions its Platform identity <0/> sent or received. Platform credits its rewards without a transition, so they aren’t listed here."
 
 msgid "Type"
 msgstr "Type"
@@ -1403,6 +1433,9 @@ msgstr "Versions this masternode has announced"
 
 msgid "Vote in Governance"
 msgstr "Vote in Governance"
+
+msgid "Votes"
+msgstr "Votes"
 
 msgid "votes are not kept per epoch"
 msgstr "votes are not kept per epoch"
