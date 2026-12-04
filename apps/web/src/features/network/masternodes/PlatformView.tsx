@@ -44,7 +44,7 @@ import {
   type HeldReason,
 } from './EvoFilters'
 import { SortPicker, sortOptionsOf } from './FilterBar'
-import { bothStates, failedOutright, useAllValidators, type ReadState } from './use-all-validators'
+import { failedOutright, useAllValidators, type ReadState } from './use-all-validators'
 import type { MnSearchControls } from './use-mn-search'
 
 /** Evonodes revealed at a time, each step with its own SDK call for their blocks proposed (at most 100 a call). */
@@ -101,8 +101,7 @@ export function PlatformView({ data, net, controls, indexers }: PlatformViewProp
       sortsOnTotals)
   const all = useAllValidators(net, totalsWanted)
   const setState = activeSetState(validators)
-  // The totals are the active list's and the rest's together.
-  const totalsState = bothStates(setState, all.state)
+  const totalsState = all.state
   const { applied, held } = useMemo(
     () => splitEvoFilters(values, { set: setState === 'done', totals: totalsState === 'done' }),
     [values, setState, totalsState],

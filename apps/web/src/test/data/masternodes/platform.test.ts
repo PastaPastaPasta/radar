@@ -283,4 +283,19 @@ describe('the Platform view’s value filters @PE-22', () => {
     expect(ids(sortEvoRows(evo, 'last_block'))).toEqual([3, 2, 1, 4])
     expect(ids(sortEvoRows(evo, 'blocks_total'))).toEqual([3, 2, 1, 4])
   })
+
+  it('keeps the totals of an evonode that left the active set after the whole list was read', () => {
+    const left = { ...pe(1, 500, 900, '2026-12-03T12:00:00Z'), isActive: true }
+    const rows = buildEvoRows([mn(1), mn(2)], {
+      // The active list, read again, no longer names evonode 1; the whole list, read before, names it as active.
+      validators: [pe(2, 20, 400, '2026-12-01T23:59:59Z')],
+      records: [left, pe(2, 20, 400, '2026-12-01T23:59:59Z')],
+    })
+    const one = rows.find((e) => e.protx === hex(1))!
+    expect(one.state).toBe('queued')
+    expect(one.validator?.proposedBlocksAmount).toBe(500)
+    expect(
+      rows.filter((e) => matchesValues(e, { blocks: { min: 100 } })).map((e) => e.protx),
+    ).toEqual([hex(1)])
+  })
 })

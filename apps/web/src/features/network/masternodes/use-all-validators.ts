@@ -7,7 +7,7 @@ import type { PeValidator } from '@/data/pe/schemas'
 import type { NetworkId } from '@/lib/network'
 
 const PAGE = 100
-/** Mainnet's inactive list holds every evonode ever registered but not in the set (about 600); past this many pages the rest is left out. */
+/** Mainnet's list holds every evonode ever registered (about 700); past this many pages the rest is left out. */
 const MAX_PAGES = 12
 /** Seven pages of a few hundred kilobytes: read again only after a while, and not on every return to the tab. */
 const WHOLE_LIST_STALE_MS = 5 * 60 * 1000
@@ -40,12 +40,6 @@ function readStateOf(failed: boolean, answered: boolean, whole: boolean): ReadSt
   return whole ? 'done' : 'partial'
 }
 
-/** The state of a read made of two: a failure or a wait in either is the whole one's. */
-export function bothStates(a: ReadState, b: ReadState): ReadState {
-  for (const s of ['error', 'pending', 'partial'] as const) if (a === s || b === s) return s
-  return 'done'
-}
-
 const combine = (results: readonly Result[]) => ({
   items: results.flatMap((r) => r.data?.data.items ?? []),
   answered: results.every(answered),
@@ -55,15 +49,15 @@ const combine = (results: readonly Result[]) => ({
 })
 
 const pageQuery = (net: NetworkId, page: number) => ({
-  ...peQueries.validators(net, { isActive: false, limit: PAGE, page }),
+  ...peQueries.validators(net, { limit: PAGE, page }),
   staleTime: WHOLE_LIST_STALE_MS,
   refetchOnWindowFocus: false,
 })
 
 /**
- * Every validator Platform Explorer has a record of outside the active set (queued, banned, gone), a hundred a page,
- * asked only while `enabled`: with the active list, the filters and sorts on blocks proposed and the last block read the
- * whole set.
+ * Every validator Platform Explorer has a record of, active or not, a hundred a page, asked only while `enabled`: the
+ * filters and sorts on blocks proposed and the last block read it. One list, not the active one and the rest, so an
+ * evonode that leaves the set between two reads still has its totals.
  */
 export function useAllValidators(net: NetworkId, enabled: boolean): AllValidators {
   const first = useQuery({ ...pageQuery(net, 1), enabled })

@@ -75,8 +75,7 @@ interface Validator {
   lastProposedBlockHeader?: { hash: string; height: number; timestamp: string } | null
 }
 
-/** Platform Explorer's whole list: the active set as recorded, and the queued evonode with totals of its own. */
-/** Platform Explorer's inactive validators: one queued evonode with its own totals, over two pages unless `total` says otherwise. */
+/** Platform Explorer's whole list: one queued evonode with its own totals, over two pages unless `total` says otherwise. */
 async function wholeList(total = 101) {
   const [radar, active] = await Promise.all([
     fixtureBody<Listed>('radar', 'mainnet', 'masternodes'),
@@ -105,7 +104,7 @@ async function wholeList(total = 101) {
   server.use(
     http.get('https://api.pe.dashhq.org/validators', ({ request }) => {
       const url = new URL(request.url)
-      if (url.searchParams.get('isActive') !== 'false') return undefined
+      if (url.searchParams.has('isActive')) return undefined
       asked.push(url.search)
       const page = Number(url.searchParams.get('page'))
       return HttpResponse.json({
@@ -195,7 +194,7 @@ describe('Platform Explorer’s validator filters on the Platform view @PE-22', 
         HttpResponse.json({ proTxHash: queued, isActive: false }),
       ),
       http.get('https://api.pe.dashhq.org/validators', ({ request }) =>
-        new URL(request.url).searchParams.get('isActive') !== 'false'
+        new URL(request.url).searchParams.has('isActive')
           ? undefined
           : HttpResponse.json({ error: 'backend is not available' }, { status: 503 }),
       ),
