@@ -115,7 +115,9 @@ test.describe('every page says where its figures came from and how old they are'
           ),
         ),
       ])
-      const listed = sourcesOf(route.path)
+      // A lookup that finds one identity opens it, so the sources are those of the page it lands on.
+      const landed = new URL(page.url())
+      const listed = sourcesOf(`${landed.pathname}${landed.search}`)
       expect(
         shown.filter((source) => source && !listed.includes(source as never)),
         `sources the page shows that the site map does not list for it`,
