@@ -22,6 +22,7 @@ msgid "{0, plural, one {From its one transition of a type that acts on a contrac
 msgstr "{0, plural, one {From its one transition of a type that acts on a contract.} other {From all # of its transitions of the types that act on a contract.}}"
 
 #. placeholder {0}: formatInt(found.balance)
+#. placeholder {0}: formatInt(n)
 msgid "{0} credits"
 msgstr "{0} credits"
 
@@ -43,6 +44,9 @@ msgstr "Abstain"
 msgctxt "identity key status"
 msgid "Active"
 msgstr "Active"
+
+msgid "Activity totals"
+msgstr "Activity totals"
 
 msgid "Add"
 msgstr "Add"
@@ -67,6 +71,9 @@ msgstr "An identity ID is 43 or 44 base58 characters, or 64 hexadecimal characte
 
 msgid "Apply"
 msgstr "Apply"
+
+msgid "Average gas spent"
+msgstr "Average gas spent"
 
 msgid "Balance"
 msgstr "Balance"
@@ -238,14 +245,23 @@ msgstr "Identity ID or name"
 msgid "Identity type"
 msgstr "Identity type"
 
+msgid "Includes its funding and incoming transfers"
+msgstr "Includes its funding and incoming transfers"
+
 msgid "Indexed tokens"
 msgstr "Indexed tokens"
+
+msgid "Its time isn’t available right now"
+msgstr "Its time isn’t available right now"
 
 msgid "Keys"
 msgstr "Keys"
 
 msgid "Keys bound to the contract"
 msgstr "Keys bound to the contract"
+
+msgid "Last withdrawal"
+msgstr "Last withdrawal"
 
 msgid "Loading…"
 msgstr "Loading…"
@@ -270,6 +286,12 @@ msgstr "Names"
 
 msgid "Names aren’t available right now"
 msgstr "Names aren’t available right now"
+
+msgid "Never received credits"
+msgstr "Never received credits"
+
+msgid "Never withdrew"
+msgstr "Never withdrew"
 
 msgid "No {type} documents from this identity."
 msgstr "No {type} documents from this identity."
@@ -301,9 +323,16 @@ msgstr "No tokens to check."
 msgid "No transition from this identity matches these filters"
 msgstr "No transition from this identity matches these filters"
 
+msgid "No transitions yet"
+msgstr "No transitions yet"
+
 msgid "Nonce"
 msgstr "Nonce"
 
+msgid "None"
+msgstr "None"
+
+msgctxt "no amount"
 msgid "None"
 msgstr "None"
 
@@ -318,6 +347,9 @@ msgstr "Not available"
 
 msgid "Not frozen"
 msgstr "Not frozen"
+
+msgid "Not indexed"
+msgstr "Not indexed"
 
 msgid "Not on this network"
 msgstr "Not on this network"
@@ -349,6 +381,9 @@ msgstr "Overview"
 msgid "Paste the HASH160 of a public key to find the identity that holds it."
 msgstr "Paste the HASH160 of a public key to find the identity that holds it."
 
+msgid "Per transition"
+msgstr "Per transition"
+
 msgid "Platform"
 msgstr "Platform"
 
@@ -361,11 +396,17 @@ msgstr "Platform Explorer can’t filter by contract, so Radar reads 100 transit
 msgid "Platform Explorer did not answer."
 msgstr "Platform Explorer did not answer."
 
+msgid "Platform Explorer doesn't index devnets"
+msgstr "Platform Explorer doesn't index devnets"
+
 msgid "Platform Explorer has no identity with this ID on {net}."
 msgstr "Platform Explorer has no identity with this ID on {net}."
 
 msgid "Platform Explorer has no record of it"
 msgstr "Platform Explorer has no record of it"
+
+msgid "Platform Explorer has no record of this identity yet."
+msgstr "Platform Explorer has no record of this identity yet."
 
 msgid "Platform Explorer has no tokens for this identity."
 msgstr "Platform Explorer has no tokens for this identity."
@@ -465,6 +506,9 @@ msgstr "The name couldn’t be looked up right now."
 msgid "The tokens Platform Explorer has indexed for this identity need an indexer"
 msgstr "The tokens Platform Explorer has indexed for this identity need an indexer"
 
+msgid "These totals need Platform Explorer’s index"
+msgstr "These totals need Platform Explorer’s index"
+
 msgid "This identity has created no contracts."
 msgstr "This identity has created no contracts."
 
@@ -504,6 +548,9 @@ msgstr "This identity’s transitions need an indexer"
 msgid "Time"
 msgstr "Time"
 
+msgid "Time not indexed"
+msgstr "Time not indexed"
+
 msgid "To"
 msgstr "To"
 
@@ -518,6 +565,15 @@ msgstr "Tokens"
 
 msgid "Tokens Platform Explorer has seen this identity hold."
 msgstr "Tokens Platform Explorer has seen this identity hold."
+
+msgid "Total credits received"
+msgstr "Total credits received"
+
+msgid "Total gas spent"
+msgstr "Total gas spent"
+
+msgid "Total withdrawals"
+msgstr "Total withdrawals"
 
 msgid "Towards"
 msgstr "Towards"
