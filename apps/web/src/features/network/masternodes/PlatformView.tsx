@@ -8,8 +8,8 @@ import {
   evoFilterCounts,
   evoValueFilters,
   filterEvoRows,
-  parseEvoSort,
   newestLastBlock,
+  parseEvoSort,
   sortEvoRows,
   splitEvoFilters,
   type PlatformFilter,
@@ -92,6 +92,7 @@ export function PlatformView({ data, net, controls, indexers }: PlatformViewProp
   const tip = useQuery(platformTipQuery(net))
   const values = useMemo(() => evoFilterSearchOf(search), [search])
   const sortKey = parseEvoSort(search.sort).key
+  const sortsOnTotals = sortKey === 'blocks_total' || sortKey === 'last_block'
   // The totals of queued evonodes are only in Platform Explorer's whole list: a filter or sort on them reads it.
   const totalsWanted =
     indexers &&
@@ -100,8 +101,7 @@ export function PlatformView({ data, net, controls, indexers }: PlatformViewProp
       values.from !== undefined ||
       values.to !== undefined ||
       values.hash !== undefined ||
-      sortKey === 'blocks_total' ||
-      sortKey === 'last_block')
+      sortsOnTotals)
   const all = useAllValidators(net, totalsWanted)
   const setState = activeSetState(validators)
   const { applied, held } = useMemo(
@@ -123,12 +123,11 @@ export function PlatformView({ data, net, controls, indexers }: PlatformViewProp
   )
   const candidate = platform.data?.data.upgrade.candidate
   const counts = useMemo(() => evoFilterCounts(base, candidate), [base, candidate])
-  const sortHeld =
-    indexers && (sortKey === 'blocks_total' || sortKey === 'last_block') && all.state !== 'done'
-  const heldWhy = held.map((id) => ({
-    id,
-    reason: (!indexers ? 'mode' : id === 'set' ? setState : all.state) as HeldReason,
-  }))
+  const sortHeld = indexers && sortsOnTotals && all.state !== 'done'
+  const heldWhy = held.map((id) => {
+    if (!indexers) return { id, reason: 'mode' as const }
+    return { id, reason: (id === 'set' ? setState : all.state) as HeldReason }
+  })
   const failed = [
     ...(heldWhy.some((h) => h.id === 'set' && h.reason === 'error') ? [validators] : []),
     ...(heldWhy.some((h) => h.id !== 'set' && h.reason === 'error') || sortHeld ? all.failed : []),

@@ -26,6 +26,12 @@ export interface AllValidators {
   stamps: SourceStamp[]
 }
 
+function readStateOf(failed: boolean, answered: boolean, whole: boolean): ReadState {
+  if (failed) return 'error'
+  if (!answered) return 'pending'
+  return whole ? 'done' : 'partial'
+}
+
 const combine = (results: readonly Result[]) => ({
   items: results.flatMap((r) => r.data?.data.items ?? []),
   answered: results.every((r) => r.isSuccess),
@@ -52,8 +58,7 @@ export function useAllValidators(net: NetworkId, enabled: boolean): AllValidator
   return useMemo(
     () => ({
       items: read.items,
-      state:
-        read.failed.length > 0 ? 'error' : !read.answered ? 'pending' : whole ? 'done' : 'partial',
+      state: readStateOf(read.failed.length > 0, read.answered, whole),
       failed: read.failed,
       stamps: read.stamps,
     }),

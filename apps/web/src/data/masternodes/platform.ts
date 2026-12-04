@@ -244,8 +244,11 @@ export function splitEvoFilters(
   const applied: EvoFilterSearch = {}
   const held: EvoValueFilterId[] = []
   for (const id of evoValueFilters(f)) {
-    if (!ready(id, f, pe)) held.push(id)
-    else for (const k of FIELDS[id]) Object.assign(applied, { [k]: f[k] })
+    if (!ready(id, f, pe)) {
+      held.push(id)
+      continue
+    }
+    for (const k of FIELDS[id]) Object.assign(applied, { [k]: f[k] })
   }
   return { applied, held }
 }
