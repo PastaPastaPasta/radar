@@ -150,7 +150,7 @@ describe('legacy and alias paths', () => {
   it.each(['datacontracts', 'dataContracts', 'DATACONTRACTS'])(
     'opens the contracts tab for a Platform Explorer identity ?tab=%s',
     async (tab) => {
-      const history = renderAt(`/identity/GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec?tab=${tab}`)
+      const history = renderAt(`/identity/2569992?tab=${tab}`)
       await waitFor(() => expect(history.location.search).toBe('?tab=contracts'))
     },
   )
