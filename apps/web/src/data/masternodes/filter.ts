@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { zCsv, zCsvEnum, zOpt } from '@/lib/search-schemas'
+import { zCsv, zCsvEnum, zHex64, zIsoDate, zOpt, zRange } from '@/lib/search-schemas'
 import type { MnRow } from './rows'
 
 /**
@@ -20,6 +20,22 @@ export const mnFilterSearch = z.object({
 })
 
 export type MnFilter = z.output<typeof mnFilterSearch>
+
+/**
+ * The Platform view's own filters, in the URL's string forms: the validator set (`set`), blocks proposed in all
+ * (`blocks`, `min..max`), the last block proposed by its height (`height`, `min..max`), its UTC day (`from`, `to`) and
+ * its hash (`hash`).
+ */
+export const evoFilterSearch = z.object({
+  set: zOpt(zCsvEnum(['active', 'queued', 'banned'])),
+  blocks: zOpt(zRange),
+  height: zOpt(zRange),
+  from: zOpt(zIsoDate),
+  to: zOpt(zIsoDate),
+  hash: zOpt(zHex64),
+})
+
+export type EvoFilterSearch = z.output<typeof evoFilterSearch>
 
 const csv = (v: string | readonly string[] | undefined): ReadonlySet<string> | undefined =>
   v === undefined

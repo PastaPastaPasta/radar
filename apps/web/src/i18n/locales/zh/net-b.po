@@ -25,6 +25,9 @@ msgstr "{registered, plural, other {# 个主节点中有 {enabledCount} 个已�
 msgid "30 days"
 msgstr "30 天"
 
+msgid "A block hash is 64 hexadecimal characters."
+msgstr "区块哈希为 64 个十六进制字符。"
+
 msgid "A month (est.)"
 msgstr "每月（估算）"
 
@@ -149,11 +152,23 @@ msgstr "在{0}中查找"
 msgid "Find…"
 msgstr "查找…"
 
+msgid "Hash of a Platform block"
+msgstr "Platform 区块的哈希"
+
 msgid "Hosting"
 msgstr "托管"
 
 msgid "Last block"
 msgstr "最新区块"
+
+msgid "Last block date"
+msgstr "最新区块日期"
+
+msgid "Last block hash"
+msgstr "最新区块哈希"
+
+msgid "Last block height"
+msgstr "最新区块高度"
 
 msgid "Last epoch"
 msgstr "上一纪元"
@@ -176,6 +191,9 @@ msgstr "下一个区块"
 msgid "No answer"
 msgstr "无应答"
 
+msgid "No evonode last proposed this block"
+msgstr "没有 evonode 最后提议了这个区块"
+
 msgid "No evonodes match"
 msgstr "没有匹配的 Evonode"
 
@@ -188,11 +206,32 @@ msgstr "没有匹配的主节点"
 msgid "No masternodes yet"
 msgstr "暂无主节点"
 
+msgid "Not applied in Decentralized only mode, as they need Platform Explorer: {names}."
+msgstr "在“仅去中心化”模式下未应用，因为它们需要 Platform Explorer：{names}。"
+
+msgid "Not applied, as Platform Explorer did not answer: {names}."
+msgstr "未应用，因为 Platform Explorer 没有响应：{names}。"
+
+msgid "Not applied, as Platform Explorer’s list of validators came back incomplete: {names}."
+msgstr "未应用，因为 Platform Explorer 返回的验证者列表不完整：{names}。"
+
 msgid "Not in a validator set"
 msgstr "不在验证者集合中"
 
+msgid "Open the block"
+msgstr "打开区块"
+
 msgid "Passes every check"
 msgstr "通过所有检查"
+
+msgid "Platform Explorer did not give every validator’s totals, so evonodes it has no record of sort last."
+msgstr "Platform Explorer 未提供每个验证者的总数，因此没有其记录的 evonode 排在最后。"
+
+msgid "Platform Explorer names another last block for every evonode."
+msgstr "Platform Explorer 为每个 evonode 列出的最新区块都不是这个。"
+
+msgid "Platform Explorer’s newest last block is from {since}: blocks proposed and last blocks may be behind."
+msgstr "Platform Explorer 最新的最新区块来自 {since}：已提议区块和最新区块可能滞后。"
 
 msgid "Platform node ID"
 msgstr "Platform 节点 ID"
@@ -249,6 +288,9 @@ msgstr "可达性"
 msgid "Registered"
 msgstr "注册"
 
+msgid "Retry"
+msgstr "重试"
+
 msgid "Search evonodes"
 msgstr "搜索 Evonode"
 
@@ -294,3 +336,6 @@ msgstr "在地图上查看"
 
 msgid "Vote this epoch"
 msgstr "本纪元投票"
+
+msgid "Waiting for Platform Explorer to apply: {names}."
+msgstr "等待 Platform Explorer 以应用：{names}。"

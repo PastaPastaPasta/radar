@@ -9,6 +9,7 @@ import { PageFrame, useNetwork } from '@/features/entity'
 import { isDevnet, type NetworkId } from '@/lib/network'
 import { Empty, ErrorState, SegFilter, Skeleton, Unavailable } from '@/ui'
 import { masternodesClaim } from './claim'
+import { EVO_FILTERS_CLEARED } from './EvoFilters'
 import { ListActions, ListView, useMnMatches } from './ListView'
 import { PlatformView } from './PlatformView'
 import { useMnSearch } from './use-mn-search'
@@ -47,7 +48,12 @@ export function MasternodesPage() {
             label={t`View`}
             value={search.view}
             onChange={(view) => {
-              controls.sort({ view: view as 'list' | 'platform', sort: undefined, pf: undefined })
+              controls.sort({
+                view: view as 'list' | 'platform',
+                sort: undefined,
+                pf: undefined,
+                ...EVO_FILTERS_CLEARED,
+              })
             }}
             options={[
               { id: 'list', label: t`Masternodes` },
