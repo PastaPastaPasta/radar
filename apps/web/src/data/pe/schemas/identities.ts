@@ -36,7 +36,7 @@ const PublicKeySchema = z.object({
   securityLevel: z.string(),
   readOnly: z.boolean().nullish(),
   publicKeyHash: z.string().nullish(),
-  disabledAt: zCount.nullish(),
+  disabledAt: zCount.nullish().catch(null),
 })
 
 /** An indexer total: null when PE leaves it out or sends something unreadable, so the rest of the identity still parses. */
@@ -45,6 +45,11 @@ const digest = <T extends z.ZodType>(schema: T) =>
     .nullish()
     .catch(null)
     .transform((v) => v ?? null)
+
+/** A running total in credits; an integer past 2^53 has already lost precision in JSON, but is still a total. */
+const zTotal = z
+  .union([z.number().refine(Number.isInteger), z.string().regex(/^\d+$/)])
+  .transform((v) => BigInt(v))
 
 export const PeIdentitySchema = z.object({
   identifier: z.string(),
@@ -61,10 +66,10 @@ export const PeIdentitySchema = z.object({
     .array(PeAliasSchema)
     .nullish()
     .transform((v) => v ?? []),
-  totalGasSpent: digest(zBigint),
-  averageGasSpent: digest(zBigint),
-  totalTopUpsAmount: digest(zBigint),
-  totalWithdrawalsAmount: digest(zBigint),
+  totalGasSpent: digest(zTotal),
+  averageGasSpent: digest(zTotal),
+  totalTopUpsAmount: digest(zTotal),
+  totalWithdrawalsAmount: digest(zTotal),
   lastWithdrawalHash: digest(zHex64),
   lastWithdrawalTimestamp: digest(zIsoDate),
   publicKeys: z

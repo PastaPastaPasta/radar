@@ -46,7 +46,6 @@ describe('PeIdentitySchema totals', () => {
       identifier: ID,
       balance: '719071699',
       totalGasSpent: 1.5,
-      averageGasSpent: Number.MAX_SAFE_INTEGER * 4,
       totalTopUpsAmount: 'lots',
       lastWithdrawalHash: 'not-a-hash',
       lastWithdrawalTimestamp: 'yesterday',
@@ -59,6 +58,27 @@ describe('PeIdentitySchema totals', () => {
       lastWithdrawalHash: null,
       lastWithdrawalTimestamp: null,
     })
+  })
+
+  it('keeps a total past 2^53 instead of calling it unindexed', () => {
+    const out = PeIdentitySchema.parse({ identifier: ID, totalWithdrawalsAmount: 2 ** 60 })
+    expect(out.totalWithdrawalsAmount).toBe(2n ** 60n)
+  })
+
+  it('keeps the identity when a key’s disabledAt is in a shape Radar doesn’t read', () => {
+    const out = PeIdentitySchema.parse({
+      identifier: ID,
+      publicKeys: [
+        {
+          keyId: 0,
+          keyType: 'ECDSA_SECP256K1',
+          purpose: 'AUTHENTICATION',
+          securityLevel: 'MASTER',
+          disabledAt: '2026-01-01T00:00:00Z',
+        },
+      ],
+    })
+    expect(out.publicKeys[0]?.disabledAt).toBeNull()
   })
 
   it('reads a key’s disabledAt sent as a string, as PE now does', () => {

@@ -97,6 +97,21 @@ describe('Identity activity totals', () => {
     }
   })
 
+  it('says an identity with no transitions spent no gas, and an unread withdrawal hash is not “never” @NX-10', async () => {
+    answer({
+      totalGasSpent: 0,
+      averageGasSpent: 0,
+      totalWithdrawalsAmount: 5000,
+      lastWithdrawalHash: null,
+    })
+    renderAt(`/identity/${M}`)
+    const card = await totalsCard('No transitions yet')
+    expect(field(card, 'gas-total')).toHaveTextContent('None')
+    expect(field(card, 'gas-average')).toHaveTextContent('None')
+    expect(field(card, 'last-withdrawal')).toHaveTextContent('—')
+    expect(card).not.toHaveTextContent('Never withdrew')
+  })
+
   it('keeps the card’s rows while the index is answering, so nothing moves when it does @NX-10', async () => {
     server.use(
       http.get(`*/identity/${M}`, async () => {

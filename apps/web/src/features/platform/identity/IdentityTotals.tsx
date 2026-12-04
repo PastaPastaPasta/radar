@@ -52,7 +52,7 @@ export function IdentityTotals({
       </Card>
     )
   }
-  const none = t`None`
+  const none = t({ message: 'None', context: 'no amount' })
   const missing = t`Not indexed`
   const row = (
     label: string,
@@ -66,7 +66,7 @@ export function IdentityTotals({
   })
   const credits = (n: bigint) => t`${formatInt(n)} credits`
   const amount = (n: bigint | null | undefined, never: string) =>
-    n === null || n === undefined
+    n == null
       ? (['—', missing] as const)
       : n === 0n
         ? ([none, never] as const)
@@ -75,8 +75,26 @@ export function IdentityTotals({
   const withdrawals = amount(record?.totalWithdrawalsAmount, t`Never withdrew`)
   const last = record?.lastWithdrawalHash
   const lastAt = record?.lastWithdrawalTimestamp
+  const withdrew = record?.totalWithdrawalsAmount
   const gas = record?.totalGasSpent
   const average = record?.averageGasSpent
+  const noTransitions = t`No transitions yet`
+  const gasRow = (n: bigint | null | undefined, hint: (n: bigint) => ReactNode) =>
+    n == null
+      ? (['—', missing] as const)
+      : n === 0n
+        ? ([none, noTransitions] as const)
+        : ([credits(n), hint(n)] as const)
+  const gasTotal = gasRow(gas, (n) => <Amount value={n} kind="credits" />)
+  const gasAverage = gasRow(average, () => t`Per transition`)
+  const lastRow = last
+    ? ([
+        <Entity key="e" kind="transition" id={last} />,
+        lastAt != null ? <Time ms={lastAt} mode="both" /> : t`Time not indexed`,
+      ] as const)
+    : withdrew === 0n
+      ? ([none, t`Never withdrew`] as const)
+      : (['—', missing] as const)
 
   return (
     <Card
@@ -90,32 +108,9 @@ export function IdentityTotals({
         items={[
           row(t`Total top-ups`, 'top-ups', topUps[0], topUps[1]),
           row(t`Total withdrawals`, 'withdrawals', withdrawals[0], withdrawals[1]),
-          row(
-            t`Last withdrawal`,
-            'last-withdrawal',
-            last ? <Entity kind="transition" id={last} /> : none,
-            last ? (
-              lastAt !== null && lastAt !== undefined ? (
-                <Time ms={lastAt} mode="both" />
-              ) : (
-                t`Time not indexed`
-              )
-            ) : (
-              t`Never withdrew`
-            ),
-          ),
-          row(
-            t`Total gas spent`,
-            'gas-total',
-            gas === null || gas === undefined ? '—' : credits(gas),
-            gas === null || gas === undefined ? missing : <Amount value={gas} kind="credits" />,
-          ),
-          row(
-            t`Average gas spent`,
-            'gas-average',
-            average === null || average === undefined ? '—' : credits(average),
-            average === null || average === undefined ? missing : t`Per transition`,
-          ),
+          row(t`Last withdrawal`, 'last-withdrawal', lastRow[0], lastRow[1]),
+          row(t`Total gas spent`, 'gas-total', gasTotal[0], gasTotal[1]),
+          row(t`Average gas spent`, 'gas-average', gasAverage[0], gasAverage[1]),
         ]}
       />
     </Card>
