@@ -107,6 +107,9 @@ describe('Blocks list', () => {
     const table = () => screen.getByRole('table', { name: 'Core blocks' })
     expect(await within(table()).findByText('ChainLock reported by one node')).toBeInTheDocument()
     expect(within(table()).getAllByText('ChainLock reported by one node')).toHaveLength(1)
+    expect(document.querySelector('[data-chainlock-legend]')).toHaveTextContent(
+      /ChainLock reported by one node/,
+    )
   })
 
   it('keeps blocks stamped across midnight on their day instead of dropping them @IN-02', async () => {
@@ -210,19 +213,12 @@ describe('Blocks list', () => {
       proved: false,
     })
 
-    it('offers 20, 50 and 100 with 20 chosen, and keeps the date in the links @IN-02', async () => {
+    it('uses infinite scroll without a per-load page size widget @IN-02', async () => {
       renderAt('/blocks?date=2026-11-03')
       await screen.findByRole('table', { name: /Blocks on 3 Nov 2026/ })
       const table = () => screen.getByRole('table', { name: /Blocks on 3 Nov 2026/ })
       await waitFor(() => expect(within(table()).getAllByRole('row')).toHaveLength(21))
-      const group = screen.getByRole('group', { name: 'Blocks per load' })
-      expect(within(group).getByRole('button', { name: '20' })).toHaveAttribute(
-        'aria-pressed',
-        'true',
-      )
-      for (const n of ['50', '100']) {
-        expect(within(group).getByRole('button', { name: n })).toBeEnabled()
-      }
+      expect(screen.queryByRole('group', { name: 'Blocks per load' })).toBeNull()
       expect(
         screen.getByText('Newest first; 20 more load at a time as you scroll.'),
       ).toBeInTheDocument()
@@ -250,27 +246,17 @@ describe('Blocks list', () => {
       ])
     })
 
-    it('goes to another size from the control and keeps the date @IN-02', async () => {
+    it('reads a page of 100 from the URL and keeps the date @IN-02', async () => {
       vi.spyOn(core, 'blockRows').mockImplementation((_net, q) =>
         Promise.resolve({
           ...stamp('hyphen'),
           data: rowsFor(q.fromHeight, q.count),
         }),
       )
-      const user = userEvent.setup()
-      renderAt('/blocks?date=2026-11-03')
-      const group = await screen.findByRole('group', { name: 'Blocks per load' })
-      const hundred = within(group).getByRole('button', { name: '100' })
-      await waitFor(() => expect(hundred).toBeEnabled())
-      await user.click(hundred)
+      renderAt('/blocks?date=2026-11-03&size=100')
       await screen.findByRole('table', { name: /Blocks on 3 Nov 2026/ })
       const table = () => screen.getByRole('table', { name: /Blocks on 3 Nov 2026/ })
       await waitFor(() => expect(within(table()).getAllByRole('row')).toHaveLength(101))
-      expect(
-        within(screen.getByRole('group', { name: 'Blocks per load' })).getByRole('button', {
-          name: '100',
-        }),
-      ).toHaveAttribute('aria-pressed', 'true')
     })
 
     it('reads a page of 100 from Insight in one list request while Hyphen is stale @IN-02 @IN-16', async () => {
@@ -433,11 +419,6 @@ describe('Blocks list', () => {
       await screen.findByRole('table', { name: /Blocks on 3 Nov 2026/ })
       await delay(300)
       expect(screen.queryByText('No blocks on this date')).toBeNull()
-      expect(
-        within(screen.getByRole('group', { name: 'Blocks per load' })).getByRole('button', {
-          name: '50',
-        }),
-      ).toHaveAttribute('aria-pressed', 'true')
       release()
       await waitFor(() =>
         expect(
@@ -460,12 +441,6 @@ describe('Blocks list', () => {
           within(screen.getByRole('table', { name: /Blocks on 3 Nov 2026/ })).getAllByRole('row'),
         ).toHaveLength(21),
       )
-      const group = screen.getByRole('group', { name: 'Blocks per load' })
-      expect(within(group).getByRole('button', { name: '20' })).toHaveAttribute(
-        'aria-pressed',
-        'true',
-      )
-      expect(within(group).getByRole('button', { name: '50' })).toBeDisabled()
       expect(screen.getByText(/Pages of 50 need an index that is up to date/)).toBeInTheDocument()
       expect(screen.getByRole('button', { name: 'Show older blocks' })).toBeInTheDocument()
     })

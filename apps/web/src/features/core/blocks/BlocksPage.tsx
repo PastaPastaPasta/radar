@@ -19,7 +19,7 @@ import {
 } from '@/features/entity'
 import { formatBytes, formatDate, formatInt } from '@/lib/format'
 import { isDevnet } from '@/lib/network'
-import { Card, DataTable, Empty, Hash, LockMark, SegFilter, SourceLine, Time } from '@/ui'
+import { Card, DataTable, Empty, Hash, Icon, LockMark, Time } from '@/ui'
 import {
   InfiniteSentinel,
   barInset,
@@ -39,7 +39,6 @@ import {
   DAY_MS,
   FIRST_CHUNK,
   MAX_RENDERED_PAGES,
-  PAGE_SIZES,
   chunksOf,
   dayStartMs,
   isPageSize,
@@ -335,40 +334,9 @@ function usePageSource(requested: number | undefined) {
     requested: wanted,
     size: source === 'dapi' ? BLOCKS_PER_PAGE : wanted,
     source,
-    offered: hasIndex,
-    longPageAvailable: hasIndex && (index.readFrom === 'insight' || index.state === 'fresh'),
     /** Decentralized only mode: no index is asked, so only DAPI's page size is on offer. */
     off: index.off,
   }
-}
-
-function PageSizeControl({
-  size,
-  available,
-  link,
-}: {
-  size: number
-  available: boolean
-  link: (size: number) => void
-}) {
-  const { t } = useLingui()
-  return (
-    <div className="rx-row" style={{ gap: 8, flexWrap: 'wrap' }} data-nav="page-size">
-      <span className="rx-dim">{t`Blocks per load`}</span>
-      <SegFilter
-        label={t`Blocks per load`}
-        value={String(size)}
-        onChange={(id) => {
-          link(Number(id))
-        }}
-        options={PAGE_SIZES.map((n) => ({
-          id: String(n),
-          label: formatInt(n),
-          disabled: n > BLOCKS_PER_PAGE && !available,
-        }))}
-      />
-    </div>
-  )
 }
 
 /**
@@ -638,6 +606,7 @@ export function BlocksPage({
   const today = todayUtc()
   const fresh = useFreshRows(shownRows, atTip && (!date || date === today))
   const hasPool = shownRows.some((r) => r.pool)
+  const hasOneNodeClaim = shownRows.some((r) => !r.chainLocked && r.chainLockClaim === 'one-node')
 
   const columns = useMemo<ColumnDef<BlockRow>[]>(
     () => [
@@ -647,7 +616,11 @@ export function BlocksPage({
         cell: ({ row }) => (
           <span className="rx-row" style={{ gap: 6 }}>
             <Entity kind="block" id={String(row.original.height)} />
-            <LockMark locked={row.original.chainLocked} claim={row.original.chainLockClaim} />
+            <LockMark
+              locked={row.original.chainLocked}
+              claim={row.original.chainLockClaim}
+              compact
+            />
           </span>
         ),
         meta: { phone: 'title' },
@@ -755,13 +728,12 @@ export function BlocksPage({
               ) : (
                 <span className="rx-dim">{t`Days run from 00:00 to 24:00 UTC.`}</span>
               )}
-              {stamp ? <SourceLine stamp={stamp} /> : null}
             </div>
           }
         />
       </CoreBand>
 
-      <div className="dh-container" style={{ paddingBlock: '28px 64px' }}>
+      <div style={{ paddingBlock: '28px 64px' }}>
         <Section
           id="blocks"
           title={dateLabel ? t`Blocks on ${dateLabel}` : t`Latest blocks`}
@@ -772,12 +744,13 @@ export function BlocksPage({
           }
           source={stamp}
         >
-          {pageSource.offered ? (
-            <PageSizeControl
-              size={pageSource.waiting ? pageSource.requested : size}
-              available={pageSource.longPageAvailable}
-              link={(n) => void navigate(link({ from: currentFrom() }, n) as never)}
-            />
+          {hasOneNodeClaim ? (
+            <p className="rx-note rx-dim flex items-center gap-1.5" data-chainlock-legend>
+              <span className="rx-lockmark" data-claim="one-node" aria-hidden="true">
+                <Icon name="cl" size="sm" />
+              </span>
+              {t`Amber lock: ChainLock reported by one node, not yet corroborated.`}
+            </p>
           ) : null}
           {!pageSource.waiting && pageSource.requested > size ? (
             <p className="rx-note rx-dim" data-nav="page-size-note">

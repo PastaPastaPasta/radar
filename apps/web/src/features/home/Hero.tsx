@@ -72,7 +72,9 @@ function SearchButton() {
     >
       <Icon name="search" />
       {t`Search Radar`}
-      <kbd aria-hidden="true">/</kbd>
+      <kbd aria-hidden="true" className="[@media(hover:none)]:hidden">
+        /
+      </kbd>
     </PageLink>
   )
 }

@@ -160,6 +160,9 @@ msgstr "В виде ссылки этот контракт слишком дли
 msgid "at block {height}"
 msgstr "на блоке {height}"
 
+msgid "Average gas per document or contract change"
+msgstr "Средний газ на документ или изменение контракта"
+
 msgid "Back to the contract"
 msgstr "Назад к контракту"
 
@@ -337,6 +340,9 @@ msgstr "Документы этого контракта"
 msgid "Documents of type {type}"
 msgstr "Документы типа {type}"
 
+msgid "Each document or token transition in a batch counts once."
+msgstr "Каждый переход документа или токена в пакете считается отдельно."
+
 msgid "Featured contracts"
 msgstr "Избранные контракты"
 
@@ -354,6 +360,9 @@ msgstr "На основе существующего контракта"
 
 msgid "From an existing token"
 msgstr "На основе существующего токена"
+
+msgid "Gas on documents and contract changes"
+msgstr "Газ на документы и изменения контракта"
 
 msgid "Group"
 msgstr "Группа"
@@ -484,6 +493,10 @@ msgstr "Подходящих переходов нет."
 msgid "Nobody has created a document of this type yet."
 msgstr "Документов этого типа ещё никто не создавал."
 
+msgctxt "top identity"
+msgid "None"
+msgstr "Нет"
+
 msgid "Not kept"
 msgstr "Не хранится"
 
@@ -504,6 +517,9 @@ msgstr "Группы есть только у контракта, который
 
 msgid "Only one property may have a range (<, ≤, >, ≥, starts with): “{field}” and “{other}” both do."
 msgstr "Диапазон (<, ≤, >, ≥, начинается с) может быть только у одного свойства: он задан и у «{field}», и у «{other}»."
+
+msgid "Only this contract’s registration and updates: token transitions aren’t counted."
+msgstr "Только регистрация и обновления этого контракта: переходы токенов не учитываются."
 
 msgid "Open"
 msgstr "Открыть"
@@ -580,6 +596,9 @@ msgstr "Platform Explorer не ответил, поэтому переход н�
 msgid "Platform Explorer doesn’t cover devnets."
 msgstr "Platform Explorer не охватывает девнеты."
 
+msgid "Platform Explorer has no record of this contract yet."
+msgstr "У Platform Explorer пока нет записи об этом контракте."
+
 msgid "Platform Explorer has no record of this document yet."
 msgstr "У Platform Explorer пока нет записи об этом документе."
 
@@ -627,6 +646,9 @@ msgstr "Запрос"
 
 msgid "Radar can’t tell what they do here, so it won’t open Bridge with them. Copy the JSON, replace each one with your own identity or remove it in Bridge’s contract step, then register."
 msgstr "Radar не может определить, какую роль они здесь играют, поэтому не откроет с ними Bridge. Скопируйте JSON, на шаге контракта в Bridge замените каждую своей идентичностью или удалите её, а затем зарегистрируйте."
+
+msgid "Ranked by the documents it has written to this contract."
+msgstr "Ранжируется по документам, записанным в этот контракт."
 
 msgid "Read-only"
 msgstr "Только чтение"
@@ -834,14 +856,23 @@ msgstr "ID токена"
 msgid "token position {tokenPosition}"
 msgstr "позиция токена {tokenPosition}"
 
+msgid "Token transitions aren’t counted."
+msgstr "Переходы токенов не учитываются."
+
 msgid "Tokens"
 msgstr "Токены"
 
 msgid "Tokens of this contract"
 msgstr "Токены этого контракта"
 
+msgid "Top identity"
+msgstr "Ведущая идентичность"
+
 msgid "Total power"
 msgstr "Общий вес"
+
+msgid "Total transitions"
+msgstr "Всего переходов"
 
 msgid "Transferred"
 msgstr "Передан"

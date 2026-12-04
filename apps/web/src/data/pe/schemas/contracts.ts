@@ -15,6 +15,7 @@ export const PeDataContractSchema = z.object({
   documentsCount: z.number().nullish(),
   tokensCount: z.number().nullish(),
   identitiesInteracted: z.number().nullish(),
+  topIdentity: PeOwnerSchema.nullish(),
   totalGasUsed: z.number().nullish(),
   averageGasUsed: z.number().nullish(),
   description: z.string().nullish(),

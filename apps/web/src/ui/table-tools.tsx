@@ -254,7 +254,7 @@ export function RangeFilter({ label, value, onChange }: RangeFilterProps) {
         leaveGroup(e, commit)
       }}
     >
-      <span className="font-[var(--dh-w-ui)]">{label}</span>
+      <span className="whitespace-nowrap font-[var(--dh-w-ui)]">{label}</span>
       {field('min', t`${label} minimum`)}
       <span aria-hidden="true">–</span>
       {field('max', t`${label} maximum`)}
@@ -314,7 +314,7 @@ export function DateRangeFilter({ label, from, to, onChange }: DateRangeFilterPr
   const field = (side: 'from' | 'to', text: string) => (
     <input
       type="date"
-      className="dh-input dh-input--sm"
+      className="dh-input dh-input--sm w-36 max-w-full"
       value={draft[side]}
       min={side === 'to' && validDate(draft.from) ? draft.from : undefined}
       max={side === 'from' && validDate(draft.to) ? draft.to : undefined}
@@ -333,7 +333,7 @@ export function DateRangeFilter({ label, from, to, onChange }: DateRangeFilterPr
       role="group"
       aria-label={label}
     >
-      <span className="font-[var(--dh-w-ui)]">{label}</span>
+      <span className="whitespace-nowrap font-[var(--dh-w-ui)]">{label}</span>
       {field('from', t`${label} from`)}
       <span className="inline-flex items-center gap-2">
         <span aria-hidden="true">–</span>

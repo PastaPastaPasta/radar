@@ -461,6 +461,10 @@ describe('Home page', () => {
       const tip = () => document.querySelector<HTMLElement>('[data-header-tip]')!
       expect(kicker()).toHaveTextContent('Live')
       expect(kicker()).toHaveAttribute('data-data', 'fresh')
+      act(() => setLiveConnection({ state: 'connecting' }))
+      expect(tip()).toHaveAttribute('data-connection', 'connecting')
+      expect(tip().querySelector('.rx-hdrtip__state')).toBeNull()
+      expect(tip().querySelector('.rx-hdrtip__short')).toBeNull()
       act(() => setLiveConnection({ state: 'reconnecting', lastEventAt: Date.now() }))
       expect(kicker()).toHaveTextContent('Reconnecting…')
       expect(lanes()).toHaveTextContent('Reconnecting…')

@@ -1,5 +1,6 @@
 import { useLingui } from '@lingui/react/macro'
 import { useQuery } from '@tanstack/react-query'
+import { useEffect, useState } from 'react'
 import { coreQueries } from '@/data/core/queries'
 import { formatInt } from '@/lib/format'
 import { Icon, LiveDot } from '@/ui'
@@ -7,6 +8,9 @@ import { useLiveView } from '@/ui/live-connection'
 import { useLiveConnectionFeed } from './live-connection'
 import { useNetwork } from './network'
 import { PageLink } from './PageLink'
+
+/** Grace period before showing a warning pill if the initial live-stream handshake hangs. */
+const CONNECTING_GRACE_MS = 8_000
 
 /**
  * The persistent header's live Core height with its ChainLock state and the connection's state, on every page (IN-15).
@@ -17,9 +21,29 @@ export function HeaderTip() {
   const net = useNetwork()
   useLiveConnectionFeed(net)
   const view = useLiveView()
+  const isConnecting = view.state === 'connecting'
+  const [slowConnect, setSlowConnect] = useState(false)
+  const [wasConnecting, setWasConnecting] = useState(isConnecting)
+  const [wasNet, setWasNet] = useState(net)
+  if (isConnecting !== wasConnecting || net !== wasNet) {
+    setWasConnecting(isConnecting)
+    setWasNet(net)
+    if (!isConnecting || net !== wasNet) setSlowConnect(false)
+  }
+  useEffect(() => {
+    if (!isConnecting) return
+    const id = setTimeout(() => {
+      setSlowConnect(true)
+    }, CONNECTING_GRACE_MS)
+    return () => {
+      clearTimeout(id)
+    }
+  }, [isConnecting, net])
   const tip = useQuery(coreQueries.tip(net))
+  // Passive cache read: when a page already fetched status, show its block height immediately without an extra request.
+  const status = useQuery({ ...coreQueries.status(net), enabled: false })
   const lock = useQuery(coreQueries.chainLock(net))
-  const height = tip.data?.data.height
+  const height = tip.data?.data.height ?? status.data?.data.blocks
   const covers = height !== undefined && lock.data ? lock.data.data.height >= height : undefined
   const claim = lock.data?.data.claim
   const locked = covers === undefined ? undefined : covers && !claim
@@ -31,6 +55,7 @@ export function HeaderTip() {
         : covers
           ? t`ChainLock reported by one node`
           : t`Not ChainLocked yet`
+  const degraded = view.state !== 'live' && (view.state !== 'connecting' || slowConnect)
   return (
     <div
       className="rx-hdrtip"
@@ -54,7 +79,7 @@ export function HeaderTip() {
           {lockWord ? `, ${lockWord}` : ''}
         </span>
       </PageLink>
-      {view.state === 'live' ? null : (
+      {degraded ? (
         <>
           <span className="rx-hdrtip__state" aria-hidden="true">
             {view.word}
@@ -63,9 +88,9 @@ export function HeaderTip() {
             {view.short || view.word}
           </span>
         </>
-      )}
+      ) : null}
       <span className="dh-sr" aria-live="polite" aria-atomic="true" data-live-state={view.state}>
-        {view.state === 'live' ? '' : view.title}
+        {degraded ? view.title : ''}
       </span>
     </div>
   )

@@ -354,36 +354,50 @@
 }
 @media (max-width: 640px) {
   .rx-hero {
-    padding-top: 4px;
+    padding: 0 0 20px;
+  }
+  .rx-hero__kicker {
+    margin-bottom: 6px;
+  }
+  .rx-hero h1 {
+    font-size: clamp(23px, 6.2vw, 28px);
+    line-height: 1.06;
   }
   .rx-hero__lede {
-    margin-top: 12px;
-    font-size: 16px;
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.4;
   }
   .rx-figs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 20px;
-    margin-top: 22px;
+    gap: 6px 14px;
+    margin-top: 10px;
   }
   /* a difficulty or a supply is wider than a count: these go one to a row before they would run into each other */
   .rx-home__sec .rx-figs {
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   }
   .rx-fig__value {
-    font-size: 22px;
+    font-size: 19px;
   }
   .rx-figs > .rx-fig:nth-child(2n) > .rx-fig__src {
     left: auto;
     right: 0;
   }
+  .rx-hero .rx-home__src {
+    margin-top: 6px;
+  }
   .rx-hero__actions {
-    margin-top: 22px;
+    margin-top: 8px;
+    gap: 8px 10px;
   }
   .rx-hero__map {
-    margin-top: 20px;
+    margin-top: 6px;
   }
   .rx-maplegend {
-    gap: 2px 12px;
+    margin-top: 2px;
+    gap: 2px 10px;
+    font-size: 11.5px;
   }
   .rx-maplegend .rx-maplegend__long {
     display: none;
@@ -1071,6 +1085,13 @@
   align-items: center;
   line-height: 0;
 }
+.rx-lockmark .rx-lock {
+  color: var(--dh-good);
+}
 .rx-lockmark[data-claim='one-node'] {
+  padding: 1px 4px;
+  border: 1px dashed var(--dh-warn);
+  border-radius: 999px;
+  background: var(--dh-warn-soft);
   color: var(--dh-warn);
 }

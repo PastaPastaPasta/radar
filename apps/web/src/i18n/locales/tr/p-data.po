@@ -160,6 +160,9 @@ msgstr "Bağlantı olarak bu sözleşme Bridge için fazla uzun (uzunluk {0}, s�
 msgid "at block {height}"
 msgstr "{height} numaralı blokta"
 
+msgid "Average gas per document or contract change"
+msgstr "Belge veya sözleşme değişikliği başına ortalama gas"
+
 msgid "Back to the contract"
 msgstr "Sözleşmeye dön"
 
@@ -337,6 +340,9 @@ msgstr "Bu sözleşmenin belgeleri"
 msgid "Documents of type {type}"
 msgstr "{type} türündeki belgeler"
 
+msgid "Each document or token transition in a batch counts once."
+msgstr "Bir toplu işlemdeki her belge veya token geçişi bir kez sayılır."
+
 msgid "Featured contracts"
 msgstr "Öne çıkan sözleşmeler"
 
@@ -354,6 +360,9 @@ msgstr "Mevcut bir sözleşmeden"
 
 msgid "From an existing token"
 msgstr "Mevcut bir token’dan"
+
+msgid "Gas on documents and contract changes"
+msgstr "Belgeler ve sözleşme değişiklikleri için gas"
 
 msgid "Group"
 msgstr "Grup"
@@ -484,6 +493,10 @@ msgstr "Eşleşen geçiş yok."
 msgid "Nobody has created a document of this type yet."
 msgstr "Bu türde henüz kimse belge oluşturmadı."
 
+msgctxt "top identity"
+msgid "None"
+msgstr "Yok"
+
 msgid "Not kept"
 msgstr "Tutulmuyor"
 
@@ -504,6 +517,9 @@ msgstr "Yalnızca grup tanımlayan, çoğunlukla token’ları için tanımlayan
 
 msgid "Only one property may have a range (<, ≤, >, ≥, starts with): “{field}” and “{other}” both do."
 msgstr "Yalnızca bir özellikte aralık olabilir (<, ≤, >, ≥, ile başlar): “{field}” ve “{other}” ikisinde de var."
+
+msgid "Only this contract’s registration and updates: token transitions aren’t counted."
+msgstr "Yalnızca bu sözleşmenin kaydı ve güncellemeleri: token geçişleri sayılmaz."
 
 msgid "Open"
 msgstr "Aç"
@@ -580,6 +596,9 @@ msgstr "Platform Explorer yanıt vermedi, bu yüzden geçiş bilinmiyor."
 msgid "Platform Explorer doesn’t cover devnets."
 msgstr "Platform Explorer devnet’leri kapsamaz."
 
+msgid "Platform Explorer has no record of this contract yet."
+msgstr "Platform Explorer’ın bu sözleşmeyle ilgili henüz kaydı yok."
+
 msgid "Platform Explorer has no record of this document yet."
 msgstr "Platform Explorer’ın bu belgeyle ilgili henüz kaydı yok."
 
@@ -627,6 +646,9 @@ msgstr "Sorgu"
 
 msgid "Radar can’t tell what they do here, so it won’t open Bridge with them. Copy the JSON, replace each one with your own identity or remove it in Bridge’s contract step, then register."
 msgstr "Radar bunların burada ne işe yaradığını anlayamıyor; bu yüzden Bridge’i onlarla açmıyor. JSON’u kopyalayın, Bridge’in sözleşme adımında her birini kendi kimliğinizle değiştirin ya da kaldırın, sonra kaydedin."
+
+msgid "Ranked by the documents it has written to this contract."
+msgstr "Bu sözleşmeye yazdığı belgelere göre sıralanır."
 
 msgid "Read-only"
 msgstr "Salt okunur"
@@ -834,14 +856,23 @@ msgstr "Token kimliği"
 msgid "token position {tokenPosition}"
 msgstr "token konumu {tokenPosition}"
 
+msgid "Token transitions aren’t counted."
+msgstr "Token geçişleri sayılmaz."
+
 msgid "Tokens"
 msgstr "Token’lar"
 
 msgid "Tokens of this contract"
 msgstr "Bu sözleşmenin token’ları"
 
+msgid "Top identity"
+msgstr "Öne çıkan kimlik"
+
 msgid "Total power"
 msgstr "Toplam ağırlık"
+
+msgid "Total transitions"
+msgstr "Toplam geçiş"
 
 msgid "Transferred"
 msgstr "Devredildi"
