@@ -20,6 +20,10 @@ msgstr "“{part}” is neither an identity ID nor a name."
 msgid "{0} credits"
 msgstr "{0} credits"
 
+#. placeholder {0}: formatInt(gas)
+msgid "{0} credits, not counting the token's registration"
+msgstr "{0} credits, not counting the token's registration"
+
 #. placeholder {0}: formatInt(totals.incomingTxs ?? 0)
 msgid "{0} incoming"
 msgstr "{0} incoming"
@@ -105,6 +109,9 @@ msgstr "Base supply"
 msgid "Burn"
 msgstr "Burn"
 
+msgid "Burn transitions"
+msgstr "Burn transitions"
+
 msgid "Burning"
 msgstr "Burning"
 
@@ -157,6 +164,12 @@ msgstr "Contract: {0}…"
 msgid "Create a token"
 msgstr "Create a token"
 
+msgid "Created"
+msgstr "Created"
+
+msgid "Creator"
+msgstr "Creator"
+
 msgid "Decimals"
 msgstr "Decimals"
 
@@ -193,14 +206,23 @@ msgstr "Every token Platform Explorer has indexed, with its supply, price and co
 msgid "Freeze a balance"
 msgstr "Freeze a balance"
 
+msgid "Freeze transitions"
+msgstr "Freeze transitions"
+
 msgid "Freezing"
 msgstr "Freezing"
 
 msgid "From"
 msgstr "From"
 
+msgid "From Platform Explorer"
+msgstr "From Platform Explorer"
+
 msgid "Frozen"
 msgstr "Frozen"
+
+msgid "Gas spent on transitions"
+msgstr "Gas spent on transitions"
 
 #. placeholder {0}: taker.position
 msgid "Group {0}"
@@ -396,6 +418,9 @@ msgstr "Overview"
 
 msgid "Owner"
 msgstr "Owner"
+
+msgid "Owner of the contract that defines the token"
+msgstr "Owner of the contract that defines the token"
 
 #. placeholder {0}: search.owner.slice(0, 8)
 msgid "Owner: {0}…"

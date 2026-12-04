@@ -21,6 +21,10 @@ msgstr "“{part}” ne bir kimlik ID’si ne de bir ad."
 msgid "{0} credits"
 msgstr "{0} kredi"
 
+#. placeholder {0}: formatInt(gas)
+msgid "{0} credits, not counting the token's registration"
+msgstr "{0} kredi, token'ın kaydı hariç"
+
 #. placeholder {0}: formatInt(totals.incomingTxs ?? 0)
 msgid "{0} incoming"
 msgstr "{0} gelen"
@@ -106,6 +110,9 @@ msgstr "Temel arz"
 msgid "Burn"
 msgstr "Yakma"
 
+msgid "Burn transitions"
+msgstr "Yakma geçişleri"
+
 msgid "Burning"
 msgstr "Yakma"
 
@@ -158,6 +165,12 @@ msgstr "Sözleşme: {0}…"
 msgid "Create a token"
 msgstr "Token oluştur"
 
+msgid "Created"
+msgstr "Oluşturuldu"
+
+msgid "Creator"
+msgstr "Oluşturan"
+
 msgid "Decimals"
 msgstr "Ondalık basamak"
 
@@ -194,14 +207,23 @@ msgstr "Platform Explorer’ın dizinlediği tüm token’lar; arzı, fiyatı ve
 msgid "Freeze a balance"
 msgstr "Bir bakiyeyi dondur"
 
+msgid "Freeze transitions"
+msgstr "Dondurma geçişleri"
+
 msgid "Freezing"
 msgstr "Dondurma"
 
 msgid "From"
 msgstr "Gönderen"
 
+msgid "From Platform Explorer"
+msgstr "Platform Explorer'dan"
+
 msgid "Frozen"
 msgstr "Dondurulmuş"
+
+msgid "Gas spent on transitions"
+msgstr "Geçişlerde harcanan gas"
 
 #. placeholder {0}: taker.position
 msgid "Group {0}"
@@ -397,6 +419,9 @@ msgstr "Genel bakış"
 
 msgid "Owner"
 msgstr "Sahip"
+
+msgid "Owner of the contract that defines the token"
+msgstr "Token'ı tanımlayan sözleşmenin sahibi"
 
 #. placeholder {0}: search.owner.slice(0, 8)
 msgid "Owner: {0}…"

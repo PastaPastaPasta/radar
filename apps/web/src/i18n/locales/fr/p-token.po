@@ -21,6 +21,10 @@ msgstr "« {part} » n’est ni un ID d’identité ni un nom."
 msgid "{0} credits"
 msgstr "{0} crédits"
 
+#. placeholder {0}: formatInt(gas)
+msgid "{0} credits, not counting the token's registration"
+msgstr "{0} crédits, sans compter l’enregistrement du jeton"
+
 #. placeholder {0}: formatInt(totals.incomingTxs ?? 0)
 msgid "{0} incoming"
 msgstr "{0} entrantes"
@@ -106,6 +110,9 @@ msgstr "Offre de base"
 msgid "Burn"
 msgstr "Brûler"
 
+msgid "Burn transitions"
+msgstr "Transitions de brûlage"
+
 msgid "Burning"
 msgstr "Brûlage"
 
@@ -158,6 +165,12 @@ msgstr "Contrat : {0}…"
 msgid "Create a token"
 msgstr "Créer un jeton"
 
+msgid "Created"
+msgstr "Créé"
+
+msgid "Creator"
+msgstr "Créateur"
+
 msgid "Decimals"
 msgstr "Décimales"
 
@@ -194,14 +207,23 @@ msgstr "Tous les jetons indexés par Platform Explorer, avec leur offre, leur pr
 msgid "Freeze a balance"
 msgstr "Geler un solde"
 
+msgid "Freeze transitions"
+msgstr "Transitions de gel"
+
 msgid "Freezing"
 msgstr "Gel"
 
 msgid "From"
 msgstr "De"
 
+msgid "From Platform Explorer"
+msgstr "Depuis Platform Explorer"
+
 msgid "Frozen"
 msgstr "Gelé"
+
+msgid "Gas spent on transitions"
+msgstr "Gaz dépensé en transitions"
 
 #. placeholder {0}: taker.position
 msgid "Group {0}"
@@ -397,6 +419,9 @@ msgstr "Aperçu"
 
 msgid "Owner"
 msgstr "Propriétaire"
+
+msgid "Owner of the contract that defines the token"
+msgstr "Propriétaire du contrat qui définit le jeton"
 
 #. placeholder {0}: search.owner.slice(0, 8)
 msgid "Owner: {0}…"

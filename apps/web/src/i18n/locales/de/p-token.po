@@ -21,6 +21,10 @@ msgstr "„{part}“ ist weder eine Identitäts-ID noch ein Name."
 msgid "{0} credits"
 msgstr "{0} Credits"
 
+#. placeholder {0}: formatInt(gas)
+msgid "{0} credits, not counting the token's registration"
+msgstr "{0} Credits, ohne die Registrierung des Tokens"
+
 #. placeholder {0}: formatInt(totals.incomingTxs ?? 0)
 msgid "{0} incoming"
 msgstr "{0} eingehend"
@@ -106,6 +110,9 @@ msgstr "Basisangebot"
 msgid "Burn"
 msgstr "Verbrennen"
 
+msgid "Burn transitions"
+msgstr "Verbrennungs-Transitionen"
+
 msgid "Burning"
 msgstr "Verbrennen"
 
@@ -158,6 +165,12 @@ msgstr "Vertrag: {0}…"
 msgid "Create a token"
 msgstr "Token erstellen"
 
+msgid "Created"
+msgstr "Erstellt"
+
+msgid "Creator"
+msgstr "Ersteller"
+
 msgid "Decimals"
 msgstr "Dezimalstellen"
 
@@ -194,14 +207,23 @@ msgstr "Jeder Token, den der Platform Explorer indexiert hat, mit Angebot, Preis
 msgid "Freeze a balance"
 msgstr "Ein Guthaben einfrieren"
 
+msgid "Freeze transitions"
+msgstr "Einfrier-Transitionen"
+
 msgid "Freezing"
 msgstr "Einfrieren"
 
 msgid "From"
 msgstr "Von"
 
+msgid "From Platform Explorer"
+msgstr "Vom Platform Explorer"
+
 msgid "Frozen"
 msgstr "Eingefroren"
+
+msgid "Gas spent on transitions"
+msgstr "Für Transitionen verbrauchtes Gas"
 
 #. placeholder {0}: taker.position
 msgid "Group {0}"
@@ -397,6 +419,9 @@ msgstr "Überblick"
 
 msgid "Owner"
 msgstr "Eigentümer"
+
+msgid "Owner of the contract that defines the token"
+msgstr "Eigentümer des Vertrags, der den Token definiert"
 
 #. placeholder {0}: search.owner.slice(0, 8)
 msgid "Owner: {0}…"

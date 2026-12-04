@@ -21,6 +21,10 @@ msgstr "“{part}”既不是身份 ID，也不是名称。"
 msgid "{0} credits"
 msgstr "{0} 积分"
 
+#. placeholder {0}: formatInt(gas)
+msgid "{0} credits, not counting the token's registration"
+msgstr "{0} 积分，不含该代币的注册"
+
 #. placeholder {0}: formatInt(totals.incomingTxs ?? 0)
 msgid "{0} incoming"
 msgstr "传入 {0} 条"
@@ -106,6 +110,9 @@ msgstr "基础供应量"
 msgid "Burn"
 msgstr "销毁"
 
+msgid "Burn transitions"
+msgstr "销毁状态转换"
+
 msgid "Burning"
 msgstr "销毁"
 
@@ -158,6 +165,12 @@ msgstr "合约：{0}…"
 msgid "Create a token"
 msgstr "创建代币"
 
+msgid "Created"
+msgstr "创建时间"
+
+msgid "Creator"
+msgstr "创建者"
+
 msgid "Decimals"
 msgstr "小数位数"
 
@@ -194,14 +207,23 @@ msgstr "Platform Explorer 已索引的所有代币，含供应量、价格和合
 msgid "Freeze a balance"
 msgstr "冻结余额"
 
+msgid "Freeze transitions"
+msgstr "冻结状态转换"
+
 msgid "Freezing"
 msgstr "冻结"
 
 msgid "From"
 msgstr "来自"
 
+msgid "From Platform Explorer"
+msgstr "来自 Platform Explorer"
+
 msgid "Frozen"
 msgstr "已冻结"
+
+msgid "Gas spent on transitions"
+msgstr "状态转换花费的 Gas"
 
 #. placeholder {0}: taker.position
 msgid "Group {0}"
@@ -397,6 +419,9 @@ msgstr "概览"
 
 msgid "Owner"
 msgstr "所有者"
+
+msgid "Owner of the contract that defines the token"
+msgstr "定义该代币的合约的所有者"
 
 #. placeholder {0}: search.owner.slice(0, 8)
 msgid "Owner: {0}…"

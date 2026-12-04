@@ -21,6 +21,10 @@ msgstr "「{part}」はアイデンティティ ID でも名前でもありま�
 msgid "{0} credits"
 msgstr "{0} クレジット"
 
+#. placeholder {0}: formatInt(gas)
+msgid "{0} credits, not counting the token's registration"
+msgstr "{0} クレジット（トークンの登録分は含みません）"
+
 #. placeholder {0}: formatInt(totals.incomingTxs ?? 0)
 msgid "{0} incoming"
 msgstr "受信 {0} 件"
@@ -106,6 +110,9 @@ msgstr "基本供給量"
 msgid "Burn"
 msgstr "バーン"
 
+msgid "Burn transitions"
+msgstr "バーンのトランジション"
+
 msgid "Burning"
 msgstr "バーン"
 
@@ -158,6 +165,12 @@ msgstr "コントラクト: {0}…"
 msgid "Create a token"
 msgstr "トークンを作成"
 
+msgid "Created"
+msgstr "作成"
+
+msgid "Creator"
+msgstr "作成者"
+
 msgid "Decimals"
 msgstr "小数桁数"
 
@@ -194,14 +207,23 @@ msgstr "Platform Explorer がインデックスしたすべてのトークンを
 msgid "Freeze a balance"
 msgstr "残高を凍結"
 
+msgid "Freeze transitions"
+msgstr "凍結のトランジション"
+
 msgid "Freezing"
 msgstr "凍結"
 
 msgid "From"
 msgstr "送信元"
 
+msgid "From Platform Explorer"
+msgstr "Platform Explorer から"
+
 msgid "Frozen"
 msgstr "凍結"
+
+msgid "Gas spent on transitions"
+msgstr "トランジションで消費したガス"
 
 #. placeholder {0}: taker.position
 msgid "Group {0}"
@@ -397,6 +419,9 @@ msgstr "概要"
 
 msgid "Owner"
 msgstr "オーナー"
+
+msgid "Owner of the contract that defines the token"
+msgstr "このトークンを定義するコントラクトのオーナー"
 
 #. placeholder {0}: search.owner.slice(0, 8)
 msgid "Owner: {0}…"
