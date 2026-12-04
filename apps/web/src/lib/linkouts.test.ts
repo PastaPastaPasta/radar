@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { linkOutUrl } from './linkouts'
+import { base64UrlJson, linkOutUrl } from './linkouts'
 
 const ID = 'GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec'
 
@@ -66,5 +66,40 @@ describe('linkOutUrl', () => {
     for (const app of ['pe', 'hyphen', 'insight'] as const) {
       expect(linkOutUrl({ app, path: '/x', net: 'devnet-ruby' })).toBeNull()
     }
+  })
+})
+
+/** What Bridge's `hydrateContractDeepLink` does with `?contract=`. */
+const bridgeReads = (param: string): unknown =>
+  JSON.parse(atob(param.replace(/-/g, '+').replace(/_/g, '/')))
+
+describe('the contract hand-off to Bridge', () => {
+  it('opens the contract screen with the contract and the network', () => {
+    const json = '{"documentSchemas":{}}'
+    const url = new URL(
+      linkOutUrl({ app: 'bridge', action: 'new-contract', contract: json, net: 'testnet' })!,
+    )
+    expect(url.origin + url.pathname).toBe('https://bridge.dashhq.org/')
+    expect(url.searchParams.get('mode')).toBe('contract')
+    expect(url.searchParams.get('network')).toBe('testnet')
+    expect(bridgeReads(url.searchParams.get('contract')!)).toEqual({ documentSchemas: {} })
+  })
+
+  it('opens an empty contract screen without a contract', () => {
+    expect(linkOutUrl({ app: 'bridge', action: 'new-contract', net: 'mainnet' })).toBe(
+      'https://bridge.dashhq.org/?mode=contract&network=mainnet',
+    )
+  })
+
+  it('writes base64url without padding', () => {
+    expect(base64UrlJson('{"a":"??>"}')).toBe('eyJhIjoiPz8-In0')
+    expect(base64UrlJson('{}')).toBe('e30')
+  })
+
+  it('keeps text past ASCII intact through Bridge’s atob', () => {
+    const value = { description: 'Ünïcödé — 日本語 🚀', ' ': '\u007f' }
+    const param = base64UrlJson(JSON.stringify(value))
+    expect(param).toMatch(/^[A-Za-z0-9_-]+$/)
+    expect(bridgeReads(param)).toEqual(value)
   })
 })

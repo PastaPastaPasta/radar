@@ -40,6 +40,9 @@ msgstr "「{field}」には true か false を指定してください。"
 msgid "“starts with” works on text, and “{field}” isn’t text."
 msgstr "「で始まる」はテキストに使えますが、「{field}」はテキストではありません。"
 
+msgid "(opens in a new tab)"
+msgstr "(新しいタブで開きます)"
+
 msgid "{changeCount, plural, one {# change} other {# changes}}"
 msgstr "{changeCount, plural, other {# 件の変更}}"
 
@@ -79,6 +82,9 @@ msgstr "コントラクト ID"
 msgid "A contract ID is 44 base58 characters or fewer."
 msgstr "コントラクト ID は base58 で 44 文字以内です。"
 
+msgid "A data contract defines what an application stores on Platform: its document types, their indices and any tokens. Pick a starting point here, then edit, sign and register it in Bridge."
+msgstr "データコントラクトは、アプリケーションが Platform に保存する内容（ドキュメントの種類、そのインデックス、トークン）を定義します。ここで出発点を選び、Bridge で編集、署名、登録します。"
+
 msgid "A group lists identities and the power each holds; a decision needs enough power to reach the group’s threshold."
 msgstr "グループはアイデンティティとそれぞれの重みを一覧にします。決定にはグループのしきい値に達する重みが必要です。"
 
@@ -87,6 +93,9 @@ msgstr "クエリに指定できる「in」条件は 1 つだけです。"
 
 msgid "A range (<, ≤, >, ≥, starts with) on “{field}” must be on the last property you filter on in index {index}, but “{other}” comes after it."
 msgstr "「{field}」の範囲条件（<、≤、>、≥、で始まる）は、インデックス {index} で絞り込む最後のプロパティに指定する必要がありますが、「{other}」がその後にあります。"
+
+msgid "A registry where each name can exist once, pointing at an identity."
+msgstr "各名前が一度だけ存在し、アイデンティティを指すレジストリ。"
 
 msgid "a, b, c"
 msgstr "a, b, c"
@@ -122,11 +131,19 @@ msgstr "すべてのコントラクト"
 msgid "All types"
 msgstr "すべての種類"
 
+msgid "An identity with a Platform balance pays for the registration. Bridge can create and fund one if you have none."
+msgstr "登録費用は Platform 残高のあるアイデンティティが支払います。お持ちでない場合は Bridge で作成して入金できます。"
+
 msgid "Any index"
 msgstr "任意のインデックス"
 
 msgid "Apply"
 msgstr "適用"
+
+#. placeholder {0}: formatInt(url.length)
+#. placeholder {1}: formatInt(BRIDGE_URL_LIMIT)
+msgid "As a link this contract is too long for Bridge (length {0}, limit {1}). Copy its JSON and paste it into Bridge’s contract step."
+msgstr "リンクにするとこのコントラクトは Bridge には長すぎます（長さ {0}、上限 {1}）。JSON をコピーし、Bridge のコントラクト手順に貼り付けてください。"
 
 msgid "at block {height}"
 msgstr "ブロック {height} 時点"
@@ -136,6 +153,27 @@ msgstr "コントラクトに戻る"
 
 msgid "Base supply"
 msgstr "基本供給量"
+
+msgid "Blank"
+msgstr "空のひな形"
+
+msgid "Bridge checks it against Platform’s current rules, so a contract registered under older rules may need changes first."
+msgstr "Bridge は Platform の現行ルールで検証するため、古いルールで登録されたコントラクトは先に修正が必要な場合があります。"
+
+msgid "Bridge estimates the fee from the contract’s document types, indices and tokens before you sign."
+msgstr "署名の前に、Bridge がコントラクトのドキュメントの種類、インデックス、トークンから手数料を見積もります。"
+
+msgid "Bridge opens {net} only if you have added it in Bridge under that name. Otherwise Bridge registers the contract on testnet."
+msgstr "Bridge が {net} を開くのは、その名前で Bridge に追加済みの場合だけです。そうでなければ、Bridge はコントラクトを testnet に登録します。"
+
+msgid "Bridge reads numbers as JavaScript numbers, so these integers above 9,007,199,254,740,991 would change. Check them in Bridge before you register."
+msgstr "Bridge は数値を JavaScript の数値として読むため、9,007,199,254,740,991 を超えるこれらの整数は値が変わります。登録前に Bridge で確認してください。"
+
+msgid "Bridge signs in your browser. Radar never asks for a key."
+msgstr "署名はブラウザ内の Bridge で行います。Radar が鍵を求めることはありません。"
+
+msgid "Bridge would round some numbers"
+msgstr "Bridge で一部の数値が丸められます"
 
 msgid "Browse documents"
 msgstr "ドキュメントを見る"
@@ -151,6 +189,9 @@ msgstr "フィルターを変更またはクリアすると、さらに表示さ
 
 msgid "Changed"
 msgstr "変更"
+
+msgid "Changed so that your identity controls the copy"
+msgstr "あなたのアイデンティティがコピーを管理できるよう変更しました"
 
 msgid "Changes"
 msgstr "変更"
@@ -194,8 +235,26 @@ msgstr "コントラクト"
 msgid "Contract activity needs Platform Explorer"
 msgstr "コントラクトのアクティビティには Platform Explorer が必要です"
 
+msgid "Contract JSON"
+msgstr "コントラクト（JSON）"
+
 msgid "Contracts"
 msgstr "コントラクト"
+
+msgid "Copied"
+msgstr "コピーしました"
+
+msgid "Copy contract JSON"
+msgstr "コントラクトの JSON をコピー"
+
+msgid "Couldn’t copy. Select the JSON in the box and copy it yourself."
+msgstr "コピーできませんでした。ボックス内の JSON を選択して手動でコピーしてください。"
+
+msgid "Create a contract"
+msgstr "コントラクトを作成"
+
+msgid "Create a data contract"
+msgstr "データコントラクトを作成"
 
 msgid "Created"
 msgstr "作成"
@@ -269,11 +328,17 @@ msgstr "ドキュメントを絞り込む"
 msgid "Filters"
 msgstr "フィルター"
 
+msgid "From an existing contract"
+msgstr "既存のコントラクトから"
+
 msgid "Group"
 msgstr "グループ"
 
 msgid "Groups"
 msgstr "グループ"
+
+msgid "Groups are left out: their members are identities of the original contract."
+msgstr "グループは含めません。メンバーが元のコントラクトのアイデンティティだからです。"
 
 msgid "Groups of this contract"
 msgstr "このコントラクトのグループ"
@@ -338,6 +403,9 @@ msgstr "名前"
 msgid "Never"
 msgstr "なし"
 
+msgid "New tokens no longer go to a fixed identity of the original contract: whoever mints chooses where they go."
+msgstr "新しいトークンは元のコントラクトの固定アイデンティティには送られなくなり、発行する人が送り先を選びます。"
+
 msgid "No"
 msgstr "いいえ"
 
@@ -386,8 +454,17 @@ msgstr "この種類のドキュメントはまだ作成されていません。
 msgid "Not kept"
 msgstr "保持しない"
 
+msgid "Notes"
+msgstr "メモ"
+
 msgid "Of the required"
 msgstr "必要量に対する割合"
+
+msgid "One document type for short posts, listed per author, newest last."
+msgstr "短い投稿用のドキュメントの種類が 1 つ。作成者ごとに古い順で一覧できます。"
+
+msgid "One profile per identity, found by its owner or by its display name."
+msgstr "アイデンティティごとに 1 つのプロフィール。オーナーまたは表示名で検索できます。"
 
 msgid "Only a contract that defines groups, usually for its tokens, has any."
 msgstr "グループを持つのは、主にトークン用にグループを定義したコントラクトだけです。"
@@ -410,8 +487,17 @@ msgstr "上で ID を指定してコントラクトを開いてください。"
 msgid "Open a part of this schema"
 msgstr "このスキーマの一部を開く"
 
+msgid "Open Bridge’s contract step"
+msgstr "Bridge のコントラクト手順を開く"
+
 msgid "Open groups page"
 msgstr "グループのページを開く"
+
+msgid "Open in Bridge with this contract"
+msgstr "このコントラクトで Bridge を開く"
+
+msgid "Open in Bridge with this template"
+msgstr "このテンプレートで Bridge を開く"
 
 msgid "Open in Platform Explorer"
 msgstr "Platform Explorer で開く"
@@ -442,6 +528,9 @@ msgstr "所有者と日付は、読み込まれた行を順に絞り込みます
 
 msgid "Owner names are unavailable: the Platform SDK didn’t answer."
 msgstr "オーナー名を取得できません。Platform SDK が応答しませんでした。"
+
+msgid "Permissions held by an identity or a group of the original contract now belong to the contract owner."
+msgstr "元のコントラクトのアイデンティティやグループが持っていた権限は、コントラクトのオーナーに移りました。"
 
 msgid "Platform"
 msgstr "Platform"
@@ -476,8 +565,14 @@ msgstr "重み"
 msgid "power {power}"
 msgstr "重み {power}"
 
+msgid "Pre-programmed distributions to identities of the original contract are left out."
+msgstr "元のコントラクトのアイデンティティへの事前にプログラムされた配布は含めません。"
+
 msgid "Primary key ($id)"
 msgstr "プライマリキー（$id）"
+
+msgid "Profile"
+msgstr "プロフィール"
 
 msgid "Properties, in order"
 msgstr "プロパティ（順番どおり）"
@@ -493,6 +588,9 @@ msgstr "出所"
 
 msgid "Query"
 msgstr "クエリ"
+
+msgid "Radar can’t tell what they do here, so it won’t open Bridge with them. Copy the JSON, replace each one with your own identity or remove it in Bridge’s contract step, then register."
+msgstr "Radar にはここでの役割が判断できないため、これらを含んだまま Bridge は開きません。JSON をコピーし、Bridge のコントラクト手順でそれぞれを自分のアイデンティティに置き換えるか削除してから登録してください。"
 
 msgid "Read-only"
 msgstr "読み取り専用"
@@ -560,6 +658,15 @@ msgstr "署名者を表示"
 msgid "Showing the first {MAX_CHANGES}."
 msgstr "最初の {MAX_CHANGES} 件を表示しています。"
 
+msgid "Start from"
+msgstr "出発点"
+
+msgid "Start from scratch in Bridge"
+msgstr "Bridge でゼロから始める"
+
+msgid "Starts from the document types, settings and tokens of <0>{id}</0>."
+msgstr "<0>{id}</0> のドキュメントの種類、設定、トークンから始めます。"
+
 msgid "starts with"
 msgstr "で始まる"
 
@@ -599,6 +706,9 @@ msgstr "「{field}」の「in」条件には最大 100 個の値を指定でき�
 msgid "The contract couldn’t be read, so whether its history is kept isn’t known."
 msgstr "コントラクトを読み取れなかったため、履歴が保持されるかどうかは不明です。"
 
+msgid "The contract gets a new ID and your identity as its owner. Later versions can add to it but not take anything away."
+msgstr "コントラクトには新しい ID が付き、あなたのアイデンティティがオーナーになります。後のバージョンで追加はできますが、削除はできません。"
+
 msgid "The document’s data and metadata above come straight from Platform."
 msgstr "上のドキュメントのデータとメタデータは Platform から直接取得したものです。"
 
@@ -607,6 +717,15 @@ msgstr "すべてのコントラクトの一覧には Platform Explorer が必�
 
 msgid "The order must include “{field}”, which has an in or range clause."
 msgstr "並べ替えには、in 条件または範囲条件を持つ「{field}」を含める必要があります。"
+
+msgid "The perpetual distribution now pays the contract owner instead of an identity of the original contract."
+msgstr "継続的な配布の受取人は、元のコントラクトのアイデンティティではなくコントラクトのオーナーになりました。"
+
+msgid "The smallest valid contract: one document type with one property, to rename and grow."
+msgstr "最小の有効なコントラクト。プロパティが 1 つのドキュメントの種類が 1 つで、名前を変えて拡張できます。"
+
+msgid "The tokens’ main control group is removed, since groups are left out."
+msgstr "グループを含めないため、トークンのメインコントロールグループは削除しました。"
 
 msgid "The values of the “in” clause on “{field}” must all be different."
 msgstr "「{field}」の「in」条件の値はすべて異なる必要があります。"
@@ -637,6 +756,9 @@ msgstr "このコントラクトにはグループがありません。"
 
 msgid "This contract has no version {wantedVersion}."
 msgstr "このコントラクトにはバージョン {wantedVersion} がありません。"
+
+msgid "This copy still names identities of the original contract"
+msgstr "このコピーには元のコントラクトのアイデンティティがまだ含まれています"
 
 msgid "This document type doesn’t keep its history."
 msgstr "この種類のドキュメントは履歴を保持しません。"
@@ -683,11 +805,17 @@ msgstr "種類"
 msgid "Unique"
 msgstr "一意"
 
+msgid "Unique names"
+msgstr "一意の名前"
+
 msgid "units"
 msgstr "単位"
 
 msgid "Updated"
 msgstr "更新"
+
+msgid "Use as a template"
+msgstr "テンプレートとして使う"
 
 msgid "Use the documents browser to read this contract’s documents."
 msgstr "このコントラクトのドキュメントはドキュメントブラウザーで読めます。"
@@ -718,6 +846,9 @@ msgstr "バージョン履歴"
 
 msgid "Versions of this contract"
 msgstr "このコントラクトのバージョン"
+
+msgid "What registering needs"
+msgstr "登録に必要なもの"
 
 msgid "Which transition wrote a document needs Platform Explorer"
 msgstr "どのトランジションがドキュメントを書き込んだかを知るには Platform Explorer が必要です"

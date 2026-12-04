@@ -53,6 +53,12 @@ export function ContractsPage({ search }: ContractsPageProps) {
       eyebrow={t`Platform`}
       layer="platform"
       lede={t`Data contracts define what an application stores on Platform: document types, tokens and groups.`}
+      actions={
+        <Link to="/contracts/new" className="dh-btn dh-btn--primary" data-create-contract>
+          <Icon name="plus" size="sm" />
+          {t`Create a contract`}
+        </Link>
+      }
     >
       <Featured net={net} />
       <OpenById />
