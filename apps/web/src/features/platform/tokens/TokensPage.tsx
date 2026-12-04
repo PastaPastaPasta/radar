@@ -27,12 +27,13 @@ import {
   DataTable,
   Empty,
   ErrorState,
+  FilterPanel,
   Icon,
   SegFilter,
   TableTools,
+  TextFilter,
   Unavailable,
 } from '@/ui'
-import { FilterPanel, TextFilter } from '../blocks/list-chrome'
 import { BOARD_PAGE, rankDesc } from '../home/rank'
 import { useListControls } from '../blocks/use-list-controls'
 import { usePeScroll } from '../pe-scroll'

@@ -16,9 +16,11 @@ import {
   DateRangeFilter,
   Empty,
   ErrorState,
+  FilterPanel,
   RangeFilter,
   SegFilter,
   TableTools,
+  TextFilter,
 } from '@/ui'
 import {
   blocksQuery,
@@ -29,7 +31,6 @@ import {
   type BlocksSearch,
 } from '@/data/pe/blocks-query'
 import { IndexedList } from './IndexNeeded'
-import { FilterPanel, TextFilter } from './list-chrome'
 import { useEpochOf } from './use-epoch-of'
 import { usePeScroll } from '../pe-scroll'
 import { useListControls } from './use-list-controls'

@@ -25,6 +25,9 @@ msgstr "{registered, plural, other {マスターノード # 件のうち {enable
 msgid "30 days"
 msgstr "30 日間"
 
+msgid "A block hash is 64 hexadecimal characters."
+msgstr "ブロックハッシュは 16 進数 64 文字です。"
+
 msgid "A month (est.)"
 msgstr "1 か月（推定）"
 
@@ -149,11 +152,23 @@ msgstr "{0} 内を検索"
 msgid "Find…"
 msgstr "検索…"
 
+msgid "Hash of a Platform block"
+msgstr "Platform ブロックのハッシュ"
+
 msgid "Hosting"
 msgstr "ホスティング"
 
 msgid "Last block"
 msgstr "最新ブロック"
+
+msgid "Last block date"
+msgstr "最新ブロックの日付"
+
+msgid "Last block hash"
+msgstr "最新ブロックのハッシュ"
+
+msgid "Last block height"
+msgstr "最新ブロックの高さ"
 
 msgid "Last epoch"
 msgstr "前回のエポック"
@@ -176,6 +191,9 @@ msgstr "次のブロック"
 msgid "No answer"
 msgstr "応答なし"
 
+msgid "No evonode last proposed this block"
+msgstr "このブロックを最後に提案したエボノードはありません"
+
 msgid "No evonodes match"
 msgstr "一致するエボノードはありません"
 
@@ -188,11 +206,32 @@ msgstr "一致するマスターノードはありません"
 msgid "No masternodes yet"
 msgstr "マスターノードはまだありません"
 
+msgid "Not applied in Decentralized only mode, as they need Platform Explorer: {names}."
+msgstr "「分散型のみ」モードでは Platform Explorer が必要なため適用されません: {names}。"
+
+msgid "Not applied, as Platform Explorer did not answer: {names}."
+msgstr "Platform Explorer が応答しなかったため適用されません: {names}。"
+
+msgid "Not applied, as Platform Explorer’s list of validators came back incomplete: {names}."
+msgstr "Platform Explorer のバリデータ一覧が不完全だったため適用されません: {names}。"
+
 msgid "Not in a validator set"
 msgstr "バリデーターセットに未所属"
 
+msgid "Open the block"
+msgstr "ブロックを開く"
+
 msgid "Passes every check"
 msgstr "すべてのチェックに合格"
+
+msgid "Platform Explorer did not give every validator’s totals, so evonodes it has no record of sort last."
+msgstr "Platform Explorer がすべてのバリデータの合計を返さなかったため、記録のないエボノードは最後に並びます。"
+
+msgid "Platform Explorer names another last block for every evonode."
+msgstr "Platform Explorer はどのエボノードにも別の最新ブロックを示しています。"
+
+msgid "Platform Explorer’s newest last block is from {since}: blocks proposed and last blocks may be behind."
+msgstr "Platform Explorer の最も新しい最新ブロックは {since} のものです。提案したブロックと最新ブロックは遅れている可能性があります。"
 
 msgid "Platform node ID"
 msgstr "Platform ノード ID"
@@ -249,6 +288,9 @@ msgstr "到達性"
 msgid "Registered"
 msgstr "登録"
 
+msgid "Retry"
+msgstr "再試行"
+
 msgid "Search evonodes"
 msgstr "エボノードを検索"
 
@@ -294,3 +336,6 @@ msgstr "地図で見る"
 
 msgid "Vote this epoch"
 msgstr "このエポックの投票"
+
+msgid "Waiting for Platform Explorer to apply: {names}."
+msgstr "Platform Explorer の応答を待って適用します: {names}。"

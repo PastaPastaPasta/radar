@@ -1,17 +1,21 @@
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useCallback } from 'react'
-import type { MnFilter } from '@/data/masternodes/filter'
+import type { EvoFilterSearch, MnFilter } from '@/data/masternodes/filter'
 import type { PlatformFilter } from '@/data/masternodes/platform'
 
 /** What `/masternodes` reads from its address (the route's schema, with its defaults filled in). */
-export interface MnPageSearch extends MnFilter {
+export interface MnPageSearch extends MnFilter, EvoFilterSearch {
   sort: string
   view: 'list' | 'platform'
   pf: PlatformFilter
   page: number
 }
 
-type Change = { [K in keyof MnPageSearch]?: MnPageSearch[K] | undefined }
+/** A range filter's change may be its `min..max` text: the route reads it. */
+type Change = {
+  [K in keyof MnPageSearch]?:
+    MnPageSearch[K] | (K extends 'blocks' | 'height' ? string : never) | undefined
+}
 
 export interface MnSearchControls {
   search: MnPageSearch

@@ -1,7 +1,9 @@
 import { base58Decode } from '@/lib/base58'
 import { bytesToHex } from '@/lib/hex'
+import type { NumericRange } from '@/lib/search-schemas'
 import type { PeValidator } from '../pe/schemas'
 import type { RadarPlatform } from '../radar/schemas'
+import type { EvoFilterSearch } from './filter'
 import type { MnRow } from './rows'
 import { parseSort, sortItems, type SortValue } from './sort'
 
@@ -139,6 +141,8 @@ export interface EvoFilter {
   pf: PlatformFilter
   /** The protocol version being voted for, while an upgrade vote is open. */
   candidate?: number | null | undefined
+  /** The value filters to apply: pass only those `splitEvoFilters` found ready. */
+  values?: EvoFilterSearch | undefined
 }
 
 export function filterEvoRows(rows: readonly EvoRow[], filter: EvoFilter): EvoRow[] {
@@ -149,6 +153,7 @@ export function filterEvoRows(rows: readonly EvoRow[], filter: EvoFilter): EvoRo
     if (filter.pf === 'proposed' && !hasProposed(e)) return false
     if (filter.pf === 'not-in-set' && !notInSet(e)) return false
     if (filter.pf === 'vote-not-counted' && !voteNotCounted(e, filter.candidate)) return false
+    if (filter.values && !matchesValues(e, filter.values)) return false
     if (!lower) return true
     return (
       e.protx.includes(lower) ||
@@ -187,4 +192,96 @@ export function evoFilterCounts(rows: readonly EvoRow[], candidate?: number | nu
     'not-in-set': rows.filter(notInSet).length,
     'vote-not-counted': rows.filter((e) => voteNotCounted(e, candidate)).length,
   } satisfies Record<PlatformFilter, number>
+}
+
+/** The Platform view's value filters, by the name each goes by in the address (`date` stands for `from` and `to`). */
+export type EvoValueFilterId = 'set' | 'blocks' | 'height' | 'date' | 'hash'
+
+/**
+ * What Platform Explorer has answered: `set` its list of active validators, which tells the set apart from the queue;
+ * `totals` every validator's blocks proposed and last block, queued ones included.
+ */
+export interface PeCoverage {
+  set: boolean
+  totals: boolean
+}
+
+/** The value filters the address sets, in the order the panel shows them. */
+export function evoValueFilters(f: EvoFilterSearch): EvoValueFilterId[] {
+  const ids: EvoValueFilterId[] = []
+  if (f.set && f.set.length > 0) ids.push('set')
+  if (f.blocks) ids.push('blocks')
+  if (f.height) ids.push('height')
+  if (f.from !== undefined || f.to !== undefined) ids.push('date')
+  if (f.hash) ids.push('hash')
+  return ids
+}
+
+/** The filters that read Platform Explorer. The set's `banned` alone is DAPI's own (PoSe-banned) and needs none. */
+export function evoFilterNeedsPe(id: EvoValueFilterId, f: EvoFilterSearch): boolean {
+  return id !== 'set' || (f.set ?? []).some((v) => v !== 'banned')
+}
+
+const ready = (id: EvoValueFilterId, f: EvoFilterSearch, pe: PeCoverage): boolean =>
+  !evoFilterNeedsPe(id, f) || (id === 'set' ? pe.set : pe.totals)
+
+const FIELDS: Record<EvoValueFilterId, (keyof EvoFilterSearch)[]> = {
+  set: ['set'],
+  blocks: ['blocks'],
+  height: ['height'],
+  date: ['from', 'to'],
+  hash: ['hash'],
+}
+
+/**
+ * Splits the filters the address sets into those applied and those held back: a filter on what Platform Explorer has
+ * not answered is not applied at all, rather than emptying the list of every evonode it has no word on.
+ */
+export function splitEvoFilters(
+  f: EvoFilterSearch,
+  pe: PeCoverage,
+): { applied: EvoFilterSearch; held: EvoValueFilterId[] } {
+  const applied: EvoFilterSearch = {}
+  const held: EvoValueFilterId[] = []
+  for (const id of evoValueFilters(f)) {
+    if (!ready(id, f, pe)) {
+      held.push(id)
+      continue
+    }
+    for (const k of FIELDS[id]) Object.assign(applied, { [k]: f[k] })
+  }
+  return { applied, held }
+}
+
+const inRange = (v: number | null | undefined, r: NumericRange | undefined): boolean =>
+  r === undefined ||
+  (v != null && (r.min === undefined || v >= r.min) && (r.max === undefined || v <= r.max))
+
+const DAY_MS = 86_400_000
+const dayStartMs = (day: string) => Date.parse(`${day}T00:00:00.000Z`)
+
+/** An evonode passes when it matches every value filter given; an evonode with no value for a filter does not. */
+export function matchesValues(e: EvoRow, f: EvoFilterSearch): boolean {
+  const last = e.validator?.lastProposedBlockHeader
+  if (f.set && f.set.length > 0 && (e.state === null || !f.set.includes(e.state))) return false
+  if (!inRange(e.validator?.proposedBlocksAmount, f.blocks)) return false
+  if (!inRange(last?.height, f.height)) return false
+  if (f.from !== undefined || f.to !== undefined) {
+    const at = last?.timestamp
+    if (at == null) return false
+    if (f.from !== undefined && at < dayStartMs(f.from)) return false
+    if (f.to !== undefined && at >= dayStartMs(f.to) + DAY_MS) return false
+  }
+  if (f.hash && last?.hash !== f.hash) return false
+  return true
+}
+
+/** The time of the newest block any of these evonodes last proposed: how far Platform Explorer's record runs. */
+export function newestLastBlock(rows: readonly EvoRow[]): number | undefined {
+  let newest: number | undefined
+  for (const e of rows) {
+    const at = e.validator?.lastProposedBlockHeader?.timestamp
+    if (at != null && (newest === undefined || at > newest)) newest = at
+  }
+  return newest
 }

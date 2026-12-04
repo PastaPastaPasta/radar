@@ -79,6 +79,18 @@ const typeGroup = (page: Page) => page.getByRole('group', { name: 'Type' })
 const header = (page: Page, name: string | RegExp) =>
   table(page).locator('thead th').filter({ hasText: name })
 
+/** On a phone the Platform view's value filters sit behind the Filters button. */
+async function evoPanel(page: Page, info: TestInfo) {
+  if (isPhone(info)) {
+    await page
+      .getByRole('button', { name: /^Filters/ })
+      .locator('visible=true')
+      .first()
+      .click()
+  }
+  return page.locator('[data-filter-panel]').locator('visible=true').first()
+}
+
 async function open(page: Page, path: string, name?: string) {
   await page.goto(path)
   await expect(page.getByRole('heading', { level: 1, name: H1.masternodes })).toBeVisible()
@@ -97,7 +109,12 @@ const toggle = async (page: Page, name: string) => {
 function hostedRequests(page: Page): Request[] {
   const seen: Request[] = []
   page.on('request', (r) => {
-    if (/radar\.dashhq\.org|platform-explorer|hyphen|insight|kw\.vg/.test(r.url())) seen.push(r)
+    if (
+      /radar\.dashhq\.org|api\.(testnet\.)?pe\.dashhq\.org|platform-explorer|hyphen|insight|kw\.vg/.test(
+        r.url(),
+      )
+    )
+      seen.push(r)
   })
   return seen
 }
@@ -590,6 +607,55 @@ test.describe('evonodes on Platform', () => {
     expect(Math.abs((await top(first)) - (await top(second)))).toBeLessThan(2)
   })
 
+  test('filters by the validator set, as Platform Explorer’s validators page does @PE-22', async ({
+    page,
+  }, info) => {
+    await open(page, `${path}&q=${EVO.protx}`, 'Evonodes')
+    const panel = await evoPanel(page, info)
+    await panel.getByLabel('Queued', { exact: true }).click()
+    await expect(page).toHaveURL(/set=queued/)
+    await expect(panel.getByLabel('Queued', { exact: true })).toBeChecked()
+    await expect(rows(page, 'Evonodes')).toHaveCount(1)
+    await expect(rows(page, 'Evonodes').first()).toContainText('d353cd')
+    await expect(matches(page)).toContainText('Validator set: Queued')
+    await panel.getByLabel('Active', { exact: true }).click()
+    await expect(page).toHaveURL(/set=active%2Cqueued|set=active,queued/)
+    await panel.getByLabel('Queued', { exact: true }).click()
+    await expect(page).toHaveURL(/set=active(?![,%])/)
+    await expect(page.getByText('No evonodes match')).toBeVisible()
+    await matches(page)
+      .getByRole('button', { name: /^Remove filter Validator set/ })
+      .click()
+    await expect(page).not.toHaveURL(/set=/)
+    await expect(rows(page, 'Evonodes')).toHaveCount(1)
+    await expectAccessible(page)
+  })
+
+  test.describe('with Platform Explorer’s whole list of validators down', () => {
+    // No recording holds the whole list: the fixture layer refuses it, as Platform Explorer does when its backend is down.
+    test.use({ allowFixtureMisses: true })
+
+    test('holds back the filters on blocks proposed and the last block, and says so @PE-22', async ({
+      page,
+    }, info) => {
+      await open(page, path, 'Evonodes')
+      const panel = await evoPanel(page, info)
+      const blocks = panel.getByRole('group', { name: 'Blocks proposed' })
+      await blocks.getByRole('textbox', { name: /min/i }).fill('1000')
+      await blocks.getByRole('textbox', { name: /min/i }).press('Enter')
+      await expect(page).toHaveURL(/blocks=1000\.\./)
+      const held = page.locator('[data-filters-held="error"]')
+      await expect(held).toContainText(
+        'Not applied, as Platform Explorer did not answer: Blocks proposed.',
+      )
+      await expect(held.getByRole('button', { name: 'Retry' })).toBeVisible()
+      await expect(matches(page)).toContainText('Blocks proposed: 1000..')
+      await expect(matches(page)).toContainText(`${MAINNET.evo} match`)
+      await expect(rows(page, 'Evonodes').first()).toBeVisible()
+      await expectAccessible(page)
+    })
+  })
+
   test('is where /validators leads @PE-22', async ({ page }) => {
     await page.goto('/validators')
     await expect(page).toHaveURL(/\/masternodes\?.*view=platform/)
@@ -681,6 +747,22 @@ test.describe('Decentralized only mode', () => {
     await expect(page.locator('[data-source="radar"], [data-source="pe"]')).toHaveCount(0)
     expect(hosted.map((r) => r.url())).toEqual([])
     await expectAccessible(page)
+  })
+
+  test('offers only the PoSe-banned among the validator filters, and says the rest need Platform Explorer @RA-20 @PE-22', async ({
+    page,
+  }, info) => {
+    const hosted = hostedRequests(page)
+    await open(page, mode('/masternodes?type=evo&view=platform&blocks=1..'), 'Evonodes')
+    await expect(page.locator('[data-unavailable="mode"]')).toHaveCount(1)
+    await expect(page.locator('[data-filters-held="mode"]')).toContainText(
+      'Not applied in Decentralized only mode, as they need Platform Explorer: Blocks proposed.',
+    )
+    const panel = await evoPanel(page, info)
+    await expect(panel.getByRole('checkbox')).toHaveCount(1)
+    await expect(panel.getByLabel('PoSe-banned')).toBeVisible()
+    await expect(panel.getByRole('group', { name: 'Blocks proposed' })).toHaveCount(0)
+    expect(hosted.map((r) => r.url())).toEqual([])
   })
 
   test('works on testnet @RA-20', async ({ page }) => {

@@ -25,6 +25,9 @@ msgstr "{registered, plural, one {# masternode’dan {enabledCount} tanesi etkin
 msgid "30 days"
 msgstr "30 gün"
 
+msgid "A block hash is 64 hexadecimal characters."
+msgstr "Bir blok hash’i 64 onaltılık karakterdir."
+
 msgid "A month (est.)"
 msgstr "Bir ay (tahmini)"
 
@@ -149,11 +152,23 @@ msgstr "{0} içinde bul"
 msgid "Find…"
 msgstr "Bul…"
 
+msgid "Hash of a Platform block"
+msgstr "Bir Platform bloğunun hash’i"
+
 msgid "Hosting"
 msgstr "Barındırma"
 
 msgid "Last block"
 msgstr "Son blok"
+
+msgid "Last block date"
+msgstr "Son blok tarihi"
+
+msgid "Last block hash"
+msgstr "Son blok hash’i"
+
+msgid "Last block height"
+msgstr "Son blok yüksekliği"
 
 msgid "Last epoch"
 msgstr "Önceki dönem"
@@ -176,6 +191,9 @@ msgstr "Sonraki blok"
 msgid "No answer"
 msgstr "Yanıt yok"
 
+msgid "No evonode last proposed this block"
+msgstr "Bu bloğu son olarak öneren evonode yok"
+
 msgid "No evonodes match"
 msgstr "Eşleşen evonode yok"
 
@@ -188,11 +206,32 @@ msgstr "Eşleşen masternode yok"
 msgid "No masternodes yet"
 msgstr "Henüz masternode yok"
 
+msgid "Not applied in Decentralized only mode, as they need Platform Explorer: {names}."
+msgstr "“Yalnızca merkeziyetsiz” modunda uygulanmadı, çünkü Platform Explorer gerektiriyorlar: {names}."
+
+msgid "Not applied, as Platform Explorer did not answer: {names}."
+msgstr "Uygulanmadı, çünkü Platform Explorer yanıt vermedi: {names}."
+
+msgid "Not applied, as Platform Explorer’s list of validators came back incomplete: {names}."
+msgstr "Uygulanmadı, çünkü Platform Explorer’ın doğrulayıcı listesi eksik geldi: {names}."
+
 msgid "Not in a validator set"
 msgstr "Bir doğrulayıcı kümesinde değil"
 
+msgid "Open the block"
+msgstr "Bloğu aç"
+
 msgid "Passes every check"
 msgstr "Tüm kontrollerden geçiyor"
+
+msgid "Platform Explorer did not give every validator’s totals, so evonodes it has no record of sort last."
+msgstr "Platform Explorer her doğrulayıcının toplamlarını vermedi; kaydı olmayan evonode’lar en sona sıralanır."
+
+msgid "Platform Explorer names another last block for every evonode."
+msgstr "Platform Explorer her evonode için başka bir son blok gösteriyor."
+
+msgid "Platform Explorer’s newest last block is from {since}: blocks proposed and last blocks may be behind."
+msgstr "Platform Explorer’daki en yeni son blok {since} tarihli: önerilen bloklar ve son bloklar geride olabilir."
 
 msgid "Platform node ID"
 msgstr "Platform düğüm kimliği"
@@ -249,6 +288,9 @@ msgstr "Erişilebilirlik"
 msgid "Registered"
 msgstr "Kaydedildi"
 
+msgid "Retry"
+msgstr "Yeniden dene"
+
 msgid "Search evonodes"
 msgstr "Evonode ara"
 
@@ -294,3 +336,6 @@ msgstr "Haritada görüntüle"
 
 msgid "Vote this epoch"
 msgstr "Bu dönemdeki oy"
+
+msgid "Waiting for Platform Explorer to apply: {names}."
+msgstr "Uygulamak için Platform Explorer bekleniyor: {names}."

@@ -25,6 +25,9 @@ msgstr "{registered, plural, one {{enabledCount} of # masternode is enabled} oth
 msgid "30 days"
 msgstr "30 days"
 
+msgid "A block hash is 64 hexadecimal characters."
+msgstr "A block hash is 64 hexadecimal characters."
+
 msgid "A month (est.)"
 msgstr "A month (est.)"
 
@@ -149,11 +152,23 @@ msgstr "Find in {0}"
 msgid "Find…"
 msgstr "Find…"
 
+msgid "Hash of a Platform block"
+msgstr "Hash of a Platform block"
+
 msgid "Hosting"
 msgstr "Hosting"
 
 msgid "Last block"
 msgstr "Last block"
+
+msgid "Last block date"
+msgstr "Last block date"
+
+msgid "Last block hash"
+msgstr "Last block hash"
+
+msgid "Last block height"
+msgstr "Last block height"
 
 msgid "Last epoch"
 msgstr "Last epoch"
@@ -176,6 +191,9 @@ msgstr "Next block"
 msgid "No answer"
 msgstr "No answer"
 
+msgid "No evonode last proposed this block"
+msgstr "No evonode last proposed this block"
+
 msgid "No evonodes match"
 msgstr "No evonodes match"
 
@@ -188,11 +206,32 @@ msgstr "No masternodes match"
 msgid "No masternodes yet"
 msgstr "No masternodes yet"
 
+msgid "Not applied in Decentralized only mode, as they need Platform Explorer: {names}."
+msgstr "Not applied in Decentralized only mode, as they need Platform Explorer: {names}."
+
+msgid "Not applied, as Platform Explorer did not answer: {names}."
+msgstr "Not applied, as Platform Explorer did not answer: {names}."
+
+msgid "Not applied, as Platform Explorer’s list of validators came back incomplete: {names}."
+msgstr "Not applied, as Platform Explorer’s list of validators came back incomplete: {names}."
+
 msgid "Not in a validator set"
 msgstr "Not in a validator set"
 
+msgid "Open the block"
+msgstr "Open the block"
+
 msgid "Passes every check"
 msgstr "Passes every check"
+
+msgid "Platform Explorer did not give every validator’s totals, so evonodes it has no record of sort last."
+msgstr "Platform Explorer did not give every validator’s totals, so evonodes it has no record of sort last."
+
+msgid "Platform Explorer names another last block for every evonode."
+msgstr "Platform Explorer names another last block for every evonode."
+
+msgid "Platform Explorer’s newest last block is from {since}: blocks proposed and last blocks may be behind."
+msgstr "Platform Explorer’s newest last block is from {since}: blocks proposed and last blocks may be behind."
 
 msgid "Platform node ID"
 msgstr "Platform node ID"
@@ -249,6 +288,9 @@ msgstr "Reachability"
 msgid "Registered"
 msgstr "Registered"
 
+msgid "Retry"
+msgstr "Retry"
+
 msgid "Search evonodes"
 msgstr "Search evonodes"
 
@@ -294,3 +336,6 @@ msgstr "View on map"
 
 msgid "Vote this epoch"
 msgstr "Vote this epoch"
+
+msgid "Waiting for Platform Explorer to apply: {names}."
+msgstr "Waiting for Platform Explorer to apply: {names}."

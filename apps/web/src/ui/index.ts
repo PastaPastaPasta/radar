@@ -53,6 +53,7 @@ export {
   DateRangeFilter,
 } from './table-tools'
 export type { RangeFilterProps, DateRangeFilterProps, DateRangeValue } from './table-tools'
+export { FilterPanel, TextFilter } from './filter-panel'
 export { JsonView } from './json-view'
 export type { JsonViewProps, JsonBytes } from './json-view'
 export { EpochClock, epochProgress } from './epoch-clock'

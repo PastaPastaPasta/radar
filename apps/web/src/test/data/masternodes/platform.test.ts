@@ -4,11 +4,16 @@ import { hexToBytes } from '@/lib/hex'
 import {
   buildEvoRows,
   evoFilterCounts,
+  evoValueFilters,
   filterEvoRows,
+  matchesValues,
+  newestLastBlock,
   protxOfIdentity,
   sortEvoRows,
+  splitEvoFilters,
   type EvoRow,
 } from '@/data/masternodes/platform'
+import { evoFilterSearch } from '@/data/masternodes/filter'
 import type { MnRow } from '@/data/masternodes/rows'
 import type { PeValidator } from '@/data/pe/schemas'
 import type { RadarPlatform } from '@/data/radar/schemas'
@@ -173,5 +178,124 @@ describe('sortEvoRows', () => {
 
   it('falls back to the earnings order for a key the evonode table does not have', () => {
     expect(ids(sortEvoRows(evo, '-status'))).toEqual([3, 1, 2])
+  })
+})
+
+describe('the Platform view’s value filters @PE-22', () => {
+  const at = (day: string) => Date.parse(day)
+  const pe = (n: number, blocks: number, height: number, time: string): PeValidator =>
+    ({
+      proTxHash: hex(n),
+      isActive: n === 1,
+      proposedBlocksAmount: blocks,
+      lastProposedBlockHeader: { hash: hex(1000 + n), height, timestamp: at(time) },
+    }) as unknown as PeValidator
+  const evo = buildEvoRows([mn(1), mn(2), mn(3, { status: 'pose-banned' }), mn(4)], {
+    validators: [pe(1, 500, 900, '2026-12-03T12:00:00Z')],
+    records: [pe(2, 20, 400, '2026-12-01T23:59:59Z'), pe(3, 0, 10, '2026-11-01T00:00:00Z')],
+  })
+  const ids = (out: EvoRow[]) => out.map((e) => Number(`0x${e.protx}`))
+  const only = (f: Parameters<typeof matchesValues>[1]) =>
+    ids(evo.filter((e) => matchesValues(e, f)))
+
+  it('reads the address forms, and drops a value that is not one', () => {
+    expect(
+      evoFilterSearch.parse({
+        set: 'queued,active,nope',
+        blocks: '10..',
+        height: '..500',
+        from: '2026-12-01',
+        to: '2026-13-01',
+        hash: 'AB'.repeat(32),
+      }),
+    ).toEqual({
+      set: ['active', 'queued'],
+      blocks: { min: 10 },
+      height: { max: 500 },
+      from: '2026-12-01',
+      hash: 'ab'.repeat(32),
+    })
+    expect(evoFilterSearch.parse({ blocks: '9..1', hash: 'xyz' })).toEqual({})
+  })
+
+  it('keeps the set, the queue or the banned', () => {
+    expect(only({ set: ['active'] })).toEqual([1])
+    expect(only({ set: ['queued'] })).toEqual([2, 4])
+    expect(only({ set: ['banned', 'active'] })).toEqual([1, 3])
+  })
+
+  it('keeps blocks proposed and the last block’s height within a range, both ends included', () => {
+    expect(only({ blocks: { min: 20 } })).toEqual([1, 2])
+    expect(only({ blocks: { max: 20 } })).toEqual([2, 3])
+    expect(only({ height: { min: 10, max: 400 } })).toEqual([2, 3])
+  })
+
+  it('keeps a last block within the UTC days given, the last day whole', () => {
+    expect(only({ from: '2026-12-01', to: '2026-12-01' })).toEqual([2])
+    expect(only({ from: '2026-12-02' })).toEqual([1])
+    expect(only({ to: '2026-11-30' })).toEqual([3])
+  })
+
+  it('finds the evonode whose last block has the hash', () => {
+    expect(only({ hash: hex(1002) })).toEqual([2])
+    expect(only({ hash: hex(9) })).toEqual([])
+  })
+
+  it('leaves out an evonode Platform Explorer has no word on', () => {
+    expect(only({ blocks: { min: 0 } })).toEqual([1, 2, 3])
+    expect(only({ from: '2000-01-01' })).toEqual([1, 2, 3])
+  })
+
+  it('names the filters in force, the date once for both its ends', () => {
+    expect(evoValueFilters({})).toEqual([])
+    expect(evoValueFilters({ set: [], to: '2026-12-01', hash: hex(1) })).toEqual(['date', 'hash'])
+  })
+
+  it('holds back a filter on what Platform Explorer has not answered, and applies DAPI’s PoSe-banned alone', () => {
+    const f = { set: ['banned' as const], blocks: { min: 1 }, from: '2026-12-01' }
+    expect(splitEvoFilters(f, { set: false, totals: false })).toEqual({
+      applied: { set: ['banned'] },
+      held: ['blocks', 'date'],
+    })
+    expect(
+      splitEvoFilters({ set: ['banned', 'queued'] }, { set: false, totals: false }).held,
+    ).toEqual(['set'])
+    expect(
+      splitEvoFilters({ set: ['queued'], blocks: { min: 1 } }, { set: true, totals: false }),
+    ).toEqual({ applied: { set: ['queued'] }, held: ['blocks'] })
+    expect(splitEvoFilters(f, { set: true, totals: true })).toEqual({ applied: f, held: [] })
+  })
+
+  it('applies the value filters with the presets and the search', () => {
+    expect(ids(filterEvoRows(evo, { pf: 'all', values: { blocks: { min: 1 } } }))).toEqual([1, 2])
+    expect(
+      ids(filterEvoRows(evo, { pf: 'all', q: '10.0.0.2', values: { set: ['queued'] } })),
+    ).toEqual([2])
+  })
+
+  it('reads how far Platform Explorer’s record runs from the newest last block', () => {
+    expect(newestLastBlock(evo)).toBe(at('2026-12-03T12:00:00Z'))
+    expect(newestLastBlock(buildEvoRows([mn(1)], {}))).toBeUndefined()
+  })
+
+  it('sorts by the last block and by blocks proposed, queued records included', () => {
+    expect(ids(sortEvoRows(evo, '-last_block'))).toEqual([1, 2, 3, 4])
+    expect(ids(sortEvoRows(evo, 'last_block'))).toEqual([3, 2, 1, 4])
+    expect(ids(sortEvoRows(evo, 'blocks_total'))).toEqual([3, 2, 1, 4])
+  })
+
+  it('keeps the totals of an evonode that left the active set after the whole list was read', () => {
+    const left = { ...pe(1, 500, 900, '2026-12-03T12:00:00Z'), isActive: true }
+    const rows = buildEvoRows([mn(1), mn(2)], {
+      // The active list, read again, no longer names evonode 1; the whole list, read before, names it as active.
+      validators: [pe(2, 20, 400, '2026-12-01T23:59:59Z')],
+      records: [left, pe(2, 20, 400, '2026-12-01T23:59:59Z')],
+    })
+    const one = rows.find((e) => e.protx === hex(1))!
+    expect(one.state).toBe('queued')
+    expect(one.validator?.proposedBlocksAmount).toBe(500)
+    expect(
+      rows.filter((e) => matchesValues(e, { blocks: { min: 100 } })).map((e) => e.protx),
+    ).toEqual([hex(1)])
   })
 })

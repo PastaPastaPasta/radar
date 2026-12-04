@@ -25,6 +25,9 @@ msgstr "{registered, plural, one {{enabledCount} из # мастерноды в�
 msgid "30 days"
 msgstr "30 дней"
 
+msgid "A block hash is 64 hexadecimal characters."
+msgstr "Хеш блока — это 64 шестнадцатеричных символа."
+
 msgid "A month (est.)"
 msgstr "Месяц (оценка)"
 
@@ -149,11 +152,23 @@ msgstr "Найти в: {0}"
 msgid "Find…"
 msgstr "Найти…"
 
+msgid "Hash of a Platform block"
+msgstr "Хеш блока Platform"
+
 msgid "Hosting"
 msgstr "Хостинг"
 
 msgid "Last block"
 msgstr "Последний блок"
+
+msgid "Last block date"
+msgstr "Дата последнего блока"
+
+msgid "Last block hash"
+msgstr "Хеш последнего блока"
+
+msgid "Last block height"
+msgstr "Высота последнего блока"
 
 msgid "Last epoch"
 msgstr "Прошлая эпоха"
@@ -176,6 +191,9 @@ msgstr "Следующий блок"
 msgid "No answer"
 msgstr "Нет ответа"
 
+msgid "No evonode last proposed this block"
+msgstr "Ни одна эвонода не предлагала этот блок последним"
+
 msgid "No evonodes match"
 msgstr "Подходящих эвонод нет"
 
@@ -188,11 +206,32 @@ msgstr "Подходящих мастернод нет"
 msgid "No masternodes yet"
 msgstr "Мастернод пока нет"
 
+msgid "Not applied in Decentralized only mode, as they need Platform Explorer: {names}."
+msgstr "Не применяются в режиме «Только децентрализованно», так как им нужен Platform Explorer: {names}."
+
+msgid "Not applied, as Platform Explorer did not answer: {names}."
+msgstr "Не применяются, так как Platform Explorer не ответил: {names}."
+
+msgid "Not applied, as Platform Explorer’s list of validators came back incomplete: {names}."
+msgstr "Не применяются, так как список валидаторов Platform Explorer пришёл неполным: {names}."
+
 msgid "Not in a validator set"
 msgstr "Не в наборе валидаторов"
 
+msgid "Open the block"
+msgstr "Открыть блок"
+
 msgid "Passes every check"
 msgstr "Проходит все проверки"
+
+msgid "Platform Explorer did not give every validator’s totals, so evonodes it has no record of sort last."
+msgstr "Platform Explorer не дал итоги по всем валидаторам, поэтому эвоноды без его записи идут последними."
+
+msgid "Platform Explorer names another last block for every evonode."
+msgstr "Platform Explorer называет для каждой эвоноды другой последний блок."
+
+msgid "Platform Explorer’s newest last block is from {since}: blocks proposed and last blocks may be behind."
+msgstr "Самый новый последний блок у Platform Explorer — от {since}: число предложенных блоков и последние блоки могут отставать."
 
 msgid "Platform node ID"
 msgstr "ID узла Platform"
@@ -249,6 +288,9 @@ msgstr "Доступность по сети"
 msgid "Registered"
 msgstr "Зарегистрирована"
 
+msgid "Retry"
+msgstr "Повторить"
+
 msgid "Search evonodes"
 msgstr "Поиск эвонод"
 
@@ -294,3 +336,6 @@ msgstr "Показать на карте"
 
 msgid "Vote this epoch"
 msgstr "Голос в этой эпохе"
+
+msgid "Waiting for Platform Explorer to apply: {names}."
+msgstr "Ожидание Platform Explorer, чтобы применить: {names}."

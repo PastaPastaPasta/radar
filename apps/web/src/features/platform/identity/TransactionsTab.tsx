@@ -3,8 +3,7 @@ import { useLingui } from '@lingui/react/macro'
 import { peQueries } from '@/data/pe/queries'
 import type { PeTransaction } from '@/data/pe/schemas'
 import { ScrollList, TransitionTable, useNetwork, pagePosition } from '@/features/entity'
-import { ActiveFilters, Card, Empty, TableTools } from '@/ui'
-import { FilterPanel } from '../blocks/list-chrome'
+import { ActiveFilters, Card, Empty, FilterPanel, TableTools } from '@/ui'
 import { usePeScroll } from '../pe-scroll'
 import {
   NO_TRANSITION_FILTERS,

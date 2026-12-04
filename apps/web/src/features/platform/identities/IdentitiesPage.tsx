@@ -20,7 +20,6 @@ import type { PeIdentity } from '@/data/pe/schemas'
 import { sdkQueries } from '@/data/sdk/queries'
 import { IdentityRef, PageFrame, ScrollList, useNetwork, pagePosition } from '@/features/entity'
 import { nameLabel } from '../identity/common'
-import { FilterPanel } from '../blocks/list-chrome'
 import { usePeScroll } from '../pe-scroll'
 import { readIdentityInput } from '../identity/ids'
 import { formatInt } from '@/lib/format'
@@ -32,6 +31,7 @@ import {
   DataTable,
   DateRangeFilter,
   Empty,
+  FilterPanel,
   RangeFilter,
   SegFilter,
   TableTools,

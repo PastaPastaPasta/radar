@@ -25,6 +25,9 @@ msgstr "{registered, plural, one {{enabledCount} von # Masternode ist aktiv} oth
 msgid "30 days"
 msgstr "30 Tage"
 
+msgid "A block hash is 64 hexadecimal characters."
+msgstr "Ein Block-Hash besteht aus 64 Hexadezimalzeichen."
+
 msgid "A month (est.)"
 msgstr "Ein Monat (gesch.)"
 
@@ -149,11 +152,23 @@ msgstr "Suchen in {0}"
 msgid "Find…"
 msgstr "Suchen …"
 
+msgid "Hash of a Platform block"
+msgstr "Hash eines Platform-Blocks"
+
 msgid "Hosting"
 msgstr "Hosting"
 
 msgid "Last block"
 msgstr "Letzter Block"
+
+msgid "Last block date"
+msgstr "Datum des letzten Blocks"
+
+msgid "Last block hash"
+msgstr "Hash des letzten Blocks"
+
+msgid "Last block height"
+msgstr "Höhe des letzten Blocks"
 
 msgid "Last epoch"
 msgstr "Letzte Epoche"
@@ -176,6 +191,9 @@ msgstr "Nächster Block"
 msgid "No answer"
 msgstr "Keine Antwort"
 
+msgid "No evonode last proposed this block"
+msgstr "Kein Evonode hat diesen Block zuletzt vorgeschlagen"
+
 msgid "No evonodes match"
 msgstr "Keine passenden Evonodes"
 
@@ -188,11 +206,32 @@ msgstr "Keine passenden Masternodes"
 msgid "No masternodes yet"
 msgstr "Noch keine Masternodes"
 
+msgid "Not applied in Decentralized only mode, as they need Platform Explorer: {names}."
+msgstr "Im Modus „Nur dezentral“ nicht angewendet, da sie Platform Explorer brauchen: {names}."
+
+msgid "Not applied, as Platform Explorer did not answer: {names}."
+msgstr "Nicht angewendet, da Platform Explorer nicht geantwortet hat: {names}."
+
+msgid "Not applied, as Platform Explorer’s list of validators came back incomplete: {names}."
+msgstr "Nicht angewendet, da die Validatorenliste von Platform Explorer unvollständig zurückkam: {names}."
+
 msgid "Not in a validator set"
 msgstr "Nicht in einer Validatorenmenge"
 
+msgid "Open the block"
+msgstr "Block öffnen"
+
 msgid "Passes every check"
 msgstr "Besteht jede Prüfung"
+
+msgid "Platform Explorer did not give every validator’s totals, so evonodes it has no record of sort last."
+msgstr "Platform Explorer hat nicht die Summen jedes Validators geliefert, daher stehen Evonodes ohne Eintrag dort am Ende."
+
+msgid "Platform Explorer names another last block for every evonode."
+msgstr "Platform Explorer nennt für jeden Evonode einen anderen letzten Block."
+
+msgid "Platform Explorer’s newest last block is from {since}: blocks proposed and last blocks may be behind."
+msgstr "Der neueste letzte Block bei Platform Explorer ist von {since}: Vorgeschlagene Blöcke und letzte Blöcke können zurückliegen."
 
 msgid "Platform node ID"
 msgstr "Platform-Knoten-ID"
@@ -249,6 +288,9 @@ msgstr "Erreichbarkeit"
 msgid "Registered"
 msgstr "Registriert"
 
+msgid "Retry"
+msgstr "Erneut versuchen"
+
 msgid "Search evonodes"
 msgstr "Evonodes suchen"
 
@@ -294,3 +336,6 @@ msgstr "Auf der Karte ansehen"
 
 msgid "Vote this epoch"
 msgstr "Stimme in dieser Epoche"
+
+msgid "Waiting for Platform Explorer to apply: {names}."
+msgstr "Warte auf Platform Explorer, um anzuwenden: {names}."
