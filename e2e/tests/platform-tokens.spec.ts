@@ -288,7 +288,7 @@ test.describe('Token activity and holders from Platform Explorer', () => {
       const card = page.locator('#token-activity-note')
       await expect(digestRow(page, 'Burn transitions')).toHaveText(/^\d[\d,]*$/)
       await expect(digestRow(page, 'Freeze transitions')).toHaveText(/^\d[\d,]*$/)
-      await expect(digestRow(page, 'Total gas spent')).toContainText(/\d[\d,]* credits/)
+      await expect(digestRow(page, 'Gas spent on transitions')).toContainText(/\d[\d,]* credits/)
       await expect(digestRow(page, 'Created').locator('time')).toBeVisible()
       await expect(digestRow(page, 'Created').locator('a[href*="/tx/"]')).toBeVisible()
       await expect(

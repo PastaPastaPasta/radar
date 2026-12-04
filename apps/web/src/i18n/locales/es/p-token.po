@@ -18,9 +18,12 @@ msgid "“{part}” is neither an identity ID nor a name."
 msgstr "«{part}» no es ni un ID de identidad ni un nombre."
 
 #. placeholder {0}: formatInt(found.balance)
-#. placeholder {0}: formatInt(gas)
 msgid "{0} credits"
 msgstr "{0} créditos"
+
+#. placeholder {0}: formatInt(gas)
+msgid "{0} credits, not counting the token's registration"
+msgstr "{0} créditos, sin contar el registro del token"
 
 #. placeholder {0}: formatInt(totals.incomingTxs ?? 0)
 msgid "{0} incoming"
@@ -215,6 +218,9 @@ msgstr "De Platform Explorer"
 
 msgid "Frozen"
 msgstr "Congelado"
+
+msgid "Gas spent on transitions"
+msgstr "Gas gastado en transiciones"
 
 #. placeholder {0}: taker.position
 msgid "Group {0}"
@@ -618,9 +624,6 @@ msgstr "Tokens"
 
 msgid "Tokens with the most recent transitions"
 msgstr "Tokens con las transiciones más recientes"
-
-msgid "Total gas spent"
-msgstr "Gas total gastado"
 
 msgid "Total supply"
 msgstr "Suministro total"

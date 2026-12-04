@@ -113,14 +113,44 @@ describe('Token digest @PE-25', () => {
     expect(row('Transitions recorded').textContent).toContain('252')
     expect(row('Burn transitions').textContent).toBe('0')
     expect(row('Freeze transitions').textContent).toBe('0')
-    expect(row('Total gas spent').textContent?.replace(/\s/g, ' ')).toContain('0.1835 DASH')
-    expect(row('Total gas spent').textContent).toContain('18,345,124,599 credits')
+    expect(row('Gas spent on transitions').textContent?.replace(/\s/g, ' ')).toContain(
+      '0.1835 DASH',
+    )
+    expect(row('Gas spent on transitions').textContent).toContain(
+      "18,345,124,599 credits, not counting the token's registration",
+    )
     expect(row('Created').querySelector('time')).not.toBeNull()
     await waitFor(() => {
       expect(card.querySelector(`a[href*="${CREATED_IN}"]`)).not.toBeNull()
     })
     expect(row('Creator').querySelector(`a[href*="${CREATOR}"]`)).not.toBeNull()
     expect(card.textContent).toContain('Owner of the contract that defines the token')
+  })
+
+  it('marks the card busy and draws every row while Platform Explorer is still answering @PE-25', async () => {
+    let answer: () => void = () => undefined
+    const held = new Promise<void>((resolve) => {
+      answer = resolve
+    })
+    server.use(
+      http.get(`https://api.pe.dashhq.org/token/${TOKEN}`, async () => {
+        await held
+        return HttpResponse.json(peToken.body)
+      }),
+    )
+    renderAt(`/token/${TOKEN}`)
+    const card = await waitFor(() => {
+      const el = document.getElementById('token-activity-note')
+      expect(el?.getAttribute('aria-busy')).toBe('true')
+      return el!
+    })
+    const labels = () => [...card.querySelectorAll('dt')].map((dt) => dt.textContent)
+    const before = labels()
+    expect(before).toContain('Burn transitions')
+    expect(within(card).getAllByText('Loading…').length).toBeGreaterThan(0)
+    answer()
+    await digest()
+    expect(labels()).toEqual(before)
   })
 
   it('shows a dash, never zero, for a digest Platform Explorer left out @PE-25', async () => {
@@ -139,7 +169,7 @@ describe('Token digest @PE-25', () => {
     const { row } = await digest()
     expect(row('Burn transitions').textContent).toBe('—')
     expect(row('Freeze transitions').textContent).toBe('—')
-    expect(row('Total gas spent').textContent).toBe('—')
+    expect(row('Gas spent on transitions').textContent).toBe('—')
     expect(row('Created').textContent).toContain('—')
   })
 
@@ -202,13 +232,13 @@ describe('Token digest @PE-25', () => {
     })
   })
 
-  it('links no creating transition once the contract has been updated @PE-25', async () => {
+  it('links no creating transition when the token came after the contract was created @PE-25', async () => {
     const body = (await (
       await fetch(`https://api.pe.dashhq.org/dataContract/${CONTRACT}`)
     ).json()) as Record<string, unknown>
     server.use(
       http.get(`https://api.pe.dashhq.org/dataContract/${CONTRACT}`, () =>
-        HttpResponse.json({ ...body, version: 2 }),
+        HttpResponse.json({ ...body, version: 2, timestamp: '2025-08-01T00:00:00.000Z' }),
       ),
     )
     renderAt(`/token/${TOKEN}`)

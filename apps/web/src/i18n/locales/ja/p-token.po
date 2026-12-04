@@ -18,9 +18,12 @@ msgid "“{part}” is neither an identity ID nor a name."
 msgstr "「{part}」はアイデンティティ ID でも名前でもありません。"
 
 #. placeholder {0}: formatInt(found.balance)
-#. placeholder {0}: formatInt(gas)
 msgid "{0} credits"
 msgstr "{0} クレジット"
+
+#. placeholder {0}: formatInt(gas)
+msgid "{0} credits, not counting the token's registration"
+msgstr "{0} クレジット（トークンの登録分は含みません）"
 
 #. placeholder {0}: formatInt(totals.incomingTxs ?? 0)
 msgid "{0} incoming"
@@ -215,6 +218,9 @@ msgstr "Platform Explorer から"
 
 msgid "Frozen"
 msgstr "凍結"
+
+msgid "Gas spent on transitions"
+msgstr "トランジションで消費したガス"
 
 #. placeholder {0}: taker.position
 msgid "Group {0}"
@@ -618,9 +624,6 @@ msgstr "トークン"
 
 msgid "Tokens with the most recent transitions"
 msgstr "最新のトランジションがあるトークン"
-
-msgid "Total gas spent"
-msgstr "消費ガスの合計"
 
 msgid "Total supply"
 msgstr "総供給量"

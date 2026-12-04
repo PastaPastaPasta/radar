@@ -18,9 +18,12 @@ msgid "“{part}” is neither an identity ID nor a name."
 msgstr "«{part}» — это не ID идентичности и не имя."
 
 #. placeholder {0}: formatInt(found.balance)
-#. placeholder {0}: formatInt(gas)
 msgid "{0} credits"
 msgstr "Кредиты: {0}"
+
+#. placeholder {0}: formatInt(gas)
+msgid "{0} credits, not counting the token's registration"
+msgstr "Кредиты: {0}, без учёта регистрации токена"
 
 #. placeholder {0}: formatInt(totals.incomingTxs ?? 0)
 msgid "{0} incoming"
@@ -99,7 +102,7 @@ msgstr "Балансы выбранных вами идентичностей. P
 
 #. placeholder {0}: formatInt(priceOf.basePrice)
 msgid "Base price {0} credits"
-msgstr "Базовая цена {0} кредитов"
+msgstr "Базовая цена (кредиты): {0}"
 
 msgid "Base supply"
 msgstr "Базовое предложение"
@@ -215,6 +218,9 @@ msgstr "Из Platform Explorer"
 
 msgid "Frozen"
 msgstr "Заморожен"
+
+msgid "Gas spent on transitions"
+msgstr "Газ, потраченный на переходы"
 
 #. placeholder {0}: taker.position
 msgid "Group {0}"
@@ -618,9 +624,6 @@ msgstr "Токены"
 
 msgid "Tokens with the most recent transitions"
 msgstr "Токены с самыми свежими переходами"
-
-msgid "Total gas spent"
-msgstr "Всего потрачено газа"
 
 msgid "Total supply"
 msgstr "Общее предложение"

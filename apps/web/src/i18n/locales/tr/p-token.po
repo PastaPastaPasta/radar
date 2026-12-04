@@ -18,9 +18,12 @@ msgid "“{part}” is neither an identity ID nor a name."
 msgstr "“{part}” ne bir kimlik ID’si ne de bir ad."
 
 #. placeholder {0}: formatInt(found.balance)
-#. placeholder {0}: formatInt(gas)
 msgid "{0} credits"
 msgstr "{0} kredi"
+
+#. placeholder {0}: formatInt(gas)
+msgid "{0} credits, not counting the token's registration"
+msgstr "{0} kredi, token'ın kaydı hariç"
 
 #. placeholder {0}: formatInt(totals.incomingTxs ?? 0)
 msgid "{0} incoming"
@@ -215,6 +218,9 @@ msgstr "Platform Explorer'dan"
 
 msgid "Frozen"
 msgstr "Dondurulmuş"
+
+msgid "Gas spent on transitions"
+msgstr "Geçişlerde harcanan gas"
 
 #. placeholder {0}: taker.position
 msgid "Group {0}"
@@ -618,9 +624,6 @@ msgstr "Token’lar"
 
 msgid "Tokens with the most recent transitions"
 msgstr "En son geçişlere sahip token’lar"
-
-msgid "Total gas spent"
-msgstr "Harcanan toplam gas"
 
 msgid "Total supply"
 msgstr "Toplam arz"

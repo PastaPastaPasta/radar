@@ -48,6 +48,8 @@ export interface CardProps {
   layer?: Layer
   source?: SourceStamp | SourceStamp[]
   state?: LoadState
+  /** Marks the card busy while parts of it still load, for a card that draws its own loading rows instead of a skeleton. */
+  busy?: boolean
   error?: unknown
   onRetry?: () => void
   id?: string
@@ -93,6 +95,7 @@ export function Card({
   layer,
   source,
   state = 'ready',
+  busy = false,
   error,
   onRetry,
   id,
@@ -147,7 +150,7 @@ export function Card({
       data-ground={ground}
       data-state={state}
       data-reports={reports}
-      aria-busy={state === 'loading' || undefined}
+      aria-busy={state === 'loading' || busy || undefined}
     >
       {head}
       {down ? (

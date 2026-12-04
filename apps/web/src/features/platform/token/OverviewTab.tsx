@@ -116,7 +116,9 @@ function ActivityNote({ token }: { token: TokenView }) {
     ...peQueries.dataContract(token.net, contractId),
     enabled: peOn && contractId !== '',
   })
-  const created = peContract.data?.data?.version === 1 ? peContract.data : undefined
+  const sameTransition =
+    record?.timestamp != null && peContract.data?.data?.timestamp === record.timestamp
+  const created = sameTransition ? peContract.data : undefined
   const proved = token.contract.data?.data?.ownerId
   const sdkWaiting = token.contract.isPending
   const creatorId = proved ?? (sdkWaiting ? undefined : record?.owner?.identifier)
@@ -169,7 +171,13 @@ function ActivityNote({ token }: { token: TokenView }) {
   const txHash = created?.data?.txHash
   const reserved = '\u00a0'
   return (
-    <Card title={t`Holders and activity`} layer="platform" id="token-activity-note" source={stamps}>
+    <Card
+      title={t`Holders and activity`}
+      layer="platform"
+      id="token-activity-note"
+      source={stamps}
+      busy={pending}
+    >
       <KeyValue
         columns={2}
         items={[
@@ -189,12 +197,12 @@ function ActivityNote({ token }: { token: TokenView }) {
             ),
           },
           {
-            label: t`Total gas spent`,
+            label: t`Gas spent on transitions`,
             value: pe(gas != null ? <Amount value={gas} kind="credits" /> : null, gas != null),
             hint: pending
               ? reserved
               : gas != null && !failed
-                ? t`${formatInt(gas)} credits`
+                ? t`${formatInt(gas)} credits, not counting the token's registration`
                 : undefined,
           },
           { label: t`Burn transitions`, value: count(record?.totalBurnTransitionsCount) },
