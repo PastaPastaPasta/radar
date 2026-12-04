@@ -40,6 +40,9 @@ msgstr "«{field}» приймає true або false."
 msgid "“starts with” works on text, and “{field}” isn’t text."
 msgstr "«починається з» працює з текстом, а «{field}» — не текст."
 
+msgid "(opens in a new tab)"
+msgstr "(відкриється в новій вкладці)"
+
 msgid "{changeCount, plural, one {# change} other {# changes}}"
 msgstr "{changeCount, plural, one {# зміна} few {# зміни} many {# змін} other {# зміни}}"
 
@@ -79,6 +82,9 @@ msgstr "ID контракту"
 msgid "A contract ID is 44 base58 characters or fewer."
 msgstr "ID контракту — не більше 44 символів base58."
 
+msgid "A data contract defines what an application stores on Platform: its document types, their indices and any tokens. Pick a starting point here, then edit, sign and register it in Bridge."
+msgstr "Контракт даних визначає, що застосунок зберігає в Platform: типи документів, їхні індекси та токени, якщо вони є. Виберіть тут відправну точку, а потім відредагуйте, підпишіть і зареєструйте контракт у Bridge."
+
 msgid "A group lists identities and the power each holds; a decision needs enough power to reach the group’s threshold."
 msgstr "Група перелічує ідентичності та вагу кожної; для рішення потрібно набрати вагу, достатню для порога групи."
 
@@ -87,6 +93,9 @@ msgstr "У запиті може бути лише одна умова «in»."
 
 msgid "A range (<, ≤, >, ≥, starts with) on “{field}” must be on the last property you filter on in index {index}, but “{other}” comes after it."
 msgstr "Діапазон (<, ≤, >, ≥, починається з) за «{field}» має бути на останній фільтрованій властивості індексу {index}, але «{other}» іде після нього."
+
+msgid "A registry where each name can exist once, pointing at an identity."
+msgstr "Реєстр, у якому кожне ім’я існує один раз і вказує на ідентичність."
 
 msgid "a, b, c"
 msgstr "a, b, c"
@@ -122,11 +131,19 @@ msgstr "Усі контракти"
 msgid "All types"
 msgstr "Усі типи"
 
+msgid "An identity with a Platform balance pays for the registration. Bridge can create and fund one if you have none."
+msgstr "Реєстрацію оплачує ідентичність із балансом у Platform. Якщо її немає, Bridge може створити й поповнити її."
+
 msgid "Any index"
 msgstr "Будь-який індекс"
 
 msgid "Apply"
 msgstr "Застосувати"
+
+#. placeholder {0}: formatInt(url.length)
+#. placeholder {1}: formatInt(BRIDGE_URL_LIMIT)
+msgid "As a link this contract is too long for Bridge (length {0}, limit {1}). Copy its JSON and paste it into Bridge’s contract step."
+msgstr "У вигляді посилання цей контракт задовгий для Bridge (довжина: {0}, межа: {1}). Скопіюйте його JSON і вставте його на кроці контракту в Bridge."
 
 msgid "at block {height}"
 msgstr "на блоці {height}"
@@ -136,6 +153,27 @@ msgstr "Назад до контракту"
 
 msgid "Base supply"
 msgstr "Базова пропозиція"
+
+msgid "Blank"
+msgstr "Порожній"
+
+msgid "Bridge checks it against Platform’s current rules, so a contract registered under older rules may need changes first."
+msgstr "Bridge перевіряє його за чинними правилами Platform, тому контракт, зареєстрований за старими правилами, може потребувати змін."
+
+msgid "Bridge estimates the fee from the contract’s document types, indices and tokens before you sign."
+msgstr "Перед підписом Bridge оцінює комісію за типами документів, індексами й токенами контракту."
+
+msgid "Bridge opens {net} only if you have added it in Bridge under that name. Otherwise Bridge registers the contract on testnet."
+msgstr "Bridge відкриє {net}, лише якщо ви додали її в Bridge під цією назвою. Інакше Bridge зареєструє контракт у testnet."
+
+msgid "Bridge reads numbers as JavaScript numbers, so these integers above 9,007,199,254,740,991 would change. Check them in Bridge before you register."
+msgstr "Bridge читає числа як числа JavaScript, тому ці цілі числа, більші за 9 007 199 254 740 991, зміняться. Перевірте їх у Bridge до реєстрації."
+
+msgid "Bridge signs in your browser. Radar never asks for a key."
+msgstr "Bridge підписує у вашому браузері. Radar ніколи не просить ключ."
+
+msgid "Bridge would round some numbers"
+msgstr "Bridge округлить деякі числа"
 
 msgid "Browse documents"
 msgstr "Переглянути документи"
@@ -151,6 +189,9 @@ msgstr "Змініть або скиньте фільтри, щоб побачи
 
 msgid "Changed"
 msgstr "Змінено"
+
+msgid "Changed so that your identity controls the copy"
+msgstr "Змінено, щоб копією керувала ваша ідентичність"
 
 msgid "Changes"
 msgstr "Зміни"
@@ -194,8 +235,26 @@ msgstr "Контракт"
 msgid "Contract activity needs Platform Explorer"
 msgstr "Активність контракту потребує Platform Explorer"
 
+msgid "Contract JSON"
+msgstr "Контракт у JSON"
+
 msgid "Contracts"
 msgstr "Контракти"
+
+msgid "Copied"
+msgstr "Скопійовано"
+
+msgid "Copy contract JSON"
+msgstr "Копіювати JSON контракту"
+
+msgid "Couldn’t copy. Select the JSON in the box and copy it yourself."
+msgstr "Не вдалося скопіювати. Виділіть JSON у полі й скопіюйте його самі."
+
+msgid "Create a contract"
+msgstr "Створити контракт"
+
+msgid "Create a data contract"
+msgstr "Створити контракт даних"
 
 msgid "Created"
 msgstr "Створено"
@@ -269,11 +328,17 @@ msgstr "Фільтр документів"
 msgid "Filters"
 msgstr "Фільтри"
 
+msgid "From an existing contract"
+msgstr "На основі наявного контракту"
+
 msgid "Group"
 msgstr "Група"
 
 msgid "Groups"
 msgstr "Групи"
+
+msgid "Groups are left out: their members are identities of the original contract."
+msgstr "Групи не включено: їхні учасники — ідентичності вихідного контракту."
 
 msgid "Groups of this contract"
 msgstr "Групи цього контракту"
@@ -338,6 +403,9 @@ msgstr "Ім’я"
 msgid "Never"
 msgstr "Ніколи"
 
+msgid "New tokens no longer go to a fixed identity of the original contract: whoever mints chooses where they go."
+msgstr "Нові токени більше не надходять фіксованій ідентичності вихідного контракту: куди їх спрямувати, обирає той, хто їх випускає."
+
 msgid "No"
 msgstr "Ні"
 
@@ -386,8 +454,17 @@ msgstr "Документів цього типу ще ніхто не створ
 msgid "Not kept"
 msgstr "Не зберігається"
 
+msgid "Notes"
+msgstr "Нотатки"
+
 msgid "Of the required"
 msgstr "Від потрібного"
+
+msgid "One document type for short posts, listed per author, newest last."
+msgstr "Один тип документів для коротких дописів, за авторами, від старіших до новіших."
+
+msgid "One profile per identity, found by its owner or by its display name."
+msgstr "Один профіль на ідентичність; його знаходять за власником або за відображуваним ім’ям."
 
 msgid "Only a contract that defines groups, usually for its tokens, has any."
 msgstr "Групи є лише в контракту, який їх визначає, зазвичай для своїх токенів."
@@ -410,8 +487,17 @@ msgstr "Відкрийте контракт за ID вище."
 msgid "Open a part of this schema"
 msgstr "Відкрити частину цієї схеми"
 
+msgid "Open Bridge’s contract step"
+msgstr "Відкрити крок контракту в Bridge"
+
 msgid "Open groups page"
 msgstr "Відкрити сторінку груп"
+
+msgid "Open in Bridge with this contract"
+msgstr "Відкрити в Bridge із цим контрактом"
+
+msgid "Open in Bridge with this template"
+msgstr "Відкрити в Bridge із цим шаблоном"
 
 msgid "Open in Platform Explorer"
 msgstr "Відкрити в Platform Explorer"
@@ -442,6 +528,9 @@ msgstr "Власник і дата звужують рядки в міру за�
 
 msgid "Owner names are unavailable: the Platform SDK didn’t answer."
 msgstr "Імена власників недоступні: Platform SDK не відповів."
+
+msgid "Permissions held by an identity or a group of the original contract now belong to the contract owner."
+msgstr "Права, якими володіли ідентичність або група вихідного контракту, тепер належать власнику контракту."
 
 msgid "Platform"
 msgstr "Platform"
@@ -476,8 +565,14 @@ msgstr "Вага"
 msgid "power {power}"
 msgstr "вага {power}"
 
+msgid "Pre-programmed distributions to identities of the original contract are left out."
+msgstr "Запрограмовані дистрибуції ідентичностям вихідного контракту не включено."
+
 msgid "Primary key ($id)"
 msgstr "Первинний ключ ($id)"
+
+msgid "Profile"
+msgstr "Профіль"
 
 msgid "Properties, in order"
 msgstr "Властивості по порядку"
@@ -493,6 +588,9 @@ msgstr "Походження"
 
 msgid "Query"
 msgstr "Запит"
+
+msgid "Radar can’t tell what they do here, so it won’t open Bridge with them. Copy the JSON, replace each one with your own identity or remove it in Bridge’s contract step, then register."
+msgstr "Radar не може визначити, яку роль вони тут відіграють, тому не відкриє з ними Bridge. Скопіюйте JSON, на кроці контракту в Bridge замініть кожну своєю ідентичністю або видаліть її, а потім зареєструйте."
 
 msgid "Read-only"
 msgstr "Лише читання"
@@ -560,6 +658,15 @@ msgstr "Показати підписантів"
 msgid "Showing the first {MAX_CHANGES}."
 msgstr "Показано перші {MAX_CHANGES}."
 
+msgid "Start from"
+msgstr "Відправна точка"
+
+msgid "Start from scratch in Bridge"
+msgstr "Почати з нуля в Bridge"
+
+msgid "Starts from the document types, settings and tokens of <0>{id}</0>."
+msgstr "Засновано на типах документів, налаштуваннях і токенах контракту <0>{id}</0>."
+
 msgid "starts with"
 msgstr "починається з"
 
@@ -599,6 +706,9 @@ msgstr "Умова «in» за «{field}» приймає не більше 100 
 msgid "The contract couldn’t be read, so whether its history is kept isn’t known."
 msgstr "Контракт не вдалося прочитати, тож невідомо, чи зберігається його історія."
 
+msgid "The contract gets a new ID and your identity as its owner. Later versions can add to it but not take anything away."
+msgstr "Контракт отримує новий ID, а власником стає ваша ідентичність. Наступні версії можуть щось додати, але нічого не можуть прибрати."
+
 msgid "The document’s data and metadata above come straight from Platform."
 msgstr "Дані та метадані документа вище отримано безпосередньо з Platform."
 
@@ -607,6 +717,15 @@ msgstr "Список усіх контрактів потребує Platform Exp
 
 msgid "The order must include “{field}”, which has an in or range clause."
 msgstr "У сортування потрібно включити «{field}», який має умову in або діапазон."
+
+msgid "The perpetual distribution now pays the contract owner instead of an identity of the original contract."
+msgstr "Безстрокова дистрибуція тепер виплачує власнику контракту, а не ідентичності вихідного контракту."
+
+msgid "The smallest valid contract: one document type with one property, to rename and grow."
+msgstr "Найменший коректний контракт: один тип документів з однією властивістю, щоб перейменувати й доповнити."
+
+msgid "The tokens’ main control group is removed, since groups are left out."
+msgstr "Основну контрольну групу токенів вилучено, бо групи не включено."
 
 msgid "The values of the “in” clause on “{field}” must all be different."
 msgstr "Значення умови «in» за «{field}» мають бути всі різними."
@@ -637,6 +756,9 @@ msgstr "У цьому контракті немає груп."
 
 msgid "This contract has no version {wantedVersion}."
 msgstr "У цього контракту немає версії {wantedVersion}."
+
+msgid "This copy still names identities of the original contract"
+msgstr "У цій копії досі вказано ідентичності вихідного контракту"
 
 msgid "This document type doesn’t keep its history."
 msgstr "Цей тип документа не зберігає свою історію."
@@ -683,11 +805,17 @@ msgstr "Типи"
 msgid "Unique"
 msgstr "Унікальний"
 
+msgid "Unique names"
+msgstr "Унікальні імена"
+
 msgid "units"
 msgstr "од."
 
 msgid "Updated"
 msgstr "Оновлено"
+
+msgid "Use as a template"
+msgstr "Використати як шаблон"
 
 msgid "Use the documents browser to read this contract’s documents."
 msgstr "Документи цього контракту можна прочитати в оглядачі документів."
@@ -718,6 +846,9 @@ msgstr "Історія версій"
 
 msgid "Versions of this contract"
 msgstr "Версії цього контракту"
+
+msgid "What registering needs"
+msgstr "Що потрібно для реєстрації"
 
 msgid "Which transition wrote a document needs Platform Explorer"
 msgstr "Щоб дізнатися, який перехід записав документ, потрібен Platform Explorer"

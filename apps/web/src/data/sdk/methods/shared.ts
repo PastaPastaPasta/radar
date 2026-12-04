@@ -105,6 +105,8 @@ export interface ContractTokenDto {
 
 /** A data contract with everything its page shows. */
 export interface ContractFullDto extends ContractDto {
+  /** Shared definitions the document schemas point at with `$ref: '#/$defs/…'`. */
+  schemaDefs?: Record<string, unknown>
   keepsHistory: boolean
   /** The contract's configuration as it states it (`canBeDeleted`, `readonly`, …). */
   config: Record<string, unknown>

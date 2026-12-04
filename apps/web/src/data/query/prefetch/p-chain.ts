@@ -4,6 +4,7 @@ import { radarQueries } from '@/data/radar/queries'
 import { sdkQueries } from '@/data/sdk/queries'
 import { base58Encode, isPlatformId } from '@/lib/base58'
 import { hexToBytes, isHex, normalizeHex } from '@/lib/hex'
+import { isFixedRange, type ChartRangeSearch } from '@/lib/chart-range'
 import { isDevnet } from '@/lib/network'
 import { prefetchItem } from '../loader'
 import type { NoParams, Prefetch, RouteSearch } from './types'
@@ -69,8 +70,7 @@ export const creditsPrefetch: Prefetch<NoParams, CreditsSearch> = (net, _params,
   ]
 }
 
-export interface ShieldedSearch extends RouteSearch {
-  range: '24h' | '3d' | '1w' | '1m'
+export interface ShieldedSearch extends RouteSearch, ChartRangeSearch {
   nf?: string | undefined
 }
 
@@ -82,7 +82,7 @@ export const shieldedPrefetch: Prefetch<NoParams, ShieldedSearch> = (net, _param
     ...(nf !== undefined && isHex(nf, 32)
       ? [prefetchItem('sdk', sdkQueries['shielded.nullifiers'](net, { nullifiers: [nf] }))]
       : []),
-    ...(isDevnet(net)
+    ...(isDevnet(net) || !isFixedRange(search.range)
       ? []
       : [
           prefetchItem('http', peQueries.shieldHistory(net, search.range)),

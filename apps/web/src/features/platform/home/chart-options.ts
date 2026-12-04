@@ -1,19 +1,42 @@
 import type { EChartsOption } from 'echarts'
+import { rangeBounds, type PeRange } from '@/data/pe/params'
 import { formatDate, formatInt, formatNumber } from '@/lib/format'
-
-export const HOME_RANGES = ['24h', '3d', '1w', '1m'] as const
-export type HomeRange = (typeof HOME_RANGES)[number]
 
 export interface Series {
   name: string
   values: number[]
 }
 
-/** The label of a bucket start: the hour for a day, the day for longer spans. */
-export function bucketLabel(ms: number, range: HomeRange): string {
-  return range === '24h'
-    ? formatDate(ms, { date: false, zone: false })
-    : formatDate(ms, { time: range === '3d', year: false, zone: false })
+const DAY = 86_400_000
+
+/** How a range names its buckets: the hour, date and hour, date, or date with the year. */
+export type LabelStyle = 'hour' | 'datetime' | 'day' | 'year'
+
+/**
+ * The style for a range, from the length of its buckets alone: the hour within a day, date and hour over a few days,
+ * the date for buckets of a day or more, with the year once the range is longer than two months.
+ */
+export function labelStyle(range: PeRange, now: number = Date.now()): LabelStyle {
+  const b = rangeBounds(range, now)
+  if (!b) return 'day'
+  const span = b.end - b.start
+  if (span / b.buckets < DAY) return span <= DAY ? 'hour' : 'datetime'
+  return span > 62 * DAY ? 'year' : 'day'
+}
+
+/** Names a bucket by its start; `utc` names it in UTC whatever the reader prefers, for a range drawn from UTC days. */
+export function bucketLabeller(style: LabelStyle, utc?: boolean): (ms: number) => string {
+  const zone = utc ? { utc: true, zone: false } : { zone: false }
+  switch (style) {
+    case 'hour':
+      return (ms) => formatDate(ms, { ...zone, date: false })
+    case 'datetime':
+      return (ms) => formatDate(ms, { ...zone, year: false })
+    case 'day':
+      return (ms) => formatDate(ms, { ...zone, time: false, year: false })
+    case 'year':
+      return (ms) => formatDate(ms, { ...zone, time: false })
+  }
 }
 
 const compact = (v: number): string =>
@@ -22,7 +45,7 @@ const compact = (v: number): string =>
 /** Buckets over time: a line for a running total, bars for a count per bucket. */
 export function timeOption(
   times: readonly number[],
-  range: HomeRange,
+  label: (ms: number) => string,
   series: readonly Series[],
   shape: 'line' | 'bar',
   format: (v: number) => string = (v) => formatInt(Math.round(v)),
@@ -37,7 +60,7 @@ export function timeOption(
     xAxis: {
       type: 'category',
       boundaryGap: shape === 'bar',
-      data: times.map((ms) => bucketLabel(ms, range)),
+      data: times.map(label),
     },
     yAxis: {
       type: 'value',

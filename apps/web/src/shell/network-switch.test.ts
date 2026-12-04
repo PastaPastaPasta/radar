@@ -117,6 +117,13 @@ describe('the network switch @X-03 @RA-91', () => {
     expect(t.url.pathname + t.url.search).toBe('/epochs?network=testnet')
   })
 
+  it('drops the contract a new contract starts from, which exists only on the old network, and keeps the template', () => {
+    expect(
+      at(`/contracts/new?network=testnet&from=${ID}&template=profile`, '/contracts_/new').url
+        .search,
+    ).toBe('?network=testnet&template=profile')
+  })
+
   it('keeps a page with no record, such as a tool, with everything it was asked', () => {
     const t = at('/query?network=testnet&q=SELECT%201&contract=' + ID, '/query')
     expect(Object.fromEntries(t.url.searchParams)).toEqual({

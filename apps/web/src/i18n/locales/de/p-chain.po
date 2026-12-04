@@ -71,18 +71,6 @@ msgstr "{pages, plural, one {Aus # beweisgeprüfter Antwort kombiniert.} other {
 msgid "{s} s"
 msgstr "{s} Sek."
 
-msgid "1 m"
-msgstr "1 M"
-
-msgid "1 w"
-msgstr "1 W"
-
-msgid "24 h"
-msgstr "24 Std."
-
-msgid "3 d"
-msgstr "3 T"
-
 msgid "64 hex characters"
 msgstr "64 Hex-Zeichen"
 
@@ -321,10 +309,6 @@ msgstr "Wie viele Evonodes für jede Protokollversion stimmen. {0} der {1} aktiv
 msgid "How many evonodes vote for each protocol version. {0} votes are on record: {1} from enabled evonodes and {2} from evonodes that are no longer enabled. The shares are of the votes on record; the activation threshold counts all {3} enabled evonodes."
 msgstr "Wie viele Evonodes für jede Protokollversion stimmen. {0} Stimmen sind hinterlegt: {1} von aktiven Evonodes und {2} von Evonodes, die nicht mehr aktiv sind. Die Anteile beziehen sich auf die hinterlegten Stimmen; die Aktivierungsschwelle zählt alle {3} aktiven Evonodes."
 
-#. placeholder {0}: names[range]
-msgid "In DASH, over the last {0}."
-msgstr "In DASH, über die letzten {0}."
-
 msgid "In Platform"
 msgstr "In Platform"
 
@@ -552,9 +536,6 @@ msgstr "Radar hat noch keinen Epochenverlauf."
 msgid "Radar’s exact threshold, phase and per-candidate counts need Radar’s crawl"
 msgstr "Radars genaue Schwelle, Phase und Zahlen je Kandidat benötigen Radars Crawl"
 
-msgid "Range"
-msgstr "Bereich"
-
 #. placeholder {0}: formatInt(upgrade.next_epoch_reported_by)
 #. placeholder {1}: formatInt(total)
 msgid "Reported by {0} evonodes, more than the {1} enabled now"
@@ -579,10 +560,6 @@ msgstr "Abgeschirmt"
 
 msgid "Shielded and unshielded"
 msgstr "Abgeschirmt und nicht abgeschirmt"
-
-#. placeholder {0}: names[range]
-msgid "Shielded and unshielded amounts, last {0}"
-msgstr "Abgeschirmte und nicht abgeschirmte Beträge, letzte {0}"
 
 msgid "Shielded pool"
 msgstr "Shielded-Pool"
@@ -701,6 +678,9 @@ msgstr "Die Quoren, die die Knoten von Platform derzeit kennen, mit Größe und 
 
 msgid "The roots of the note tree that a spend may be proved against."
 msgstr "Die Wurzeln des Note-Baums, gegen die eine Ausgabe bewiesen werden darf."
+
+msgid "These days are still to come, so there is nothing to draw yet."
+msgstr "Diese Tage liegen noch in der Zukunft, daher gibt es noch nichts darzustellen."
 
 msgid "Threshold"
 msgstr "Schwellenwert"

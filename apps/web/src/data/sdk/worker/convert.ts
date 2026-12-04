@@ -248,6 +248,7 @@ export function dpnsUsernameDto(info: DpnsUsernameLike): DpnsUsernameDto {
 export interface FullContractLike extends ContractLike {
   toJSON(): {
     documentSchemas?: Record<string, unknown>
+    schemaDefs?: Record<string, unknown> | null
     config?: Record<string, unknown>
     groups?: Record<string, unknown>
     tokens?: Record<string, unknown>
@@ -310,6 +311,7 @@ export function contractFullDto(contract: FullContractLike): ContractFullDto {
   return {
     ...contractDto(contract),
     documentSchemas: schemas,
+    ...(json.schemaDefs ? { schemaDefs: json.schemaDefs } : {}),
     keepsHistory: config.keepsHistory === true,
     config,
     indices,

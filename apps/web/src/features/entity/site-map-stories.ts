@@ -101,6 +101,7 @@ export const PAGE_STORIES: Record<string, readonly string[]> = {
   '/identity/lookup': ['NX-17'],
   '/identity/$id': ['NX-10', 'NX-11', 'NX-12', 'NX-13', 'NX-14', 'NX-15', 'NX-16', 'PE-15'],
   '/contracts': ['PE-16'],
+  '/contracts/new': ['PE-16', 'X-11'],
   '/contract/$id': ['NX-20', 'NX-24', 'PE-17'],
   '/contract/$id/documents/$type': ['NX-21', 'NX-22'],
   '/document/$contract/$type/$id': ['NX-23', 'PE-18'],

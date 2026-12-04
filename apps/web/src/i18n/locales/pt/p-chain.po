@@ -71,18 +71,6 @@ msgstr "{pages, plural, one {Combinado a partir de # resposta verificada com pro
 msgid "{s} s"
 msgstr "{s} s"
 
-msgid "1 m"
-msgstr "1 m"
-
-msgid "1 w"
-msgstr "1 sem"
-
-msgid "24 h"
-msgstr "24 h"
-
-msgid "3 d"
-msgstr "3 d"
-
 msgid "64 hex characters"
 msgstr "64 caracteres hexadecimais"
 
@@ -321,10 +309,6 @@ msgstr "Quantos evonodes votam em cada versão do protocolo. {0} dos {1} evonode
 msgid "How many evonodes vote for each protocol version. {0} votes are on record: {1} from enabled evonodes and {2} from evonodes that are no longer enabled. The shares are of the votes on record; the activation threshold counts all {3} enabled evonodes."
 msgstr "Quantos evonodes votam em cada versão do protocolo. Há {0} votos registrados: {1} de evonodes ativados e {2} de evonodes que já não estão ativados. As porcentagens são sobre os votos registrados; o limite de ativação conta os {3}."
 
-#. placeholder {0}: names[range]
-msgid "In DASH, over the last {0}."
-msgstr "Em DASH, nos últimos {0}."
-
 msgid "In Platform"
 msgstr "Na Platform"
 
@@ -552,9 +536,6 @@ msgstr "O Radar ainda não tem histórico de épocas."
 msgid "Radar’s exact threshold, phase and per-candidate counts need Radar’s crawl"
 msgstr "O limiar exato, a fase e as contagens por candidato do Radar precisam do rastreamento do Radar"
 
-msgid "Range"
-msgstr "Intervalo"
-
 #. placeholder {0}: formatInt(upgrade.next_epoch_reported_by)
 #. placeholder {1}: formatInt(total)
 msgid "Reported by {0} evonodes, more than the {1} enabled now"
@@ -579,10 +560,6 @@ msgstr "Blindado"
 
 msgid "Shielded and unshielded"
 msgstr "Blindado e desblindado"
-
-#. placeholder {0}: names[range]
-msgid "Shielded and unshielded amounts, last {0}"
-msgstr "Montantes blindados e desblindados, últimos {0}"
 
 msgid "Shielded pool"
 msgstr "Pool blindado"
@@ -701,6 +678,9 @@ msgstr "Os quóruns que os nós da Platform conhecem atualmente, com o tamanho e
 
 msgid "The roots of the note tree that a spend may be proved against."
 msgstr "As raízes da árvore de notas contra as quais um gasto pode ser provado."
+
+msgid "These days are still to come, so there is nothing to draw yet."
+msgstr "Estes dias ainda estão por vir, por isso ainda não há nada para mostrar."
 
 msgid "Threshold"
 msgstr "Limiar"

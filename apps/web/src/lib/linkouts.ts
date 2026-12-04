@@ -8,6 +8,7 @@ export type LinkOutTarget =
       net: NetworkId
     }
   | { app: 'bridge'; action: 'landing'; net: NetworkId }
+  | { app: 'bridge'; action: 'new-contract'; contract?: string; net: NetworkId }
   | { app: 'gov'; action: 'contest-vote'; label: string; net: NetworkId }
   | { app: 'gov'; action: 'proposal'; hash: string; net: NetworkId }
   | { app: 'gov'; action: 'masternodes'; net: NetworkId }
@@ -17,6 +18,12 @@ export type LinkOutTarget =
   | { app: 'insight'; path: string; net: NetworkId }
 
 const BRIDGE = 'https://bridge.dashhq.org/'
+
+/**
+ * The longest Bridge link that opens. Bridge is a static site whose host answers 414 once
+ * the request line passes about 8,150 characters (measured 2026-12); this leaves room.
+ */
+export const BRIDGE_URL_LIMIT = 8000
 const GOV = 'https://gov.dashhq.org'
 
 const PE: Partial<Record<NetworkId, string>> = {
@@ -53,6 +60,19 @@ function bridgeUrl(params: [string, string][], net: NetworkId): string {
   return `${BRIDGE}?${search}`
 }
 
+/**
+ * JSON text as Bridge's `?contract=` reads it: base64url without padding. Bridge decodes with
+ * `atob`, which yields one character per byte, so everything past ASCII is written as a
+ * `\u` escape first and the text JSON.parse reads back is the same.
+ */
+export function base64UrlJson(json: string): string {
+  const ascii = json.replace(
+    /[\u007f-\uffff]/g,
+    (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`,
+  )
+  return btoa(ascii).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+}
+
 function bridgeParams(target: Extract<LinkOutTarget, { app: 'bridge' }>): [string, string][] {
   switch (target.action) {
     case 'landing':
@@ -71,6 +91,13 @@ function bridgeParams(target: Extract<LinkOutTarget, { app: 'bridge' }>): [strin
       return [['address', target.id]]
     case 'contract':
       return [['mode', 'contract']]
+    case 'new-contract':
+      return target.contract === undefined
+        ? [['mode', 'contract']]
+        : [
+            ['mode', 'contract'],
+            ['contract', base64UrlJson(target.contract)],
+          ]
     case 'token':
       return []
   }
@@ -95,6 +122,7 @@ function govPath(target: Extract<LinkOutTarget, { app: 'gov' }>): string {
  * specific page they have: Bridge prefills an identity (top up), a username
  * (register for the identity) and a Platform address (send to it); it has no screen
  * for one token or one contract, so those open its contract and landing screens.
+ * `new-contract` opens the contract screen with the given contract JSON loaded.
  * Governance has a page per proposal and per contested name, but none per masternode:
  * `masternodes` opens the page where owners add their masternodes.
  */

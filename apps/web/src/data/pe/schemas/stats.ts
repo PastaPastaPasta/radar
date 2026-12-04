@@ -1,24 +1,25 @@
 import { z } from 'zod'
 import { zBigint, zHex64 } from '../../zod'
 
+/** A bucket that holds no block (before the chain began, or one PE has nothing for) has no height or hash. */
 export const PeTxHistoryPointSchema = z.object({
   txs: z.number(),
-  blockHeight: z.number(),
-  blockHash: zHex64,
+  blockHeight: z.number().nullish(),
+  blockHash: zHex64.nullish(),
 })
 
 export const PeIdentityHistoryPointSchema = z.object({ registeredIdentities: z.number() })
 
 export const PeShieldHistoryPointSchema = z.object({
   amount: zBigint,
-  blockHeight: z.number(),
-  blockHash: zHex64,
+  blockHeight: z.number().nullish(),
+  blockHash: zHex64.nullish(),
 })
 
 export const PeGasHistoryPointSchema = z.object({
   gas: z.number(),
-  blockHeight: z.number(),
-  blockHash: zHex64,
+  blockHeight: z.number().nullish(),
+  blockHash: zHex64.nullish(),
 })
 
 export const PeAvgBlockTimePointSchema = z.object({ avgBlockTime: z.number() })

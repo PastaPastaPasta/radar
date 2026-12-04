@@ -47,7 +47,7 @@ export function parseNullifier(input: string): string | undefined {
 /** NX-58: the shielded pool as the Platform nodes prove it, and a lookup of one nullifier. */
 export function ShieldedPage() {
   const { t } = useLingui()
-  const { nf, range } = useSearch({ from: '/shielded' })
+  const { nf, range, from, to } = useSearch({ from: '/shielded' })
   return (
     <PageFrame
       path="/shielded"
@@ -61,7 +61,7 @@ export function ShieldedPage() {
       <Nullifier nf={nf} />
       <Notes />
       <Anchors />
-      <ShieldedChart range={range} />
+      <ShieldedChart range={{ range, from, to }} />
     </PageFrame>
   )
 }

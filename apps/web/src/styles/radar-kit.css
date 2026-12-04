@@ -806,6 +806,17 @@ dashhq-footer .rx-ratenote {
   margin: 0;
   min-width: 0;
 }
+.rx-chart__canvas {
+  transition: opacity 160ms ease;
+}
+.rx-chart[data-updating] .rx-chart__canvas {
+  opacity: 0.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rx-chart__canvas {
+    transition: none;
+  }
+}
 .rx-chart__view {
   width: 100%;
   height: 100%;

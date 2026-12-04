@@ -5,7 +5,7 @@ import type { PlatformTip } from '../sdk/queries'
 import { peKeys } from '../query/keys'
 import { dataClass, POLL_MS } from '../query/stale'
 import { pe } from './client'
-import type { PeQuery, PeTimeframe } from './params'
+import type { PeQuery, PeRange, PeTimeframe } from './params'
 import type { PeStatus } from './schemas'
 
 const params = (q: PeQuery): Record<string, string | number | boolean | undefined> => {
@@ -38,15 +38,19 @@ const child =
       ...dataClass(cls),
     })
 
+/** A named range keys by its name; a span by its ends, so a span that runs to now keeps its key as time moves. */
+const rangeKey = (range: PeRange): Record<string, string | number | undefined> =>
+  typeof range === 'string' ? { timeframe: range } : { from: range.from, to: range.to }
+
 const series =
   <T>(
     resource: string,
-    call: (net: NetworkId, timeframe: PeTimeframe, signal?: AbortSignal) => Promise<T>,
+    call: (net: NetworkId, range: PeRange, signal?: AbortSignal) => Promise<T>,
   ) =>
-  (net: NetworkId, timeframe: PeTimeframe) =>
+  (net: NetworkId, range: PeRange) =>
     queryOptions({
-      queryKey: peKeys(net, resource, { timeframe }),
-      queryFn: ({ signal }) => call(net, timeframe, signal),
+      queryKey: peKeys(net, resource, rangeKey(range)),
+      queryFn: ({ signal }) => call(net, range, signal),
       ...dataClass('index'),
     })
 
@@ -229,29 +233,34 @@ export const peQueries = {
   platformAddressTransitions: child('platform-address-transitions', (n, id, q, sig) =>
     pe.platformAddressTransitions(n, id, q, sig),
   ),
-  transactionsHistory: (net: NetworkId, timeframe: PeTimeframe, intervalsCount?: number) =>
+  transactionsHistory: (net: NetworkId, range: PeRange, intervalsCount?: number) =>
     queryOptions({
-      queryKey: peKeys(net, 'transactions-history', { timeframe, intervalsCount }),
-      queryFn: ({ signal }) => pe.transactionsHistory(net, timeframe, intervalsCount, signal),
+      queryKey: peKeys(net, 'transactions-history', { ...rangeKey(range), intervalsCount }),
+      queryFn: ({ signal }) => pe.transactionsHistory(net, range, intervalsCount, signal),
       ...dataClass('index'),
     }),
   gasHistory: series('gas-history', (n, t, sig) => pe.gasHistory(n, t, sig)),
   identitiesHistory: series('identities-history', (n, t, sig) => pe.identitiesHistory(n, t, sig)),
+  /** When the network's first block was made: where an "all time" chart starts. */
+  genesisTime: (net: NetworkId) =>
+    queryOptions({
+      queryKey: peKeys(net, 'genesis-time'),
+      queryFn: async ({ signal }) =>
+        mapSourced(
+          await pe.blocks(net, { limit: 1, order: 'asc' }, signal),
+          (page) => page.items[0]?.header.timestamp,
+        ),
+      ...dataClass('immutable'),
+    }),
   avgBlockTimeHistory: (net: NetworkId) =>
     queryOptions({
       queryKey: peKeys(net, 'avg-block-time-history'),
       queryFn: ({ signal }) => pe.avgBlockTimeHistory(net, signal),
       ...dataClass('index'),
     }),
-  transactionsStatistic: (
-    net: NetworkId,
-    range: { timestampStart?: string; timestampEnd?: string } = {},
-  ) =>
+  transactionsStatistic: (net: NetworkId, range?: PeRange) =>
     queryOptions({
-      queryKey: peKeys(net, 'transactions-statistic', {
-        start: range.timestampStart,
-        end: range.timestampEnd,
-      }),
+      queryKey: peKeys(net, 'transactions-statistic', range === undefined ? {} : rangeKey(range)),
       queryFn: ({ signal }) => pe.transactionsStatistic(net, range, signal),
       ...dataClass('index'),
     }),

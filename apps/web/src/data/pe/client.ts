@@ -77,6 +77,7 @@ import {
   rangeQuery,
   rangeWindow,
   type PeQuery,
+  type PeRange,
   type PeTimeframe,
 } from './params'
 
@@ -554,31 +555,31 @@ export const pe = {
 
   transactionsHistory(
     net: NetworkId,
-    timeframe: PeTimeframe,
+    range: PeRange,
     intervalsCount?: number,
     signal?: AbortSignal,
   ) {
     return get(
       net,
-      `/transactions/history${search(rangeQuery(timeframe, undefined, intervalsCount))}`,
+      `/transactions/history${search(rangeQuery(range, undefined, intervalsCount))}`,
       peSeries(PeTxHistoryPointSchema),
       signal,
     )
   },
 
-  gasHistory(net: NetworkId, timeframe: PeTimeframe, signal?: AbortSignal) {
+  gasHistory(net: NetworkId, range: PeRange, signal?: AbortSignal) {
     return get(
       net,
-      `/transactions/gas/history${search(rangeQuery(timeframe))}`,
+      `/transactions/gas/history${search(rangeQuery(range))}`,
       peSeries(PeGasHistoryPointSchema),
       signal,
     )
   },
 
-  identitiesHistory(net: NetworkId, timeframe: PeTimeframe, signal?: AbortSignal) {
+  identitiesHistory(net: NetworkId, range: PeRange, signal?: AbortSignal) {
     return get(
       net,
-      `/identities/history${search(rangeQuery(timeframe))}`,
+      `/identities/history${search(rangeQuery(range))}`,
       peSeries(PeIdentityHistoryPointSchema),
       signal,
     )
@@ -588,14 +589,15 @@ export const pe = {
     return get(net, '/blocks/avgBlockTime/history', peSeries(PeAvgBlockTimePointSchema), signal)
   },
 
+  /** Transitions by type within a range, or over all time without one. */
   transactionsStatistic(
     net: NetworkId,
-    range: { timestampStart?: string; timestampEnd?: string } = {},
+    range?: PeRange,
     signal?: AbortSignal,
   ): Promise<Sourced<PeTxStatistic>> {
     return get(
       net,
-      `/transactions/statistic${search({ timestamp_start: range.timestampStart, timestamp_end: range.timestampEnd })}`,
+      `/transactions/statistic${search(range === undefined ? {} : rangeWindow(range))}`,
       PeTxStatisticSchema,
       signal,
     )
@@ -603,12 +605,12 @@ export const pe = {
 
   shieldedStatistic(
     net: NetworkId,
-    timeframe: PeTimeframe,
+    range: PeRange,
     signal?: AbortSignal,
   ): Promise<Sourced<PeShieldedStatistic>> {
     return get(
       net,
-      `/transactions/shielded/statistic${search(rangeWindow(timeframe))}`,
+      `/transactions/shielded/statistic${search(rangeWindow(range))}`,
       PeShieldedStatisticSchema,
       signal,
     )
@@ -618,19 +620,19 @@ export const pe = {
     return get(net, '/transactions/shielded/pool', PeShieldedPoolSchema, signal)
   },
 
-  shieldHistory(net: NetworkId, timeframe: PeTimeframe, signal?: AbortSignal) {
+  shieldHistory(net: NetworkId, range: PeRange, signal?: AbortSignal) {
     return get(
       net,
-      `/transactions/shield/history${search(rangeQuery(timeframe))}`,
+      `/transactions/shield/history${search(rangeQuery(range))}`,
       peSeries(PeShieldHistoryPointSchema),
       signal,
     )
   },
 
-  unshieldHistory(net: NetworkId, timeframe: PeTimeframe, signal?: AbortSignal) {
+  unshieldHistory(net: NetworkId, range: PeRange, signal?: AbortSignal) {
     return get(
       net,
-      `/transactions/unshield/history${search(rangeQuery(timeframe))}`,
+      `/transactions/unshield/history${search(rangeQuery(range))}`,
       peSeries(PeShieldHistoryPointSchema),
       signal,
     )

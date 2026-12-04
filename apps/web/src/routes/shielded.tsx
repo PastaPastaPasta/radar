@@ -1,15 +1,18 @@
 import { createFileRoute, stripSearchParams } from '@tanstack/react-router'
 import { z } from 'zod'
 import { routePrefetch } from '@/app/route-loader'
-import { zDefault, zOpt } from '@/app/search'
+import { zOpt } from '@/app/search'
+import { chartRangeFields, settleChartRange } from '@/lib/chart-range'
 import { ShieldedPage } from '@/features/platform'
 
 const defaults = { range: '1w' } as const
 
-const shieldedSearch = z.object({
-  range: zDefault(z.enum(['24h', '3d', '1w', '1m']), defaults.range),
-  nf: zOpt(z.string()),
-})
+const shieldedSearch = z
+  .object({
+    ...chartRangeFields(defaults.range),
+    nf: zOpt(z.string()),
+  })
+  .transform(settleChartRange(defaults.range))
 
 export const Route = createFileRoute('/shielded')({
   validateSearch: shieldedSearch,
