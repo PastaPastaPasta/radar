@@ -70,7 +70,8 @@ function Lookup({ id }: { id: string }) {
     void navigate({
       to: '/document/$contract/$type/$id',
       params: { contract, type, id },
-      search: ((prev: Record<string, unknown>) => prev) as never,
+      search: true,
+      hash: true,
       replace: true,
     })
   }, [contract, type, id, navigate])
@@ -82,7 +83,7 @@ function Lookup({ id }: { id: string }) {
       </div>
     )
   }
-  if (query.isError) {
+  if (query.isError && !query.data) {
     return (
       <ErrorState
         error={query.error}

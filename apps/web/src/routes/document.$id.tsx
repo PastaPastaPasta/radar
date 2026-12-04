@@ -7,5 +7,5 @@ export const Route = createFileRoute('/document/$id')({
 
 function DocumentByIdRoute() {
   const { id } = Route.useParams()
-  return <DocumentByIdPage key={id} id={id} />
+  return <DocumentByIdPage id={id} />
 }

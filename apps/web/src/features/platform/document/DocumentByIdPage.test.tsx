@@ -109,6 +109,23 @@ describe('Document by its ID alone', () => {
     expect(asked).toBe(false)
   })
 
+  it('says Platform Explorer does not index devnets, and asks it nothing', async () => {
+    localStorage.setItem(
+      'radar.devnets',
+      JSON.stringify([{ name: 'paloma', dapiAddresses: ['192.0.2.10:1443'] }]),
+    )
+    let asked = false
+    server.use(
+      http.get(/pe\.dashhq\.org\/search/, () => {
+        asked = true
+        return HttpResponse.json({})
+      }),
+    )
+    open(`/document/${DOC}?network=devnet-paloma`)
+    expect(await screen.findByText("Platform Explorer doesn't index devnets")).toBeInTheDocument()
+    expect(asked).toBe(false)
+  })
+
   it('rejects an address that is not a document ID', async () => {
     open('/document/not-an-id')
     expect(await screen.findByText('That isn’t a document address.')).toBeInTheDocument()
