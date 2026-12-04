@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react/macro'
 import { useId, useState, type ReactNode } from 'react'
-import { FilterButton } from '@/ui'
+import { FilterButton } from './table-tools'
 
 /** The filter controls: always in view on a wide screen, behind a "Filters" button on a phone. */
 export function FilterPanel({ count, children }: { count: number; children: ReactNode }) {
