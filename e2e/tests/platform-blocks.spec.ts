@@ -510,7 +510,7 @@ const TYPES: readonly (readonly [string, string, string])[] = [
   [
     'IDENTITY_CREDIT_TRANSFER',
     '0ff5654c37374bd9c89abb40087ea399b3e6658aa973e4d96b6488ade421b60f',
-    'Recipient',
+    'To',
   ],
   [
     'MASTERNODE_VOTE',

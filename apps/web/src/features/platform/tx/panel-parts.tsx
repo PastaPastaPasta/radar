@@ -3,7 +3,7 @@ import { i18n } from '@lingui/core'
 import { useLingui } from '@lingui/react/macro'
 import type { ColumnDef } from '@tanstack/react-table'
 import { useMemo, type ReactNode } from 'react'
-import { Entity, IdentityRef } from '@/features/entity'
+import { Entity } from '@/features/entity'
 import { formatInt } from '@/lib/format'
 import type { NetworkId } from '@/lib/network'
 import { Amount, Badge, DataTable, Hash, JsonView, KeyValue, Skeleton } from '@/ui'
@@ -78,7 +78,7 @@ export function TokenPrice({ tokenId, value }: { tokenId: string; value: unknown
 
 export const Who = ({ id }: { id: unknown }) => {
   const v = str(id)
-  return v ? <IdentityRef id={v} /> : <>—</>
+  return v ? <Entity kind="identity" id={v} /> : <>—</>
 }
 
 export const ContractRef = ({ id }: { id: unknown }) => {

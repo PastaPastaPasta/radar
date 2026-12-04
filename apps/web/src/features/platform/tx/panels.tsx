@@ -376,12 +376,7 @@ function BatchPanel({ body }: PanelProps) {
   const entries = records(body.transitions)
   return (
     <>
-      <Facts
-        items={[
-          { label: t`Sent by`, value: <Who id={body.ownerId} /> },
-          { label: t`Actions`, value: formatInt(entries.length) },
-        ]}
-      />
+      <Facts items={[{ label: t`Actions`, value: formatInt(entries.length) }]} />
       {entries.map((entry, i) => (
         <BatchEntry
           key={`${i}:${str(entry.$id) ?? str(entry.$tokenId) ?? ''}`}

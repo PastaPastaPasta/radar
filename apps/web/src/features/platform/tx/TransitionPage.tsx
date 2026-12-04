@@ -106,10 +106,6 @@ function TransitionView({ hash }: { hash: string }) {
     retry: false,
   })
   const decoded = decodedQuery.data?.data
-  const feeNote =
-    decoded?.userFeeIncrease === undefined
-      ? undefined
-      : `×${(1 + decoded.userFeeIncrease / 100).toFixed(2)}`
 
   return (
     <PageFrame
@@ -147,7 +143,6 @@ function TransitionView({ hash }: { hash: string }) {
               <Stat
                 label={t`Gas used`}
                 value={tx.gasUsed == null ? '—' : formatInt(tx.gasUsed)}
-                note={feeNote}
                 source={stamp}
               />
               <Stat
@@ -156,6 +151,13 @@ function TransitionView({ hash }: { hash: string }) {
                 note={<Time ms={tx.timestamp} mode="absolute" seconds />}
                 source={stamp}
               />
+            </>
+          ) : !off && pe.isPending ? (
+            <>
+              <Stat label={t`Status`} value="—" loading />
+              <Stat label={t`Block`} value="—" loading />
+              <Stat label={t`Gas used`} value="—" loading />
+              <Stat label={t`Time`} value="—" loading />
             </>
           ) : undefined,
       }}
@@ -222,7 +224,6 @@ function Summary({
     },
     ...(tx.error ? [{ label: t`Error`, value: tx.error }] : []),
     { label: t`Sent by`, value: owner ? <IdentityRef id={owner} /> : '—' },
-    { label: t`Position in block`, value: tx.index == null ? '—' : formatInt(tx.index + 1) },
     {
       label: t`Fee multiplier`,
       value: feeIncrease === undefined ? '—' : `×${(1 + feeIncrease / 100).toFixed(2)}`,
