@@ -108,6 +108,7 @@ function get<S extends z.ZodType>(
   opts: {
     height?: (b: z.output<S>) => number | undefined
     asOf?: (b: z.output<S>, res: Response) => number
+    timeoutMs?: number
   } = {},
 ) {
   return fetchSourced({
@@ -189,7 +190,14 @@ export const pe = {
   },
 
   epoch(net: NetworkId, index?: number, signal?: AbortSignal): Promise<Sourced<PeEpochDetail>> {
-    return get(net, index === undefined ? '/epoch' : `/epoch/${index}`, PeEpochDetailSchema, signal)
+    // PE recounts the epoch's activity on every read, so a direct read can run past the 10 s default.
+    return get(
+      net,
+      index === undefined ? '/epoch' : `/epoch/${index}`,
+      PeEpochDetailSchema,
+      signal,
+      { timeoutMs: 12_000 },
+    )
   },
 
   blocks(

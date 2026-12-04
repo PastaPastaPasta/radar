@@ -17,6 +17,9 @@ msgstr ""
 msgid "(estimated)"
 msgstr "(оценка)"
 
+msgid "(so far)"
+msgstr "(пока)"
+
 #. placeholder {0}: upgrade.next_epoch_reported_by
 msgid "{0, plural, one {Reported by # evonode} other {Reported by # evonodes}}"
 msgstr "{0, plural, one {Сообщила # эвонода} few {Сообщили # эвоноды} many {Сообщили # эвонод} other {Сообщили # эвоноды}}"
@@ -59,6 +62,16 @@ msgstr "Нужно {0} из {1} эвонод"
 msgid "{0} quorums at Platform height {1}. Not proof-checked: the SDK has no proof for this list."
 msgstr "Кворумов на высоте Platform {1}: {0}. Не подтверждено доказательством: у SDK нет доказательства для этого списка."
 
+#. placeholder {0}: formatNumber(detail.avgBlockTime / 1000, { maximumFractionDigits: 1 })
+msgid "{0} s"
+msgstr "{0} с"
+
+#. placeholder {0}: formatInt(v.totalCountTowardsIdentity)
+#. placeholder {1}: formatInt(v.totalCountAbstain)
+#. placeholder {2}: formatInt(v.totalCountLock)
+msgid "{0} towards, {1} abstain, {2} lock"
+msgstr "за: {0}, воздержались: {1}, за блокировку: {2}"
+
 msgid "{m} min {s} s"
 msgstr "{m} мин {s} с"
 
@@ -86,6 +99,12 @@ msgstr "За год, на залог"
 msgid "Activation threshold"
 msgstr "Порог активации"
 
+msgid "Activity"
+msgstr "Активность"
+
+msgid "Activity so far"
+msgstr "Активность на данный момент"
+
 msgid "All epochs"
 msgstr "Все эпохи"
 
@@ -103,6 +122,12 @@ msgstr "Якоря"
 
 msgid "any moment"
 msgstr "с минуты на минуту"
+
+msgid "Average block time"
+msgstr "Среднее время блока"
+
+msgid "Averaged over the whole epoch"
+msgstr "В среднем за всю эпоху"
 
 msgid "Balance"
 msgstr "Баланс"
@@ -140,6 +165,9 @@ msgstr "Обязательство"
 msgid "Connecting to Platform…"
 msgstr "Подключение к Platform…"
 
+msgid "Contested creates"
+msgstr "Оспариваемые создания"
+
 msgid "Copy encrypted note"
 msgstr "Копировать зашифрованную запись"
 
@@ -170,6 +198,24 @@ msgstr "Текущие кворумы"
 
 msgid "Current version"
 msgstr "Текущая версия"
+
+msgid "Document creates that entered a contest, in any contract"
+msgstr "Создания документов, вступившие в спор, в любом контракте"
+
+msgid "Document creates that succeeded, deleted documents included"
+msgstr "Успешные создания документов, включая удалённые документы"
+
+msgid "Document deletes that succeeded"
+msgstr "Успешные удаления документов"
+
+msgid "Documents created"
+msgstr "Создано документов"
+
+msgid "Documents deleted"
+msgstr "Удалено документов"
+
+msgid "DPNS name creates that succeeded, names put to a vote included"
+msgstr "Успешные создания имён DPNS, включая имена, вынесенные на голосование"
 
 msgid "Each evonode’s vote"
 msgstr "Голос каждой эвоноды"
@@ -245,14 +291,17 @@ msgstr "Эпохи с {0} по {1}; последняя эпоха — {2}, по�
 msgid "Epochs {0} to {1}."
 msgstr "Эпохи с {0} по {1}."
 
-msgid "Epochs with their start, end, fee multiplier and fees"
-msgstr "Эпохи с началом, концом, множителем комиссий и комиссиями"
+msgid "Epochs with their start, end, fee multiplier, transitions and fees"
+msgstr "Эпохи с началом, концом, множителем комиссий, переходами и комиссиями"
 
 msgid "Estimated end"
 msgstr "Ориентировочный конец"
 
 msgid "Every credit in Platform: identity balances, prefunded balances and fees yet to be paid out."
 msgstr "Все кредиты в Platform: балансы идентичностей, предоплаченные балансы и комиссии, которые ещё предстоит выплатить."
+
+msgid "Every state transition, failed ones included"
+msgstr "Каждый переход состояния, включая неудачные"
 
 msgid "Evonode"
 msgstr "Эвонода"
@@ -312,6 +361,12 @@ msgstr "Сколько эвонод голосует за каждую верс�
 msgid "In Platform"
 msgstr "В Platform"
 
+#. placeholder {0}: formatInt(v.totalCountTowardsIdentity)
+#. placeholder {1}: formatInt(v.totalCountAbstain)
+#. placeholder {2}: formatInt(v.totalCountLock)
+msgid "Its votes in every epoch: {0} towards, {1} abstain, {2} lock"
+msgstr "Его голоса во всех эпохах — за: {0}, воздержались: {1}, за блокировку: {2}"
+
 msgid "Last pool"
 msgstr "Прошлый пул"
 
@@ -331,6 +386,9 @@ msgstr "Онлайн"
 msgid "Look up"
 msgstr "Найти"
 
+msgid "Masternode votes"
+msgstr "Голоса мастернод"
+
 msgid "Median (DASH)"
 msgstr "Медиана (DASH)"
 
@@ -345,6 +403,12 @@ msgstr "Участники"
 
 msgid "Most recent anchor"
 msgstr "Последний якорь"
+
+msgid "Most-voted resource"
+msgstr "Самый голосуемый ресурс"
+
+msgid "Names registered"
+msgstr "Зарегистрировано имён"
 
 msgid "Neighbouring epochs"
 msgstr "Соседние эпохи"
@@ -426,8 +490,8 @@ msgstr "Нуллификатор"
 msgid "Nullifier lookup"
 msgstr "Поиск нуллификатора"
 
-msgid "One finalized Platform epoch: its totals, who proposed its blocks, and the epochs on either side."
-msgstr "Одна завершённая эпоха Platform: её итоги, кто предлагал её блоки и соседние эпохи."
+msgid "One finalized Platform epoch: its totals, its activity, who proposed its blocks, and the epochs on either side."
+msgstr "Одна завершённая эпоха Platform: её итоги, её активность, кто предлагал её блоки и соседние эпохи."
 
 msgid "p10 (DASH)"
 msgstr "p10 (DASH)"
@@ -453,6 +517,12 @@ msgstr "Platform"
 
 msgid "Platform Explorer doesn’t index devnets"
 msgstr "Platform Explorer не индексирует devnet"
+
+msgid "Platform Explorer’s counts from the epoch’s second block to the next epoch’s first, not proof-checked."
+msgstr "Подсчёты Platform Explorer со второго блока эпохи по первый блок следующей, не подтверждены доказательствами."
+
+msgid "Platform Explorer’s counts so far from the epoch’s second block, not proof-checked. The rate per second comes once the epoch ends."
+msgstr "Подсчёты Platform Explorer на данный момент со второго блока эпохи, не подтверждены доказательствами. Скорость в секунду появится, когда эпоха закончится."
 
 msgid "Platform holds no prefunded specialised balance under this ID."
 msgstr "В Platform нет предоплаченного специализированного баланса с этим ID."
@@ -701,11 +771,20 @@ msgstr "Топ предлагающих"
 msgid "Top proposers this epoch"
 msgstr "Топ предлагающих в этой эпохе"
 
+msgid "Top voter"
+msgstr "Самый активный голосующий"
+
 msgid "Total credits"
 msgstr "Всего кредитов"
 
 msgid "Totals"
 msgstr "Итоги"
+
+msgid "Transitions"
+msgstr "Переходы"
+
+msgid "Transitions per second"
+msgstr "Переходов в секунду"
 
 msgid "Try again"
 msgstr "Повторить"
@@ -731,6 +810,9 @@ msgstr "Проверен"
 
 msgid "Version"
 msgstr "Версия"
+
+msgid "Vote transitions that succeeded"
+msgstr "Успешные переходы голосования"
 
 msgid "Votes by version"
 msgstr "Голоса по версиям"

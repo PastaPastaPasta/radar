@@ -52,6 +52,20 @@ export type PeStatus = z.output<typeof PeStatusSchema>
 
 export const PeStatusOrErrorSchema = z.union([PeStatusSchema, z.object({ error: z.unknown() })])
 
+/** Masternode votes split by choice: towards an identity, abstain and lock. */
+const PeVoteTallySchema = z.object({
+  totalCountTowardsIdentity: z.number(),
+  totalCountAbstain: z.number(),
+  totalCountLock: z.number(),
+})
+
+/**
+ * PE's activity in one epoch, counted from its index over blocks timed after the epoch's start and up to the next
+ * epoch's start (the expected end while the epoch runs), so one block off the epoch's own range. `totalTxCount` counts
+ * every state transition, failed ones included; the document, name and vote counts are transitions that succeeded.
+ * `tps` divides the transitions by the whole window, so it is only an average once the epoch has ended. The top voted
+ * resource is picked from the epoch's votes, but its tally counts its votes in every epoch.
+ */
 export const PeEpochDetailSchema = z.object({
   epoch: PeEpochSchema,
   tps: z.number().nullish(),
@@ -64,6 +78,10 @@ export const PeEpochDetailSchema = z.object({
   totalRegisteredNamesCount: z.number().nullish(),
   totalContestedDocumentsCount: z.number().nullish(),
   avgBlockTime: z.number().nullish(),
+  topVotedResource: PeVoteTallySchema.extend({
+    resourceValue: z.array(z.unknown()).nullish(),
+  }).nullish(),
+  bestVoter: PeVoteTallySchema.extend({ identifier: z.string().nullish() }).nullish(),
 })
 
 export type PeEpochDetail = z.output<typeof PeEpochDetailSchema>

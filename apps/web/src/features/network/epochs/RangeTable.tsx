@@ -161,6 +161,22 @@ export function RangeTable({ from, to }: { from?: number | undefined; to?: numbe
         meta: { numeric: true, phone: 'secondary' },
       },
       {
+        id: 'transitions',
+        header: t`Transitions`,
+        cell: ({ row }) =>
+          row.original.detail?.totalTxCount == null ? (
+            '—'
+          ) : row.original.endsAt === undefined ? (
+            <span>
+              {formatInt(row.original.detail.totalTxCount)}{' '}
+              <span className="rx-dim">{t`(so far)`}</span>
+            </span>
+          ) : (
+            formatInt(row.original.detail.totalTxCount)
+          ),
+        meta: { numeric: true, phone: 'hidden' },
+      },
+      {
         id: 'fees',
         header: t`Fees`,
         cell: ({ row }) =>
@@ -213,7 +229,7 @@ export function RangeTable({ from, to }: { from?: number | undefined; to?: numbe
               : t`The latest ${formatInt(DEFAULT_COUNT)} epochs.`
           : undefined
       }
-      source={stampsOf(...infos.map((q) => q.data))}
+      source={stampsOf(...infos.map((q) => q.data), ...details.map((q) => q.data))}
       actions={
         <form
           className="flex flex-wrap items-end gap-2"
@@ -270,7 +286,7 @@ export function RangeTable({ from, to }: { from?: number | undefined; to?: numbe
       }
     >
       <DataTable
-        caption={t`Epochs with their start, end, fee multiplier and fees`}
+        caption={t`Epochs with their start, end, fee multiplier, transitions and fees`}
         columns={columns}
         rows={rows}
         getRowId={(r) => String(r.epoch.index)}

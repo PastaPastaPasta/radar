@@ -51,7 +51,7 @@ export const pChain: RouteCase[] = [
     {
       path: `/epoch/${id('epoch_final', '1234')}`,
       h1: 'Epoch',
-      decentralized: 'data' as const,
+      decentralized: 'partial' as const,
       data: '#epoch-totals dl',
     },
   ]),

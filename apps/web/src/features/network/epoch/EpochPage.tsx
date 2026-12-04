@@ -7,6 +7,7 @@ import type { FinalizedEpochDto } from '@/data/sdk/methods'
 import { sdkQueries } from '@/data/sdk/queries'
 import { Entity, PageFrame, PageLink, useNetwork } from '@/features/entity'
 import { formatMultiplier } from '@/features/network/epochs/CurrentEpoch'
+import { EpochActivity } from '@/features/network/epochs/EpochActivity'
 import {
   PROPOSER_SORT_KEYS,
   rankProposers,
@@ -53,7 +54,7 @@ export function EpochPage({ n }: { n: string }) {
       title={title}
       eyebrow={t`Network`}
       layer="network"
-      lede={t`One finalized Platform epoch: its totals, who proposed its blocks, and the epochs on either side.`}
+      lede={t`One finalized Platform epoch: its totals, its activity, who proposed its blocks, and the epochs on either side.`}
       share
     >
       {index === undefined ? (
@@ -158,6 +159,7 @@ function PastEpoch({ index }: { index: number }) {
           >
             {info ? <Totals info={info} endsAt={next?.firstBlockTimeMs} /> : null}
           </Card>
+          <EpochActivity index={index} current={false} />
           <EpochProposers
             info={info}
             source={stampsOf(finalized.data)}

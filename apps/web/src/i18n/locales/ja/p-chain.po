@@ -17,6 +17,9 @@ msgstr ""
 msgid "(estimated)"
 msgstr "（推定）"
 
+msgid "(so far)"
+msgstr "（これまで）"
+
 #. placeholder {0}: upgrade.next_epoch_reported_by
 msgid "{0, plural, one {Reported by # evonode} other {Reported by # evonodes}}"
 msgstr "{0, plural, other {# 件のエボノードが報告}}"
@@ -59,6 +62,16 @@ msgstr "{1} 件中 {0} 件のエボノードが必要"
 msgid "{0} quorums at Platform height {1}. Not proof-checked: the SDK has no proof for this list."
 msgstr "Platform の高さ {1} で {0} 件のクォーラム。証明では未検証：この一覧には SDK の証明がありません。"
 
+#. placeholder {0}: formatNumber(detail.avgBlockTime / 1000, { maximumFractionDigits: 1 })
+msgid "{0} s"
+msgstr "{0} 秒"
+
+#. placeholder {0}: formatInt(v.totalCountTowardsIdentity)
+#. placeholder {1}: formatInt(v.totalCountAbstain)
+#. placeholder {2}: formatInt(v.totalCountLock)
+msgid "{0} towards, {1} abstain, {2} lock"
+msgstr "投票先 {0}、棄権 {1}、ロック {2}"
+
 msgid "{m} min {s} s"
 msgstr "{m}分{s}秒"
 
@@ -86,6 +99,12 @@ msgstr "1 年あたり、担保に対して"
 msgid "Activation threshold"
 msgstr "有効化のしきい値"
 
+msgid "Activity"
+msgstr "アクティビティ"
+
+msgid "Activity so far"
+msgstr "これまでのアクティビティ"
+
 msgid "All epochs"
 msgstr "すべてのエポック"
 
@@ -103,6 +122,12 @@ msgstr "アンカー"
 
 msgid "any moment"
 msgstr "まもなく"
+
+msgid "Average block time"
+msgstr "平均ブロック時間"
+
+msgid "Averaged over the whole epoch"
+msgstr "エポック全体の平均"
 
 msgid "Balance"
 msgstr "残高"
@@ -140,6 +165,9 @@ msgstr "コミットメント"
 msgid "Connecting to Platform…"
 msgstr "Platform に接続中…"
 
+msgid "Contested creates"
+msgstr "競合中の作成"
+
 msgid "Copy encrypted note"
 msgstr "暗号化ノートをコピー"
 
@@ -170,6 +198,24 @@ msgstr "現在のクォーラム"
 
 msgid "Current version"
 msgstr "現在のバージョン"
+
+msgid "Document creates that entered a contest, in any contract"
+msgstr "競合に入ったドキュメント作成（すべてのコントラクト）"
+
+msgid "Document creates that succeeded, deleted documents included"
+msgstr "成功したドキュメント作成（削除済みドキュメントを含む）"
+
+msgid "Document deletes that succeeded"
+msgstr "成功したドキュメント削除"
+
+msgid "Documents created"
+msgstr "作成されたドキュメント"
+
+msgid "Documents deleted"
+msgstr "削除されたドキュメント"
+
+msgid "DPNS name creates that succeeded, names put to a vote included"
+msgstr "成功した DPNS 名の作成（投票にかけられた名前を含む）"
 
 msgid "Each evonode’s vote"
 msgstr "各エボノードの投票"
@@ -245,14 +291,17 @@ msgstr "エポック {0} から {1}。最新のエポックは {2} のため、�
 msgid "Epochs {0} to {1}."
 msgstr "エポック {0}〜{1}。"
 
-msgid "Epochs with their start, end, fee multiplier and fees"
-msgstr "開始、終了、手数料倍率、手数料を示すエポック一覧"
+msgid "Epochs with their start, end, fee multiplier, transitions and fees"
+msgstr "開始、終了、手数料倍率、トランジション、手数料を示すエポック一覧"
 
 msgid "Estimated end"
 msgstr "終了予定"
 
 msgid "Every credit in Platform: identity balances, prefunded balances and fees yet to be paid out."
 msgstr "Platform 内のすべてのクレジット：アイデンティティ残高、事前積立残高、未払いの手数料。"
+
+msgid "Every state transition, failed ones included"
+msgstr "すべての状態トランジション（失敗したものを含む）"
 
 msgid "Evonode"
 msgstr "エボノード"
@@ -312,6 +361,12 @@ msgstr "各プロトコルバージョンに投票している Evonode の数。
 msgid "In Platform"
 msgstr "Platform 内"
 
+#. placeholder {0}: formatInt(v.totalCountTowardsIdentity)
+#. placeholder {1}: formatInt(v.totalCountAbstain)
+#. placeholder {2}: formatInt(v.totalCountLock)
+msgid "Its votes in every epoch: {0} towards, {1} abstain, {2} lock"
+msgstr "全エポックでの投票：投票先 {0}、棄権 {1}、ロック {2}"
+
 msgid "Last pool"
 msgstr "前回のプール"
 
@@ -331,6 +386,9 @@ msgstr "ライブ"
 msgid "Look up"
 msgstr "検索"
 
+msgid "Masternode votes"
+msgstr "マスターノード投票"
+
 msgid "Median (DASH)"
 msgstr "中央値（DASH）"
 
@@ -345,6 +403,12 @@ msgstr "メンバー"
 
 msgid "Most recent anchor"
 msgstr "最新のアンカー"
+
+msgid "Most-voted resource"
+msgstr "最多投票のリソース"
+
+msgid "Names registered"
+msgstr "登録された名前"
 
 msgid "Neighbouring epochs"
 msgstr "前後のエポック"
@@ -426,8 +490,8 @@ msgstr "ヌリファイア"
 msgid "Nullifier lookup"
 msgstr "ヌリファイア照会"
 
-msgid "One finalized Platform epoch: its totals, who proposed its blocks, and the epochs on either side."
-msgstr "確定済みの Platform エポック 1 つ：その合計、ブロックの提案者、前後のエポック。"
+msgid "One finalized Platform epoch: its totals, its activity, who proposed its blocks, and the epochs on either side."
+msgstr "確定済みの Platform エポック 1 つ：その合計、アクティビティ、ブロックの提案者、前後のエポック。"
 
 msgid "p10 (DASH)"
 msgstr "p10（DASH）"
@@ -453,6 +517,12 @@ msgstr "Platform"
 
 msgid "Platform Explorer doesn’t index devnets"
 msgstr "Platform Explorer は devnet をインデックスしません"
+
+msgid "Platform Explorer’s counts from the epoch’s second block to the next epoch’s first, not proof-checked."
+msgstr "エポックの 2 番目のブロックから次のエポックの最初のブロックまでの Platform Explorer の集計で、証明による検証はされていません。"
+
+msgid "Platform Explorer’s counts so far from the epoch’s second block, not proof-checked. The rate per second comes once the epoch ends."
+msgstr "エポックの 2 番目のブロックからこれまでの Platform Explorer の集計で、証明による検証はされていません。毎秒の件数はエポック終了後に表示されます。"
 
 msgid "Platform holds no prefunded specialised balance under this ID."
 msgstr "Platform には、この ID の事前積立された専用残高はありません。"
@@ -701,11 +771,20 @@ msgstr "上位プロポーザー"
 msgid "Top proposers this epoch"
 msgstr "今エポックの上位プロポーザー"
 
+msgid "Top voter"
+msgstr "最多投票者"
+
 msgid "Total credits"
 msgstr "クレジット合計"
 
 msgid "Totals"
 msgstr "合計"
+
+msgid "Transitions"
+msgstr "トランジション"
+
+msgid "Transitions per second"
+msgstr "毎秒トランジション数"
 
 msgid "Try again"
 msgstr "再試行"
@@ -731,6 +810,9 @@ msgstr "検証済み"
 
 msgid "Version"
 msgstr "バージョン"
+
+msgid "Vote transitions that succeeded"
+msgstr "成功した投票トランジション"
 
 msgid "Votes by version"
 msgstr "バージョン別の投票"

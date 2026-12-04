@@ -17,6 +17,9 @@ msgstr ""
 msgid "(estimated)"
 msgstr "（估算）"
 
+msgid "(so far)"
+msgstr "（目前）"
+
 #. placeholder {0}: upgrade.next_epoch_reported_by
 msgid "{0, plural, one {Reported by # evonode} other {Reported by # evonodes}}"
 msgstr "{0, plural, other {由 # 个 Evonode 上报}}"
@@ -59,6 +62,16 @@ msgstr "需要 {1} 个 Evonode 中的 {0} 个"
 msgid "{0} quorums at Platform height {1}. Not proof-checked: the SDK has no proof for this list."
 msgstr "Platform 高度 {1} 时共 {0} 个 Quorum。未通过证明验证：SDK 没有此列表的证明。"
 
+#. placeholder {0}: formatNumber(detail.avgBlockTime / 1000, { maximumFractionDigits: 1 })
+msgid "{0} s"
+msgstr "{0} 秒"
+
+#. placeholder {0}: formatInt(v.totalCountTowardsIdentity)
+#. placeholder {1}: formatInt(v.totalCountAbstain)
+#. placeholder {2}: formatInt(v.totalCountLock)
+msgid "{0} towards, {1} abstain, {2} lock"
+msgstr "支持 {0} 票、弃权 {1} 票、锁定 {2} 票"
+
 msgid "{m} min {s} s"
 msgstr "{m}分{s}秒"
 
@@ -86,6 +99,12 @@ msgstr "按一年计，相对于抵押品"
 msgid "Activation threshold"
 msgstr "激活门槛"
 
+msgid "Activity"
+msgstr "活动"
+
+msgid "Activity so far"
+msgstr "目前的活动"
+
 msgid "All epochs"
 msgstr "所有纪元"
 
@@ -103,6 +122,12 @@ msgstr "锚点"
 
 msgid "any moment"
 msgstr "随时"
+
+msgid "Average block time"
+msgstr "平均出块时间"
+
+msgid "Averaged over the whole epoch"
+msgstr "整个纪元的平均值"
 
 msgid "Balance"
 msgstr "余额"
@@ -140,6 +165,9 @@ msgstr "承诺"
 msgid "Connecting to Platform…"
 msgstr "正在连接 Platform…"
 
+msgid "Contested creates"
+msgstr "有争议的创建"
+
 msgid "Copy encrypted note"
 msgstr "复制加密票据"
 
@@ -170,6 +198,24 @@ msgstr "当前 Quorum"
 
 msgid "Current version"
 msgstr "当前版本"
+
+msgid "Document creates that entered a contest, in any contract"
+msgstr "进入争议的文档创建，涵盖所有合约"
+
+msgid "Document creates that succeeded, deleted documents included"
+msgstr "成功的文档创建，包括已删除的文档"
+
+msgid "Document deletes that succeeded"
+msgstr "成功的文档删除"
+
+msgid "Documents created"
+msgstr "已创建文档"
+
+msgid "Documents deleted"
+msgstr "已删除文档"
+
+msgid "DPNS name creates that succeeded, names put to a vote included"
+msgstr "成功的 DPNS 名称创建，包括提交投票的名称"
 
 msgid "Each evonode’s vote"
 msgstr "每个 Evonode 的投票"
@@ -245,14 +291,17 @@ msgstr "纪元 {0} 至 {1}；最新纪元为 {2}，因此范围到此为止。"
 msgid "Epochs {0} to {1}."
 msgstr "纪元 {0} 至 {1}。"
 
-msgid "Epochs with their start, end, fee multiplier and fees"
-msgstr "含开始、结束、费用倍数和费用的纪元"
+msgid "Epochs with their start, end, fee multiplier, transitions and fees"
+msgstr "含开始、结束、费用倍数、状态转换和费用的纪元"
 
 msgid "Estimated end"
 msgstr "预计结束"
 
 msgid "Every credit in Platform: identity balances, prefunded balances and fees yet to be paid out."
 msgstr "Platform 中的全部积分：身份余额、预存余额以及尚待发放的费用。"
+
+msgid "Every state transition, failed ones included"
+msgstr "所有状态转换，包括失败的"
 
 msgid "Evonode"
 msgstr "Evonode"
@@ -312,6 +361,12 @@ msgstr "各协议版本有多少 evonode 投票。共有 {0} 条投票记录：{
 msgid "In Platform"
 msgstr "在 Platform 中"
 
+#. placeholder {0}: formatInt(v.totalCountTowardsIdentity)
+#. placeholder {1}: formatInt(v.totalCountAbstain)
+#. placeholder {2}: formatInt(v.totalCountLock)
+msgid "Its votes in every epoch: {0} towards, {1} abstain, {2} lock"
+msgstr "其在所有纪元中的投票：支持 {0} 票、弃权 {1} 票、锁定 {2} 票"
+
 msgid "Last pool"
 msgstr "上一期奖池"
 
@@ -331,6 +386,9 @@ msgstr "实时"
 msgid "Look up"
 msgstr "查找"
 
+msgid "Masternode votes"
+msgstr "主节点投票"
+
 msgid "Median (DASH)"
 msgstr "中位数（DASH）"
 
@@ -345,6 +403,12 @@ msgstr "成员"
 
 msgid "Most recent anchor"
 msgstr "最新锚点"
+
+msgid "Most-voted resource"
+msgstr "得票最多的资源"
+
+msgid "Names registered"
+msgstr "已注册名称"
 
 msgid "Neighbouring epochs"
 msgstr "相邻纪元"
@@ -426,8 +490,8 @@ msgstr "Nullifier"
 msgid "Nullifier lookup"
 msgstr "Nullifier 查询"
 
-msgid "One finalized Platform epoch: its totals, who proposed its blocks, and the epochs on either side."
-msgstr "单个已完结的 Platform 纪元：其汇总、区块提议者以及前后相邻的纪元。"
+msgid "One finalized Platform epoch: its totals, its activity, who proposed its blocks, and the epochs on either side."
+msgstr "单个已完结的 Platform 纪元：其汇总、活动、区块提议者以及前后相邻的纪元。"
 
 msgid "p10 (DASH)"
 msgstr "p10（DASH）"
@@ -453,6 +517,12 @@ msgstr "Platform"
 
 msgid "Platform Explorer doesn’t index devnets"
 msgstr "Platform Explorer 不索引开发网"
+
+msgid "Platform Explorer’s counts from the epoch’s second block to the next epoch’s first, not proof-checked."
+msgstr "Platform Explorer 从纪元第二个区块到下一纪元第一个区块的计数，未经证明验证。"
+
+msgid "Platform Explorer’s counts so far from the epoch’s second block, not proof-checked. The rate per second comes once the epoch ends."
+msgstr "Platform Explorer 从纪元第二个区块起至今的计数，未经证明验证。每秒速率将在纪元结束后给出。"
 
 msgid "Platform holds no prefunded specialised balance under this ID."
 msgstr "Platform 中没有此 ID 对应的预存专用余额。"
@@ -701,11 +771,20 @@ msgstr "提议者排行"
 msgid "Top proposers this epoch"
 msgstr "本纪元提议者排行"
 
+msgid "Top voter"
+msgstr "投票最多者"
+
 msgid "Total credits"
 msgstr "积分总量"
 
 msgid "Totals"
 msgstr "汇总"
+
+msgid "Transitions"
+msgstr "状态转换"
+
+msgid "Transitions per second"
+msgstr "每秒状态转换数"
 
 msgid "Try again"
 msgstr "重试"
@@ -731,6 +810,9 @@ msgstr "已验证"
 
 msgid "Version"
 msgstr "版本"
+
+msgid "Vote transitions that succeeded"
+msgstr "成功的投票状态转换"
 
 msgid "Votes by version"
 msgstr "按版本统计的投票"

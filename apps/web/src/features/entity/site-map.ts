@@ -238,7 +238,7 @@ export const SITE_MAP: SitePage[] = [
     section: 'network',
     layer: 'network',
     summary: msg`The current Platform epoch, who proposes next and what evonodes earned in past epochs.`,
-    sources: ['sdk', 'dapi', 'radar'],
+    sources: ['sdk', 'dapi', 'radar', 'pe'],
     nav: true,
     keywords: ['rewards', 'proposers'],
   }),
@@ -249,7 +249,7 @@ export const SITE_MAP: SitePage[] = [
     section: 'network',
     layer: 'network',
     summary: msg`One finalized Platform epoch: totals, proposers and the neighbouring epochs.`,
-    sources: ['sdk'],
+    sources: ['sdk', 'pe'],
     record: msg`epoch`,
   }),
   page({

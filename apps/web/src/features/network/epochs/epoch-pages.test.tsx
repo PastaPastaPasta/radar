@@ -35,6 +35,11 @@ const card = (id: string) =>
 
 const rows = (el: HTMLElement) => within(el).getAllByRole('row').slice(1)
 
+/** The figure under a label in a card's key-value list, hint included. */
+const figure = (el: HTMLElement, label: string) =>
+  [...el.querySelectorAll('dt')].find((dt) => dt.textContent === label)?.nextElementSibling
+    ?.textContent
+
 const noDapi = getDapiTransport()
 beforeEach(() => {
   setDapiTransport(new FixtureDapiTransport())
@@ -262,7 +267,9 @@ describe('Epochs', () => {
       writeSourceMode('decentralized')
     })
     await waitFor(() =>
-      expect(document.querySelectorAll('[data-unavailable="mode"]')).toHaveLength(1),
+      expect(
+        document.getElementById('rewards')!.querySelectorAll('[data-unavailable="mode"]'),
+      ).toHaveLength(1),
     )
     const zone = document.getElementById('radar-zone')!
     // The section starts over in the new mode; once its first read has failed, nothing is loading any more and the
@@ -338,9 +345,10 @@ describe('Epochs', () => {
     writeSourceMode('decentralized')
     renderAt('/epochs')
     await card('current-epoch')
-    await waitFor(() =>
-      expect(document.querySelectorAll('[data-unavailable="mode"]')).toHaveLength(1),
-    )
+    const rewardsNotice = () =>
+      document.getElementById('rewards')!.querySelectorAll('[data-unavailable="mode"]')
+    await waitFor(() => expect(rewardsNotice()).toHaveLength(1))
+    expect(document.querySelectorAll('[data-unavailable="mode"]')).toHaveLength(2)
     const rewards = await card('rewards')
     await waitFor(() => expect(rewards).toHaveTextContent('Core block rewards to Core block'))
     const upcoming = await card('upcoming')
@@ -348,6 +356,97 @@ describe('Epochs', () => {
     expect(document.getElementById('history')).toBeNull()
     const proposers = await card('proposers')
     await waitFor(() => expect(rows(proposers)).toHaveLength(20))
+  })
+})
+
+describe('Epoch activity', () => {
+  it('lists the current epoch’s activity so far as Platform Explorer’s, with no rate yet @G11', async () => {
+    renderAt('/epochs')
+    const activity = await card('epoch-activity')
+    await waitFor(() => expect(figure(activity, 'Transitions')).toMatch(/^20Every/))
+    expect(activity).toHaveTextContent('Activity so far')
+    expect(activity).toHaveAttribute('data-reports', 'pe')
+    expect(figure(activity, 'Transitions per second')).toBeUndefined()
+    expect(figure(activity, 'Masternode votes')).toMatch(/^0/)
+    expect(figure(activity, 'Top voter')).toBe('—')
+  })
+
+  it('shows a finished epoch’s transitions, rate, documents, names, votes and top voter @G11', async () => {
+    renderAt('/epoch/86')
+    const activity = await card('epoch-activity')
+    await waitFor(() =>
+      expect(figure(activity, 'Transitions')).toBe(
+        '963Every state transition, failed ones included',
+      ),
+    )
+    expect(within(activity).getByRole('heading', { name: 'Activity' })).toBeInTheDocument()
+    expect(activity).toHaveAttribute('data-reports', 'pe')
+    expect(figure(activity, 'Transitions per second')).toBe('0.00122Averaged over the whole epoch')
+    expect(figure(activity, 'Average block time')).toBe('141.5 s')
+    expect(figure(activity, 'Documents created')).toMatch(/^208Document creates that succeeded/)
+    expect(figure(activity, 'Documents deleted')).toMatch(/^6Document deletes/)
+    expect(figure(activity, 'Names registered')).toMatch(/^30DPNS name creates/)
+    expect(figure(activity, 'Contested creates')).toMatch(/^6Document creates that entered/)
+    expect(figure(activity, 'Masternode votes')).toMatch(/^152Vote transitions/)
+    expect(figure(activity, 'Top voter')).toMatch(/7 towards, 4 abstain, 6 lock$/)
+    expect(
+      activity.querySelector('a[href="/identity/4oGEMpjpaj3qfZfaUMnC8nPLFjyYpGHgVuzrTHBgKQj4"]'),
+    ).not.toBeNull()
+    expect(figure(activity, 'Most-voted resource')).toBe(
+      'chr1st1an.dashIts votes in every epoch: 14 towards, 0 abstain, 0 lock',
+    )
+    expect(activity.querySelector('a[href^="/contest/chr1st1an"]')).not.toBeNull()
+  })
+
+  it('shows a dash for what Platform Explorer did not count @G11', async () => {
+    const body = await fixtureBody<Record<string, unknown>>('pe', 'mainnet', 'epoch__86')
+    server.use(
+      http.get('*/epoch/86', () =>
+        HttpResponse.json({
+          ...body,
+          tps: null,
+          avgBlockTime: null,
+          topVotedResource: { ...(body.topVotedResource as object), resourceValue: null },
+        }),
+      ),
+    )
+    renderAt('/epoch/86')
+    const activity = await card('epoch-activity')
+    await waitFor(() => expect(figure(activity, 'Transitions')).toMatch(/^963/))
+    expect(figure(activity, 'Transitions per second')).toBe('—Averaged over the whole epoch')
+    expect(figure(activity, 'Average block time')).toBe('—')
+    expect(figure(activity, 'Most-voted resource')).toBe('—')
+  })
+
+  it('needs Platform Explorer, so Decentralized only mode says so and asks it nothing @G11', async () => {
+    writeSourceMode('decentralized')
+    const asked: string[] = []
+    server.events.on('request:start', ({ request }) => {
+      if (new URL(request.url).pathname.endsWith('/epoch/86')) asked.push(request.url)
+    })
+    renderAt('/epoch/86')
+    const activity = await card('epoch-activity')
+    await waitFor(() => expect(activity.querySelector('[data-unavailable="mode"]')).not.toBeNull())
+    await waitFor(() =>
+      expect(document.getElementById('epoch-totals')).toHaveTextContent('Processing fees'),
+    )
+    expect(figure(activity, 'Transitions')).toBeUndefined()
+    expect(asked).toEqual([])
+  })
+
+  it('counts each epoch’s transitions in the list @G11', async () => {
+    renderAt('/epochs')
+    const range = await card('range')
+    await waitFor(() => expect(rows(range)).toHaveLength(20))
+    expect(within(range).getByRole('columnheader', { name: 'Transitions' })).toBeInTheDocument()
+    await waitFor(() =>
+      expect(within(rows(range)[2]!).getByRole('cell', { name: '963' })).toBeInTheDocument(),
+    )
+    await waitFor(() =>
+      expect(
+        within(rows(range)[0]!).getByRole('cell', { name: '20 (so far)' }),
+      ).toBeInTheDocument(),
+    )
   })
 })
 
