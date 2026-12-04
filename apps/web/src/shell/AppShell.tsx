@@ -57,7 +57,12 @@ export function AppShell({ children }: { children?: ReactNode }) {
             <ShellBar />
             <SourceModeMark place="strip" />
             <RouteAnnouncer />
-            <main key={locale} id="main" tabIndex={-1} className="dh-container min-h-[60vh] py-6">
+            <main
+              key={locale}
+              id="main"
+              tabIndex={-1}
+              className="dh-container min-h-[60vh] py-3 sm:py-6"
+            >
               <SectionNav />
               <ErrorBoundary>
                 <NetworkGate>{children ?? <Outlet />}</NetworkGate>

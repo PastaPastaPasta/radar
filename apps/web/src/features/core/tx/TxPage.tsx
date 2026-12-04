@@ -97,7 +97,7 @@ export function TxPage({ txid }: { txid: string }) {
   }
   if (tx.isError && !tx.data) {
     return (
-      <div className="dh-container" style={{ paddingBlock: '48px 80px' }}>
+      <div style={{ paddingBlock: '48px 80px' }}>
         <ErrorState error={tx.error} source="dapi" onRetry={() => void tx.refetch()} />
       </div>
     )
@@ -405,7 +405,7 @@ function TxView({
         {coinjoin ? <CoinJoinNote /> : null}
       </CoreBand>
 
-      <div className="dh-container" style={{ paddingBlock: '28px 64px' }}>
+      <div style={{ paddingBlock: '28px 64px' }}>
         <SectionIndex
           sections={[
             ...(info && payload ? [{ id: 'payload', label: t`Payload` }] : []),

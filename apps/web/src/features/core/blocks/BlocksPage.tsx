@@ -761,7 +761,7 @@ export function BlocksPage({
         />
       </CoreBand>
 
-      <div className="dh-container" style={{ paddingBlock: '28px 64px' }}>
+      <div style={{ paddingBlock: '28px 64px' }}>
         <Section
           id="blocks"
           title={dateLabel ? t`Blocks on ${dateLabel}` : t`Latest blocks`}

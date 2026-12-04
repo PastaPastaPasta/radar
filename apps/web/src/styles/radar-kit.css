@@ -126,10 +126,14 @@
   margin: 0;
   vertical-align: middle;
 }
-.rx-sources .dh-spin {
+.rx-sources .dh-spin,
+.rx-srcline .dh-spin {
+  flex: none;
+  display: inline-block;
   width: 12px;
   height: 12px;
   border-width: 2px;
+  vertical-align: -1px;
 }
 .rx-srcline {
   display: inline-flex;
@@ -169,7 +173,10 @@
   color: var(--dh-ink-2);
 }
 
-/* the header's live Core height: dot, "Core", number, ChainLock, and the connection word only when it is not live */
+/* the header's live Core height: dot, "Core", number, ChainLock, and the connection word only when degraded */
+dashhq-bar > [slot='actions'] {
+  gap: 10px;
+}
 .rx-hdrtip {
   display: inline-flex;
   align-items: center;
@@ -184,7 +191,7 @@
 .rx-hdrtip__link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   padding: 4px 8px;
   border-radius: var(--dh-r2);
   color: var(--dh-ink);
@@ -208,10 +215,18 @@
   color: var(--dh-good);
 }
 .rx-hdrtip__state {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--dh-warn-soft);
+  font-size: 12px;
+  line-height: 1.35;
   font-weight: var(--dh-w-strong);
   color: var(--dh-warn);
 }
 .rx-hdrtip[data-connection='stopped'] .rx-hdrtip__state {
+  background: var(--dh-bad-soft);
   color: var(--dh-bad);
 }
 .rx-hdrtip__short {
@@ -222,6 +237,32 @@
 }
 .rx-hdrtip[data-connection='stopped'] .rx-hdrtip__short {
   color: var(--dh-bad);
+}
+@media (min-width: 600px) {
+  dashhq-bar .rx-hdr-search {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 32px;
+    padding: 0 7px 0 10px;
+    border: 1px solid var(--dh-line-2);
+    border-radius: var(--dh-r2);
+    background: var(--dh-sunken);
+    color: var(--dh-ink-2);
+    font: var(--dh-w-ui) var(--dh-fs-sm) / 1 var(--dh-font);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  dashhq-bar .rx-hdr-search:hover {
+    border-color: var(--dh-ink-2);
+    background: var(--dh-surface);
+    color: var(--dh-ink);
+  }
+  dashhq-bar .rx-hdr-search:focus-visible {
+    outline: var(--dh-ring-w) solid var(--dh-focus);
+    outline-offset: 1px;
+  }
 }
 /* the mark that Decentralized only mode is on. In the bar it is a glyph alone: the bar has no room for a word beside
    the section links at any width. Below 412 px the bar has no room for the glyph either (the product name would be
@@ -303,8 +344,8 @@
     gap: 2px;
   }
   .rx-hdrtip__link {
-    padding: 4px;
-    gap: 6px;
+    padding: 4px 6px;
+    gap: 8px;
   }
   .rx-hdrtip:not([data-connection='live']) .rx-hdrtip__lock {
     display: none;
@@ -1150,12 +1191,12 @@ button.rx-srcline:hover {
   display: none;
 }
 .rx-secrail > nav[data-more-start='true'] {
-  --cut-start: 18px;
-  --fade-start: 14px;
+  --cut-start: 22px;
+  --fade-start: 16px;
 }
 .rx-secrail > nav[data-more-end='true'] {
-  --cut-end: 18px;
-  --fade-end: 14px;
+  --cut-end: 22px;
+  --fade-end: 16px;
 }
 /* The page you are on: ink, a little heavier, on a rule in the layer's hue. The others stay links. */
 .rx-secrail a {

@@ -18,8 +18,10 @@ export function HeaderTip() {
   useLiveConnectionFeed(net)
   const view = useLiveView()
   const tip = useQuery(coreQueries.tip(net))
+  // Passive cache read: when a page already fetched status, show its block height immediately without an extra request.
+  const status = useQuery({ ...coreQueries.status(net), enabled: false })
   const lock = useQuery(coreQueries.chainLock(net))
-  const height = tip.data?.data.height
+  const height = tip.data?.data.height ?? status.data?.data.blocks
   const covers = height !== undefined && lock.data ? lock.data.data.height >= height : undefined
   const claim = lock.data?.data.claim
   const locked = covers === undefined ? undefined : covers && !claim
@@ -31,6 +33,7 @@ export function HeaderTip() {
         : covers
           ? t`ChainLock reported by one node`
           : t`Not ChainLocked yet`
+  const degraded = view.state !== 'live' && view.state !== 'connecting'
   return (
     <div
       className="rx-hdrtip"
@@ -54,7 +57,7 @@ export function HeaderTip() {
           {lockWord ? `, ${lockWord}` : ''}
         </span>
       </PageLink>
-      {view.state === 'live' ? null : (
+      {degraded ? (
         <>
           <span className="rx-hdrtip__state" aria-hidden="true">
             {view.word}
@@ -63,9 +66,9 @@ export function HeaderTip() {
             {view.short || view.word}
           </span>
         </>
-      )}
+      ) : null}
       <span className="dh-sr" aria-live="polite" aria-atomic="true" data-live-state={view.state}>
-        {view.state === 'live' ? '' : view.title}
+        {degraded ? view.title : ''}
       </span>
     </div>
   )

@@ -354,33 +354,45 @@
 }
 @media (max-width: 640px) {
   .rx-hero {
-    padding-top: 4px;
+    padding: 0 0 22px;
+  }
+  .rx-hero__kicker {
+    margin-bottom: 8px;
+  }
+  .rx-hero h1 {
+    font-size: clamp(25px, 6.6vw, 30px);
+    line-height: 1.08;
   }
   .rx-hero__lede {
-    margin-top: 12px;
-    font-size: 16px;
+    margin-top: 8px;
+    font-size: 14.5px;
+    line-height: 1.45;
   }
   .rx-figs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 20px;
-    margin-top: 22px;
+    gap: 8px 16px;
+    margin-top: 12px;
   }
   /* a difficulty or a supply is wider than a count: these go one to a row before they would run into each other */
   .rx-home__sec .rx-figs {
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   }
   .rx-fig__value {
-    font-size: 22px;
+    font-size: 20px;
   }
   .rx-figs > .rx-fig:nth-child(2n) > .rx-fig__src {
     left: auto;
     right: 0;
   }
+  .rx-hero .rx-home__src {
+    margin-top: 8px;
+  }
   .rx-hero__actions {
-    margin-top: 22px;
+    margin-top: 10px;
+    gap: 8px 12px;
   }
   .rx-hero__map {
-    margin-top: 20px;
+    margin-top: 10px;
   }
   .rx-maplegend {
     gap: 2px 12px;
