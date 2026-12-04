@@ -11,6 +11,7 @@ import type { PeIdentity } from '@/data/pe/schemas'
 import { sdkQueries } from '@/data/sdk/queries'
 import { IdentityRef, PageFrame, ScrollList, useNetwork, pagePosition } from '@/features/entity'
 import { nameLabel } from '../identity/common'
+import { FilterPanel } from '../blocks/list-chrome'
 import { usePeScroll } from '../pe-scroll'
 import { readIdentityInput } from '../identity/ids'
 import { formatInt } from '@/lib/format'
@@ -176,57 +177,67 @@ function IdentityList({ search }: { search: IdentitiesFilters }) {
     if (id === 'dates') setFilters({ from: undefined, to: undefined })
     else setFilters({ [id]: undefined })
   }
+  const panelCount =
+    (search.bal ? 1 : 0) +
+    (search.txs ? 1 : 0) +
+    (search.docs ? 1 : 0) +
+    (search.contracts ? 1 : 0) +
+    (search.from || search.to ? 1 : 0)
   return (
-    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
-      <TableTools>
-        <SegFilter
-          label={t`Identity type`}
-          value={type}
-          onChange={(id) => {
-            setFilters({ type: id === '' ? undefined : [id] })
-          }}
-          options={[
-            { id: '', label: t`All` },
-            ...IDENTITY_TYPES.map((x) => ({ id: x, label: typeLabel(x) })),
-          ]}
-        />
-        <RangeFilter
-          label={t`Balance (DASH)`}
-          value={rangeText(search.bal)}
-          onChange={(v) => {
-            setFilters({ bal: v })
-          }}
-        />
-        <RangeFilter
-          label={t`Transitions`}
-          value={rangeText(search.txs)}
-          onChange={(v) => {
-            setFilters({ txs: v })
-          }}
-        />
-        <RangeFilter
-          label={t`Documents`}
-          value={rangeText(search.docs)}
-          onChange={(v) => {
-            setFilters({ docs: v })
-          }}
-        />
-        <RangeFilter
-          label={t`Contracts`}
-          value={rangeText(search.contracts)}
-          onChange={(v) => {
-            setFilters({ contracts: v })
-          }}
-        />
-        <DateRangeFilter
-          label={t`Created`}
-          from={search.from}
-          to={search.to}
-          onChange={(r) => {
-            setFilters({ from: r.from, to: r.to })
-          }}
-        />
-      </TableTools>
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3">
+      <div>
+        <TableTools>
+          <SegFilter
+            label={t`Identity type`}
+            value={type}
+            onChange={(id) => {
+              setFilters({ type: id === '' ? undefined : [id] })
+            }}
+            options={[
+              { id: '', label: t`All` },
+              ...IDENTITY_TYPES.map((x) => ({ id: x, label: typeLabel(x) })),
+            ]}
+          />
+        </TableTools>
+        <FilterPanel count={panelCount}>
+          <RangeFilter
+            label={t`Balance (DASH)`}
+            value={rangeText(search.bal)}
+            onChange={(v) => {
+              setFilters({ bal: v })
+            }}
+          />
+          <RangeFilter
+            label={t`Transitions`}
+            value={rangeText(search.txs)}
+            onChange={(v) => {
+              setFilters({ txs: v })
+            }}
+          />
+          <RangeFilter
+            label={t`Documents`}
+            value={rangeText(search.docs)}
+            onChange={(v) => {
+              setFilters({ docs: v })
+            }}
+          />
+          <RangeFilter
+            label={t`Contracts`}
+            value={rangeText(search.contracts)}
+            onChange={(v) => {
+              setFilters({ contracts: v })
+            }}
+          />
+          <DateRangeFilter
+            label={t`Created`}
+            from={search.from}
+            to={search.to}
+            onChange={(r) => {
+              setFilters({ from: r.from, to: r.to })
+            }}
+          />
+        </FilterPanel>
+      </div>
       {tokens.length > 0 ? (
         <ActiveFilters
           matches={total ?? rows.length}

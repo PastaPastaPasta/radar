@@ -295,4 +295,32 @@ describe('the map model', () => {
     expect(labels.find((l) => l.id === 'd')!.x).toBeLessThan(990)
     expect(placeLabels([box('a', 500, 100), box('b', 503, 101)], bounds, 1)).toHaveLength(1)
   })
+
+  it('keeps city labels clear of significant discs while still labelling major cities ringed by tiny dots @RA-50', () => {
+    const bounds = regionBox('world')
+    const boxes = [
+      { id: 'falkenstein', x: 534, y: 98, r: 16, w: 220, h: 36 },
+      { id: 'frankfurt', x: 524, y: 100, r: 13, w: 320, h: 36 },
+      { id: 'us-east', x: 290, y: 118, r: 6, w: 150, h: 36 },
+      { id: 'us-mid', x: 240, y: 112, r: 5, w: 150, h: 36 },
+      { id: 'speck-e', x: 565, y: 98, r: 1.5, w: 80, h: 36 },
+      { id: 'speck-s', x: 534, y: 125, r: 1.5, w: 80, h: 36 },
+    ]
+    const labels = placeLabels(boxes, bounds, 4)
+    expect(labels.map((l) => l.id)).toContain('falkenstein')
+    const boxOf = new Map(boxes.map((b) => [b.id, b]))
+    for (const l of labels) {
+      const own = boxOf.get(l.id)!
+      for (const other of boxes) {
+        if (other.id === l.id || other.r <= 2) continue
+        const h = Math.max(other.r * 0.85, 1.5)
+        const hits =
+          l.x < other.x + h &&
+          other.x - h < l.x + own.w &&
+          l.y < other.y + h &&
+          other.y - h < l.y + own.h
+        expect(hits, `${l.id} label overlaps ${other.id} disc`).toBe(false)
+      }
+    }
+  })
 })
