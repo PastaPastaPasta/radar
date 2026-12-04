@@ -1149,6 +1149,15 @@ stories:
     prod:
       - https://pe.dashhq.org/transactions
     phone: false
+  - id: PE-39
+    group: 'Platform Explorer (PE): compare with pe.dashhq.org / testnet.pe.dashhq.org'
+    shard: S4
+    story: As a developer I want Platform Explorer's REST API documented next to Radar's
+    acceptance: '`/api/platform`: base URLs per network, a searchable endpoint index grouped by resource with method, path, query parameters, known server issues, a ready-to-copy curl command and an Open link for the current network, deep links by `?q=` and `#endpoint`, and a pointer to the SDK reference for reading Platform without a hosted API'
+    radar_start: /api/platform
+    prod:
+      - https://pe.dashhq.org/api
+    phone: true
   - id: IN-01
     group: 'Insight (IN): compare with insight.dash.org / insight.testnet.networks.dash.org'
     shard: S5

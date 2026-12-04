@@ -19,4 +19,6 @@ export const netD: RouteCase[] = [
   { path: '/changes', h1: H1.changes, decentralized: 'unavailable' },
   { path: '/changes?kind=pose', h1: H1.changes, decentralized: 'unavailable' },
   { path: '/api', h1: 'Radar API', decentralized: 'data' },
+  { path: '/api/platform', h1: 'Platform API', decentralized: 'data', data: '[data-endpoint]' },
+  { path: '/api/platform?q=identity', h1: 'Platform API', decentralized: 'data' },
 ]

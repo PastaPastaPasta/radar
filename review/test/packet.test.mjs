@@ -14,8 +14,8 @@ const script = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'pa
 describe('stories.yaml and shards', () => {
   const stories = loadStories()
 
-  it('has all 172 stories, each in exactly one shard', () => {
-    assert.equal(stories.length, 172)
+  it('has all 173 stories, each in exactly one shard', () => {
+    assert.equal(stories.length, 173)
     const seen = new Map()
     for (const shard of SHARDS) {
       for (const s of buildPacket({ shard }).storiesJson) {
@@ -23,7 +23,7 @@ describe('stories.yaml and shards', () => {
         seen.set(s.id, shard)
       }
     }
-    assert.equal(seen.size, 172)
+    assert.equal(seen.size, 173)
   })
 
   it('places boundary stories as the shard table says', () => {

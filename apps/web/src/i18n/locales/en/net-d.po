@@ -16,6 +16,9 @@ msgstr ""
 msgid ", so the figures below may be out of date."
 msgstr ", so the figures below may be out of date."
 
+msgid "(opens in a new tab)"
+msgstr "(opens in a new tab)"
+
 #. placeholder {0}: b.bannedOut
 msgid "{0, plural, one {# PoSe-banned evonode is not counted: it serves nothing until it is revived.} other {# PoSe-banned evonodes are not counted: they serve nothing until they are revived.}}"
 msgstr "{0, plural, one {# PoSe-banned evonode is not counted: it serves nothing until it is revived.} other {# PoSe-banned evonodes are not counted: they serve nothing until they are revived.}}"
@@ -70,6 +73,9 @@ msgstr "{claimTotal, plural, one {# masternode} other {# masternodes}}"
 msgid "{claimTotal, plural, one {# reachable address} other {# reachable addresses}}"
 msgstr "{claimTotal, plural, one {# reachable address} other {# reachable addresses}}"
 
+msgid "{count} of {total} endpoints match."
+msgstr "{count} of {total} endpoints match."
+
 msgid "{j, plural, one {Half run with # hosting provider.} other {Half run with # hosting providers.}}"
 msgstr "{j, plural, one {Half run with # hosting provider.} other {Half run with # hosting providers.}}"
 
@@ -111,6 +117,12 @@ msgstr "{pct} of these {tot} run in one city, {where}"
 msgid "{since, plural, one {Radar’s list is # block behind the chain.} other {Radar’s list is # blocks behind the chain.}}"
 msgstr "{since, plural, one {Radar’s list is # block behind the chain.} other {Radar’s list is # blocks behind the chain.}}"
 
+msgid "{title} (opens in a new tab)"
+msgstr "{title} (opens in a new tab)"
+
+msgid "{total} endpoints. “Radar reads this” marks the ones Radar itself calls."
+msgstr "{total} endpoints. “Radar reads this” marks the ones Radar itself calls."
+
 msgid "{unplaced, plural, one {# has no location the crawl could find; the shares count it as unknown.} other {# have no location the crawl could find; the shares count them as unknown.}}"
 msgstr "{unplaced, plural, one {# has no location the crawl could find; the shares count it as unknown.} other {# have no location the crawl could find; the shares count them as unknown.}}"
 
@@ -123,6 +135,9 @@ msgstr "<0.1%"
 msgid "200 while every network's data is fresh and saved, 503 with what is wrong otherwise. For uptime checks."
 msgstr "200 while every network's data is fresh and saved, 503 with what is wrong otherwise. For uptime checks."
 
+msgid "A document that isn't indexed yet answers 500 instead of being read from Platform."
+msgstr "A document that isn't indexed yet answers 500 instead of being read from Platform."
+
 msgid "A node reachable on both IPv4 and IPv6 counts at each address."
 msgstr "A node reachable on both IPv4 and IPv6 counts at each address."
 
@@ -131,6 +146,9 @@ msgstr "A summary of the speed tests from each vantage point."
 
 msgid "A time series of one distribution. days is 1, 7, 14, 30, 90 or 365; top is 1 to 20; dim=totals returns reachable addresses, enabled masternodes and reachable masternodes instead; addresses are not nodes, since one node can answer on several networks."
 msgstr "A time series of one distribution. days is 1, 7, 14, 30, 90 or 365; top is 1 to 20; dim=totals returns reachable addresses, enabled masternodes and reachable masternodes instead; addresses are not nodes, since one node can answer on several networks."
+
+msgid "A value that isn't base64 JSON answers 500 instead of 400."
+msgstr "A value that isn't base64 JSON answers 500 instead of 400."
 
 msgid "Address"
 msgstr "Address"
@@ -144,8 +162,14 @@ msgstr "Addresses of nodes that aren't masternodes are never published, only cou
 msgid "All reachable addresses"
 msgstr "All reachable addresses"
 
+msgid "Always answers 500 at the moment."
+msgstr "Always answers 500 at the moment."
+
 msgid "Americas"
 msgstr "Americas"
+
+msgid "An identity's, contract's, token's or address's transitions"
+msgstr "An identity's, contract's, token's or address's transitions"
 
 #. placeholder {0}: formatInt(more)
 msgid "and {0} more"
@@ -157,12 +181,21 @@ msgstr "Answered the crawl"
 msgid "Answered the last crawl"
 msgstr "Answered the last crawl"
 
+msgid "Answers 500 on testnet at the moment."
+msgstr "Answers 500 on testnet at the moment."
+
 msgid "Asia and Oceania"
 msgstr "Asia and Oceania"
+
+msgid "Asks Tenderdash whether a signed state transition would be accepted (CheckTx), without broadcasting it."
+msgstr "Asks Tenderdash whether a signed state transition would be accepted (CheckTx), without broadcasting it."
 
 #. placeholder {0}: formatInt(smallest)
 msgid "At this size, cities with fewer than {0} are drawn at the smallest size."
 msgstr "At this size, cities with fewer than {0} are drawn at the smallest size."
+
+msgid "Average block time over a window, cut into intervals."
+msgstr "Average block time over a window, cut into intervals."
 
 msgid "Back in the list"
 msgstr "Back in the list"
@@ -170,6 +203,9 @@ msgstr "Back in the list"
 #. placeholder {0}: formatInt(Number(height))
 msgid "Banned at block {0}"
 msgstr "Banned at block {0}"
+
+msgid "Base URLs"
+msgstr "Base URLs"
 
 msgid "Block"
 msgstr "Block"
@@ -182,14 +218,32 @@ msgstr "block {0}"
 msgid "Block {0}"
 msgstr "Block {0}"
 
+msgid "Blocks"
+msgstr "Blocks"
+
+msgid "Blocks and state transitions: Platform keeps state, not history"
+msgstr "Blocks and state transitions: Platform keeps state, not history"
+
+msgid "Blocks one validator proposed over a window, cut into intervals."
+msgstr "Blocks one validator proposed over a window, cut into intervals."
+
+msgid "Blocks, newest or oldest first, filtered by epoch, height, gas, transaction count, proposer or quorum."
+msgstr "Blocks, newest or oldest first, filtered by epoch, height, gas, transaction count, proposer or quorum."
+
 msgid "Both networks"
 msgstr "Both networks"
+
+msgid "Broadcasts a signed state transition, as base64 or hex."
+msgstr "Broadcasts a signed state transition, as base64 or hex."
 
 msgid "Change"
 msgstr "Change"
 
 msgid "Changes"
 msgstr "Changes"
+
+msgid "Charts and statistics over time"
+msgstr "Charts and statistics over time"
 
 msgid "Checks a masternode now with a P2P handshake to its registered address. Five checks a minute per client; a result under a minute old is returned again."
 msgstr "Checks a masternode now with a P2P handshake to its registered address. Five checks a minute per client; a result under a minute old is returned again."
@@ -206,6 +260,9 @@ msgstr "Cities, largest first"
 msgid "Clear all"
 msgstr "Clear all"
 
+msgid "Clear the filter"
+msgstr "Clear the filter"
+
 msgid "Clear the filters"
 msgstr "Clear the filters"
 
@@ -215,17 +272,36 @@ msgstr "Clear them"
 msgid "Close"
 msgstr "Close"
 
+msgid "Contested resources (such as DPNS names), filtered by contract, type, time and whether voting has ended."
+msgstr "Contested resources (such as DPNS names), filtered by contract, type, time and whether voting has ended."
+
+msgid "Contested resources and votes"
+msgstr "Contested resources and votes"
+
+msgid "Contests: contenders, tallies and each masternode's vote"
+msgstr "Contests: contenders, tallies and each masternode's vote"
+
 msgid "Copy command"
 msgstr "Copy command"
 
 msgid "Copy link to {title}"
 msgstr "Copy link to {title}"
 
+#. placeholder {0}: networkName(n)
+msgid "Copy the {0} base URL"
+msgstr "Copy the {0} base URL"
+
+msgid "Copy the curl command for {title}"
+msgstr "Copy the curl command for {title}"
+
 msgid "Copy URL of {title}"
 msgstr "Copy URL of {title}"
 
 msgid "Core P2P address"
 msgstr "Core P2P address"
+
+msgid "Core's quorum info for one quorum type and hash."
+msgstr "Core's quorum info for one quorum type and hash."
 
 msgid "Core's version-bits deployments (Dash Core 24 and evo_shares): their state, windows, signalling and outlook."
 msgstr "Core's version-bits deployments (Dash Core 24 and evo_shares): their state, windows, signalling and outlook."
@@ -255,8 +331,47 @@ msgstr "Countries, largest first"
 msgid "Country: {0}"
 msgstr "Country: {0}"
 
+msgid "Credit movements in and out of one identity: top-ups, transfers and withdrawals."
+msgstr "Credit movements in and out of one identity: top-ups, transfers and withdrawals."
+
+msgid "Credits entering the shielded pool over a window, cut into intervals."
+msgstr "Credits entering the shielded pool over a window, cut into intervals."
+
+msgid "Credits leaving the shielded pool over a window, cut into intervals."
+msgstr "Credits leaving the shielded pool over a window, cut into intervals."
+
+msgid "Credits shielded and unshielded in a window, and transitions of each shielded type."
+msgstr "Credits shielded and unshielded in a window, and transitions of each shielded type."
+
+msgid "Credits shielded over a window, cut into intervals."
+msgstr "Credits shielded over a window, cut into intervals."
+
+msgid "Credits unshielded over a window, cut into intervals."
+msgstr "Credits unshielded over a window, cut into intervals."
+
+msgid "DAPI proves"
+msgstr "DAPI proves"
+
 msgid "Dash Core's published releases from GitHub, newest first, refreshed hourly."
 msgstr "Dash Core's published releases from GitHub, newest first, refreshed hourly."
+
+msgid "Data contracts"
+msgstr "Data contracts"
+
+msgid "Data contracts ranked by activity in a window."
+msgstr "Data contracts ranked by activity in a window."
+
+msgid "Data contracts, and documents by id or by one of the contract's indexes"
+msgstr "Data contracts, and documents by id or by one of the contract's indexes"
+
+msgid "Data contracts, filtered by owner, system or token contracts, document count, description or keywords."
+msgstr "Data contracts, filtered by owner, system or token contracts, document count, description or keywords."
+
+msgid "Decodes a serialized state transition sent as base64."
+msgstr "Decodes a serialized state transition sent as base64."
+
+msgid "Devnets"
+msgstr "Devnets"
 
 msgid "Did not answer the crawl"
 msgstr "Did not answer the crawl"
@@ -264,11 +379,20 @@ msgstr "Did not answer the crawl"
 msgid "DKG: {d}"
 msgstr "DKG: {d}"
 
+msgid "Documents"
+msgstr "Documents"
+
 msgid "Each block pays one masternode. The newest one’s city is ringed on the map."
 msgstr "Each block pays one masternode. The newest one’s city is ringed on the map."
 
 msgid "Enabled"
 msgstr "Enabled"
+
+msgid "Endpoints"
+msgstr "Endpoints"
+
+msgid "Epochs, evonodes' blocks in an epoch and the protocol upgrade vote"
+msgstr "Epochs, evonodes' blocks in an epoch and the protocol upgrade vote"
 
 msgid "Europe"
 msgstr "Europe"
@@ -282,6 +406,9 @@ msgstr "Every reachable address the latest crawl found, counted per city without
 msgid "Every registered masternode with its latest port check, user agent, location, hosting, uptime and DKG readiness. The map is drawn from this."
 msgstr "Every registered masternode with its latest port check, user agent, location, hosting, uptime and DKG readiness. The map is drawn from this."
 
+msgid "Every revision of one document."
+msgstr "Every revision of one document."
+
 msgid "Everything"
 msgstr "Everything"
 
@@ -294,17 +421,35 @@ msgstr "Evo"
 msgid "Evonodes"
 msgstr "Evonodes"
 
+msgid "Evonodes as Platform validators, filtered by active or banned, blocks proposed and their last block."
+msgstr "Evonodes as Platform validators, filtered by active or banned, blocks proposed and their last block."
+
 msgid "Evonodes' Platform rewards in credits: the current epoch, the protocol upgrade vote, returns, up to 120 epochs, who proposes next and every evonode."
 msgstr "Evonodes' Platform rewards in credits: the current epoch, the protocol upgrade vote, returns, up to 120 epochs, who proposes next and every evonode."
 
 msgid "Examples"
 msgstr "Examples"
 
+msgid "Fees one validator earned over a window, cut into intervals."
+msgstr "Fees one validator earned over a window, cut into intervals."
+
+msgid "Fees paid over a window, cut into intervals."
+msgstr "Fees paid over a window, cut into intervals."
+
+msgid "Filter by path, parameter or description"
+msgstr "Filter by path, parameter or description"
+
 msgid "Filter masternodes"
 msgstr "Filter masternodes"
 
 msgid "Filters"
 msgstr "Filters"
+
+msgid "Finds blocks, transitions, identities, names, contracts, documents, tokens and validators by id, height or name."
+msgstr "Finds blocks, transitions, identities, names, contracts, documents, tokens and validators by id, height or name."
+
+msgid "Full documentation"
+msgstr "Full documentation"
 
 msgid "Half of the {tot} are in {cities}"
 msgstr "Half of the {tot} are in {cities}"
@@ -331,11 +476,29 @@ msgstr "Hosting providers, largest first"
 msgid "Hosting: {0}"
 msgstr "Hosting: {0}"
 
+msgid "How many contests there are, how many are pending and how many votes were cast."
+msgstr "How many contests there are, how many are pending and how many votes were cast."
+
+msgid "How many transitions of each type and batch action a window had."
+msgstr "How many transitions of each type and batch action a window had."
+
 msgid "How the data is collected"
 msgstr "How the data is collected"
 
+msgid "Identities"
+msgstr "Identities"
+
+msgid "Identities, filtered by type, balance and activity, sorted by balance or transaction count."
+msgstr "Identities, filtered by type, balance and activity, sorted by balance or transaction count."
+
+msgid "Identities: balance, keys, nonces and names"
+msgstr "Identities: balance, keys, nonces and names"
+
 msgid "In the paths, {NET} is mainnet or testnet. Amounts are in duffs (1 DASH = 100,000,000 duffs) except Platform amounts, which are in credits (1 DASH = 100,000,000,000 credits). Times are unix seconds."
 msgstr "In the paths, {NET} is mainnet or testnet. Amounts are in duffs (1 DASH = 100,000,000 duffs) except Platform amounts, which are in credits (1 DASH = 100,000,000,000 credits). Times are unix seconds."
+
+msgid "It can intermittently answer 500, like /validators; retry."
+msgstr "It can intermittently answer 500, like /validators; retry."
 
 msgid "It is a regular masternode, and this view counts evonodes. The ring marks where it is."
 msgstr "It is a regular masternode, and this view counts evonodes. The ring marks where it is."
@@ -352,8 +515,20 @@ msgstr "It is PoSe-banned, so it is not counted here. The ring marks where it is
 msgid "It is the only counted masternode in {city}."
 msgstr "It is the only counted masternode in {city}."
 
+msgid "It never finds Platform addresses, and an empty query or one with characters other than letters, digits, spaces, dots and dashes answers 500."
+msgstr "It never finds Platform addresses, and an empty query or one with characters other than letters, digits, spaces, dots and dashes answers 500."
+
+msgid "It returns every withdrawal at once and ignores page and limit."
+msgstr "It returns every withdrawal at once and ignores page and limit."
+
+msgid "It waits as long as the transition stays in the mempool, with no time limit."
+msgstr "It waits as long as the transition stays in the mempool, with no time limit."
+
 msgid "Kind of change"
 msgstr "Kind of change"
+
+msgid "Known issue:"
+msgstr "Known issue:"
 
 msgid "Last paid"
 msgstr "Last paid"
@@ -375,6 +550,12 @@ msgstr "Left the list"
 
 msgid "Link copied"
 msgstr "Link copied"
+
+msgid "Lists of every identity, contract or token sorted by balance or activity"
+msgstr "Lists of every identity, contract or token sorted by balance or activity"
+
+msgid "Lists take page (from 1), limit (up to 100) and order (asc or desc) and answer with resultSet and pagination; an empty page reports a total of -1. Time windows are ISO 8601 timestamps, and series take intervalsCount (2 to 100). Amounts are in credits (1 DASH = 100,000,000,000 credits). A value PE's schema rejects (a limit over 100, an unknown order) answers 500, not 400."
+msgstr "Lists take page (from 1), limit (up to 100) and order (asc or desc) and answer with resultSet and pagination; an empty page reports a total of -1. Time windows are ISO 8601 timestamps, and series take intervalsCount (2 to 100). Amounts are in credits (1 DASH = 100,000,000,000 credits). A value PE's schema rejects (a limit over 100, an unknown order) answers 500, not 400."
 
 msgid "Location"
 msgstr "Location"
@@ -410,17 +591,29 @@ msgstr "Masternode list changes need Radar's crawl"
 msgid "Masternode registrations and payments come from our own Dash node. Platform data comes from evonodes' DAPI, each answer confirmed by a second evonode. Reachability is measured from one vantage point, so a node that blocks or rate-limits the crawler shows as unreachable even when others can reach it."
 msgstr "Masternode registrations and payments come from our own Dash node. Platform data comes from evonodes' DAPI, each answer confirmed by a second evonode. Reachability is measured from one vantage point, so a node that blocks or rate-limits the crawler shows as unreachable even when others can reach it."
 
+msgid "Masternode votes across all contests, filtered by voter, contender, choice, power or time."
+msgstr "Masternode votes across all contests, filtered by voter, contender, choice, power or time."
+
 msgid "Masternodes"
 msgstr "Masternodes"
 
+msgid "Mints, burns, transfers and other actions on one token."
+msgstr "Mints, burns, transfers and other actions on one token."
+
 msgid "More than half in one"
 msgstr "More than half in one"
+
+msgid "Needs an index such as Platform Explorer"
+msgstr "Needs an index such as Platform Explorer"
 
 msgid "Network"
 msgstr "Network"
 
 msgid "never"
 msgstr "never"
+
+msgid "New identities over a window, cut into intervals."
+msgstr "New identities over a window, cut into intervals."
 
 msgid "No changes of this kind lately."
 msgstr "No changes of this kind lately."
@@ -430,6 +623,9 @@ msgstr "No changes recorded yet."
 
 msgid "No changes to the masternode list in the last 24 hours"
 msgstr "No changes to the masternode list in the last 24 hours"
+
+msgid "No endpoint matches this filter."
+msgstr "No endpoint matches this filter."
 
 msgid "No evonode matches these filters."
 msgstr "No evonode matches these filters."
@@ -455,20 +651,89 @@ msgstr "No provider on record"
 msgid "No provider on record (mostly Tor and I2P)"
 msgstr "No provider on record (mostly Tor and I2P)"
 
+msgid "None: Platform Explorer doesn't index devnets."
+msgstr "None: Platform Explorer doesn't index devnets."
+
 msgid "Not checked"
 msgstr "Not checked"
 
 msgid "Older payments of one masternode, newest first. Page with before set to the last height you got."
 msgstr "Older payments of one masternode, newest first. Page with before set to the last height you got."
 
+msgid "On mainnet the last-block fields in the list can be stale. It can intermittently answer 500; retry."
+msgstr "On mainnet the last-block fields in the list can be stale. It can intermittently answer 500; retry."
+
+msgid "One block by hash, with its header, quorum and transactions."
+msgstr "One block by hash, with its header, quorum and transactions."
+
+msgid "One contest, keyed by its index values as base64 JSON ([\"dash\",\"label\"] for a DPNS name), with its contenders and tallies."
+msgstr "One contest, keyed by its index values as base64 JSON ([\"dash\",\"label\"] for a DPNS name), with its contenders and tallies."
+
+msgid "One data contract, serialized as Platform stores it."
+msgstr "One data contract, serialized as Platform stores it."
+
+msgid "One data contract: its schema, owner, version, tokens and counts."
+msgstr "One data contract: its schema, owner, version, tokens and counts."
+
 msgid "One disc per city; its area is the count. A city is where the node's IP address is registered, so it marks a data centre's region, not a building."
 msgstr "One disc per city; its area is the count. A city is where the node's IP address is registered, so it marks a data centre's region, not a building."
+
+msgid "One document by id. Its contract and type are meant to let PE read one that isn't indexed yet."
+msgstr "One document by id. Its contract and type are meant to let PE read one that isn't indexed yet."
+
+msgid "One document, serialized as Platform stores it."
+msgstr "One document, serialized as Platform stores it."
+
+msgid "One epoch by its number."
+msgstr "One epoch by its number."
+
+msgid "One identity: balance, keys, names, revision and counts."
+msgstr "One identity: balance, keys, names, revision and counts."
+
+msgid "One identity's current nonce, for signing its next transition."
+msgstr "One identity's current nonce, for signing its next transition."
+
+msgid "One identity's nonce for one data contract."
+msgstr "One identity's nonce for one data contract."
+
+msgid "One identity's withdrawals to Core and their status, read from DAPI."
+msgstr "One identity's withdrawals to Core and their status, read from DAPI."
 
 msgid "One masternode: its list entry, collateral, keys, addresses, version history, uptime, payments, returns, changes and, for an evonode, Platform rewards."
 msgstr "One masternode: its list entry, collateral, keys, addresses, version history, uptime, payments, returns, changes and, for an evonode, Platform rewards."
 
 msgid "One masternode's speed-test runs from each vantage point, with its rank and combined grade."
 msgstr "One masternode's speed-test runs from each vantage point, with its rank and combined grade."
+
+msgid "One of the quorums /quorums lists, by hash, with its members. Older quorums answer 404."
+msgstr "One of the quorums /quorums lists, by hash, with its members. Older quorums answer 404."
+
+msgid "One Platform address (base58 or bech32m): balance, nonce and transaction counts."
+msgstr "One Platform address (base58 or bech32m): balance, nonce and transaction counts."
+
+msgid "One state transition by hash, decoded, with its status, fees and error."
+msgstr "One state transition by hash, decoded, with its status, fees and error."
+
+msgid "One token: its configuration, supply, distribution rules and price."
+msgstr "One token: its configuration, supply, distribution rules and price."
+
+msgid "One validator by its masternode identity."
+msgstr "One validator by its masternode identity."
+
+msgid "One validator by proTxHash: its blocks, rewards, identities and Core payout."
+msgstr "One validator by proTxHash: its blocks, rewards, identities and Core payout."
+
+msgid "One validator's blocks, fees and rewards per epoch."
+msgstr "One validator's blocks, fees and rewards per epoch."
+
+msgid "One validator's Core and Platform earnings in a window, with an estimate."
+msgstr "One validator's Core and Platform earnings in a window, with an estimate."
+
+msgid "One validator's income over a window, cut into intervals."
+msgstr "One validator's income over a window, cut into intervals."
+
+msgid "Open"
+msgstr "Open"
 
 msgid "Open masternode"
 msgstr "Open masternode"
@@ -484,6 +749,9 @@ msgstr "Operator payout address"
 
 msgid "Operator reward"
 msgstr "Operator reward"
+
+msgid "order_by is ignored, and the list is slow."
+msgstr "order_by is ignored, and the list is slow."
 
 msgid "Other versions"
 msgstr "Other versions"
@@ -503,6 +771,28 @@ msgstr "Payout and key changes"
 msgid "Per network"
 msgstr "Per network"
 
+msgid "Platform address balances and the shielded pool"
+msgstr "Platform address balances and the shielded pool"
+
+msgid "Platform addresses"
+msgstr "Platform addresses"
+
+msgid "Platform addresses and their balances."
+msgstr "Platform addresses and their balances."
+
+msgid "Platform API"
+msgstr "Platform API"
+
+#. placeholder {0}: networkName(net)
+msgid "Platform Explorer doesn't index {0}, so there is nothing to call there. The paths below are the same on mainnet and testnet; the Evo SDK reads a devnet directly."
+msgstr "Platform Explorer doesn't index {0}, so there is nothing to call there. The paths below are the same on mainnet and testnet; the Evo SDK reads a devnet directly."
+
+msgid "Platform Explorer is a hosted service. Radar doesn't contact it in Decentralized only mode; this page only describes it, and its examples go from your browser or terminal straight to Platform Explorer."
+msgstr "Platform Explorer is a hosted service. Radar doesn't contact it in Decentralized only mode; this page only describes it, and its examples go from your browser or terminal straight to Platform Explorer."
+
+msgid "Platform Explorer's REST API, which Radar reads for Platform lists, search and charts. No key is needed and CORS is open."
+msgstr "Platform Explorer's REST API, which Radar reads for Platform lists, search and charts. No key is needed and CORS is open."
+
 msgid "Platform HTTPS address"
 msgstr "Platform HTTPS address"
 
@@ -511,6 +801,12 @@ msgstr "Platform node ID"
 
 msgid "Platform P2P address"
 msgstr "Platform P2P address"
+
+msgid "Platform's state can also be read straight from evonodes over DAPI with the Dash Evo SDK. Each answer comes with a proof that the SDK checks against the quorum's public key, so no single server has to be trusted. Radar does this in your browser for records, and the SDK reference lists which call backs each page."
+msgstr "Platform's state can also be read straight from evonodes over DAPI with the Dash Evo SDK. Each answer comes with a proof that the SDK checks against the quorum's public key, so no single server has to be trusted. Radar does this in your browser for records, and the SDK reference lists which call backs each page."
+
+msgid "Platform's validator quorums and their health."
+msgstr "Platform's validator quorums and their health."
 
 msgid "PoSe bans and revivals"
 msgstr "PoSe bans and revivals"
@@ -536,17 +832,27 @@ msgstr "Providers"
 msgid "Public key on chain"
 msgstr "Public key on chain"
 
+#. placeholder {0}: needs.map((n) => `:${n}`).join(', ')
+msgid "Put a value in for {0} to call it."
+msgstr "Put a value in for {0} to call it."
+
 msgid "Quantum safe"
 msgstr "Quantum safe"
 
 msgid "Quantum safety unknown"
 msgstr "Quantum safety unknown"
 
+msgid "Query:"
+msgstr "Query:"
+
 msgid "Radar API"
 msgstr "Radar API"
 
 msgid "Radar doesn't crawl devnets."
 msgstr "Radar doesn't crawl devnets."
+
+msgid "Radar reads this"
+msgstr "Radar reads this"
 
 msgid "Radar's last crawl finished"
 msgstr "Radar's last crawl finished"
@@ -582,6 +888,27 @@ msgstr "Regular masternodes only"
 msgid "Remove the filter {0}"
 msgstr "Remove the filter {0}"
 
+msgid "required"
+msgstr "required"
+
+msgid "Resources"
+msgstr "Resources"
+
+msgid "Response shapes and more examples are in Platform Explorer's own documentation. The routes come from its source code, which this list follows."
+msgstr "Response shapes and more examples are in Platform Explorer's own documentation. The routes come from its source code, which this list follows."
+
+msgid "Routes in the source"
+msgstr "Routes in the source"
+
+msgid "SDK reference"
+msgstr "SDK reference"
+
+msgid "Search"
+msgstr "Search"
+
+msgid "Search across every kind of record"
+msgstr "Search across every kind of record"
+
 #. placeholder {0}: filter.q
 msgid "Search: {0}"
 msgstr "Search: {0}"
@@ -591,6 +918,12 @@ msgstr "Selection and latest blocks"
 
 msgid "Several cities"
 msgstr "Several cities"
+
+msgid "Several Platform addresses at once, up to 100."
+msgstr "Several Platform addresses at once, up to 100."
+
+msgid "Shielded pool"
+msgstr "Shielded pool"
 
 msgid "Show more"
 msgstr "Show more"
@@ -610,6 +943,21 @@ msgstr "Showing {0} of {1} countries"
 msgid "Showing {0} of {1} hosting providers"
 msgstr "Showing {0} of {1} hosting providers"
 
+msgid "Slow on testnet; a large contract can time out with a 500."
+msgstr "Slow on testnet; a large contract can time out with a 500."
+
+msgid "Some existing testnet epochs answer 400 \"not found\". The current epoch's finalized-only fields are null."
+msgstr "Some existing testnet epochs answer 400 \"not found\". The current epoch's finalized-only fields are null."
+
+msgid "State transitions whose hash was included more than once."
+msgstr "State transitions whose hash was included more than once."
+
+msgid "State transitions, filtered by type, batch action, status, owner, gas, token or time. Repeat transaction_type and batch_type for several."
+msgstr "State transitions, filtered by type, batch action, status, owner, gas, token or time. Repeat transaction_type and batch_type for several."
+
+msgid "Status and epochs"
+msgstr "Status and epochs"
+
 msgid "The 300 latest masternode list changes, newest first, and when recording started."
 msgstr "The 300 latest masternode list changes, newest first, and when recording started."
 
@@ -619,8 +967,14 @@ msgstr "The API itself is a hosted service, so this page only describes it while
 msgid "The API URLs are unchanged: https://radar.dashhq.org/api/v1/* returns the same documents as before."
 msgstr "The API URLs are unchanged: https://radar.dashhq.org/api/v1/* returns the same documents as before."
 
+msgid "The balance range is compared as text, so some valid ranges answer 400. order_by=documents_count is ignored."
+msgstr "The balance range is compared as text, so some valid ranges answer 400. order_by=documents_count is ignored."
+
 msgid "The block hashes the speed tests use."
 msgstr "The block hashes the speed tests use."
+
+msgid "The blocks one validator proposed."
+msgstr "The blocks one validator proposed."
 
 msgid "The crawl found no location for it, so it is not on the map."
 msgstr "The crawl found no location for it, so it is not on the map."
@@ -637,8 +991,41 @@ msgstr "The crawl lists no enabled masternode."
 msgid "The crawler's and the chain's state for each network: the latest crawl, our Dash node's sync and the payment index range."
 msgstr "The crawler's and the chain's state for each network: the latest crawl, our Dash node's sync and the payment index range."
 
+msgid "The current epoch: its start, end, fees, transactions and best validator."
+msgstr "The current epoch: its start, end, fees, transactions and best validator."
+
+msgid "The DASH price in USD that PE shows. Radar reads mainnet's for its USD estimates."
+msgstr "The DASH price in USD that PE shows. Radar reads mainnet's for its USD estimates."
+
+msgid "The data contracts one identity owns."
+msgstr "The data contracts one identity owns."
+
+msgid "The data contracts with the most transitions in a window."
+msgstr "The data contracts with the most transitions in a window."
+
+msgid "The documents of one data contract, optionally of one type, owner or revision range."
+msgstr "The documents of one data contract, optionally of one type, owner or revision range."
+
+msgid "The documents one identity owns, optionally of one type or deleted ones."
+msgstr "The documents one identity owns, optionally of one type or deleted ones."
+
 msgid "The filters leave it out, so it is not counted here. The ring marks where it is."
 msgstr "The filters leave it out, so it is not counted here. The ring marks where it is."
+
+msgid "The identities that hold one token, with their balances."
+msgstr "The identities that hold one token, with their balances."
+
+msgid "The identities with the most transactions in a window."
+msgstr "The identities with the most transactions in a window."
+
+msgid "The identity and data contract counts include every revision, so they are higher than the list totals."
+msgstr "The identity and data contract counts include every revision, so they are higher than the list totals."
+
+msgid "The identity that owns a DPNS name."
+msgstr "The identity that owns a DPNS name."
+
+msgid "The indexer's and the network's state: Platform and Tenderdash heights, versions, the current epoch and totals."
+msgstr "The indexer's and the network's state: Platform and Tenderdash heights, versions, the current epoch and totals."
 
 msgid "The latest changes to masternode registrations, newest first: new and removed masternodes, PoSe bans and revivals, changed addresses and keys."
 msgstr "The latest changes to masternode registrations, newest first: new and removed masternodes, PoSe bans and revivals, changed addresses and keys."
@@ -648,6 +1035,9 @@ msgstr "The latest crawl placed no reachable address."
 
 msgid "The latest finished crawl, the one a day before it and every distribution (dists[scope][dim]), with yields, Platform health and DKG readiness."
 msgstr "The latest finished crawl, the one a day before it and every distribution (dists[scope][dim]), with yields, Platform health and DKG readiness."
+
+msgid "The list's transaction counts are null; /platformAddress/:address/info has them."
+msgstr "The list's transaction counts are null; /platformAddress/:address/info has them."
 
 msgid "The map is drawn from Radar's crawl of mainnet and testnet."
 msgstr "The map is drawn from Radar's crawl of mainnet and testnet."
@@ -670,11 +1060,35 @@ msgstr "The only masternode counted runs in {where}"
 msgid "The only reachable address is in {where}"
 msgstr "The only reachable address is in {where}"
 
+msgid "The quorum signing Platform blocks now."
+msgstr "The quorum signing Platform blocks now."
+
+msgid "The quorums one validator is a member of."
+msgstr "The quorums one validator is a member of."
+
 msgid "The rest"
 msgstr "The rest"
 
+msgid "The shielded pool's balance and note count."
+msgstr "The shielded pool's balance and note count."
+
 msgid "The site and the API are served from documents the crawler publishes after each crawl, so they stay up when the crawler doesn't."
 msgstr "The site and the API are served from documents the crawler publishes after each crawl, so they stay up when the crawler doesn't."
+
+msgid "The sort key is orderBy here, not order_by, and the hash filter is ignored."
+msgstr "The sort key is orderBy here, not order_by, and the hash filter is ignored."
+
+msgid "The state transitions of several Platform addresses at once."
+msgstr "The state transitions of several Platform addresses at once."
+
+msgid "The state transitions one identity signed."
+msgstr "The state transitions one identity signed."
+
+msgid "The state transitions that moved credits to or from one Platform address."
+msgstr "The state transitions that moved credits to or from one Platform address."
+
+msgid "The state transitions that touched one data contract."
+msgstr "The state transitions that touched one data contract."
 
 msgid "The tick on each bar marks half of every reachable address."
 msgstr "The tick on each bar marks half of every reachable address."
@@ -682,14 +1096,50 @@ msgstr "The tick on each bar marks half of every reachable address."
 msgid "The tick on each bar marks half. Pick a city to ring it on the map, or a country or a provider to count only its masternodes."
 msgstr "The tick on each bar marks half. Pick a city to ring it on the map, or a country or a provider to count only its masternodes."
 
+msgid "The time range check is inverted: a start before the end answers 400. Use one bound at a time."
+msgstr "The time range check is inverted: a start before the end answers 400. Use one bound at a time."
+
+msgid "The tokens one identity created."
+msgstr "The tokens one identity created."
+
+msgid "The total counts every token, not the ranked ones, and pages can come back short."
+msgstr "The total counts every token, not the ranked ones, and pages can come back short."
+
+msgid "The votes cast in one contest, optionally by choice or masternode."
+msgstr "The votes cast in one contest, optionally by choice or masternode."
+
 msgid "This block couldn’t be read."
 msgstr "This block couldn’t be read."
 
 msgid "This masternode"
 msgstr "This masternode"
 
+msgid "This network"
+msgstr "This network"
+
+msgid "Tokens"
+msgstr "Tokens"
+
+msgid "Tokens ranked by transitions in a window."
+msgstr "Tokens ranked by transitions in a window."
+
+msgid "Tokens whose name contains the given text."
+msgstr "Tokens whose name contains the given text."
+
+msgid "Tokens, filtered by owner, contract, position, name or id."
+msgstr "Tokens, filtered by owner, contract, position, name or id."
+
+msgid "Tokens: supply, configuration, balances and prices"
+msgstr "Tokens: supply, configuration, balances and prices"
+
 msgid "Tools"
 msgstr "Tools"
+
+msgid "Transaction counts over a window, cut into intervals."
+msgstr "Transaction counts over a window, cut into intervals."
+
+msgid "Transactions"
+msgstr "Transactions"
 
 msgid "Unknown version"
 msgstr "Unknown version"
@@ -699,6 +1149,9 @@ msgstr "Unreachable"
 
 msgid "Uptime, 7 days"
 msgstr "Uptime, 7 days"
+
+msgid "Validators and quorums"
+msgstr "Validators and quorums"
 
 msgid "Version"
 msgstr "Version"
@@ -712,6 +1165,9 @@ msgstr "Voting address"
 msgid "Waiting for the chain’s tip…"
 msgstr "Waiting for the chain’s tip…"
 
+msgid "Waits until a broadcast state transition leaves the mempool."
+msgstr "Waits until a broadcast state transition leaves the mempool."
+
 msgid "What to count"
 msgstr "What to count"
 
@@ -720,6 +1176,12 @@ msgstr "When"
 
 msgid "Where the network runs, by city, country and hosting provider, from Radar's latest crawl."
 msgstr "Where the network runs, by city, country and hosting provider, from Radar's latest crawl."
+
+msgid "Which validators propose the next blocks."
+msgstr "Which validators propose the next blocks."
+
+msgid "Without a hosted API: the Evo SDK and DAPI"
+msgstr "Without a hosted API: the Evo SDK and DAPI"
 
 msgid "World"
 msgstr "World"

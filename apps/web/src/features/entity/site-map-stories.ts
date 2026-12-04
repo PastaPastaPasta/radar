@@ -126,6 +126,7 @@ export const PAGE_STORIES: Record<string, readonly string[]> = {
   '/tools/qr': ['IN-11'],
   '/sdk-reference': ['NX-73'],
   '/api': ['RA-90'],
+  '/api/platform': ['PE-39'],
   '/sources': ['PE-28', 'X-05'],
   '/saved': ['NX-06'],
   '/settings': ['NX-18', 'NX-62', 'NX-74', 'NX-75'],
