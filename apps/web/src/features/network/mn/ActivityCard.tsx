@@ -1,7 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro'
 import { useQuery } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
-import { useRef, useState, type ReactNode } from 'react'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Sourced } from '@/data/envelope'
 import type { Page } from '@/data/page'
 import type { PeQuery } from '@/data/pe/params'
@@ -44,22 +44,22 @@ export function moreBlocks(page: Page<PeBlockSummary>): boolean {
 }
 
 /**
- * The blocks with every transition the loaded pages list for them: a block whose pairs straddle two pages comes back on
- * both, each time with part of its transitions.
+ * The blocks with every transition the pages read so far list for them: a block whose pairs straddle two pages comes
+ * back on both, each time with part of its transitions. `seen` keeps them once a page leaves the chain's window.
  */
 export function withAllTxs(
   rows: readonly PeBlockSummary[],
   pages: readonly { data: Sourced<Page<PeBlockSummary>> | undefined }[],
+  seen = new Map<number, Set<unknown>>(),
 ): PeBlockSummary[] {
-  const txs = new Map<number, Set<unknown>>()
   for (const page of pages) {
     for (const b of page.data?.data.items ?? []) {
-      const seen = txs.get(b.header.height) ?? new Set()
-      b.txs.forEach((tx) => seen.add(tx))
-      txs.set(b.header.height, seen)
+      const txs = seen.get(b.header.height) ?? new Set()
+      b.txs.forEach((tx) => txs.add(tx))
+      seen.set(b.header.height, txs)
     }
   }
-  return rows.map((b) => ({ ...b, txs: [...(txs.get(b.header.height) ?? b.txs)] }))
+  return rows.map((b) => ({ ...b, txs: [...(seen.get(b.header.height) ?? b.txs)] }))
 }
 
 const morePages = <Row,>(page: Page<Row>, n: number) =>
@@ -73,24 +73,27 @@ const nextOf =
 
 const prev = (n: number) => (n > 1 ? n - 1 : undefined)
 
-/** A list's size from its first page: Platform Explorer gives an empty list no total. */
-export const countOf = (first: Sourced<Page<unknown>> | undefined): number | undefined =>
-  first === undefined
-    ? undefined
-    : (first.data.total ?? (first.data.items.length === 0 ? 0 : undefined))
-
 type CountState =
-  { kind: 'loading' } | { kind: 'failed' } | { kind: 'none' } | { kind: 'n'; n: number }
+  | { kind: 'loading' }
+  | { kind: 'failed' }
+  | { kind: 'none' }
+  | { kind: 'n'; n: number; atLeast: boolean }
 
-/** What a list's count query says: still loading, failed, not asked, or a number. */
-function countState(
+/**
+ * What a list's count query says: still loading, failed, not asked, or a number. Platform Explorer gives an empty list
+ * no total; a list with rows and no total counts the rows on its first page, as a lower bound.
+ */
+export function countState(
   query: { isError: boolean; data: Sourced<Page<unknown>> | undefined },
   asked: boolean,
 ): CountState {
   if (!asked) return { kind: 'none' }
   if (query.isError && !query.data) return { kind: 'failed' }
-  const n = countOf(query.data)
-  return n === undefined ? { kind: 'loading' } : { kind: 'n', n }
+  if (!query.data) return { kind: 'loading' }
+  const { total, items } = query.data.data
+  return total === undefined
+    ? { kind: 'n', n: items.length, atLeast: items.length > 0 }
+    : { kind: 'n', n: total, atLeast: false }
 }
 
 /**
@@ -105,7 +108,7 @@ function Counted({ label, count }: { label: string; count: CountState }) {
       <span className="dh-count" data-count={count.kind}>
         {' '}
         {count.kind === 'n' ? (
-          formatInt(count.n)
+          `${formatInt(count.n)}${count.atLeast ? '+' : ''}`
         ) : count.kind === 'failed' ? (
           <>
             <span aria-hidden="true">!</span>
@@ -246,10 +249,12 @@ function Blocks({ query, protx }: { query: Queries['blocks']; protx: string }) {
     next: nextOf(moreBlocks),
     prev,
   })
+  // Transitions of blocks already read, kept for the evonode while the list is open.
+  const seen = useMemo(() => (protx ? new Map<number, Set<unknown>>() : undefined), [protx])
   return (
     <ScrollList chain={chain}>
       <PlatformBlockTable
-        rows={withAllTxs(chain.rows, chain.pages)}
+        rows={withAllTxs(chain.rows, chain.pages, seen)}
         state={chain.state}
         error={chain.error}
         onRetry={chain.onRetry}
