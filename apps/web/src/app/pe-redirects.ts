@@ -9,17 +9,28 @@ type Query = Record<string, unknown>
 type MapTarget = (args: string[], query: Query) => PeTarget | null
 
 interface PeRule {
-  /** The PE path: literal segments, `:name` for one segment, `*name` for the rest of the path. */
+  /** The PE path: literal segments and `:name` for any one segment. */
   path: string
   map: MapTarget
 }
 
 const DPNS_PARENT = 'dash'
 const CONTRACT_TABS = new Set(['transactions', 'documents', 'tokens', 'schema', 'groups'])
-const CONTEST_TABS = new Set(['all_votes', 'towards_identity', 'abstain', 'locked'])
+const CONTEST_TABS: Partial<Record<string, Record<string, string>>> = {
+  all_votes: { tab: 'votes' },
+  towards_identity: { tab: 'votes' },
+  abstain: { tab: 'votes', towards: 'abstain' },
+  locked: { tab: 'votes', towards: 'lock' },
+}
 
 const text = (value: unknown): string | undefined =>
   typeof value === 'string' && value !== '' ? value : undefined
+
+/** PE matches its `tab` without regard to case. */
+const tabOf = (q: Query): string | undefined => text(q.tab)?.toLowerCase()
+
+/** PE writes hashes in upper case; Radar's own links use lower case. */
+const hex = (value: string): string => (/^[0-9a-f]{64}$/i.test(value) ? value.toLowerCase() : value)
 
 const fixed =
   (to: string): MapTarget =>
@@ -28,10 +39,7 @@ const fixed =
 /** PE's contested-resource segment is base64 JSON of the index values; a DPNS name is `["dash", label]`. */
 export function contestLabel(encoded: string): string | null {
   try {
-    const b64 = encoded.replace(/-/g, '+').replace(/_/g, '/').replace(/\s/g, '')
-    const bytes = Uint8Array.from(atob(b64.padEnd(Math.ceil(b64.length / 4) * 4, '=')), (c) =>
-      c.charCodeAt(0),
-    )
+    const bytes = Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0))
     const values: unknown = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
     if (!Array.isArray(values) || values.length !== 2) return null
     const [parent, label] = values as unknown[]
@@ -50,7 +58,7 @@ export function contestLabel(encoded: string): string | null {
 export const PE_RULES: readonly PeRule[] = [
   {
     path: 'transaction/:hash',
-    map: ([hash]) => ({ to: '/platform/tx/$hash', params: { hash: hash! } }),
+    map: ([hash]) => ({ to: '/platform/tx/$hash', params: { hash: hex(hash!) } }),
   },
   { path: 'transactions', map: fixed('/platform/txs') },
   { path: 'dataContracts', map: fixed('/contracts') },
@@ -58,7 +66,7 @@ export const PE_RULES: readonly PeRule[] = [
   {
     path: 'dataContract/:id',
     map: ([id], q) => {
-      const tab = text(q.tab)
+      const tab = tabOf(q)
       return {
         to: '/contract/$id',
         params: { id: id! },
@@ -78,16 +86,12 @@ export const PE_RULES: readonly PeRule[] = [
   },
   { path: 'contestedResources', map: fixed('/contests') },
   {
-    path: 'contestedResource/*value',
+    path: 'contestedResource/:value',
     map: ([value], q) => {
       const label = contestLabel(value!)
       if (!label) return null
-      const tab = text(q.tab)
-      return {
-        to: '/contest/$label',
-        params: { label },
-        ...(tab && CONTEST_TABS.has(tab) && { search: { tab: 'votes' } }),
-      }
+      const search = CONTEST_TABS[tabOf(q) ?? '']
+      return { to: '/contest/$label', params: { label }, ...(search && { search }) }
     },
   },
   { path: 'masternodeVotes', map: fixed('/votes') },
@@ -95,7 +99,7 @@ export const PE_RULES: readonly PeRule[] = [
     path: 'validator/:hash',
     map: ([protx]) => ({
       to: '/mn/$protx',
-      params: { protx: protx! },
+      params: { protx: hex(protx!) },
       search: { tab: 'platform' },
     }),
   },
@@ -108,7 +112,7 @@ export const PE_RULES: readonly PeRule[] = [
   {
     path: 'identity/:id',
     map: ([id], q) =>
-      q.tab === 'datacontracts'
+      tabOf(q) === 'datacontracts'
         ? { to: '/identity/$id', params: { id: id! }, search: { tab: 'contracts' } }
         : null,
   },
@@ -126,11 +130,6 @@ function match(pattern: string, segments: string[]): string[] | null {
   const parts = pattern.split('/')
   const args: string[] = []
   for (const [i, part] of parts.entries()) {
-    if (part.startsWith('*')) {
-      if (segments.length <= i) return null
-      args.push(segments.slice(i).join('/'))
-      return args
-    }
     const segment = segments[i]
     if (segment === undefined) return null
     if (part.startsWith(':')) args.push(segment)

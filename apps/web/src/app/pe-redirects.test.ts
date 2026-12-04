@@ -8,10 +8,11 @@ import { createQueryClient } from './query-client'
 const HASH = '9FA47B96FA20065706715DD54D1D67F354F89CD06358B004FB99DD7DA3E7EDE1'
 const ID = 'GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec'
 const ADDR = 'dash1krma5z3ttj75la4m93xcndna9ullamq9y5e9n5rs'
+const LOWER = HASH.toLowerCase()
 const b64 = (values: unknown) => btoa(JSON.stringify(values))
 
 const CASES: [string, Record<string, string>, ReturnType<typeof peRedirect>][] = [
-  [`/transaction/${HASH}`, {}, { to: '/platform/tx/$hash', params: { hash: HASH } }],
+  [`/transaction/${HASH}`, {}, { to: '/platform/tx/$hash', params: { hash: LOWER } }],
   ['/transactions', { page: '3' }, { to: '/platform/txs' }],
   ['/dataContracts', {}, { to: '/contracts' }],
   ['/dataContract/create', {}, { to: '/contracts/new' }],
@@ -38,6 +39,24 @@ const CASES: [string, Record<string, string>, ReturnType<typeof peRedirect>][] =
   [
     `/contestedResource/${b64(['dash', 'market'])}`,
     { tab: 'abstain' },
+    {
+      to: '/contest/$label',
+      params: { label: 'market' },
+      search: { tab: 'votes', towards: 'abstain' },
+    },
+  ],
+  [
+    `/contestedResource/${b64(['dash', 'market'])}`,
+    { tab: 'Locked' },
+    {
+      to: '/contest/$label',
+      params: { label: 'market' },
+      search: { tab: 'votes', towards: 'lock' },
+    },
+  ],
+  [
+    `/contestedResource/${b64(['dash', 'market'])}`,
+    { tab: 'all_votes' },
     { to: '/contest/$label', params: { label: 'market' }, search: { tab: 'votes' } },
   ],
   [`/contestedResource/${b64(['other', 'market'])}`, {}, null],
@@ -46,18 +65,23 @@ const CASES: [string, Record<string, string>, ReturnType<typeof peRedirect>][] =
   [
     `/validator/${HASH}`,
     {},
-    { to: '/mn/$protx', params: { protx: HASH }, search: { tab: 'platform' } },
+    { to: '/mn/$protx', params: { protx: LOWER }, search: { tab: 'platform' } },
   ],
   [`/platformAddress/${ADDR}`, {}, { to: '/platform-address/$addr', params: { addr: ADDR } }],
   ['/tokens/create', {}, { to: '/tokens/new' }],
   ['/developers/broadcast', {}, { to: '/tools/transition' }],
   [
     `/identity/${ID}`,
-    { tab: 'datacontracts' },
+    { tab: 'dataContracts' },
     { to: '/identity/$id', params: { id: ID }, search: { tab: 'contracts' } },
   ],
   [`/identity/${ID}`, { tab: 'keys' }, null],
-  [`/transaction/${HASH}/`, {}, { to: '/platform/tx/$hash', params: { hash: HASH } }],
+  [
+    `/validator/${ID}`,
+    {},
+    { to: '/mn/$protx', params: { protx: ID }, search: { tab: 'platform' } },
+  ],
+  [`/transaction/${HASH}/`, {}, { to: '/platform/tx/$hash', params: { hash: LOWER } }],
   [`/transaction/${HASH}/extra`, {}, null],
   ['/transaction', {}, null],
   [`/platform/tx/${HASH}`, {}, null],

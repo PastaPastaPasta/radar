@@ -302,9 +302,9 @@ test.describe('Platform Explorer addresses', () => {
   const PE_HASH = '9FA47B96FA20065706715DD54D1D67F354F89CD06358B004FB99DD7DA3E7EDE1'
   const PE_ID = 'GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec'
   const PE_URLS: [string, string][] = [
-    [`/transaction/${PE_HASH}`, `/platform/tx/${PE_HASH}`],
+    [`/transaction/${PE_HASH}`, `/platform/tx/${PE_HASH.toLowerCase()}`],
     [`/dataContract/${PE_ID}?tab=schema`, `/contract/${PE_ID}?tab=schema`],
-    [`/validator/${PE_HASH}`, `/mn/${PE_HASH}?tab=platform`],
+    [`/validator/${PE_HASH}`, `/mn/${PE_HASH.toLowerCase()}?tab=platform`],
     ['/masternodeVotes', '/votes'],
     [`/contestedResource/${btoa('["dash","market"]')}`, '/contest/market'],
   ]
