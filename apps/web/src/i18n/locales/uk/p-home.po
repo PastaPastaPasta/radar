@@ -59,11 +59,20 @@ msgstr "1 міс"
 msgid "1 w"
 msgstr "1 тиж"
 
+msgid "1 y"
+msgstr "1 р"
+
 msgid "24 h"
 msgstr "24 год"
 
 msgid "3 d"
 msgstr "3 д"
+
+msgid "3 m"
+msgstr "3 міс"
+
+msgid "6 m"
+msgstr "6 міс"
 
 msgid "A second index for addresses, spent outputs, chainwork and governance"
 msgstr "Другий індекс для адрес, витрачених виходів, chainwork і управління"
@@ -77,6 +86,9 @@ msgstr "Активні"
 
 msgid "Active quorums"
 msgstr "Активні кворуми"
+
+msgid "All"
+msgstr "Усі"
 
 msgid "All blocks"
 msgstr "Усі блоки"
@@ -98,9 +110,6 @@ msgstr "Усі голосування"
 
 msgid "All quorums"
 msgstr "Усі кворуми"
-
-msgid "All time"
-msgstr "За весь час"
 
 msgid "All tokens"
 msgstr "Усі токени"
@@ -200,8 +209,14 @@ msgstr "Вершина Core"
 msgid "Core tip, blocks and transactions, straight from evonodes"
 msgstr "Вершина Core, блоки й транзакції — безпосередньо від evonode"
 
+msgid "Create a contract"
+msgstr "Створити контракт"
+
 msgid "Credits"
 msgstr "Кредити"
+
+msgid "Custom"
+msgstr "Довільний"
 
 msgid "DAPI"
 msgstr "DAPI"
@@ -227,6 +242,9 @@ msgstr "Dash Core"
 
 msgid "Dash Platform"
 msgstr "Dash Platform"
+
+msgid "Dates (UTC)"
+msgstr "Дати (UTC)"
 
 msgid "Decentralized only mode doesn’t contact this source."
 msgstr "Режим «Лише децентралізовано» не звертається до цього джерела."
@@ -330,6 +348,15 @@ msgstr "ID ідентичності, name.dash, ID токена або епох�
 
 msgid "Identity ID, name.dash, token ID or epoch number"
 msgstr "ID ідентичності, name.dash, ID токена або номер епохи"
+
+msgid "In DASH, {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}."
+msgstr "У DASH, {r, select, 24h {за останні 24 години} 3d {за останні 3 дні} 1w {за останній тиждень} 1m {за останні 30 днів} 3m {за останні 3 місяці} 6m {за останні 6 місяців} other {за останній рік}}."
+
+msgid "In DASH, from {first} to {last} (UTC)."
+msgstr "У DASH, з {first} по {last} (UTC)."
+
+msgid "In DASH, since the first block."
+msgstr "У DASH, з першого блоку."
 
 msgid "In sync"
 msgstr "Синхронізований"
@@ -472,9 +499,6 @@ msgstr "Нового блока Platform немає вже {0}."
 
 msgid "No transitions in this range"
 msgstr "У цьому діапазоні немає переходів"
-
-msgid "No transitions yet"
-msgstr "Переходів поки немає"
 
 msgid "No upgrade pending"
 msgstr "Немає очікуваних оновлень"
@@ -620,9 +644,14 @@ msgstr "Нещодавні епохи"
 msgid "Registered identities"
 msgstr "Зареєстровані ідентичності"
 
-#. placeholder {0}: labels[range]
-msgid "Registered identities, last {0}"
-msgstr "Зареєстровані ідентичності за останні {0}"
+msgid "Registered identities {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "Зареєстровані ідентичності {r, select, 24h {за останні 24 години} 3d {за останні 3 дні} 1w {за останній тиждень} 1m {за останні 30 днів} 3m {за останні 3 місяці} 6m {за останні 6 місяців} other {за останній рік}}"
+
+msgid "Registered identities from {first} to {last} (UTC)"
+msgstr "Зареєстровані ідентичності з {first} по {last} (UTC)"
+
+msgid "Registered identities since the first block"
+msgstr "Зареєстровані ідентичності з першого блоку"
 
 msgid "Requests in the last minute"
 msgstr "Запитів за останню хвилину"
@@ -639,9 +668,14 @@ msgstr "Частка"
 msgid "Shielded"
 msgstr "Захищена"
 
-#. placeholder {0}: labels[range]
-msgid "Shielded and unshielded amounts, last {0}"
-msgstr "Захищені та незахищені суми за останні {0}"
+msgid "Shielded and unshielded amounts {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "Захищені та незахищені суми {r, select, 24h {за останні 24 години} 3d {за останні 3 дні} 1w {за останній тиждень} 1m {за останні 30 днів} 3m {за останні 3 місяці} 6m {за останні 6 місяців} other {за останній рік}}"
+
+msgid "Shielded and unshielded amounts from {first} to {last} (UTC)"
+msgstr "Захищені та незахищені суми з {first} по {last} (UTC)"
+
+msgid "Shielded and unshielded amounts since the first block"
+msgstr "Захищені та незахищені суми з першого блоку"
 
 msgid "Shielded and unshielded, in DASH"
 msgstr "Захищені та незахищені, у DASH"
@@ -734,6 +768,9 @@ msgstr "Системні контракти, які є в кожній мере�
 msgid "The USD rate, through Platform Explorer"
 msgstr "Курс USD через Platform Explorer"
 
+msgid "These days are still to come, so there is nothing to draw yet."
+msgstr "Ці дні ще не настали, тож показувати поки нічого."
+
 msgid "This browser"
 msgstr "Цей браузер"
 
@@ -770,12 +807,23 @@ msgstr "переходів"
 msgid "Transitions"
 msgstr "Переходи"
 
-msgid "Transitions by type, all time"
-msgstr "Переходи за типами за весь час"
+msgid "Transitions by type {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "Переходи за типами {r, select, 24h {за останні 24 години} 3d {за останні 3 дні} 1w {за останній тиждень} 1m {за останні 30 днів} 3m {за останні 3 місяці} 6m {за останні 6 місяців} other {за останній рік}}"
 
-#. placeholder {0}: labels[range]
-msgid "Transitions per interval, last {0}"
-msgstr "Переходи за інтервалами за останні {0}"
+msgid "Transitions by type from {first} to {last} (UTC)"
+msgstr "Переходи за типами з {first} по {last} (UTC)"
+
+msgid "Transitions by type since the first block"
+msgstr "Переходи за типами з першого блоку"
+
+msgid "Transitions per interval {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "Переходи за інтервалами {r, select, 24h {за останні 24 години} 3d {за останні 3 дні} 1w {за останній тиждень} 1m {за останні 30 днів} 3m {за останні 3 місяці} 6m {за останні 6 місяців} other {за останній рік}}"
+
+msgid "Transitions per interval from {first} to {last} (UTC)"
+msgstr "Переходи за інтервалами з {first} по {last} (UTC)"
+
+msgid "Transitions per interval since the first block"
+msgstr "Переходи за інтервалами з першого блоку"
 
 msgid "Trending tokens"
 msgstr "Популярні токени"

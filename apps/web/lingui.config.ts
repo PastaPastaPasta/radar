@@ -32,6 +32,7 @@ const PACKAGES = {
   'p-id': ['features/platform/identities', 'features/platform/identity'],
   'p-data': [
     'features/platform/contracts',
+    'features/platform/contract-new',
     'features/platform/contract',
     'features/platform/document',
     'features/platform/groups',

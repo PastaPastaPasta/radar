@@ -48,6 +48,7 @@ import { Route as AddressAddressRouteImport } from './routes/address.$address'
 import { Route as BlockIndexHeightRouteImport } from './routes/block-index.$height'
 import { Route as BlockIdRouteImport } from './routes/block.$id'
 import { Route as ContestLabelRouteImport } from './routes/contest.$label'
+import { Route as ContractsNewRouteImport } from './routes/contracts_.new'
 import { Route as EpochNRouteImport } from './routes/epoch.$n'
 import { Route as GovernanceIndexRouteImport } from './routes/governance.index'
 import { Route as GovernanceHashRouteImport } from './routes/governance.$hash'
@@ -270,6 +271,11 @@ const ContestLabelRoute = ContestLabelRouteImport.update({
   path: '/contest/$label',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContractsNewRoute = ContractsNewRouteImport.update({
+  id: '/contracts_/new',
+  path: '/contracts/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EpochNRoute = EpochNRouteImport.update({
   id: '/epoch/$n',
   path: '/epoch/$n',
@@ -441,6 +447,7 @@ export interface FileRoutesByFullPath {
   '/block-index/$height': typeof BlockIndexHeightRoute
   '/block/$id': typeof BlockIdRoute
   '/contest/$label': typeof ContestLabelRoute
+  '/contracts/new': typeof ContractsNewRoute
   '/epoch/$n': typeof EpochNRoute
   '/governance/$hash': typeof GovernanceHashRoute
   '/groups/$contract': typeof GroupsContractRoute
@@ -508,6 +515,7 @@ export interface FileRoutesByTo {
   '/block-index/$height': typeof BlockIndexHeightRoute
   '/block/$id': typeof BlockIdRoute
   '/contest/$label': typeof ContestLabelRoute
+  '/contracts/new': typeof ContractsNewRoute
   '/epoch/$n': typeof EpochNRoute
   '/governance/$hash': typeof GovernanceHashRoute
   '/groups/$contract': typeof GroupsContractRoute
@@ -576,6 +584,7 @@ export interface FileRoutesById {
   '/block-index/$height': typeof BlockIndexHeightRoute
   '/block/$id': typeof BlockIdRoute
   '/contest/$label': typeof ContestLabelRoute
+  '/contracts_/new': typeof ContractsNewRoute
   '/epoch/$n': typeof EpochNRoute
   '/governance/$hash': typeof GovernanceHashRoute
   '/groups/$contract': typeof GroupsContractRoute
@@ -645,6 +654,7 @@ export interface FileRouteTypes {
     | '/block-index/$height'
     | '/block/$id'
     | '/contest/$label'
+    | '/contracts/new'
     | '/epoch/$n'
     | '/governance/$hash'
     | '/groups/$contract'
@@ -712,6 +722,7 @@ export interface FileRouteTypes {
     | '/block-index/$height'
     | '/block/$id'
     | '/contest/$label'
+    | '/contracts/new'
     | '/epoch/$n'
     | '/governance/$hash'
     | '/groups/$contract'
@@ -779,6 +790,7 @@ export interface FileRouteTypes {
     | '/block-index/$height'
     | '/block/$id'
     | '/contest/$label'
+    | '/contracts_/new'
     | '/epoch/$n'
     | '/governance/$hash'
     | '/groups/$contract'
@@ -847,6 +859,7 @@ export interface RootRouteChildren {
   BlockIndexHeightRoute: typeof BlockIndexHeightRoute
   BlockIdRoute: typeof BlockIdRoute
   ContestLabelRoute: typeof ContestLabelRoute
+  ContractsNewRoute: typeof ContractsNewRoute
   EpochNRoute: typeof EpochNRoute
   GovernanceHashRoute: typeof GovernanceHashRoute
   GroupsContractRoute: typeof GroupsContractRoute
@@ -1150,6 +1163,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContestLabelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contracts_/new': {
+      id: '/contracts_/new'
+      path: '/contracts/new'
+      fullPath: '/contracts/new'
+      preLoaderRoute: typeof ContractsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/epoch/$n': {
       id: '/epoch/$n'
       path: '/epoch/$n'
@@ -1375,6 +1395,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlockIndexHeightRoute: BlockIndexHeightRoute,
   BlockIdRoute: BlockIdRoute,
   ContestLabelRoute: ContestLabelRoute,
+  ContractsNewRoute: ContractsNewRoute,
   EpochNRoute: EpochNRoute,
   GovernanceHashRoute: GovernanceHashRoute,
   GroupsContractRoute: GroupsContractRoute,

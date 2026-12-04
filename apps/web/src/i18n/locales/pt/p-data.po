@@ -40,6 +40,9 @@ msgstr "“{field}” aceita true ou false."
 msgid "“starts with” works on text, and “{field}” isn’t text."
 msgstr "“começa com” funciona com texto, e “{field}” não é texto."
 
+msgid "(opens in a new tab)"
+msgstr "(abre em um novo separador)"
+
 msgid "{changeCount, plural, one {# change} other {# changes}}"
 msgstr "{changeCount, plural, one {# mudança} other {# mudanças}}"
 
@@ -79,6 +82,9 @@ msgstr "Um ID de contrato"
 msgid "A contract ID is 44 base58 characters or fewer."
 msgstr "Um ID de contrato tem no máximo 44 caracteres base58."
 
+msgid "A data contract defines what an application stores on Platform: its document types, their indices and any tokens. Pick a starting point here, then edit, sign and register it in Bridge."
+msgstr "Um contrato de dados define o que um aplicativo armazena no Platform: seus tipos de documento, os índices deles e eventuais tokens. Escolha aqui um ponto de partida e depois edite, assine e registre-o no Bridge."
+
 msgid "A group lists identities and the power each holds; a decision needs enough power to reach the group’s threshold."
 msgstr "Um grupo lista identidades e o peso de cada uma; uma decisão precisa de peso suficiente para atingir o limite do grupo."
 
@@ -87,6 +93,9 @@ msgstr "Uma consulta só pode ter uma cláusula “in”."
 
 msgid "A range (<, ≤, >, ≥, starts with) on “{field}” must be on the last property you filter on in index {index}, but “{other}” comes after it."
 msgstr "Um intervalo (<, ≤, >, ≥, começa com) em “{field}” deve estar na última propriedade filtrada do índice {index}, mas “{other}” vem depois."
+
+msgid "A registry where each name can exist once, pointing at an identity."
+msgstr "Um registro em que cada nome existe uma única vez e aponta para uma identidade."
 
 msgid "a, b, c"
 msgstr "a, b, c"
@@ -122,11 +131,19 @@ msgstr "Todos os contratos"
 msgid "All types"
 msgstr "Todos os tipos"
 
+msgid "An identity with a Platform balance pays for the registration. Bridge can create and fund one if you have none."
+msgstr "Uma identidade com saldo no Platform paga o registro. Se você não tiver nenhuma, o Bridge pode criar uma e carregá-la."
+
 msgid "Any index"
 msgstr "Qualquer índice"
 
 msgid "Apply"
 msgstr "Aplicar"
+
+#. placeholder {0}: formatInt(url.length)
+#. placeholder {1}: formatInt(BRIDGE_URL_LIMIT)
+msgid "As a link this contract is too long for Bridge (length {0}, limit {1}). Copy its JSON and paste it into Bridge’s contract step."
+msgstr "Como link, este contrato é longo demais para o Bridge (comprimento {0}, limite {1}). Copie o JSON dele e cole-o na etapa de contrato do Bridge."
 
 msgid "at block {height}"
 msgstr "no bloco {height}"
@@ -139,6 +156,27 @@ msgstr "Voltar ao contrato"
 
 msgid "Base supply"
 msgstr "Fornecimento base"
+
+msgid "Blank"
+msgstr "Em branco"
+
+msgid "Bridge checks it against Platform’s current rules, so a contract registered under older rules may need changes first."
+msgstr "O Bridge verifica-o com as regras atuais do Platform, então um contrato registrado com regras mais antigas pode precisar de alterações antes."
+
+msgid "Bridge estimates the fee from the contract’s document types, indices and tokens before you sign."
+msgstr "O Bridge estima a taxa a partir dos tipos de documento, índices e tokens do contrato antes de você assinar."
+
+msgid "Bridge opens {net} only if you have added it in Bridge under that name. Otherwise Bridge registers the contract on testnet."
+msgstr "O Bridge só abre {net} se você o tiver adicionado no Bridge com esse nome. Caso contrário, o Bridge registra o contrato na testnet."
+
+msgid "Bridge reads numbers as JavaScript numbers, so these integers above 9,007,199,254,740,991 would change. Check them in Bridge before you register."
+msgstr "O Bridge lê os números como números JavaScript, então estes inteiros acima de 9.007.199.254.740.991 mudariam. Confira-os no Bridge antes de registrar."
+
+msgid "Bridge signs in your browser. Radar never asks for a key."
+msgstr "O Bridge assina no seu navegador. O Radar nunca pede uma chave."
+
+msgid "Bridge would round some numbers"
+msgstr "O Bridge arredondaria alguns números"
 
 msgid "Browse documents"
 msgstr "Ver os documentos"
@@ -154,6 +192,9 @@ msgstr "Altere ou limpe os filtros para ver mais."
 
 msgid "Changed"
 msgstr "Alterado"
+
+msgid "Changed so that your identity controls the copy"
+msgstr "Alterado para que a sua identidade controle a cópia"
 
 msgid "Changes"
 msgstr "Mudanças"
@@ -197,8 +238,26 @@ msgstr "Contrato"
 msgid "Contract activity needs Platform Explorer"
 msgstr "A atividade de um contrato precisa do Platform Explorer"
 
+msgid "Contract JSON"
+msgstr "Contrato em JSON"
+
 msgid "Contracts"
 msgstr "Contratos"
+
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "Copy contract JSON"
+msgstr "Copiar o JSON do contrato"
+
+msgid "Couldn’t copy. Select the JSON in the box and copy it yourself."
+msgstr "Não foi possível copiar. Selecione o JSON na caixa e copie-o você mesmo."
+
+msgid "Create a contract"
+msgstr "Criar um contrato"
+
+msgid "Create a data contract"
+msgstr "Criar um contrato de dados"
 
 msgid "Created"
 msgstr "Criado"
@@ -275,6 +334,9 @@ msgstr "Filtrar documentos"
 msgid "Filters"
 msgstr "Filtros"
 
+msgid "From an existing contract"
+msgstr "A partir de um contrato existente"
+
 msgid "Gas on documents and contract changes"
 msgstr "Gás em documentos e alterações do contrato"
 
@@ -283,6 +345,9 @@ msgstr "Grupo"
 
 msgid "Groups"
 msgstr "Grupos"
+
+msgid "Groups are left out: their members are identities of the original contract."
+msgstr "Os grupos ficam de fora: os membros deles são identidades do contrato original."
 
 msgid "Groups of this contract"
 msgstr "Grupos deste contrato"
@@ -347,6 +412,9 @@ msgstr "Nome"
 msgid "Never"
 msgstr "Nunca"
 
+msgid "New tokens no longer go to a fixed identity of the original contract: whoever mints chooses where they go."
+msgstr "Os novos tokens já não vão para uma identidade fixa do contrato original: quem os emite escolhe para onde vão."
+
 msgid "No"
 msgstr "Não"
 
@@ -399,8 +467,17 @@ msgstr "Nenhuma"
 msgid "Not kept"
 msgstr "Não guardado"
 
+msgid "Notes"
+msgstr "Notas"
+
 msgid "Of the required"
 msgstr "Do necessário"
+
+msgid "One document type for short posts, listed per author, newest last."
+msgstr "Um tipo de documento para publicações curtas, listadas por autor, da mais antiga para a mais recente."
+
+msgid "One profile per identity, found by its owner or by its display name."
+msgstr "Um perfil por identidade, encontrado pelo proprietário ou pelo nome de exibição."
 
 msgid "Only a contract that defines groups, usually for its tokens, has any."
 msgstr "Só um contrato que define grupos, em geral para seus tokens, tem algum."
@@ -426,8 +503,17 @@ msgstr "Abra um contrato pelo ID acima."
 msgid "Open a part of this schema"
 msgstr "Abrir uma parte deste esquema"
 
+msgid "Open Bridge’s contract step"
+msgstr "Abrir a etapa de contrato do Bridge"
+
 msgid "Open groups page"
 msgstr "Abrir a página de grupos"
+
+msgid "Open in Bridge with this contract"
+msgstr "Abrir no Bridge com este contrato"
+
+msgid "Open in Bridge with this template"
+msgstr "Abrir no Bridge com este modelo"
 
 msgid "Open in Platform Explorer"
 msgstr "Abrir no Platform Explorer"
@@ -458,6 +544,9 @@ msgstr "O proprietário e a data restringem as linhas à medida que carregam; o 
 
 msgid "Owner names are unavailable: the Platform SDK didn’t answer."
 msgstr "Os nomes dos proprietários não estão disponíveis: o SDK da Platform não respondeu."
+
+msgid "Permissions held by an identity or a group of the original contract now belong to the contract owner."
+msgstr "As permissões de uma identidade ou de um grupo do contrato original passam a pertencer ao proprietário do contrato."
 
 msgid "Platform"
 msgstr "Platform"
@@ -495,8 +584,14 @@ msgstr "Peso"
 msgid "power {power}"
 msgstr "peso {power}"
 
+msgid "Pre-programmed distributions to identities of the original contract are left out."
+msgstr "As distribuições pré-programadas para identidades do contrato original ficam de fora."
+
 msgid "Primary key ($id)"
 msgstr "Chave primária ($id)"
+
+msgid "Profile"
+msgstr "Perfil"
 
 msgid "Properties, in order"
 msgstr "Propriedades, em ordem"
@@ -512,6 +607,9 @@ msgstr "Procedência"
 
 msgid "Query"
 msgstr "Consulta"
+
+msgid "Radar can’t tell what they do here, so it won’t open Bridge with them. Copy the JSON, replace each one with your own identity or remove it in Bridge’s contract step, then register."
+msgstr "O Radar não consegue saber o que elas fazem aqui, então não abre o Bridge com elas. Copie o JSON, substitua cada uma pela sua própria identidade ou remova-a na etapa de contrato do Bridge e depois registre."
 
 msgid "Ranked by the documents it has written to this contract."
 msgstr "Classificada pelos documentos que escreveu neste contrato."
@@ -582,6 +680,15 @@ msgstr "Mostrar signatários"
 msgid "Showing the first {MAX_CHANGES}."
 msgstr "Mostrando os primeiros {MAX_CHANGES}."
 
+msgid "Start from"
+msgstr "Ponto de partida"
+
+msgid "Start from scratch in Bridge"
+msgstr "Começar do zero no Bridge"
+
+msgid "Starts from the document types, settings and tokens of <0>{id}</0>."
+msgstr "Parte dos tipos de documento, das configurações e dos tokens de <0>{id}</0>."
+
 msgid "starts with"
 msgstr "começa com"
 
@@ -621,6 +728,9 @@ msgstr "A cláusula “in” em “{field}” aceita no máximo 100 valores."
 msgid "The contract couldn’t be read, so whether its history is kept isn’t known."
 msgstr "Não foi possível ler o contrato, então não se sabe se o histórico é guardado."
 
+msgid "The contract gets a new ID and your identity as its owner. Later versions can add to it but not take anything away."
+msgstr "O contrato recebe um novo ID e a sua identidade como proprietário. Versões posteriores podem acrescentar coisas, mas não remover nada."
+
 msgid "The document’s data and metadata above come straight from Platform."
 msgstr "Os dados e metadados do documento acima vêm diretamente do Platform."
 
@@ -629,6 +739,15 @@ msgstr "A lista de todos os contratos precisa do Platform Explorer"
 
 msgid "The order must include “{field}”, which has an in or range clause."
 msgstr "A ordenação deve incluir “{field}”, que tem uma cláusula in ou de intervalo."
+
+msgid "The perpetual distribution now pays the contract owner instead of an identity of the original contract."
+msgstr "A distribuição perpétua agora paga o proprietário do contrato em vez de uma identidade do contrato original."
+
+msgid "The smallest valid contract: one document type with one property, to rename and grow."
+msgstr "O menor contrato válido: um tipo de documento com uma propriedade, para renomear e ampliar."
+
+msgid "The tokens’ main control group is removed, since groups are left out."
+msgstr "O grupo de controle principal dos tokens é removido, já que os grupos ficam de fora."
 
 msgid "The values of the “in” clause on “{field}” must all be different."
 msgstr "Os valores da cláusula “in” em “{field}” devem ser todos diferentes."
@@ -659,6 +778,9 @@ msgstr "Este contrato não tem grupos."
 
 msgid "This contract has no version {wantedVersion}."
 msgstr "Este contrato não tem a versão {wantedVersion}."
+
+msgid "This copy still names identities of the original contract"
+msgstr "Esta cópia ainda nomeia identidades do contrato original"
 
 msgid "This document type doesn’t keep its history."
 msgstr "Este tipo de documento não guarda seu histórico."
@@ -714,11 +836,17 @@ msgstr "Tipos"
 msgid "Unique"
 msgstr "Único"
 
+msgid "Unique names"
+msgstr "Nomes únicos"
+
 msgid "units"
 msgstr "unidades"
 
 msgid "Updated"
 msgstr "Atualizado"
+
+msgid "Use as a template"
+msgstr "Usar como modelo"
 
 msgid "Use the documents browser to read this contract’s documents."
 msgstr "Use o navegador de documentos para ler os documentos deste contrato."
@@ -749,6 +877,9 @@ msgstr "Histórico de versões"
 
 msgid "Versions of this contract"
 msgstr "Versões deste contrato"
+
+msgid "What registering needs"
+msgstr "O que o registro exige"
 
 msgid "Which transition wrote a document needs Platform Explorer"
 msgstr "Saber qual transição escreveu um documento precisa do Platform Explorer"

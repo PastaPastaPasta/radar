@@ -1,0 +1,24 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.testnet.pe.dashhq.org/identities/history?timestamp_start=2026-08-15T22%3A30%3A00.000Z&timestamp_end=2026-11-14T22%3A30%3A00.000Z&intervalsCount=13"
+  },
+  "recordedAt": "2026-11-24T20:50:00.000Z",
+  "status": 200,
+  "headers": { "content-type": "application/json; charset=utf-8" },
+  "body": [
+    { "timestamp": "2026-08-15T22:30:00.000Z", "data": { "registeredIdentities": 6438 } },
+    { "timestamp": "2026-08-22T22:30:00.000Z", "data": { "registeredIdentities": 6765 } },
+    { "timestamp": "2026-08-29T22:30:00.000Z", "data": { "registeredIdentities": 6996 } },
+    { "timestamp": "2026-09-05T22:30:00.000Z", "data": { "registeredIdentities": 7324 } },
+    { "timestamp": "2026-09-12T22:30:00.000Z", "data": { "registeredIdentities": 7577 } },
+    { "timestamp": "2026-09-19T22:30:00.000Z", "data": { "registeredIdentities": 7855 } },
+    { "timestamp": "2026-09-26T22:30:00.000Z", "data": { "registeredIdentities": 8041 } },
+    { "timestamp": "2026-10-03T22:30:00.000Z", "data": { "registeredIdentities": 8095 } },
+    { "timestamp": "2026-10-10T22:30:00.000Z", "data": { "registeredIdentities": 8385 } },
+    { "timestamp": "2026-10-17T22:30:00.000Z", "data": { "registeredIdentities": 8730 } },
+    { "timestamp": "2026-10-24T22:30:00.000Z", "data": { "registeredIdentities": 8823 } },
+    { "timestamp": "2026-10-31T22:30:00.000Z", "data": { "registeredIdentities": 8873 } },
+    { "timestamp": "2026-11-07T22:30:00.000Z", "data": { "registeredIdentities": 9004 } }
+  ]
+}

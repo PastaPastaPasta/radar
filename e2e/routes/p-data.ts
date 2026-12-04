@@ -38,6 +38,12 @@ const TABS = [
 export const pData: RouteCase[] = [
   { path: '/contracts', h1: 'Contracts', decentralized: 'unavailable' },
   {
+    path: '/contracts/new?template=profile',
+    h1: 'Create a data contract',
+    decentralized: 'data',
+    data: '[data-open-bridge]',
+  },
+  {
     path: '/contracts?sort=-docs&tokens=1',
     h1: 'Contracts',
     decentralized: 'unavailable',
@@ -55,6 +61,12 @@ export const pData: RouteCase[] = [
         h1: recordH1('(Data )?contract'),
         decentralized: tab === 'transactions' || tab === 'documents' ? 'unavailable' : 'data',
       })),
+      {
+        path: `/contracts/new?from=${doc.contract}`,
+        h1: 'Create a data contract',
+        decentralized: 'data',
+        data: '[data-handoff]',
+      },
       {
         path: `/contract/${doc.contract}/documents/${doc.type}`,
         h1: 'Documents',

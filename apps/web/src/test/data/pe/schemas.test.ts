@@ -46,7 +46,7 @@ const rules: [RegExp, z.ZodType][] = [
   [/^identities__active/, S.peList(S.PeActiveIdentitySchema)],
   [/^identities__history/, S.peSeries(S.PeIdentityHistoryPointSchema)],
   [/^transactions__history/, S.peSeries(S.PeTxHistoryPointSchema)],
-  [/^transactions__statistic$/, S.PeTxStatisticSchema],
+  [/^transactions__statistic(--|$)/, S.PeTxStatisticSchema],
   [/^transactions__shielded__statistic/, S.PeShieldedStatisticSchema],
   [/^transactions__shielded__pool$/, S.PeShieldedPoolSchema],
   [/^transactions__(un)?shield__history/, S.peSeries(S.PeShieldHistoryPointSchema)],

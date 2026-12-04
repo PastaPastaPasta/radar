@@ -8,7 +8,7 @@ import { disabledByMode } from '../errors'
 import { staleAfterMs, type DataClass } from './stale'
 
 /** Bump when any DTO or schema changes shape; it is part of the persister's buster. */
-export const SCHEMA_VERSION = 1
+export const SCHEMA_VERSION = 2
 
 export const PERSIST_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000
 

@@ -1,0 +1,37 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.testnet.pe.dashhq.org/transactions/statistic?timestamp_start=2026-11-13T22%3A30%3A00.000Z&timestamp_end=2026-11-14T22%3A30%3A00.000Z"
+  },
+  "recordedAt": "2026-11-24T20:50:00.000Z",
+  "status": 200,
+  "headers": { "content-type": "application/json; charset=utf-8" },
+  "body": [
+    { "transactionType": "DATA_CONTRACT_CREATE", "count": 11 },
+    {
+      "transactionType": "BATCH",
+      "count": 1621,
+      "batchTypes": [
+        { "batchType": "TOKEN_TRANSFER", "count": 596 },
+        { "batchType": "DOCUMENT_REPLACE", "count": 540 },
+        { "batchType": "DOCUMENT_CREATE", "count": 482 },
+        { "batchType": "DOCUMENT_INDEX_ONLY_DELETE", "count": 3 }
+      ]
+    },
+    { "transactionType": "IDENTITY_CREATE", "count": 29 },
+    { "transactionType": "IDENTITY_TOP_UP", "count": 1 },
+    { "transactionType": "IDENTITY_UPDATE", "count": 9 },
+    { "transactionType": "IDENTITY_CREDIT_WITHDRAWAL", "count": 208 },
+    { "transactionType": "IDENTITY_CREDIT_TRANSFER", "count": 5 },
+    { "transactionType": "IDENTITY_CREDIT_TRANSFER_TO_ADDRESS", "count": 2 },
+    { "transactionType": "IDENTITY_CREATE_FROM_ADDRESSES", "count": 1 },
+    { "transactionType": "IDENTITY_TOP_UP_FROM_ADDRESSES", "count": 3 },
+    { "transactionType": "ADDRESS_FUNDING_FROM_ASSET_LOCK", "count": 11 },
+    { "transactionType": "SHIELD", "count": 1 },
+    { "transactionType": "UNSHIELD", "count": 1 },
+    { "transactionType": "SHIELD_FROM_ASSET_LOCK", "count": 4 },
+    { "transactionType": "SHIELDED_WITHDRAWAL", "count": 2 },
+    { "transactionType": "SHIELD_FROM_IDENTITY", "count": 2 },
+    { "transactionType": "IDENTITY_TOP_UP_FROM_SHIELDED_POOL", "count": 3 }
+  ]
+}

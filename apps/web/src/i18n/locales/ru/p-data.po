@@ -40,6 +40,9 @@ msgstr "«{field}» принимает true или false."
 msgid "“starts with” works on text, and “{field}” isn’t text."
 msgstr "«начинается с» работает с текстом, а «{field}» — не текст."
 
+msgid "(opens in a new tab)"
+msgstr "(откроется в новой вкладке)"
+
 msgid "{changeCount, plural, one {# change} other {# changes}}"
 msgstr "{changeCount, plural, one {# изменение} few {# изменения} many {# изменений} other {# изменения}}"
 
@@ -79,6 +82,9 @@ msgstr "ID контракта"
 msgid "A contract ID is 44 base58 characters or fewer."
 msgstr "ID контракта — не более 44 символов base58."
 
+msgid "A data contract defines what an application stores on Platform: its document types, their indices and any tokens. Pick a starting point here, then edit, sign and register it in Bridge."
+msgstr "Контракт данных определяет, что приложение хранит в Platform: типы документов, их индексы и токены, если они есть. Выберите здесь отправную точку, а затем отредактируйте, подпишите и зарегистрируйте контракт в Bridge."
+
 msgid "A group lists identities and the power each holds; a decision needs enough power to reach the group’s threshold."
 msgstr "Группа перечисляет идентичности и вес каждой; для решения нужно набрать вес, достаточный для порога группы."
 
@@ -87,6 +93,9 @@ msgstr "В запросе может быть только одно услови
 
 msgid "A range (<, ≤, >, ≥, starts with) on “{field}” must be on the last property you filter on in index {index}, but “{other}” comes after it."
 msgstr "Диапазон (<, ≤, >, ≥, начинается с) по «{field}» должен быть на последнем фильтруемом свойстве индекса {index}, но «{other}» идёт после него."
+
+msgid "A registry where each name can exist once, pointing at an identity."
+msgstr "Реестр, в котором каждое имя существует один раз и указывает на идентичность."
 
 msgid "a, b, c"
 msgstr "a, b, c"
@@ -122,11 +131,19 @@ msgstr "Все контракты"
 msgid "All types"
 msgstr "Все типы"
 
+msgid "An identity with a Platform balance pays for the registration. Bridge can create and fund one if you have none."
+msgstr "Регистрацию оплачивает идентичность с балансом в Platform. Если её нет, Bridge может создать и пополнить её."
+
 msgid "Any index"
 msgstr "Любой индекс"
 
 msgid "Apply"
 msgstr "Применить"
+
+#. placeholder {0}: formatInt(url.length)
+#. placeholder {1}: formatInt(BRIDGE_URL_LIMIT)
+msgid "As a link this contract is too long for Bridge (length {0}, limit {1}). Copy its JSON and paste it into Bridge’s contract step."
+msgstr "В виде ссылки этот контракт слишком длинный для Bridge (длина: {0}, предел: {1}). Скопируйте его JSON и вставьте его на шаге контракта в Bridge."
 
 msgid "at block {height}"
 msgstr "на блоке {height}"
@@ -139,6 +156,27 @@ msgstr "Назад к контракту"
 
 msgid "Base supply"
 msgstr "Базовое предложение"
+
+msgid "Blank"
+msgstr "Пустой"
+
+msgid "Bridge checks it against Platform’s current rules, so a contract registered under older rules may need changes first."
+msgstr "Bridge проверяет его по текущим правилам Platform, поэтому контракт, зарегистрированный по старым правилам, может потребовать изменений."
+
+msgid "Bridge estimates the fee from the contract’s document types, indices and tokens before you sign."
+msgstr "Перед подписью Bridge оценивает комиссию по типам документов, индексам и токенам контракта."
+
+msgid "Bridge opens {net} only if you have added it in Bridge under that name. Otherwise Bridge registers the contract on testnet."
+msgstr "Bridge откроет {net}, только если вы добавили её в Bridge под этим именем. Иначе Bridge зарегистрирует контракт в testnet."
+
+msgid "Bridge reads numbers as JavaScript numbers, so these integers above 9,007,199,254,740,991 would change. Check them in Bridge before you register."
+msgstr "Bridge читает числа как числа JavaScript, поэтому эти целые числа больше 9 007 199 254 740 991 изменятся. Проверьте их в Bridge до регистрации."
+
+msgid "Bridge signs in your browser. Radar never asks for a key."
+msgstr "Bridge подписывает в вашем браузере. Radar никогда не запрашивает ключ."
+
+msgid "Bridge would round some numbers"
+msgstr "Bridge округлит некоторые числа"
 
 msgid "Browse documents"
 msgstr "Просмотреть документы"
@@ -154,6 +192,9 @@ msgstr "Измените или сбросьте фильтры, чтобы ув
 
 msgid "Changed"
 msgstr "Изменено"
+
+msgid "Changed so that your identity controls the copy"
+msgstr "Изменено, чтобы копией управляла ваша идентичность"
 
 msgid "Changes"
 msgstr "Изменения"
@@ -197,8 +238,26 @@ msgstr "Контракт"
 msgid "Contract activity needs Platform Explorer"
 msgstr "Активность контракта требует Platform Explorer"
 
+msgid "Contract JSON"
+msgstr "Контракт в JSON"
+
 msgid "Contracts"
 msgstr "Контракты"
+
+msgid "Copied"
+msgstr "Скопировано"
+
+msgid "Copy contract JSON"
+msgstr "Копировать JSON контракта"
+
+msgid "Couldn’t copy. Select the JSON in the box and copy it yourself."
+msgstr "Не удалось скопировать. Выделите JSON в поле и скопируйте его сами."
+
+msgid "Create a contract"
+msgstr "Создать контракт"
+
+msgid "Create a data contract"
+msgstr "Создать контракт данных"
 
 msgid "Created"
 msgstr "Создано"
@@ -275,6 +334,9 @@ msgstr "Фильтр документов"
 msgid "Filters"
 msgstr "Фильтры"
 
+msgid "From an existing contract"
+msgstr "На основе существующего контракта"
+
 msgid "Gas on documents and contract changes"
 msgstr "Газ на документы и изменения контракта"
 
@@ -283,6 +345,9 @@ msgstr "Группа"
 
 msgid "Groups"
 msgstr "Группы"
+
+msgid "Groups are left out: their members are identities of the original contract."
+msgstr "Группы не включены: их участники — идентичности исходного контракта."
 
 msgid "Groups of this contract"
 msgstr "Группы этого контракта"
@@ -347,6 +412,9 @@ msgstr "Имя"
 msgid "Never"
 msgstr "Никогда"
 
+msgid "New tokens no longer go to a fixed identity of the original contract: whoever mints chooses where they go."
+msgstr "Новые токены больше не уходят фиксированной идентичности исходного контракта: куда их направить, выбирает тот, кто их выпускает."
+
 msgid "No"
 msgstr "Нет"
 
@@ -399,8 +467,17 @@ msgstr "Нет"
 msgid "Not kept"
 msgstr "Не хранится"
 
+msgid "Notes"
+msgstr "Заметки"
+
 msgid "Of the required"
 msgstr "От требуемого"
+
+msgid "One document type for short posts, listed per author, newest last."
+msgstr "Один тип документов для коротких записей, по авторам, от старых к новым."
+
+msgid "One profile per identity, found by its owner or by its display name."
+msgstr "Один профиль на идентичность; его находят по владельцу или по отображаемому имени."
 
 msgid "Only a contract that defines groups, usually for its tokens, has any."
 msgstr "Группы есть только у контракта, который их определяет, обычно для своих токенов."
@@ -426,8 +503,17 @@ msgstr "Откройте контракт по ID выше."
 msgid "Open a part of this schema"
 msgstr "Открыть часть этой схемы"
 
+msgid "Open Bridge’s contract step"
+msgstr "Открыть шаг контракта в Bridge"
+
 msgid "Open groups page"
 msgstr "Открыть страницу групп"
+
+msgid "Open in Bridge with this contract"
+msgstr "Открыть в Bridge с этим контрактом"
+
+msgid "Open in Bridge with this template"
+msgstr "Открыть в Bridge с этим шаблоном"
 
 msgid "Open in Platform Explorer"
 msgstr "Открыть в Platform Explorer"
@@ -458,6 +544,9 @@ msgstr "Владелец и дата сужают строки по мере з�
 
 msgid "Owner names are unavailable: the Platform SDK didn’t answer."
 msgstr "Имена владельцев недоступны: Platform SDK не ответил."
+
+msgid "Permissions held by an identity or a group of the original contract now belong to the contract owner."
+msgstr "Права, которыми владели идентичность или группа исходного контракта, теперь принадлежат владельцу контракта."
 
 msgid "Platform"
 msgstr "Platform"
@@ -495,8 +584,14 @@ msgstr "Вес"
 msgid "power {power}"
 msgstr "вес {power}"
 
+msgid "Pre-programmed distributions to identities of the original contract are left out."
+msgstr "Запрограммированные распределения идентичностям исходного контракта не включены."
+
 msgid "Primary key ($id)"
 msgstr "Первичный ключ ($id)"
+
+msgid "Profile"
+msgstr "Профиль"
 
 msgid "Properties, in order"
 msgstr "Свойства по порядку"
@@ -512,6 +607,9 @@ msgstr "Происхождение"
 
 msgid "Query"
 msgstr "Запрос"
+
+msgid "Radar can’t tell what they do here, so it won’t open Bridge with them. Copy the JSON, replace each one with your own identity or remove it in Bridge’s contract step, then register."
+msgstr "Radar не может определить, какую роль они здесь играют, поэтому не откроет с ними Bridge. Скопируйте JSON, на шаге контракта в Bridge замените каждую своей идентичностью или удалите её, а затем зарегистрируйте."
 
 msgid "Ranked by the documents it has written to this contract."
 msgstr "Ранжируется по документам, записанным в этот контракт."
@@ -582,6 +680,15 @@ msgstr "Показать подписантов"
 msgid "Showing the first {MAX_CHANGES}."
 msgstr "Показаны первые {MAX_CHANGES}."
 
+msgid "Start from"
+msgstr "Отправная точка"
+
+msgid "Start from scratch in Bridge"
+msgstr "Начать с нуля в Bridge"
+
+msgid "Starts from the document types, settings and tokens of <0>{id}</0>."
+msgstr "Основано на типах документов, настройках и токенах контракта <0>{id}</0>."
+
 msgid "starts with"
 msgstr "начинается с"
 
@@ -621,6 +728,9 @@ msgstr "Условие «in» по «{field}» принимает не боле�
 msgid "The contract couldn’t be read, so whether its history is kept isn’t known."
 msgstr "Контракт не удалось прочитать, поэтому неизвестно, хранится ли его история."
 
+msgid "The contract gets a new ID and your identity as its owner. Later versions can add to it but not take anything away."
+msgstr "Контракт получает новый ID, а владельцем становится ваша идентичность. Следующие версии могут что-то добавить, но ничего не могут убрать."
+
 msgid "The document’s data and metadata above come straight from Platform."
 msgstr "Данные и метаданные документа выше получены напрямую из Platform."
 
@@ -629,6 +739,15 @@ msgstr "Список всех контрактов требует Platform Explo
 
 msgid "The order must include “{field}”, which has an in or range clause."
 msgstr "В сортировку нужно включить «{field}», у которого есть условие in или диапазон."
+
+msgid "The perpetual distribution now pays the contract owner instead of an identity of the original contract."
+msgstr "Бессрочное распределение теперь платит владельцу контракта, а не идентичности исходного контракта."
+
+msgid "The smallest valid contract: one document type with one property, to rename and grow."
+msgstr "Минимальный корректный контракт: один тип документов с одним свойством, чтобы переименовать и дополнить."
+
+msgid "The tokens’ main control group is removed, since groups are left out."
+msgstr "Основная контрольная группа токенов удалена, так как группы не включены."
 
 msgid "The values of the “in” clause on “{field}” must all be different."
 msgstr "Значения условия «in» по «{field}» должны быть все разными."
@@ -659,6 +778,9 @@ msgstr "В этом контракте нет групп."
 
 msgid "This contract has no version {wantedVersion}."
 msgstr "У этого контракта нет версии {wantedVersion}."
+
+msgid "This copy still names identities of the original contract"
+msgstr "В этой копии всё ещё указаны идентичности исходного контракта"
 
 msgid "This document type doesn’t keep its history."
 msgstr "Этот тип документа не хранит свою историю."
@@ -714,11 +836,17 @@ msgstr "Типы"
 msgid "Unique"
 msgstr "Уникальный"
 
+msgid "Unique names"
+msgstr "Уникальные имена"
+
 msgid "units"
 msgstr "ед."
 
 msgid "Updated"
 msgstr "Обновлено"
+
+msgid "Use as a template"
+msgstr "Использовать как шаблон"
 
 msgid "Use the documents browser to read this contract’s documents."
 msgstr "Документы этого контракта можно прочитать в обозревателе документов."
@@ -749,6 +877,9 @@ msgstr "История версий"
 
 msgid "Versions of this contract"
 msgstr "Версии этого контракта"
+
+msgid "What registering needs"
+msgstr "Что нужно для регистрации"
 
 msgid "Which transition wrote a document needs Platform Explorer"
 msgstr "Чтобы узнать, какой переход записал документ, нужен Platform Explorer"

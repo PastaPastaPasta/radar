@@ -71,3 +71,30 @@ export async function pinClockAfterCrawl(page: Page, afterMs: number): Promise<v
   ) as { body: { crawl: { finished: number } } }
   await page.clock.install({ time: new Date(summary.body.crawl.finished * 1000 + afterMs) })
 }
+
+/**
+ * Starts the page's clock when the home page's vote-poll list was recorded (the card's own read: 100 by end date,
+ * ascending, no bounds), so the polls it lists still end within the card's 30-day window. The newest recording of
+ * all moves on whenever any fixture is recorded again, and can pass the last recorded poll's end.
+ */
+export async function pinClockToPolls(page: Page): Promise<Date> {
+  const dir = path.join(FIXTURES, '..', 'sdk', 'mainnet', 'voting.votePollsByEndDate')
+  const open = readdirSync(dir)
+    .map(
+      (f) =>
+        JSON.parse(readFileSync(path.join(dir, f), 'utf8')) as {
+          args: { limit?: number; startTimeMs?: number }
+          recordedAt: string
+        },
+    )
+    .find(
+      (r) =>
+        r.args.limit === 100 &&
+        (r.args as { orderAscending?: boolean }).orderAscending === true &&
+        Object.keys(r.args).length === 2,
+    )
+  if (!open) throw new Error(`no open-ended vote poll recording under ${dir}`)
+  const time = new Date(open.recordedAt)
+  await page.clock.install({ time })
+  return time
+}

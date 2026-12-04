@@ -71,18 +71,6 @@ msgstr "{pages, plural, other {由 # 个已通过证明验证的应答合并而�
 msgid "{s} s"
 msgstr "{s}秒"
 
-msgid "1 m"
-msgstr "1个月"
-
-msgid "1 w"
-msgstr "1周"
-
-msgid "24 h"
-msgstr "24小时"
-
-msgid "3 d"
-msgstr "3天"
-
 msgid "64 hex characters"
 msgstr "64 个十六进制字符"
 
@@ -321,10 +309,6 @@ msgstr "各协议版本有多少 evonode 投票。{1} 个已启用的 evonode �
 msgid "How many evonodes vote for each protocol version. {0} votes are on record: {1} from enabled evonodes and {2} from evonodes that are no longer enabled. The shares are of the votes on record; the activation threshold counts all {3} enabled evonodes."
 msgstr "各协议版本有多少 evonode 投票。共有 {0} 条投票记录：{1} 条来自已启用的 evonode，{2} 条来自已不再启用的 evonode。占比以这些记录为基数；激活阈值则统计全部 {3} 个已启用的 evonode。"
 
-#. placeholder {0}: names[range]
-msgid "In DASH, over the last {0}."
-msgstr "以 DASH 计，最近 {0}。"
-
 msgid "In Platform"
 msgstr "在 Platform 中"
 
@@ -552,9 +536,6 @@ msgstr "Radar 暂无纪元历史。"
 msgid "Radar’s exact threshold, phase and per-candidate counts need Radar’s crawl"
 msgstr "Radar 的确切门槛、阶段和各候选版本计数需要 Radar 的爬取数据"
 
-msgid "Range"
-msgstr "范围"
-
 #. placeholder {0}: formatInt(upgrade.next_epoch_reported_by)
 #. placeholder {1}: formatInt(total)
 msgid "Reported by {0} evonodes, more than the {1} enabled now"
@@ -579,10 +560,6 @@ msgstr "隐私保护"
 
 msgid "Shielded and unshielded"
 msgstr "隐私保护与未保护"
-
-#. placeholder {0}: names[range]
-msgid "Shielded and unshielded amounts, last {0}"
-msgstr "最近 {0} 的隐私保护与未隐私保护金额"
 
 msgid "Shielded pool"
 msgstr "隐私池"
@@ -701,6 +678,9 @@ msgstr "Platform 节点当前已知的 Quorum，含规模和签名门限。"
 
 msgid "The roots of the note tree that a spend may be proved against."
 msgstr "可用于证明花费的票据树根。"
+
+msgid "These days are still to come, so there is nothing to draw yet."
+msgstr "这些日期尚未到来，暂无可显示的内容。"
 
 msgid "Threshold"
 msgstr "阈值"
