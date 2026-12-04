@@ -135,9 +135,6 @@ msgstr "<0.1%"
 msgid "200 while every network's data is fresh and saved, 503 with what is wrong otherwise. For uptime checks."
 msgstr "すべてのネットワークのデータが新しく保存されている間は 200、そうでなければ問題点を添えた 503 を返します。稼働監視用です。"
 
-msgid "A document that isn't indexed yet answers 500 instead of being read from Platform."
-msgstr "まだインデックス化されていないドキュメントは、Platform から読み取られず 500 を返します。"
-
 msgid "A node reachable on both IPv4 and IPv6 counts at each address."
 msgstr "IPv4 と IPv6 の両方で到達可能なノードは、それぞれのアドレスで数えられます。"
 
@@ -146,9 +143,6 @@ msgstr "各観測拠点からの速度テストの要約です。"
 
 msgid "A time series of one distribution. days is 1, 7, 14, 30, 90 or 365; top is 1 to 20; dim=totals returns reachable addresses, enabled masternodes and reachable masternodes instead; addresses are not nodes, since one node can answer on several networks."
 msgstr "1つの分布の時系列です。days は 1、7、14、30、90、365 のいずれか、top は 1〜20 です。dim=totals は代わりに到達可能なアドレス、有効なマスターノード、到達可能なマスターノードを返します。1つのノードが複数のネットワークで応答できるため、アドレスはノードではありません。"
-
-msgid "A value that isn't base64 JSON answers 500 instead of 400."
-msgstr "base64 JSON でない値は 400 ではなく 500 を返します。"
 
 msgid "Address"
 msgstr "アドレス"
@@ -161,9 +155,6 @@ msgstr "マスターノード以外のノードのアドレスは公開されず
 
 msgid "All reachable addresses"
 msgstr "すべての到達可能なアドレス"
-
-msgid "Always answers 500 at the moment."
-msgstr "現在は常に 500 を返します。"
 
 msgid "Americas"
 msgstr "南北アメリカ"
@@ -181,21 +172,12 @@ msgstr "クロールに応答"
 msgid "Answered the last crawl"
 msgstr "前回のクロールに応答"
 
-msgid "Answers 500 on testnet at the moment."
-msgstr "現在、テストネットでは 500 を返します。"
-
 msgid "Asia and Oceania"
 msgstr "アジア・オセアニア"
-
-msgid "Asks Tenderdash whether a signed state transition would be accepted (CheckTx), without broadcasting it."
-msgstr "署名済みのステートトランジションが受理されるかを、ブロードキャストせずに Tenderdash に問い合わせます（CheckTx）。"
 
 #. placeholder {0}: formatInt(smallest)
 msgid "At this size, cities with fewer than {0} are drawn at the smallest size."
 msgstr "この縮尺では、{0} 未満の都市は最小サイズで描かれます。"
-
-msgid "Average block time over a window, cut into intervals."
-msgstr "期間内の平均ブロック時間を区間ごとに表示します。"
 
 msgid "Back in the list"
 msgstr "リストに復帰"
@@ -224,17 +206,8 @@ msgstr "ブロック"
 msgid "Blocks and state transitions: Platform keeps state, not history"
 msgstr "ブロックとステートトランジション: Platform は履歴ではなく状態を保持します"
 
-msgid "Blocks one validator proposed over a window, cut into intervals."
-msgstr "1 つのバリデーターが期間内に提案したブロックを区間ごとに表示します。"
-
-msgid "Blocks, newest or oldest first, filtered by epoch, height, gas, transaction count, proposer or quorum."
-msgstr "ブロック。新しい順または古い順で、エポック、高さ、ガス、トランザクション数、提案者、クォーラムで絞り込めます。"
-
 msgid "Both networks"
 msgstr "両方のネットワーク"
-
-msgid "Broadcasts a signed state transition, as base64 or hex."
-msgstr "署名済みのステートトランジションを base64 または hex でブロードキャストします。"
 
 msgid "Change"
 msgstr "おつり"
@@ -272,9 +245,6 @@ msgstr "解除する"
 msgid "Close"
 msgstr "閉じる"
 
-msgid "Contested resources (such as DPNS names), filtered by contract, type, time and whether voting has ended."
-msgstr "競合リソース（DPNS 名など）。コントラクト、タイプ、時期、投票が終了したかどうかで絞り込めます。"
-
 msgid "Contested resources and votes"
 msgstr "競合リソースと投票"
 
@@ -299,9 +269,6 @@ msgstr "{title} の URL をコピー"
 
 msgid "Core P2P address"
 msgstr "Core P2P アドレス"
-
-msgid "Core's quorum info for one quorum type and hash."
-msgstr "1 つのクォーラムタイプとハッシュに対する Core のクォーラム情報。"
 
 msgid "Core's version-bits deployments (Dash Core 24 and evo_shares): their state, windows, signalling and outlook."
 msgstr "Core の version-bits デプロイ（Dash Core 24 と evo_shares）：状態、ウィンドウ、シグナル、見通し。"
@@ -331,24 +298,6 @@ msgstr "国（多い順）"
 msgid "Country: {0}"
 msgstr "国: {0}"
 
-msgid "Credit movements in and out of one identity: top-ups, transfers and withdrawals."
-msgstr "1 つのアイデンティティのクレジットの出入り: 追加入金、送金、出金。"
-
-msgid "Credits entering the shielded pool over a window, cut into intervals."
-msgstr "期間内にシールドプールに入ったクレジットを区間ごとに表示します。"
-
-msgid "Credits leaving the shielded pool over a window, cut into intervals."
-msgstr "期間内にシールドプールから出たクレジットを区間ごとに表示します。"
-
-msgid "Credits shielded and unshielded in a window, and transitions of each shielded type."
-msgstr "期間内にシールド・シールド解除されたクレジットと、シールド系の各タイプのトランジション。"
-
-msgid "Credits shielded over a window, cut into intervals."
-msgstr "期間内にシールドされたクレジットを区間ごとに表示します。"
-
-msgid "Credits unshielded over a window, cut into intervals."
-msgstr "期間内にシールド解除されたクレジットを区間ごとに表示します。"
-
 msgid "DAPI proves"
 msgstr "DAPI が証明"
 
@@ -358,17 +307,8 @@ msgstr "GitHub で公開されている Dash Core のリリースを新しい順
 msgid "Data contracts"
 msgstr "データコントラクト"
 
-msgid "Data contracts ranked by activity in a window."
-msgstr "期間内のアクティビティ順のデータコントラクト。"
-
 msgid "Data contracts, and documents by id or by one of the contract's indexes"
 msgstr "データコントラクトと、ID またはコントラクトのインデックスによるドキュメント"
-
-msgid "Data contracts, filtered by owner, system or token contracts, document count, description or keywords."
-msgstr "データコントラクト。オーナー、システムコントラクトかトークンコントラクトか、ドキュメント数、説明、キーワードで絞り込めます。"
-
-msgid "Decodes a serialized state transition sent as base64."
-msgstr "base64 で送られたシリアライズ済みのステートトランジションをデコードします。"
 
 msgid "Devnets"
 msgstr "devnet"
@@ -406,9 +346,6 @@ msgstr "直近のクロールで見つかった到達可能な各アドレスを
 msgid "Every registered masternode with its latest port check, user agent, location, hosting, uptime and DKG readiness. The map is drawn from this."
 msgstr "登録済みの全マスターノードについて、最新のポート確認、ユーザーエージェント、位置、ホスティング、稼働率、DKG の準備状況を返します。マップはこれをもとに描画されます。"
 
-msgid "Every revision of one document."
-msgstr "1 つのドキュメントのすべてのリビジョン。"
-
 msgid "Everything"
 msgstr "すべて"
 
@@ -421,20 +358,11 @@ msgstr "Evo"
 msgid "Evonodes"
 msgstr "Evonode"
 
-msgid "Evonodes as Platform validators, filtered by active or banned, blocks proposed and their last block."
-msgstr "Platform バリデーターとしての evonode。アクティブかバン済みか、提案したブロック、最後のブロックで絞り込めます。"
-
 msgid "Evonodes' Platform rewards in credits: the current epoch, the protocol upgrade vote, returns, up to 120 epochs, who proposes next and every evonode."
 msgstr "Evonode の Platform 報酬（クレジット単位）：現在のエポック、プロトコルアップグレードの投票、利回り、最大 120 エポック、次の提案者、全 Evonode。"
 
 msgid "Examples"
 msgstr "例"
-
-msgid "Fees one validator earned over a window, cut into intervals."
-msgstr "1 つのバリデーターが期間内に獲得した手数料を区間ごとに表示します。"
-
-msgid "Fees paid over a window, cut into intervals."
-msgstr "期間内に支払われた手数料を区間ごとに表示します。"
 
 msgid "Filter by path, parameter or description"
 msgstr "パス、パラメーター、説明で絞り込む"
@@ -444,9 +372,6 @@ msgstr "マスターノードを絞り込む"
 
 msgid "Filters"
 msgstr "フィルター"
-
-msgid "Finds blocks, transitions, identities, names, contracts, documents, tokens and validators by id, height or name."
-msgstr "ID、高さ、名前から、ブロック、トランジション、アイデンティティ、名前、コントラクト、ドキュメント、トークン、バリデーターを検索します。"
 
 msgid "Full documentation"
 msgstr "完全なドキュメント"
@@ -476,29 +401,17 @@ msgstr "ホスティングプロバイダー（多い順）"
 msgid "Hosting: {0}"
 msgstr "ホスティング: {0}"
 
-msgid "How many contests there are, how many are pending and how many votes were cast."
-msgstr "争奪の数、保留中の数、投じられた票の数。"
-
-msgid "How many transitions of each type and batch action a window had."
-msgstr "期間内のタイプ別・バッチアクション別のトランジション数。"
-
 msgid "How the data is collected"
 msgstr "データの収集方法"
 
 msgid "Identities"
 msgstr "アイデンティティ"
 
-msgid "Identities, filtered by type, balance and activity, sorted by balance or transaction count."
-msgstr "アイデンティティ。タイプ、残高、アクティビティで絞り込み、残高またはトランザクション数で並べ替えます。"
-
 msgid "Identities: balance, keys, nonces and names"
 msgstr "アイデンティティ: 残高、キー、ノンス、名前"
 
 msgid "In the paths, {NET} is mainnet or testnet. Amounts are in duffs (1 DASH = 100,000,000 duffs) except Platform amounts, which are in credits (1 DASH = 100,000,000,000 credits). Times are unix seconds."
 msgstr "パス中の {NET} は mainnet または testnet です。金額は duff 単位（1 DASH = 100,000,000 duff）で、Platform の金額のみクレジット単位（1 DASH = 100,000,000,000 クレジット）です。時刻は Unix 秒です。"
-
-msgid "It can intermittently answer 500, like /validators; retry."
-msgstr "/validators と同様に断続的に 500 を返すことがあります。再試行してください。"
 
 msgid "It is a regular masternode, and this view counts evonodes. The ring marks where it is."
 msgstr "通常のマスターノードで、この表示は Evonode を数えています。リングがその場所を示します。"
@@ -514,15 +427,6 @@ msgstr "PoSe で停止中のため、ここでは数えていません。リン�
 
 msgid "It is the only counted masternode in {city}."
 msgstr "{city} で数えているマスターノードはこれだけです。"
-
-msgid "It never finds Platform addresses, and an empty query or one with characters other than letters, digits, spaces, dots and dashes answers 500."
-msgstr "Platform アドレスは一切見つからず、空のクエリや英字・数字・空白・ドット・ハイフン以外の文字を含むクエリは 500 を返します。"
-
-msgid "It returns every withdrawal at once and ignores page and limit."
-msgstr "すべての出金を一度に返し、page と limit を無視します。"
-
-msgid "It waits as long as the transition stays in the mempool, with no time limit."
-msgstr "トランジションがメモリプールにある限り、時間制限なしで待ちます。"
 
 msgid "Kind of change"
 msgstr "変更の種類"
@@ -556,6 +460,9 @@ msgstr "残高またはアクティビティ順の、すべてのアイデンテ
 
 msgid "Lists take page (from 1), limit (up to 100) and order (asc or desc) and answer with resultSet and pagination; an empty page reports a total of -1. Time windows are ISO 8601 timestamps, and series take intervalsCount (2 to 100). Amounts are in credits (1 DASH = 100,000,000,000 credits). A value PE's schema rejects (a limit over 100, an unknown order) answers 500, not 400."
 msgstr "一覧は page（1 から）、limit（最大 100）、order（asc または desc）を受け取り、resultSet と pagination を返します。空のページは total を -1 と報告します。期間は ISO 8601 のタイムスタンプで、系列は intervalsCount（2〜100）を受け取ります。金額の単位はクレジットです（1 DASH = 100,000,000,000 クレジット）。PE のスキーマが拒否する値（100 を超える limit、不明な order）は 400 ではなく 500 を返します。"
+
+msgid "Loading the endpoint list…"
+msgstr "エンドポイント一覧を読み込んでいます…"
 
 msgid "Location"
 msgstr "所在地"
@@ -591,14 +498,8 @@ msgstr "マスターノードリストの変更には Radar のクロールが�
 msgid "Masternode registrations and payments come from our own Dash node. Platform data comes from evonodes' DAPI, each answer confirmed by a second evonode. Reachability is measured from one vantage point, so a node that blocks or rate-limits the crawler shows as unreachable even when others can reach it."
 msgstr "マスターノードの登録と支払いは、当社の Dash ノードから取得しています。Platform のデータは Evonode の DAPI から取得し、各応答は別の Evonode で確認します。到達性は 1 か所の観測点から測定するため、クローラーをブロックまたは制限するノードは、他からは到達できても到達不可と表示されます。"
 
-msgid "Masternode votes across all contests, filtered by voter, contender, choice, power or time."
-msgstr "すべての争奪にわたるマスターノードの投票。投票者、候補者、選択、重み、時期で絞り込めます。"
-
 msgid "Masternodes"
 msgstr "マスターノード"
-
-msgid "Mints, burns, transfers and other actions on one token."
-msgstr "1 つのトークンのミント、バーン、送金などのアクション。"
 
 msgid "More than half in one"
 msgstr "1 つで半数以上"
@@ -611,9 +512,6 @@ msgstr "ネットワーク"
 
 msgid "never"
 msgstr "なし"
-
-msgid "New identities over a window, cut into intervals."
-msgstr "期間内の新規アイデンティティを区間ごとに表示します。"
 
 msgid "No changes of this kind lately."
 msgstr "最近、この種類の変更はありません。"
@@ -660,77 +558,14 @@ msgstr "未確認"
 msgid "Older payments of one masternode, newest first. Page with before set to the last height you got."
 msgstr "あるマスターノードの過去の支払いを新しい順に返します。最後に受け取った高さを before に指定してページを送ります。"
 
-msgid "On mainnet the last-block fields in the list can be stale. It can intermittently answer 500; retry."
-msgstr "mainnet では一覧の最終ブロック欄が古い場合があります。断続的に 500 を返すことがあるので、再試行してください。"
-
-msgid "One block by hash, with its header, quorum and transactions."
-msgstr "ハッシュで指定した 1 つのブロックと、そのヘッダー、クォーラム、トランザクション。"
-
-msgid "One contest, keyed by its index values as base64 JSON ([\"dash\",\"label\"] for a DPNS name), with its contenders and tallies."
-msgstr "インデックス値の base64 JSON（DPNS 名なら [\"dash\",\"label\"]）で指定した 1 つの争奪と、その候補者と集計。"
-
-msgid "One data contract, serialized as Platform stores it."
-msgstr "Platform が保存している形式でシリアライズされた 1 つのデータコントラクト。"
-
-msgid "One data contract: its schema, owner, version, tokens and counts."
-msgstr "1 つのデータコントラクト: スキーマ、オーナー、バージョン、トークン、件数。"
-
 msgid "One disc per city; its area is the count. A city is where the node's IP address is registered, so it marks a data centre's region, not a building."
 msgstr "都市ごとに 1 つの円で、面積が台数を表します。都市はノードの IP アドレスの登録地なので、建物ではなくデータセンターの地域を示します。"
-
-msgid "One document by id. Its contract and type are meant to let PE read one that isn't indexed yet."
-msgstr "ID で指定した 1 件のドキュメント。コントラクトとタイプは、まだインデックスされていないものを PE が読めるようにするためのものです。"
-
-msgid "One document, serialized as Platform stores it."
-msgstr "Platform が保存している形式でシリアライズされた 1 つのドキュメント。"
-
-msgid "One epoch by its number."
-msgstr "番号で指定した 1 つのエポック。"
-
-msgid "One identity: balance, keys, names, revision and counts."
-msgstr "1 つのアイデンティティ: 残高、キー、名前、リビジョン、件数。"
-
-msgid "One identity's current nonce, for signing its next transition."
-msgstr "次のトランジションに署名するための、1 つのアイデンティティの現在のノンス。"
-
-msgid "One identity's nonce for one data contract."
-msgstr "1 つのデータコントラクトに対する、1 つのアイデンティティのノンス。"
-
-msgid "One identity's withdrawals to Core and their status, read from DAPI."
-msgstr "DAPI から読み取った、1 つのアイデンティティの Core への出金とそのステータス。"
 
 msgid "One masternode: its list entry, collateral, keys, addresses, version history, uptime, payments, returns, changes and, for an evonode, Platform rewards."
 msgstr "1 つのマスターノードについて、リストのエントリ、担保、キー、アドレス、バージョン履歴、稼働率、支払い、利回り、変更、Evonode の場合は Platform 報酬を返します。"
 
 msgid "One masternode's speed-test runs from each vantage point, with its rank and combined grade."
 msgstr "1 つのマスターノードの、各観測拠点からの速度テストの実行結果と、順位および総合評価です。"
-
-msgid "One of the quorums /quorums lists, by hash, with its members. Older quorums answer 404."
-msgstr "/quorums が一覧表示するクォーラムの 1 つを、ハッシュで指定してメンバーとともに返します。古いクォーラムは 404 を返します。"
-
-msgid "One Platform address (base58 or bech32m): balance, nonce and transaction counts."
-msgstr "1 つの Platform アドレス（base58 または bech32m）: 残高、ノンス、トランザクション数。"
-
-msgid "One state transition by hash, decoded, with its status, fees and error."
-msgstr "ハッシュで指定した 1 つのステートトランジションをデコードし、ステータス、手数料、エラーとともに返します。"
-
-msgid "One token: its configuration, supply, distribution rules and price."
-msgstr "1 つのトークン: 設定、供給量、分配ルール、価格。"
-
-msgid "One validator by its masternode identity."
-msgstr "マスターノードのアイデンティティで指定した 1 つのバリデーター。"
-
-msgid "One validator by proTxHash: its blocks, rewards, identities and Core payout."
-msgstr "proTxHash で指定した 1 つのバリデーター: ブロック、報酬、アイデンティティ、Core の支払い。"
-
-msgid "One validator's blocks, fees and rewards per epoch."
-msgstr "エポックごとの、1 つのバリデーターのブロック、手数料、報酬。"
-
-msgid "One validator's Core and Platform earnings in a window, with an estimate."
-msgstr "期間内の 1 つのバリデーターの Core と Platform の収益と、その見積もり。"
-
-msgid "One validator's income over a window, cut into intervals."
-msgstr "期間内の 1 つのバリデーターの収入を区間ごとに表示します。"
 
 msgid "Open"
 msgstr "開く"
@@ -749,9 +584,6 @@ msgstr "オペレーターへの支払先アドレス"
 
 msgid "Operator reward"
 msgstr "オペレーター報酬"
-
-msgid "order_by is ignored, and the list is slow."
-msgstr "order_by は無視され、一覧の表示は遅いです。"
 
 msgid "Other versions"
 msgstr "その他のバージョン"
@@ -777,9 +609,6 @@ msgstr "Platform アドレスの残高とシールドプール"
 msgid "Platform addresses"
 msgstr "Platform アドレス"
 
-msgid "Platform addresses and their balances."
-msgstr "Platform アドレスとその残高。"
-
 msgid "Platform API"
 msgstr "Platform API"
 
@@ -804,9 +633,6 @@ msgstr "Platform P2P アドレス"
 
 msgid "Platform's state can also be read straight from evonodes over DAPI with the Dash Evo SDK. Each answer comes with a proof that the SDK checks against the quorum's public key, so no single server has to be trusted. Radar does this in your browser for records, and the SDK reference lists which call backs each page."
 msgstr "Platform の状態は、Dash Evo SDK を使って DAPI 経由で evonode から直接読み取ることもできます。各応答には証明が付いており、SDK がクォーラムの公開鍵で検証するため、単一のサーバーを信頼する必要はありません。Radar はレコードについてこれをブラウザーで行っており、各ページがどの呼び出しに基づくかは SDK リファレンスに載っています。"
-
-msgid "Platform's validator quorums and their health."
-msgstr "Platform のバリデータークォーラムとその稼働状況。"
 
 msgid "PoSe bans and revivals"
 msgstr "PoSe による停止と復活"
@@ -919,9 +745,6 @@ msgstr "選択と最新のブロック"
 msgid "Several cities"
 msgstr "複数の都市"
 
-msgid "Several Platform addresses at once, up to 100."
-msgstr "複数の Platform アドレスを一度に（最大 100）。"
-
 msgid "Shielded pool"
 msgstr "シールドプール"
 
@@ -943,18 +766,6 @@ msgstr "{1} か国中 {0} か国を表示"
 msgid "Showing {0} of {1} hosting providers"
 msgstr "{1} 社中 {0} 社のホスティングプロバイダーを表示"
 
-msgid "Slow on testnet; a large contract can time out with a 500."
-msgstr "テストネットでは遅く、大きなコントラクトは 500 でタイムアウトすることがあります。"
-
-msgid "Some existing testnet epochs answer 400 \"not found\". The current epoch's finalized-only fields are null."
-msgstr "testnet の既存エポックの一部は 400 \"not found\" を返します。現在のエポックでは確定後にのみ入る項目が null です。"
-
-msgid "State transitions whose hash was included more than once."
-msgstr "ハッシュが複数回含まれたステートトランジション。"
-
-msgid "State transitions, filtered by type, batch action, status, owner, gas, token or time. Repeat transaction_type and batch_type for several."
-msgstr "ステートトランジション。タイプ、バッチアクション、ステータス、オーナー、ガス、トークン、時期で絞り込めます。複数指定するには transaction_type と batch_type を繰り返します。"
-
 msgid "Status and epochs"
 msgstr "ステータスとエポック"
 
@@ -967,14 +778,8 @@ msgstr "API 自体はホスト型サービスのため、「分散型のみ」�
 msgid "The API URLs are unchanged: https://radar.dashhq.org/api/v1/* returns the same documents as before."
 msgstr "API の URL は変わりません。https://radar.dashhq.org/api/v1/* はこれまでと同じドキュメントを返します。"
 
-msgid "The balance range is compared as text, so some valid ranges answer 400. order_by=documents_count is ignored."
-msgstr "残高の範囲はテキストとして比較されるため、有効な範囲でも 400 を返すことがあります。order_by=documents_count は無視されます。"
-
 msgid "The block hashes the speed tests use."
 msgstr "速度テストで使用するブロックハッシュです。"
-
-msgid "The blocks one validator proposed."
-msgstr "1 つのバリデーターが提案したブロック。"
 
 msgid "The crawl found no location for it, so it is not on the map."
 msgstr "クロールで場所が見つからなかったため、地図にはありません。"
@@ -991,41 +796,11 @@ msgstr "クロールに有効なマスターノードはありません。"
 msgid "The crawler's and the chain's state for each network: the latest crawl, our Dash node's sync and the payment index range."
 msgstr "ネットワークごとのクローラーとチェーンの状態：最新のクロール、当社 Dash ノードの同期状況、支払いインデックスの範囲。"
 
-msgid "The current epoch: its start, end, fees, transactions and best validator."
-msgstr "現在のエポック: 開始、終了、手数料、トランザクション、最優秀バリデーター。"
-
-msgid "The DASH price in USD that PE shows. Radar reads mainnet's for its USD estimates."
-msgstr "PE が表示する DASH の USD 価格。Radar は USD の見積もりにメインネットの価格を使います。"
-
-msgid "The data contracts one identity owns."
-msgstr "1 つのアイデンティティが所有するデータコントラクト。"
-
-msgid "The data contracts with the most transitions in a window."
-msgstr "期間内でトランジションが最も多いデータコントラクト。"
-
-msgid "The documents of one data contract, optionally of one type, owner or revision range."
-msgstr "1 つのデータコントラクトのドキュメント。タイプ、オーナー、リビジョン範囲で絞り込むこともできます。"
-
-msgid "The documents one identity owns, optionally of one type or deleted ones."
-msgstr "1 つのアイデンティティが所有するドキュメント。タイプや削除済みのもので絞り込むこともできます。"
+msgid "The endpoint list didn't load."
+msgstr "エンドポイント一覧を読み込めませんでした。"
 
 msgid "The filters leave it out, so it is not counted here. The ring marks where it is."
 msgstr "フィルターで除外されているため、ここでは数えていません。リングがその場所を示します。"
-
-msgid "The identities that hold one token, with their balances."
-msgstr "1 つのトークンを保有するアイデンティティとその残高。"
-
-msgid "The identities with the most transactions in a window."
-msgstr "期間内でトランザクションが最も多いアイデンティティ。"
-
-msgid "The identity and data contract counts include every revision, so they are higher than the list totals."
-msgstr "アイデンティティとデータコントラクトの件数はすべてのリビジョンを含むため、一覧の合計より多くなります。"
-
-msgid "The identity that owns a DPNS name."
-msgstr "DPNS 名を所有するアイデンティティ。"
-
-msgid "The indexer's and the network's state: Platform and Tenderdash heights, versions, the current epoch and totals."
-msgstr "インデクサーとネットワークの状態: Platform と Tenderdash の高さ、バージョン、現在のエポック、合計。"
 
 msgid "The latest changes to masternode registrations, newest first: new and removed masternodes, PoSe bans and revivals, changed addresses and keys."
 msgstr "マスターノード登録の最新の変更を新しい順に返します：新規・削除されたマスターノード、PoSe による停止と復活、変更されたアドレスやキー。"
@@ -1035,9 +810,6 @@ msgstr "直近のクロールでは、場所を特定できた到達可能なア
 
 msgid "The latest finished crawl, the one a day before it and every distribution (dists[scope][dim]), with yields, Platform health and DKG readiness."
 msgstr "直近に完了したクロールとその 1 日前のクロール、および全ての分布（dists[scope][dim]）を、利回り、Platform の状態、DKG の準備状況とともに返します。"
-
-msgid "The list's transaction counts are null; /platformAddress/:address/info has them."
-msgstr "一覧のトランザクション数は null です。/platformAddress/:address/info で取得できます。"
 
 msgid "The map is drawn from Radar's crawl of mainnet and testnet."
 msgstr "マップは、Radar によるメインネットとテストネットのクロールをもとに描画されます。"
@@ -1060,53 +832,17 @@ msgstr "数えているマスターノードは 1 台だけで、{where} で稼�
 msgid "The only reachable address is in {where}"
 msgstr "唯一の到達可能なアドレスは {where} にあります"
 
-msgid "The quorum signing Platform blocks now."
-msgstr "現在 Platform のブロックに署名しているクォーラム。"
-
-msgid "The quorums one validator is a member of."
-msgstr "1 つのバリデーターがメンバーになっているクォーラム。"
-
 msgid "The rest"
 msgstr "その他"
 
-msgid "The shielded pool's balance and note count."
-msgstr "シールドプールの残高とノート数。"
-
 msgid "The site and the API are served from documents the crawler publishes after each crawl, so they stay up when the crawler doesn't."
 msgstr "サイトと API は、クローラーが各クロール後に公開するドキュメントから配信されるため、クローラーが停止していても稼働し続けます。"
-
-msgid "The sort key is orderBy here, not order_by, and the hash filter is ignored."
-msgstr "ここでの並べ替えキーは order_by ではなく orderBy で、ハッシュのフィルターは無視されます。"
-
-msgid "The state transitions of several Platform addresses at once."
-msgstr "複数の Platform アドレスのステートトランジションを一度に取得します。"
-
-msgid "The state transitions one identity signed."
-msgstr "1 つのアイデンティティが署名したステートトランジション。"
-
-msgid "The state transitions that moved credits to or from one Platform address."
-msgstr "1 つの Platform アドレスとの間でクレジットを移動したステートトランジション。"
-
-msgid "The state transitions that touched one data contract."
-msgstr "1 つのデータコントラクトに関係したステートトランジション。"
 
 msgid "The tick on each bar marks half of every reachable address."
 msgstr "各バーの目盛りは、到達可能な全アドレスの半数を示します。"
 
 msgid "The tick on each bar marks half. Pick a city to ring it on the map, or a country or a provider to count only its masternodes."
 msgstr "各バーの目盛りは半数を示します。都市を選ぶとマップ上でリングで示し、国やプロバイダーを選ぶとそのマスターノードだけを数えます。"
-
-msgid "The time range check is inverted: a start before the end answers 400. Use one bound at a time."
-msgstr "期間のチェックが逆になっており、開始が終了より前だと 400 を返します。境界は一度に 1 つだけ指定してください。"
-
-msgid "The tokens one identity created."
-msgstr "1 つのアイデンティティが作成したトークン。"
-
-msgid "The total counts every token, not the ranked ones, and pages can come back short."
-msgstr "total はランク付けされたものではなくすべてのトークンを数え、ページが不足して返ることがあります。"
-
-msgid "The votes cast in one contest, optionally by choice or masternode."
-msgstr "1 つの争奪で投じられた票。選択やマスターノードで絞り込むこともできます。"
 
 msgid "This block couldn’t be read."
 msgstr "このブロックを読み取れませんでした。"
@@ -1120,26 +856,17 @@ msgstr "このネットワーク"
 msgid "Tokens"
 msgstr "トークン"
 
-msgid "Tokens ranked by transitions in a window."
-msgstr "期間内のトランジション数順のトークン。"
-
-msgid "Tokens whose name contains the given text."
-msgstr "名前に指定したテキストを含むトークン。"
-
-msgid "Tokens, filtered by owner, contract, position, name or id."
-msgstr "トークン。オーナー、コントラクト、位置、名前、ID で絞り込めます。"
-
 msgid "Tokens: supply, configuration, balances and prices"
 msgstr "トークン: 供給量、設定、残高、価格"
 
 msgid "Tools"
 msgstr "ツール"
 
-msgid "Transaction counts over a window, cut into intervals."
-msgstr "期間内のトランザクション数を区間ごとに表示します。"
-
 msgid "Transactions"
 msgstr "トランザクション"
+
+msgid "Try again"
+msgstr "再試行"
 
 msgid "Unknown version"
 msgstr "不明なバージョン"
@@ -1165,9 +892,6 @@ msgstr "投票アドレス"
 msgid "Waiting for the chain’s tip…"
 msgstr "チェーンの先頭を待っています…"
 
-msgid "Waits until a broadcast state transition leaves the mempool."
-msgstr "ブロードキャストしたステートトランジションがメモリプールを出るまで待ちます。"
-
 msgid "What to count"
 msgstr "数える対象"
 
@@ -1176,9 +900,6 @@ msgstr "日時"
 
 msgid "Where the network runs, by city, country and hosting provider, from Radar's latest crawl."
 msgstr "Radar の最新のクロールによる、都市・国・ホスティングプロバイダー別のネットワークの所在。"
-
-msgid "Which validators propose the next blocks."
-msgstr "次のブロックを提案するバリデーター。"
 
 msgid "Without a hosted API: the Evo SDK and DAPI"
 msgstr "ホスト型 API なしで: Evo SDK と DAPI"

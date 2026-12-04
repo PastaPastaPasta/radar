@@ -1,29 +1,60 @@
 import { useLingui } from '@lingui/react/macro'
 import { useNavigate, useSearch } from '@tanstack/react-router'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useDecentralizedOnly } from '@/data/health'
 import { PageFrame, PageGroupTabs, PageLink, networkName, useNetwork } from '@/features/entity'
 import { formatInt } from '@/lib/format'
 import type { NetworkId } from '@/lib/network'
-import { Badge, Card, Copy, Empty, Icon } from '@/ui'
+import { Badge, Card, Copy, Empty, Icon, Skeleton } from '@/ui'
 import { CopyAnchor } from './CopyAnchor'
 import {
   PE_ISSUES,
   PE_NETWORKS,
-  PE_REPO,
+  PE_ROUTES,
   PLATFORM_API_GROUPS,
-  PLATFORM_ENDPOINTS,
-  curlCommand,
-  endpointTitle,
-  exampleUrl,
-  filterEndpoints,
-  pathParams,
+  loadPlatformApiCatalogue,
+  loadedPlatformApiCatalogue,
   peApiBase,
   peDocsUrl,
-  type PlatformEndpoint,
-} from './platform-endpoints'
+  type PlatformApiCatalogue,
+} from './platform-api'
+import type { PlatformEndpoint } from './platform-endpoints'
 
-const PE_ROUTES = `${PE_REPO}/blob/master/packages/api/src/routes.js`
+type CatalogueState =
+  | { status: 'ready'; catalogue: PlatformApiCatalogue; late: boolean }
+  | { status: 'loading' | 'failed' }
+
+/** The endpoint catalogue, a chunk of its own: ready at once when this page has loaded it before. */
+function useCatalogue(): { state: CatalogueState; retry: () => void } {
+  const [state, setState] = useState<CatalogueState>(() => {
+    const catalogue = loadedPlatformApiCatalogue()
+    return catalogue ? { status: 'ready', catalogue, late: false } : { status: 'loading' }
+  })
+  const [attempt, setAttempt] = useState(0)
+  const ready = state.status === 'ready'
+  useEffect(() => {
+    if (ready) return
+    let live = true
+    loadPlatformApiCatalogue().then(
+      (catalogue) => {
+        if (live) setState({ status: 'ready', catalogue, late: true })
+      },
+      () => {
+        if (live) setState({ status: 'failed' })
+      },
+    )
+    return () => {
+      live = false
+    }
+  }, [ready, attempt])
+  return {
+    state,
+    retry: () => {
+      setState({ status: 'loading' })
+      setAttempt((n) => n + 1)
+    },
+  }
+}
 
 export function PlatformApiPage() {
   const { t, i18n } = useLingui()
@@ -38,18 +69,25 @@ export function PlatformApiPage() {
     if (text.trim() !== (search.q ?? '')) setText(search.q ?? '')
   }
 
+  const { state, retry } = useCatalogue()
+  const catalogue = state.status === 'ready' ? state.catalogue : undefined
+  const late = state.status === 'ready' && state.late
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (late && id) document.getElementById(id)?.scrollIntoView()
+  }, [late])
   const groupTitles = useMemo(
     () => new Map(PLATFORM_API_GROUPS.map((g) => [g.id, i18n._(g.title)])),
     [i18n],
   )
   const shown = useMemo(
     () =>
-      filterEndpoints(PLATFORM_ENDPOINTS, search.q, (e) =>
-        [groupTitles.get(e.group), i18n._(e.summary), e.issue ? i18n._(e.issue.text) : ''].join(
-          ' ',
-        ),
-      ),
-    [search.q, groupTitles, i18n],
+      catalogue
+        ? catalogue.filterEndpoints(catalogue.PLATFORM_ENDPOINTS, search.q, (e) =>
+            [groupTitles.get(e.group), e.summary, e.issue?.text ?? ''].join(' '),
+          )
+        : [],
+    [catalogue, search.q, groupTitles],
   )
   const groups = PLATFORM_API_GROUPS.map((g) => ({
     ...g,
@@ -70,7 +108,7 @@ export function PlatformApiPage() {
   }
 
   const base = peApiBase(net)
-  const total = formatInt(PLATFORM_ENDPOINTS.length)
+  const total = formatInt(catalogue?.PLATFORM_ENDPOINTS.length ?? 0)
   const count = formatInt(shown.length)
 
   return (
@@ -131,12 +169,28 @@ export function PlatformApiPage() {
                 }}
               />
               <p className="text-sm text-[var(--dh-ink-2)]" aria-live="polite" data-pe-count>
-                {search.q
-                  ? t`${count} of ${total} endpoints match.`
-                  : t`${total} endpoints. “Radar reads this” marks the ones Radar itself calls.`}
+                {!catalogue
+                  ? state.status === 'failed'
+                    ? t`The endpoint list didn't load.`
+                    : t`Loading the endpoint list…`
+                  : search.q
+                    ? t`${count} of ${total} endpoints match.`
+                    : t`${total} endpoints. “Radar reads this” marks the ones Radar itself calls.`}
               </p>
             </div>
-            {groups.length === 0 ? (
+            {!catalogue ? (
+              state.status === 'failed' ? (
+                <div data-pe-failed>
+                  <button type="button" className="dh-btn" onClick={retry}>
+                    {t`Try again`}
+                  </button>
+                </div>
+              ) : (
+                <div className="grid min-h-[100svh] content-start gap-3" data-pe-loading>
+                  <Skeleton shape="row" count={8} />
+                </div>
+              )
+            ) : groups.length === 0 ? (
               <Empty
                 kind="no-match"
                 title={t`No endpoint matches this filter.`}
@@ -179,7 +233,7 @@ export function PlatformApiPage() {
                     </h3>
                     <div className="grid gap-3">
                       {g.endpoints.map((e) => (
-                        <Endpoint key={e.id} endpoint={e} net={net} />
+                        <Endpoint key={e.id} endpoint={e} net={net} catalogue={catalogue} />
                       ))}
                     </div>
                   </section>
@@ -236,12 +290,20 @@ function BaseUrls({ net }: { net: NetworkId }) {
   )
 }
 
-function Endpoint({ endpoint: e, net }: { endpoint: PlatformEndpoint; net: NetworkId }) {
-  const { t, i18n } = useLingui()
-  const title = endpointTitle(e)
-  const url = exampleUrl(e, net)
-  const curl = curlCommand(e, net)
-  const needs = pathParams(e.path)
+function Endpoint({
+  endpoint: e,
+  net,
+  catalogue: c,
+}: {
+  endpoint: PlatformEndpoint
+  net: NetworkId
+  catalogue: PlatformApiCatalogue
+}) {
+  const { t } = useLingui()
+  const title = c.endpointTitle(e)
+  const url = c.exampleUrl(e, net)
+  const curl = c.curlCommand(e, net)
+  const needs = c.pathParams(e.path)
   const required = new Set(e.required ?? [])
   return (
     <article
@@ -262,7 +324,9 @@ function Endpoint({ endpoint: e, net }: { endpoint: PlatformEndpoint; net: Netwo
           <CopyAnchor id={e.id} title={title} />
         </div>
       </div>
-      <p className="mt-2 text-sm text-[var(--dh-ink-2)]">{i18n._(e.summary)}</p>
+      <p className="mt-2 text-sm text-[var(--dh-ink-2)]" lang="en">
+        {e.summary}
+      </p>
       {e.query.length > 0 ? (
         <p className="mt-2 text-sm" data-pe-params>
           <span className="text-[var(--dh-ink-2)]">{t`Query:`}</span>{' '}
@@ -279,7 +343,8 @@ function Endpoint({ endpoint: e, net }: { endpoint: PlatformEndpoint; net: Netwo
         <p className="mt-2 flex gap-1.5 text-sm" data-pe-issue>
           <Icon name="alert" size="sm" className="mt-0.5 flex-none text-[var(--dh-warn)]" />
           <span>
-            <span className="font-medium">{t`Known issue:`}</span> {i18n._(e.issue.text)}
+            <span className="font-medium">{t`Known issue:`}</span>{' '}
+            <span lang="en">{e.issue.text}</span>
             {e.issue.upstream ? (
               <>
                 {' '}

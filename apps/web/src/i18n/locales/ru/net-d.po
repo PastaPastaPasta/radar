@@ -135,9 +135,6 @@ msgstr "<0.1%"
 msgid "200 while every network's data is fresh and saved, 503 with what is wrong otherwise. For uptime checks."
 msgstr "200, пока данные каждой сети свежие и сохранены; иначе 503 с описанием проблемы. Для проверок доступности."
 
-msgid "A document that isn't indexed yet answers 500 instead of being read from Platform."
-msgstr "Документ, который ещё не проиндексирован, отвечает 500, а не читается из Platform."
-
 msgid "A node reachable on both IPv4 and IPv6 counts at each address."
 msgstr "Узел, доступный и по IPv4, и по IPv6, учитывается на каждом адресе."
 
@@ -146,9 +143,6 @@ msgstr "Сводка тестов скорости с каждой точки н
 
 msgid "A time series of one distribution. days is 1, 7, 14, 30, 90 or 365; top is 1 to 20; dim=totals returns reachable addresses, enabled masternodes and reachable masternodes instead; addresses are not nodes, since one node can answer on several networks."
 msgstr "Временной ряд одного распределения. days — 1, 7, 14, 30, 90 или 365; top — от 1 до 20; dim=totals вместо этого возвращает доступные адреса, включённые мастерноды и доступные мастерноды; адреса — не узлы, ведь один узел может отвечать в нескольких сетях."
-
-msgid "A value that isn't base64 JSON answers 500 instead of 400."
-msgstr "Значение, которое не является JSON в base64, отвечает 500 вместо 400."
 
 msgid "Address"
 msgstr "Адрес"
@@ -161,9 +155,6 @@ msgstr "Адреса узлов, не являющихся мастернода�
 
 msgid "All reachable addresses"
 msgstr "Все доступные адреса"
-
-msgid "Always answers 500 at the moment."
-msgstr "Сейчас всегда отвечает 500."
 
 msgid "Americas"
 msgstr "Америка"
@@ -181,21 +172,12 @@ msgstr "Ответила на обход"
 msgid "Answered the last crawl"
 msgstr "Ответили на последний обход"
 
-msgid "Answers 500 on testnet at the moment."
-msgstr "Сейчас в testnet отвечает 500."
-
 msgid "Asia and Oceania"
 msgstr "Азия и Океания"
-
-msgid "Asks Tenderdash whether a signed state transition would be accepted (CheckTx), without broadcasting it."
-msgstr "Спрашивает Tenderdash, будет ли принят подписанный переход состояния (CheckTx), не рассылая его."
 
 #. placeholder {0}: formatInt(smallest)
 msgid "At this size, cities with fewer than {0} are drawn at the smallest size."
 msgstr "В этом масштабе города, где меньше {0}, рисуются минимальным размером."
-
-msgid "Average block time over a window, cut into intervals."
-msgstr "Среднее время блока за окно с разбивкой на интервалы."
 
 msgid "Back in the list"
 msgstr "Снова в списке"
@@ -224,17 +206,8 @@ msgstr "Блоки"
 msgid "Blocks and state transitions: Platform keeps state, not history"
 msgstr "Блоки и переходы состояния: Platform хранит состояние, а не историю"
 
-msgid "Blocks one validator proposed over a window, cut into intervals."
-msgstr "Блоки, предложенные одним валидатором за окно, с разбивкой на интервалы."
-
-msgid "Blocks, newest or oldest first, filtered by epoch, height, gas, transaction count, proposer or quorum."
-msgstr "Блоки, сначала новые или старые, с фильтром по эпохе, высоте, газу, числу транзакций, предлагающему или кворуму."
-
 msgid "Both networks"
 msgstr "Обе сети"
-
-msgid "Broadcasts a signed state transition, as base64 or hex."
-msgstr "Рассылает подписанный переход состояния в base64 или hex."
 
 msgid "Change"
 msgstr "Сдача"
@@ -272,9 +245,6 @@ msgstr "Сбросить их"
 msgid "Close"
 msgstr "Закрыть"
 
-msgid "Contested resources (such as DPNS names), filtered by contract, type, time and whether voting has ended."
-msgstr "Спорные ресурсы (например, имена DPNS) с фильтром по контракту, типу, времени и окончанию голосования."
-
 msgid "Contested resources and votes"
 msgstr "Спорные ресурсы и голоса"
 
@@ -299,9 +269,6 @@ msgstr "Копировать URL «{title}»"
 
 msgid "Core P2P address"
 msgstr "Адрес Core P2P"
-
-msgid "Core's quorum info for one quorum type and hash."
-msgstr "Данные Core об одном кворуме по типу и хешу."
 
 msgid "Core's version-bits deployments (Dash Core 24 and evo_shares): their state, windows, signalling and outlook."
 msgstr "Развёртывания Core через version bits (Dash Core 24 и evo_shares): состояние, окна, сигнализация и прогноз."
@@ -331,24 +298,6 @@ msgstr "Страны, крупнейшие первыми"
 msgid "Country: {0}"
 msgstr "Страна: {0}"
 
-msgid "Credit movements in and out of one identity: top-ups, transfers and withdrawals."
-msgstr "Движение кредитов на одну идентичность и с неё: пополнения, переводы и выводы."
-
-msgid "Credits entering the shielded pool over a window, cut into intervals."
-msgstr "Кредиты, поступившие в защищённый пул за окно, с разбивкой на интервалы."
-
-msgid "Credits leaving the shielded pool over a window, cut into intervals."
-msgstr "Кредиты, покинувшие защищённый пул за окно, с разбивкой на интервалы."
-
-msgid "Credits shielded and unshielded in a window, and transitions of each shielded type."
-msgstr "Кредиты, внесённые в защищённый пул и выведенные из него за окно, и переходы каждого защищённого типа."
-
-msgid "Credits shielded over a window, cut into intervals."
-msgstr "Кредиты, внесённые в защищённый пул за окно, с разбивкой на интервалы."
-
-msgid "Credits unshielded over a window, cut into intervals."
-msgstr "Кредиты, выведенные из защищённого пула за окно, с разбивкой на интервалы."
-
 msgid "DAPI proves"
 msgstr "DAPI доказывает"
 
@@ -358,17 +307,8 @@ msgstr "Опубликованные релизы Dash Core на GitHub, нов�
 msgid "Data contracts"
 msgstr "Контракты данных"
 
-msgid "Data contracts ranked by activity in a window."
-msgstr "Контракты данных по активности за окно."
-
 msgid "Data contracts, and documents by id or by one of the contract's indexes"
 msgstr "Контракты данных и документы по ID или по одному из индексов контракта"
-
-msgid "Data contracts, filtered by owner, system or token contracts, document count, description or keywords."
-msgstr "Контракты данных с фильтром по владельцу, системным или токен-контрактам, числу документов, описанию или ключевым словам."
-
-msgid "Decodes a serialized state transition sent as base64."
-msgstr "Расшифровывает сериализованный переход состояния, переданный в base64."
 
 msgid "Devnets"
 msgstr "Devnet"
@@ -406,9 +346,6 @@ msgstr "Каждый доступный адрес, найденный посл�
 msgid "Every registered masternode with its latest port check, user agent, location, hosting, uptime and DKG readiness. The map is drawn from this."
 msgstr "Каждая зарегистрированная мастернода с последней проверкой порта, user agent, местоположением, хостингом, аптаймом и готовностью к DKG. Карта строится по этим данным."
 
-msgid "Every revision of one document."
-msgstr "Все ревизии одного документа."
-
 msgid "Everything"
 msgstr "Всё"
 
@@ -421,20 +358,11 @@ msgstr "Evo"
 msgid "Evonodes"
 msgstr "Evonode"
 
-msgid "Evonodes as Platform validators, filtered by active or banned, blocks proposed and their last block."
-msgstr "Эвоноды как валидаторы Platform с фильтром по активности или бану, предложенным блокам и последнему блоку."
-
 msgid "Evonodes' Platform rewards in credits: the current epoch, the protocol upgrade vote, returns, up to 120 epochs, who proposes next and every evonode."
 msgstr "Награды Platform эвонод в кредитах: текущая эпоха, голосование за обновление протокола, доходность, до 120 эпох, кто предлагает следующим и каждая эвонода."
 
 msgid "Examples"
 msgstr "Примеры"
-
-msgid "Fees one validator earned over a window, cut into intervals."
-msgstr "Комиссии, заработанные одним валидатором за окно, с разбивкой на интервалы."
-
-msgid "Fees paid over a window, cut into intervals."
-msgstr "Уплаченные комиссии за окно с разбивкой на интервалы."
 
 msgid "Filter by path, parameter or description"
 msgstr "Фильтр по пути, параметру или описанию"
@@ -444,9 +372,6 @@ msgstr "Фильтр мастернод"
 
 msgid "Filters"
 msgstr "Фильтры"
-
-msgid "Finds blocks, transitions, identities, names, contracts, documents, tokens and validators by id, height or name."
-msgstr "Находит блоки, переходы, идентичности, имена, контракты, документы, токены и валидаторы по ID, высоте или имени."
 
 msgid "Full documentation"
 msgstr "Полная документация"
@@ -476,29 +401,17 @@ msgstr "Хостинг-провайдеры, крупнейшие первыми
 msgid "Hosting: {0}"
 msgstr "Хостинг: {0}"
 
-msgid "How many contests there are, how many are pending and how many votes were cast."
-msgstr "Сколько всего споров, сколько ожидают решения и сколько подано голосов."
-
-msgid "How many transitions of each type and batch action a window had."
-msgstr "Сколько переходов каждого типа и пакетного действия было за окно."
-
 msgid "How the data is collected"
 msgstr "Как собираются данные"
 
 msgid "Identities"
 msgstr "Идентичности"
 
-msgid "Identities, filtered by type, balance and activity, sorted by balance or transaction count."
-msgstr "Идентичности с фильтром по типу, балансу и активности, с сортировкой по балансу или числу транзакций."
-
 msgid "Identities: balance, keys, nonces and names"
 msgstr "Идентичности: баланс, ключи, nonce и имена"
 
 msgid "In the paths, {NET} is mainnet or testnet. Amounts are in duffs (1 DASH = 100,000,000 duffs) except Platform amounts, which are in credits (1 DASH = 100,000,000,000 credits). Times are unix seconds."
 msgstr "В путях {NET} — это mainnet или testnet. Суммы указаны в даффах (1 DASH = 100 000 000 даффов), кроме сумм Platform — они в кредитах (1 DASH = 100 000 000 000 кредитов). Время — в секундах unix."
-
-msgid "It can intermittently answer 500, like /validators; retry."
-msgstr "Может время от времени отвечать 500, как /validators; повторите запрос."
 
 msgid "It is a regular masternode, and this view counts evonodes. The ring marks where it is."
 msgstr "Это обычная мастернода, а здесь учитываются Evonode. Кольцо показывает, где она."
@@ -514,15 +427,6 @@ msgstr "Она забанена PoSe, поэтому здесь не учиты�
 
 msgid "It is the only counted masternode in {city}."
 msgstr "Это единственная учтённая мастернода в городе {city}."
-
-msgid "It never finds Platform addresses, and an empty query or one with characters other than letters, digits, spaces, dots and dashes answers 500."
-msgstr "Он никогда не находит адреса Platform, а пустой запрос или запрос с символами, кроме букв, цифр, пробелов, точек и дефисов, отвечает 500."
-
-msgid "It returns every withdrawal at once and ignores page and limit."
-msgstr "Возвращает все выводы сразу и игнорирует page и limit."
-
-msgid "It waits as long as the transition stays in the mempool, with no time limit."
-msgstr "Ждёт, пока переход остаётся в мемпуле, без ограничения по времени."
 
 msgid "Kind of change"
 msgstr "Вид изменения"
@@ -556,6 +460,9 @@ msgstr "Списки всех идентичностей, контрактов �
 
 msgid "Lists take page (from 1), limit (up to 100) and order (asc or desc) and answer with resultSet and pagination; an empty page reports a total of -1. Time windows are ISO 8601 timestamps, and series take intervalsCount (2 to 100). Amounts are in credits (1 DASH = 100,000,000,000 credits). A value PE's schema rejects (a limit over 100, an unknown order) answers 500, not 400."
 msgstr "Списки принимают page (с 1), limit (до 100) и order (asc или desc) и отвечают с resultSet и pagination; пустая страница сообщает total равный -1. Временные окна задаются метками времени ISO 8601, а ряды принимают intervalsCount (от 2 до 100). Суммы указаны в кредитах (1 DASH = 100,000,000,000 кредитов). Значение, которое отклоняет схема PE (limit больше 100, неизвестный order), отвечает 500, а не 400."
+
+msgid "Loading the endpoint list…"
+msgstr "Загрузка списка конечных точек…"
 
 msgid "Location"
 msgstr "Локация"
@@ -591,14 +498,8 @@ msgstr "Для изменений списка мастернод нужен о�
 msgid "Masternode registrations and payments come from our own Dash node. Platform data comes from evonodes' DAPI, each answer confirmed by a second evonode. Reachability is measured from one vantage point, so a node that blocks or rate-limits the crawler shows as unreachable even when others can reach it."
 msgstr "Регистрации и выплаты мастернод берутся с нашего собственного узла Dash. Данные Platform берутся из DAPI эвонод, каждый ответ подтверждается второй эвонодой. Доступность измеряется из одной точки, поэтому узел, блокирующий или ограничивающий краулер, отображается как недоступный, даже если другие до него дотягиваются."
 
-msgid "Masternode votes across all contests, filtered by voter, contender, choice, power or time."
-msgstr "Голоса мастернод во всех спорах с фильтром по голосующему, претенденту, выбору, весу или времени."
-
 msgid "Masternodes"
 msgstr "Мастерноды"
-
-msgid "Mints, burns, transfers and other actions on one token."
-msgstr "Выпуски, сжигания, переводы и другие действия с одним токеном."
 
 msgid "More than half in one"
 msgstr "Больше половины в одном"
@@ -611,9 +512,6 @@ msgstr "Сеть"
 
 msgid "never"
 msgstr "никогда"
-
-msgid "New identities over a window, cut into intervals."
-msgstr "Новые идентичности за окно с разбивкой на интервалы."
 
 msgid "No changes of this kind lately."
 msgstr "В последнее время изменений такого вида нет."
@@ -660,77 +558,14 @@ msgstr "Не проверено"
 msgid "Older payments of one masternode, newest first. Page with before set to the last height you got."
 msgstr "Более ранние выплаты одной мастерноды, новые сначала. Для постраничной загрузки передайте в before последнюю полученную высоту."
 
-msgid "On mainnet the last-block fields in the list can be stale. It can intermittently answer 500; retry."
-msgstr "В mainnet поля последнего блока в списке могут быть устаревшими. Иногда отвечает 500; повторите запрос."
-
-msgid "One block by hash, with its header, quorum and transactions."
-msgstr "Один блок по хешу: заголовок, кворум и транзакции."
-
-msgid "One contest, keyed by its index values as base64 JSON ([\"dash\",\"label\"] for a DPNS name), with its contenders and tallies."
-msgstr "Один спор по значениям индекса в виде JSON в base64 ([\"dash\",\"label\"] для имени DPNS), с претендентами и подсчётами."
-
-msgid "One data contract, serialized as Platform stores it."
-msgstr "Один контракт данных в том сериализованном виде, в каком его хранит Platform."
-
-msgid "One data contract: its schema, owner, version, tokens and counts."
-msgstr "Один контракт данных: схема, владелец, версия, токены и счётчики."
-
 msgid "One disc per city; its area is the count. A city is where the node's IP address is registered, so it marks a data centre's region, not a building."
 msgstr "Один круг на город, его площадь — количество. Город — это место регистрации IP-адреса узла, поэтому он обозначает регион дата-центра, а не здание."
-
-msgid "One document by id. Its contract and type are meant to let PE read one that isn't indexed yet."
-msgstr "Один документ по id. Контракт и тип должны позволить PE прочитать ещё не проиндексированный документ."
-
-msgid "One document, serialized as Platform stores it."
-msgstr "Один документ в том сериализованном виде, в каком его хранит Platform."
-
-msgid "One epoch by its number."
-msgstr "Одна эпоха по номеру."
-
-msgid "One identity: balance, keys, names, revision and counts."
-msgstr "Одна идентичность: баланс, ключи, имена, ревизия и счётчики."
-
-msgid "One identity's current nonce, for signing its next transition."
-msgstr "Текущий nonce идентичности для подписи следующего перехода."
-
-msgid "One identity's nonce for one data contract."
-msgstr "Nonce идентичности для одного контракта данных."
-
-msgid "One identity's withdrawals to Core and their status, read from DAPI."
-msgstr "Выводы идентичности в Core и их статус, прочитанные из DAPI."
 
 msgid "One masternode: its list entry, collateral, keys, addresses, version history, uptime, payments, returns, changes and, for an evonode, Platform rewards."
 msgstr "Одна мастернода: запись в списке, залог, ключи, адреса, история версий, аптайм, выплаты, доходность, изменения и, для эвоноды, награды Platform."
 
 msgid "One masternode's speed-test runs from each vantage point, with its rank and combined grade."
 msgstr "Тесты скорости одной мастерноды с каждой точки наблюдения, с её местом и общей оценкой."
-
-msgid "One of the quorums /quorums lists, by hash, with its members. Older quorums answer 404."
-msgstr "Один из кворумов, перечисленных в /quorums, по хешу, с участниками. Старые кворумы отвечают 404."
-
-msgid "One Platform address (base58 or bech32m): balance, nonce and transaction counts."
-msgstr "Один адрес Platform (base58 или bech32m): баланс, nonce и число транзакций."
-
-msgid "One state transition by hash, decoded, with its status, fees and error."
-msgstr "Один переход состояния по хешу, расшифрованный, со статусом, комиссиями и ошибкой."
-
-msgid "One token: its configuration, supply, distribution rules and price."
-msgstr "Один токен: конфигурация, предложение, правила распределения и цена."
-
-msgid "One validator by its masternode identity."
-msgstr "Один валидатор по идентичности мастерноды."
-
-msgid "One validator by proTxHash: its blocks, rewards, identities and Core payout."
-msgstr "Один валидатор по proTxHash: блоки, награды, идентичности и выплата в Core."
-
-msgid "One validator's blocks, fees and rewards per epoch."
-msgstr "Блоки, комиссии и награды валидатора по эпохам."
-
-msgid "One validator's Core and Platform earnings in a window, with an estimate."
-msgstr "Доход валидатора в Core и Platform за окно, с оценкой."
-
-msgid "One validator's income over a window, cut into intervals."
-msgstr "Доход валидатора за окно с разбивкой на интервалы."
 
 msgid "Open"
 msgstr "Открыть"
@@ -749,9 +584,6 @@ msgstr "Адрес выплаты оператору"
 
 msgid "Operator reward"
 msgstr "Награда оператора"
-
-msgid "order_by is ignored, and the list is slow."
-msgstr "order_by игнорируется, а список работает медленно."
 
 msgid "Other versions"
 msgstr "Другие версии"
@@ -777,9 +609,6 @@ msgstr "Балансы адресов Platform и защищённый пул"
 msgid "Platform addresses"
 msgstr "Адреса Platform"
 
-msgid "Platform addresses and their balances."
-msgstr "Адреса Platform и их балансы."
-
 msgid "Platform API"
 msgstr "API Platform"
 
@@ -804,9 +633,6 @@ msgstr "Адрес Platform P2P"
 
 msgid "Platform's state can also be read straight from evonodes over DAPI with the Dash Evo SDK. Each answer comes with a proof that the SDK checks against the quorum's public key, so no single server has to be trusted. Radar does this in your browser for records, and the SDK reference lists which call backs each page."
 msgstr "Состояние Platform можно читать и напрямую с эвонод через DAPI с помощью Dash Evo SDK. Каждый ответ приходит с доказательством, которое SDK проверяет по открытому ключу кворума, так что доверять какому-то одному серверу не нужно. Radar делает это в вашем браузере для записей, а в справочнике SDK указано, какой вызов стоит за каждой страницей."
-
-msgid "Platform's validator quorums and their health."
-msgstr "Кворумы валидаторов Platform и их состояние."
 
 msgid "PoSe bans and revivals"
 msgstr "Баны и возвраты PoSe"
@@ -919,9 +745,6 @@ msgstr "Выбор и последние блоки"
 msgid "Several cities"
 msgstr "Несколько городов"
 
-msgid "Several Platform addresses at once, up to 100."
-msgstr "Несколько адресов Platform сразу, до 100."
-
 msgid "Shielded pool"
 msgstr "Защищённый пул"
 
@@ -943,18 +766,6 @@ msgstr "Показано {0} из {1} стран"
 msgid "Showing {0} of {1} hosting providers"
 msgstr "Показано {0} из {1} хостинг-провайдеров"
 
-msgid "Slow on testnet; a large contract can time out with a 500."
-msgstr "Медленно в testnet; большой контракт может не уложиться во время и вернуть 500."
-
-msgid "Some existing testnet epochs answer 400 \"not found\". The current epoch's finalized-only fields are null."
-msgstr "Некоторые существующие эпохи testnet отвечают 400 \"not found\". Поля, заполняемые после завершения, у текущей эпохи равны null."
-
-msgid "State transitions whose hash was included more than once."
-msgstr "Переходы состояния, хеш которых был включён больше одного раза."
-
-msgid "State transitions, filtered by type, batch action, status, owner, gas, token or time. Repeat transaction_type and batch_type for several."
-msgstr "Переходы состояния с фильтром по типу, пакетному действию, статусу, владельцу, газу, токену или времени. Чтобы указать несколько, повторите transaction_type и batch_type."
-
 msgid "Status and epochs"
 msgstr "Статус и эпохи"
 
@@ -967,14 +778,8 @@ msgstr "Сам API — это размещённый сервис, поэтом�
 msgid "The API URLs are unchanged: https://radar.dashhq.org/api/v1/* returns the same documents as before."
 msgstr "URL API не изменились: https://radar.dashhq.org/api/v1/* возвращает те же документы, что и раньше."
 
-msgid "The balance range is compared as text, so some valid ranges answer 400. order_by=documents_count is ignored."
-msgstr "Диапазон баланса сравнивается как текст, поэтому некоторые допустимые диапазоны отвечают 400. order_by=documents_count игнорируется."
-
 msgid "The block hashes the speed tests use."
 msgstr "Хеши блоков, которые используют тесты скорости."
-
-msgid "The blocks one validator proposed."
-msgstr "Блоки, предложенные одним валидатором."
 
 msgid "The crawl found no location for it, so it is not on the map."
 msgstr "Обход не нашёл её местоположение, поэтому её нет на карте."
@@ -991,41 +796,11 @@ msgstr "В обходе нет ни одной активной мастерно
 msgid "The crawler's and the chain's state for each network: the latest crawl, our Dash node's sync and the payment index range."
 msgstr "Состояние краулера и блокчейна для каждой сети: последний обход, синхронизация нашего узла Dash и диапазон индекса выплат."
 
-msgid "The current epoch: its start, end, fees, transactions and best validator."
-msgstr "Текущая эпоха: начало, конец, комиссии, транзакции и лучший валидатор."
-
-msgid "The DASH price in USD that PE shows. Radar reads mainnet's for its USD estimates."
-msgstr "Цена DASH в USD, которую показывает PE. Radar берёт цену из mainnet для своих оценок в USD."
-
-msgid "The data contracts one identity owns."
-msgstr "Контракты данных, которыми владеет идентичность."
-
-msgid "The data contracts with the most transitions in a window."
-msgstr "Контракты данных с наибольшим числом переходов за окно."
-
-msgid "The documents of one data contract, optionally of one type, owner or revision range."
-msgstr "Документы одного контракта данных, при желании одного типа, владельца или диапазона ревизий."
-
-msgid "The documents one identity owns, optionally of one type or deleted ones."
-msgstr "Документы, которыми владеет идентичность, при желании одного типа или удалённые."
+msgid "The endpoint list didn't load."
+msgstr "Список конечных точек не загрузился."
 
 msgid "The filters leave it out, so it is not counted here. The ring marks where it is."
 msgstr "Фильтры её исключают, поэтому здесь она не учитывается. Кольцо показывает, где она."
-
-msgid "The identities that hold one token, with their balances."
-msgstr "Идентичности, которые держат токен, с их балансами."
-
-msgid "The identities with the most transactions in a window."
-msgstr "Идентичности с наибольшим числом транзакций за окно."
-
-msgid "The identity and data contract counts include every revision, so they are higher than the list totals."
-msgstr "Счётчики идентичностей и контрактов данных учитывают каждую ревизию, поэтому они больше итогов списков."
-
-msgid "The identity that owns a DPNS name."
-msgstr "Идентичность, которой принадлежит имя DPNS."
-
-msgid "The indexer's and the network's state: Platform and Tenderdash heights, versions, the current epoch and totals."
-msgstr "Состояние индексатора и сети: высоты Platform и Tenderdash, версии, текущая эпоха и итоги."
 
 msgid "The latest changes to masternode registrations, newest first: new and removed masternodes, PoSe bans and revivals, changed addresses and keys."
 msgstr "Последние изменения регистраций мастернод, новые сначала: добавленные и удалённые мастерноды, баны и возвраты PoSe, смена адресов и ключей."
@@ -1035,9 +810,6 @@ msgstr "Последний обход не определил место ни о
 
 msgid "The latest finished crawl, the one a day before it and every distribution (dists[scope][dim]), with yields, Platform health and DKG readiness."
 msgstr "Последний завершённый обход, обход сутками ранее и каждое распределение (dists[scope][dim]), с доходностью, состоянием Platform и готовностью к DKG."
-
-msgid "The list's transaction counts are null; /platformAddress/:address/info has them."
-msgstr "Числа транзакций в списке равны null; они есть в /platformAddress/:address/info."
 
 msgid "The map is drawn from Radar's crawl of mainnet and testnet."
 msgstr "Карта строится по обходу Radar в mainnet и testnet."
@@ -1060,53 +832,17 @@ msgstr "Единственная учтённая мастернода рабо�
 msgid "The only reachable address is in {where}"
 msgstr "Единственный доступный адрес находится в {where}"
 
-msgid "The quorum signing Platform blocks now."
-msgstr "Кворум, который сейчас подписывает блоки Platform."
-
-msgid "The quorums one validator is a member of."
-msgstr "Кворумы, в которые входит валидатор."
-
 msgid "The rest"
 msgstr "Остальные"
 
-msgid "The shielded pool's balance and note count."
-msgstr "Баланс защищённого пула и число записей в нём."
-
 msgid "The site and the API are served from documents the crawler publishes after each crawl, so they stay up when the crawler doesn't."
 msgstr "Сайт и API отдаются из документов, которые краулер публикует после каждого обхода, поэтому они работают, даже когда краулер недоступен."
-
-msgid "The sort key is orderBy here, not order_by, and the hash filter is ignored."
-msgstr "Здесь ключ сортировки — orderBy, а не order_by, а фильтр по хешу игнорируется."
-
-msgid "The state transitions of several Platform addresses at once."
-msgstr "Переходы состояния нескольких адресов Platform сразу."
-
-msgid "The state transitions one identity signed."
-msgstr "Переходы состояния, подписанные одной идентичностью."
-
-msgid "The state transitions that moved credits to or from one Platform address."
-msgstr "Переходы состояния, которые перевели кредиты на адрес Platform или с него."
-
-msgid "The state transitions that touched one data contract."
-msgstr "Переходы состояния, затронувшие один контракт данных."
 
 msgid "The tick on each bar marks half of every reachable address."
 msgstr "Отметка на каждой полосе показывает половину всех доступных адресов."
 
 msgid "The tick on each bar marks half. Pick a city to ring it on the map, or a country or a provider to count only its masternodes."
 msgstr "Отметка на каждой полосе показывает половину. Выберите город, чтобы обвести его кольцом на карте, или страну либо провайдера, чтобы учитывать только их мастерноды."
-
-msgid "The time range check is inverted: a start before the end answers 400. Use one bound at a time."
-msgstr "Проверка диапазона времени перевёрнута: начало раньше конца отвечает 400. Указывайте одну границу за раз."
-
-msgid "The tokens one identity created."
-msgstr "Токены, созданные одной идентичностью."
-
-msgid "The total counts every token, not the ranked ones, and pages can come back short."
-msgstr "Итог считает все токены, а не только попавшие в рейтинг, и страницы могут приходить неполными."
-
-msgid "The votes cast in one contest, optionally by choice or masternode."
-msgstr "Голоса, поданные в одном споре, при желании по выбору или мастерноде."
 
 msgid "This block couldn’t be read."
 msgstr "Не удалось прочитать этот блок."
@@ -1120,26 +856,17 @@ msgstr "Эта сеть"
 msgid "Tokens"
 msgstr "Токены"
 
-msgid "Tokens ranked by transitions in a window."
-msgstr "Токены по числу переходов за окно."
-
-msgid "Tokens whose name contains the given text."
-msgstr "Токены, в названии которых есть указанный текст."
-
-msgid "Tokens, filtered by owner, contract, position, name or id."
-msgstr "Токены с фильтром по владельцу, контракту, позиции, названию или ID."
-
 msgid "Tokens: supply, configuration, balances and prices"
 msgstr "Токены: предложение, конфигурация, балансы и цены"
 
 msgid "Tools"
 msgstr "Инструменты"
 
-msgid "Transaction counts over a window, cut into intervals."
-msgstr "Число транзакций за окно с разбивкой на интервалы."
-
 msgid "Transactions"
 msgstr "Транзакции"
+
+msgid "Try again"
+msgstr "Повторить"
 
 msgid "Unknown version"
 msgstr "Неизвестная версия"
@@ -1165,9 +892,6 @@ msgstr "Адрес голосования"
 msgid "Waiting for the chain’s tip…"
 msgstr "Ждём вершину цепочки…"
 
-msgid "Waits until a broadcast state transition leaves the mempool."
-msgstr "Ждёт, пока разосланный переход состояния не покинет мемпул."
-
 msgid "What to count"
 msgstr "Что считать"
 
@@ -1176,9 +900,6 @@ msgstr "Когда"
 
 msgid "Where the network runs, by city, country and hosting provider, from Radar's latest crawl."
 msgstr "Где работает сеть — по городам, странам и хостинг-провайдерам, по последнему обходу Radar."
-
-msgid "Which validators propose the next blocks."
-msgstr "Какие валидаторы предлагают следующие блоки."
 
 msgid "Without a hosted API: the Evo SDK and DAPI"
 msgstr "Без размещённого API: Evo SDK и DAPI"

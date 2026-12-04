@@ -135,9 +135,6 @@ msgstr "<0.1%"
 msgid "200 while every network's data is fresh and saved, 503 with what is wrong otherwise. For uptime checks."
 msgstr "所有网络的数据都是最新且已保存时返回 200，否则返回 503 并说明问题。用于可用性检查。"
 
-msgid "A document that isn't indexed yet answers 500 instead of being read from Platform."
-msgstr "尚未被索引的文档会返回 500，而不是从 Platform 读取。"
-
 msgid "A node reachable on both IPv4 and IPv6 counts at each address."
 msgstr "同时通过 IPv4 和 IPv6 可达的节点在每个地址各计一次。"
 
@@ -146,9 +143,6 @@ msgstr "各观测点速度测试的汇总。"
 
 msgid "A time series of one distribution. days is 1, 7, 14, 30, 90 or 365; top is 1 to 20; dim=totals returns reachable addresses, enabled masternodes and reachable masternodes instead; addresses are not nodes, since one node can answer on several networks."
 msgstr "一个分布的时间序列。days 为 1、7、14、30、90 或 365；top 为 1 到 20；dim=totals 改为返回可达地址、已启用主节点和可达主节点；地址不是节点，因为一个节点可以在多个网络上应答。"
-
-msgid "A value that isn't base64 JSON answers 500 instead of 400."
-msgstr "不是 base64 JSON 的值会返回 500，而不是 400。"
 
 msgid "Address"
 msgstr "地址"
@@ -161,9 +155,6 @@ msgstr "非主节点的地址从不公开，只计数。"
 
 msgid "All reachable addresses"
 msgstr "所有可达地址"
-
-msgid "Always answers 500 at the moment."
-msgstr "目前总是返回 500。"
 
 msgid "Americas"
 msgstr "美洲"
@@ -181,21 +172,12 @@ msgstr "响应了抓取"
 msgid "Answered the last crawl"
 msgstr "响应了上次抓取"
 
-msgid "Answers 500 on testnet at the moment."
-msgstr "目前在测试网上返回 500。"
-
 msgid "Asia and Oceania"
 msgstr "亚洲和大洋洲"
-
-msgid "Asks Tenderdash whether a signed state transition would be accepted (CheckTx), without broadcasting it."
-msgstr "询问 Tenderdash 某个已签名的状态转换是否会被接受（CheckTx），但不广播它。"
 
 #. placeholder {0}: formatInt(smallest)
 msgid "At this size, cities with fewer than {0} are drawn at the smallest size."
 msgstr "在此尺寸下，少于 {0} 的城市按最小尺寸绘制。"
-
-msgid "Average block time over a window, cut into intervals."
-msgstr "一段时间内的平均出块时间，按区间划分。"
 
 msgid "Back in the list"
 msgstr "已回到列表"
@@ -224,17 +206,8 @@ msgstr "区块"
 msgid "Blocks and state transitions: Platform keeps state, not history"
 msgstr "区块和状态转换：Platform 保存的是状态，而不是历史"
 
-msgid "Blocks one validator proposed over a window, cut into intervals."
-msgstr "某个验证者在一段时间内提议的区块，按区间划分。"
-
-msgid "Blocks, newest or oldest first, filtered by epoch, height, gas, transaction count, proposer or quorum."
-msgstr "区块，按最新或最早排序，可按纪元、高度、Gas、交易数、提议者或 Quorum 筛选。"
-
 msgid "Both networks"
 msgstr "两个网络"
-
-msgid "Broadcasts a signed state transition, as base64 or hex."
-msgstr "广播一个已签名的状态转换，格式为 base64 或 hex。"
 
 msgid "Change"
 msgstr "找零"
@@ -272,9 +245,6 @@ msgstr "清除"
 msgid "Close"
 msgstr "关闭"
 
-msgid "Contested resources (such as DPNS names), filtered by contract, type, time and whether voting has ended."
-msgstr "争议资源（如 DPNS 名称），可按合约、类型、时间以及投票是否结束筛选。"
-
 msgid "Contested resources and votes"
 msgstr "争议资源和投票"
 
@@ -299,9 +269,6 @@ msgstr "复制 {title} 的 URL"
 
 msgid "Core P2P address"
 msgstr "Core P2P 地址"
-
-msgid "Core's quorum info for one quorum type and hash."
-msgstr "Core 中某个 Quorum 类型和哈希的 Quorum 信息。"
 
 msgid "Core's version-bits deployments (Dash Core 24 and evo_shares): their state, windows, signalling and outlook."
 msgstr "Core 的 version-bits 部署（Dash Core 24 与 evo_shares）：状态、窗口、信号与前景。"
@@ -331,24 +298,6 @@ msgstr "国家/地区，从大到小"
 msgid "Country: {0}"
 msgstr "国家/地区：{0}"
 
-msgid "Credit movements in and out of one identity: top-ups, transfers and withdrawals."
-msgstr "某个身份的积分进出：充值、转账和提现。"
-
-msgid "Credits entering the shielded pool over a window, cut into intervals."
-msgstr "一段时间内进入隐私池的积分，按区间划分。"
-
-msgid "Credits leaving the shielded pool over a window, cut into intervals."
-msgstr "一段时间内离开隐私池的积分，按区间划分。"
-
-msgid "Credits shielded and unshielded in a window, and transitions of each shielded type."
-msgstr "一段时间内被隐私保护和解除隐私保护的积分，以及每种隐私类型的状态转换。"
-
-msgid "Credits shielded over a window, cut into intervals."
-msgstr "一段时间内被隐私保护的积分，按区间划分。"
-
-msgid "Credits unshielded over a window, cut into intervals."
-msgstr "一段时间内解除隐私保护的积分，按区间划分。"
-
 msgid "DAPI proves"
 msgstr "DAPI 证明"
 
@@ -358,17 +307,8 @@ msgstr "GitHub 上已发布的 Dash Core 版本，最新的在前，每小时刷
 msgid "Data contracts"
 msgstr "数据合约"
 
-msgid "Data contracts ranked by activity in a window."
-msgstr "按一段时间内活跃度排名的数据合约。"
-
 msgid "Data contracts, and documents by id or by one of the contract's indexes"
 msgstr "数据合约，以及按 ID 或合约索引查询的文档"
-
-msgid "Data contracts, filtered by owner, system or token contracts, document count, description or keywords."
-msgstr "数据合约，可按所有者、系统合约或代币合约、文档数、描述或关键词筛选。"
-
-msgid "Decodes a serialized state transition sent as base64."
-msgstr "解码以 base64 发送的序列化状态转换。"
 
 msgid "Devnets"
 msgstr "开发网"
@@ -406,9 +346,6 @@ msgstr "最近一次抓取发现的每个可达地址，按城市计数但不含
 msgid "Every registered masternode with its latest port check, user agent, location, hosting, uptime and DKG readiness. The map is drawn from this."
 msgstr "每个已注册主节点的最新端口检查、用户代理、位置、托管、在线率和 DKG 就绪状态。地图由此绘制。"
 
-msgid "Every revision of one document."
-msgstr "某个文档的所有修订版本。"
-
 msgid "Everything"
 msgstr "全部"
 
@@ -421,20 +358,11 @@ msgstr "Evo"
 msgid "Evonodes"
 msgstr "Evonode"
 
-msgid "Evonodes as Platform validators, filtered by active or banned, blocks proposed and their last block."
-msgstr "作为 Platform 验证者的 evonode，可按活跃或被封禁、已提议区块及其最后区块筛选。"
-
 msgid "Evonodes' Platform rewards in credits: the current epoch, the protocol upgrade vote, returns, up to 120 epochs, who proposes next and every evonode."
 msgstr "Evonode 的 Platform 奖励（以 credits 计）：当前纪元、协议升级投票、收益、最多 120 个纪元、下一个提议者以及每个 Evonode。"
 
 msgid "Examples"
 msgstr "示例"
-
-msgid "Fees one validator earned over a window, cut into intervals."
-msgstr "某个验证者在一段时间内赚取的费用，按区间划分。"
-
-msgid "Fees paid over a window, cut into intervals."
-msgstr "一段时间内支付的费用，按区间划分。"
 
 msgid "Filter by path, parameter or description"
 msgstr "按路径、参数或描述筛选"
@@ -444,9 +372,6 @@ msgstr "筛选主节点"
 
 msgid "Filters"
 msgstr "筛选"
-
-msgid "Finds blocks, transitions, identities, names, contracts, documents, tokens and validators by id, height or name."
-msgstr "按 ID、高度或名称查找区块、状态转换、身份、名称、合约、文档、代币和验证者。"
 
 msgid "Full documentation"
 msgstr "完整文档"
@@ -476,29 +401,17 @@ msgstr "托管提供商，从大到小"
 msgid "Hosting: {0}"
 msgstr "托管：{0}"
 
-msgid "How many contests there are, how many are pending and how many votes were cast."
-msgstr "争议总数、待定数量和已投票数。"
-
-msgid "How many transitions of each type and batch action a window had."
-msgstr "一段时间内每种类型和批量操作的状态转换数量。"
-
 msgid "How the data is collected"
 msgstr "数据如何收集"
 
 msgid "Identities"
 msgstr "身份"
 
-msgid "Identities, filtered by type, balance and activity, sorted by balance or transaction count."
-msgstr "身份，可按类型、余额和活跃度筛选，按余额或交易数排序。"
-
 msgid "Identities: balance, keys, nonces and names"
 msgstr "身份：余额、密钥、nonce 和名称"
 
 msgid "In the paths, {NET} is mainnet or testnet. Amounts are in duffs (1 DASH = 100,000,000 duffs) except Platform amounts, which are in credits (1 DASH = 100,000,000,000 credits). Times are unix seconds."
 msgstr "路径中的 {NET} 为 mainnet 或 testnet。金额以 duff 计（1 DASH = 100,000,000 duff），Platform 金额除外，以 credits 计（1 DASH = 100,000,000,000 credits）。时间为 Unix 秒。"
-
-msgid "It can intermittently answer 500, like /validators; retry."
-msgstr "它可能像 /validators 一样间歇性返回 500；请重试。"
 
 msgid "It is a regular masternode, and this view counts evonodes. The ring marks where it is."
 msgstr "它是普通主节点，而此视图统计 Evonode。圆环标出它的位置。"
@@ -514,15 +427,6 @@ msgstr "它已被 PoSe 封禁，因此此处不计入。圆环标出它的位置
 
 msgid "It is the only counted masternode in {city}."
 msgstr "它是 {city} 唯一计入的主节点。"
-
-msgid "It never finds Platform addresses, and an empty query or one with characters other than letters, digits, spaces, dots and dashes answers 500."
-msgstr "它从不返回 Platform 地址；空查询或包含字母、数字、空格、点和短横线以外字符的查询会返回 500。"
-
-msgid "It returns every withdrawal at once and ignores page and limit."
-msgstr "它一次返回所有提现，并忽略 page 和 limit。"
-
-msgid "It waits as long as the transition stays in the mempool, with no time limit."
-msgstr "只要状态转换仍在内存池中，它就会一直等待，没有时间限制。"
 
 msgid "Kind of change"
 msgstr "变更类型"
@@ -556,6 +460,9 @@ msgstr "按余额或活跃度排序的所有身份、合约或代币列表"
 
 msgid "Lists take page (from 1), limit (up to 100) and order (asc or desc) and answer with resultSet and pagination; an empty page reports a total of -1. Time windows are ISO 8601 timestamps, and series take intervalsCount (2 to 100). Amounts are in credits (1 DASH = 100,000,000,000 credits). A value PE's schema rejects (a limit over 100, an unknown order) answers 500, not 400."
 msgstr "列表接受 page（从 1 开始）、limit（最多 100）和 order（asc 或 desc），并返回 resultSet 和 pagination；空页的 total 为 -1。时间窗口使用 ISO 8601 时间戳，序列接受 intervalsCount（2 到 100）。金额以积分为单位（1 DASH = 100,000,000,000 积分）。PE 的 schema 拒绝的值（limit 超过 100、未知的 order）返回 500，而不是 400。"
+
+msgid "Loading the endpoint list…"
+msgstr "正在加载端点列表…"
 
 msgid "Location"
 msgstr "位置"
@@ -591,14 +498,8 @@ msgstr "主节点列表变更需要 Radar 的爬取"
 msgid "Masternode registrations and payments come from our own Dash node. Platform data comes from evonodes' DAPI, each answer confirmed by a second evonode. Reachability is measured from one vantage point, so a node that blocks or rate-limits the crawler shows as unreachable even when others can reach it."
 msgstr "主节点注册和支付信息来自我们自己的 Dash 节点。Platform 数据来自 Evonode 的 DAPI，每个应答都由另一个 Evonode 确认。可达性仅从一个观测点测量，因此屏蔽或限制爬虫的节点即使其他人能连上，也会显示为不可达。"
 
-msgid "Masternode votes across all contests, filtered by voter, contender, choice, power or time."
-msgstr "所有争议中的主节点投票，可按投票者、竞争者、选择、权重或时间筛选。"
-
 msgid "Masternodes"
 msgstr "主节点"
-
-msgid "Mints, burns, transfers and other actions on one token."
-msgstr "某个代币的铸造、销毁、转账及其他操作。"
 
 msgid "More than half in one"
 msgstr "一个就超过一半"
@@ -611,9 +512,6 @@ msgstr "网络"
 
 msgid "never"
 msgstr "从未"
-
-msgid "New identities over a window, cut into intervals."
-msgstr "一段时间内的新身份，按区间划分。"
 
 msgid "No changes of this kind lately."
 msgstr "最近没有此类变更。"
@@ -660,77 +558,14 @@ msgstr "未检查"
 msgid "Older payments of one masternode, newest first. Page with before set to the last height you got."
 msgstr "某个主节点较早的支付记录，最新的在前。将 before 设为你收到的最后一个高度即可翻页。"
 
-msgid "On mainnet the last-block fields in the list can be stale. It can intermittently answer 500; retry."
-msgstr "在 mainnet 上，列表中的最新区块字段可能已过时。它可能间歇性返回 500；请重试。"
-
-msgid "One block by hash, with its header, quorum and transactions."
-msgstr "按哈希查询的某个区块，包括其区块头、Quorum 和交易。"
-
-msgid "One contest, keyed by its index values as base64 JSON ([\"dash\",\"label\"] for a DPNS name), with its contenders and tallies."
-msgstr "某个争议，以其索引值的 base64 JSON 作为键（DPNS 名称为 [\"dash\",\"label\"]），包括其竞争者和计票。"
-
-msgid "One data contract, serialized as Platform stores it."
-msgstr "某个数据合约，按 Platform 存储的格式序列化。"
-
-msgid "One data contract: its schema, owner, version, tokens and counts."
-msgstr "某个数据合约：其架构、所有者、版本、代币和计数。"
-
 msgid "One disc per city; its area is the count. A city is where the node's IP address is registered, so it marks a data centre's region, not a building."
 msgstr "每个城市一个圆，面积表示数量。城市是节点 IP 地址的注册地，因此它标示的是数据中心所在的地区，而不是建筑。"
-
-msgid "One document by id. Its contract and type are meant to let PE read one that isn't indexed yet."
-msgstr "按 id 查询单个文档。其合约和类型本应让 PE 能读取尚未索引的文档。"
-
-msgid "One document, serialized as Platform stores it."
-msgstr "某个文档，按 Platform 存储的格式序列化。"
-
-msgid "One epoch by its number."
-msgstr "按编号查询的某个纪元。"
-
-msgid "One identity: balance, keys, names, revision and counts."
-msgstr "某个身份：余额、密钥、名称、修订版本和计数。"
-
-msgid "One identity's current nonce, for signing its next transition."
-msgstr "某个身份当前的 nonce，用于签署其下一个状态转换。"
-
-msgid "One identity's nonce for one data contract."
-msgstr "某个身份针对某个数据合约的 nonce。"
-
-msgid "One identity's withdrawals to Core and their status, read from DAPI."
-msgstr "某个身份到 Core 的提现及其状态，从 DAPI 读取。"
 
 msgid "One masternode: its list entry, collateral, keys, addresses, version history, uptime, payments, returns, changes and, for an evonode, Platform rewards."
 msgstr "单个主节点：其列表条目、抵押、密钥、地址、版本历史、在线率、支付、收益、变更，以及（若为 Evonode）Platform 奖励。"
 
 msgid "One masternode's speed-test runs from each vantage point, with its rank and combined grade."
 msgstr "某个主节点在各观测点的速度测试结果，含排名和综合评级。"
-
-msgid "One of the quorums /quorums lists, by hash, with its members. Older quorums answer 404."
-msgstr "/quorums 列出的某个 Quorum，按哈希查询，包括其成员。较早的 Quorum 返回 404。"
-
-msgid "One Platform address (base58 or bech32m): balance, nonce and transaction counts."
-msgstr "某个 Platform 地址（base58 或 bech32m）：余额、nonce 和交易数。"
-
-msgid "One state transition by hash, decoded, with its status, fees and error."
-msgstr "按哈希查询的某个状态转换，已解码，包括其状态、费用和错误。"
-
-msgid "One token: its configuration, supply, distribution rules and price."
-msgstr "某个代币：其配置、供应量、分配规则和价格。"
-
-msgid "One validator by its masternode identity."
-msgstr "按主节点身份查询的某个验证者。"
-
-msgid "One validator by proTxHash: its blocks, rewards, identities and Core payout."
-msgstr "按 proTxHash 查询的某个验证者：其区块、奖励、身份和 Core 付款。"
-
-msgid "One validator's blocks, fees and rewards per epoch."
-msgstr "某个验证者每个纪元的区块、费用和奖励。"
-
-msgid "One validator's Core and Platform earnings in a window, with an estimate."
-msgstr "某个验证者在一段时间内的 Core 和 Platform 收益，附带估算。"
-
-msgid "One validator's income over a window, cut into intervals."
-msgstr "某个验证者在一段时间内的收入，按区间划分。"
 
 msgid "Open"
 msgstr "打开"
@@ -749,9 +584,6 @@ msgstr "运营者付款地址"
 
 msgid "Operator reward"
 msgstr "运营者奖励"
-
-msgid "order_by is ignored, and the list is slow."
-msgstr "order_by 会被忽略，且列表较慢。"
 
 msgid "Other versions"
 msgstr "其他版本"
@@ -777,9 +609,6 @@ msgstr "Platform 地址余额和隐私池"
 msgid "Platform addresses"
 msgstr "Platform 地址"
 
-msgid "Platform addresses and their balances."
-msgstr "Platform 地址及其余额。"
-
 msgid "Platform API"
 msgstr "Platform API"
 
@@ -804,9 +633,6 @@ msgstr "Platform P2P 地址"
 
 msgid "Platform's state can also be read straight from evonodes over DAPI with the Dash Evo SDK. Each answer comes with a proof that the SDK checks against the quorum's public key, so no single server has to be trusted. Radar does this in your browser for records, and the SDK reference lists which call backs each page."
 msgstr "也可以使用 Dash Evo SDK 通过 DAPI 直接从 evonode 读取 Platform 的状态。每个应答都附带一个证明，SDK 会用 Quorum 的公钥进行校验，因此无需信任任何单一服务器。Radar 在你的浏览器中对记录执行此操作，SDK 参考列出了每个页面依赖哪些调用。"
-
-msgid "Platform's validator quorums and their health."
-msgstr "Platform 的验证者 Quorum 及其健康状况。"
 
 msgid "PoSe bans and revivals"
 msgstr "PoSe 封禁与恢复"
@@ -919,9 +745,6 @@ msgstr "所选内容和最新区块"
 msgid "Several cities"
 msgstr "多个城市"
 
-msgid "Several Platform addresses at once, up to 100."
-msgstr "一次查询多个 Platform 地址，最多 100 个。"
-
 msgid "Shielded pool"
 msgstr "隐私池"
 
@@ -943,18 +766,6 @@ msgstr "显示 {1} 个国家/地区中的 {0} 个"
 msgid "Showing {0} of {1} hosting providers"
 msgstr "显示 {1} 家托管提供商中的 {0} 家"
 
-msgid "Slow on testnet; a large contract can time out with a 500."
-msgstr "在测试网上较慢；大型合约可能超时并返回 500。"
-
-msgid "Some existing testnet epochs answer 400 \"not found\". The current epoch's finalized-only fields are null."
-msgstr "testnet 的部分现有纪元返回 400 \"not found\"。当前纪元中仅在结束后填写的字段为 null。"
-
-msgid "State transitions whose hash was included more than once."
-msgstr "哈希被包含不止一次的状态转换。"
-
-msgid "State transitions, filtered by type, batch action, status, owner, gas, token or time. Repeat transaction_type and batch_type for several."
-msgstr "状态转换，可按类型、批量操作、状态、所有者、Gas、代币或时间筛选。重复 transaction_type 和 batch_type 可指定多个。"
-
 msgid "Status and epochs"
 msgstr "状态和纪元"
 
@@ -967,14 +778,8 @@ msgstr "API 本身是托管服务，因此在“仅去中心化”模式开启�
 msgid "The API URLs are unchanged: https://radar.dashhq.org/api/v1/* returns the same documents as before."
 msgstr "API URL 没有变化：https://radar.dashhq.org/api/v1/* 返回的文档与之前相同。"
 
-msgid "The balance range is compared as text, so some valid ranges answer 400. order_by=documents_count is ignored."
-msgstr "余额范围按文本比较，因此一些有效范围会返回 400。order_by=documents_count 会被忽略。"
-
 msgid "The block hashes the speed tests use."
 msgstr "速度测试使用的区块哈希。"
-
-msgid "The blocks one validator proposed."
-msgstr "某个验证者提议的区块。"
 
 msgid "The crawl found no location for it, so it is not on the map."
 msgstr "抓取未找到它的位置，因此不在地图上。"
@@ -991,41 +796,11 @@ msgstr "抓取中没有已启用的主节点。"
 msgid "The crawler's and the chain's state for each network: the latest crawl, our Dash node's sync and the payment index range."
 msgstr "每个网络的爬虫与链状态：最近一次爬取、我们 Dash 节点的同步情况以及支付索引范围。"
 
-msgid "The current epoch: its start, end, fees, transactions and best validator."
-msgstr "当前纪元：其开始、结束、费用、交易和最佳验证者。"
-
-msgid "The DASH price in USD that PE shows. Radar reads mainnet's for its USD estimates."
-msgstr "PE 显示的 DASH 美元价格。Radar 读取主网的价格用于美元估算。"
-
-msgid "The data contracts one identity owns."
-msgstr "某个身份拥有的数据合约。"
-
-msgid "The data contracts with the most transitions in a window."
-msgstr "一段时间内状态转换最多的数据合约。"
-
-msgid "The documents of one data contract, optionally of one type, owner or revision range."
-msgstr "某个数据合约的文档，可选按类型、所有者或修订范围筛选。"
-
-msgid "The documents one identity owns, optionally of one type or deleted ones."
-msgstr "某个身份拥有的文档，可选按类型筛选或只看已删除的文档。"
+msgid "The endpoint list didn't load."
+msgstr "端点列表未能加载。"
 
 msgid "The filters leave it out, so it is not counted here. The ring marks where it is."
 msgstr "筛选条件将其排除，因此此处不计入。圆环标出它的位置。"
-
-msgid "The identities that hold one token, with their balances."
-msgstr "持有某个代币的身份及其余额。"
-
-msgid "The identities with the most transactions in a window."
-msgstr "一段时间内交易最多的身份。"
-
-msgid "The identity and data contract counts include every revision, so they are higher than the list totals."
-msgstr "身份和数据合约的计数包含每个修订版本，因此高于列表总数。"
-
-msgid "The identity that owns a DPNS name."
-msgstr "拥有某个 DPNS 名称的身份。"
-
-msgid "The indexer's and the network's state: Platform and Tenderdash heights, versions, the current epoch and totals."
-msgstr "索引器和网络的状态：Platform 和 Tenderdash 高度、版本、当前纪元和总计。"
 
 msgid "The latest changes to masternode registrations, newest first: new and removed masternodes, PoSe bans and revivals, changed addresses and keys."
 msgstr "主节点注册的最新变更，最新的在前：新增和移除的主节点、PoSe 封禁与恢复、变更的地址和密钥。"
@@ -1035,9 +810,6 @@ msgstr "最近一次抓取未定位到任何可达地址。"
 
 msgid "The latest finished crawl, the one a day before it and every distribution (dists[scope][dim]), with yields, Platform health and DKG readiness."
 msgstr "最近一次完成的爬取、其一天前的爬取以及每个分布（dists[scope][dim]），包含收益、Platform 健康状况和 DKG 就绪状态。"
-
-msgid "The list's transaction counts are null; /platformAddress/:address/info has them."
-msgstr "列表中的交易数为 null；/platformAddress/:address/info 中有这些数据。"
 
 msgid "The map is drawn from Radar's crawl of mainnet and testnet."
 msgstr "地图由 Radar 对主网和测试网的爬取绘制。"
@@ -1060,53 +832,17 @@ msgstr "唯一计入的主节点运行在 {where}"
 msgid "The only reachable address is in {where}"
 msgstr "唯一的可达地址位于 {where}"
 
-msgid "The quorum signing Platform blocks now."
-msgstr "当前为 Platform 区块签名的 Quorum。"
-
-msgid "The quorums one validator is a member of."
-msgstr "某个验证者所属的 Quorum。"
-
 msgid "The rest"
 msgstr "其余"
 
-msgid "The shielded pool's balance and note count."
-msgstr "隐私池的余额和票据数。"
-
 msgid "The site and the API are served from documents the crawler publishes after each crawl, so they stay up when the crawler doesn't."
 msgstr "网站和 API 由爬虫在每次爬取后发布的文档提供，因此即使爬虫停止，它们也能继续运行。"
-
-msgid "The sort key is orderBy here, not order_by, and the hash filter is ignored."
-msgstr "此处的排序键是 orderBy，而不是 order_by，并且哈希筛选会被忽略。"
-
-msgid "The state transitions of several Platform addresses at once."
-msgstr "一次查询多个 Platform 地址的状态转换。"
-
-msgid "The state transitions one identity signed."
-msgstr "某个身份签署的状态转换。"
-
-msgid "The state transitions that moved credits to or from one Platform address."
-msgstr "向某个 Platform 地址转入或从中转出积分的状态转换。"
-
-msgid "The state transitions that touched one data contract."
-msgstr "涉及某个数据合约的状态转换。"
 
 msgid "The tick on each bar marks half of every reachable address."
 msgstr "每个条形上的刻度标出所有可达地址的一半。"
 
 msgid "The tick on each bar marks half. Pick a city to ring it on the map, or a country or a provider to count only its masternodes."
 msgstr "每个条形上的刻度标出一半。选择一个城市可在地图上以圆环标出，选择一个国家/地区或提供商则只计算其主节点。"
-
-msgid "The time range check is inverted: a start before the end answers 400. Use one bound at a time."
-msgstr "时间范围检查是反的：开始早于结束会返回 400。请一次只使用一个边界。"
-
-msgid "The tokens one identity created."
-msgstr "某个身份创建的代币。"
-
-msgid "The total counts every token, not the ranked ones, and pages can come back short."
-msgstr "total 统计的是所有代币，而非参与排名的代币，且分页可能返回不足。"
-
-msgid "The votes cast in one contest, optionally by choice or masternode."
-msgstr "某个争议中的投票，可选按选择或主节点筛选。"
 
 msgid "This block couldn’t be read."
 msgstr "无法读取此区块。"
@@ -1120,26 +856,17 @@ msgstr "本网络"
 msgid "Tokens"
 msgstr "代币"
 
-msgid "Tokens ranked by transitions in a window."
-msgstr "按一段时间内状态转换数排名的代币。"
-
-msgid "Tokens whose name contains the given text."
-msgstr "名称包含给定文本的代币。"
-
-msgid "Tokens, filtered by owner, contract, position, name or id."
-msgstr "代币，可按所有者、合约、位置、名称或 ID 筛选。"
-
 msgid "Tokens: supply, configuration, balances and prices"
 msgstr "代币：供应量、配置、余额和价格"
 
 msgid "Tools"
 msgstr "工具"
 
-msgid "Transaction counts over a window, cut into intervals."
-msgstr "一段时间内的交易数，按区间划分。"
-
 msgid "Transactions"
 msgstr "交易"
+
+msgid "Try again"
+msgstr "重试"
 
 msgid "Unknown version"
 msgstr "未知版本"
@@ -1165,9 +892,6 @@ msgstr "投票地址"
 msgid "Waiting for the chain’s tip…"
 msgstr "正在等待链顶…"
 
-msgid "Waits until a broadcast state transition leaves the mempool."
-msgstr "等待已广播的状态转换离开内存池。"
-
 msgid "What to count"
 msgstr "统计对象"
 
@@ -1176,9 +900,6 @@ msgstr "时间"
 
 msgid "Where the network runs, by city, country and hosting provider, from Radar's latest crawl."
 msgstr "网络运行在哪里：按城市、国家/地区和托管提供商，来自 Radar 的最新抓取。"
-
-msgid "Which validators propose the next blocks."
-msgstr "哪些验证者提议接下来的区块。"
 
 msgid "Without a hosted API: the Evo SDK and DAPI"
 msgstr "无需托管 API：Evo SDK 和 DAPI"

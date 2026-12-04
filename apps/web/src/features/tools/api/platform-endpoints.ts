@@ -1,56 +1,10 @@
-import { msg } from '@lingui/core/macro'
-import type { MessageDescriptor } from '@lingui/core'
-import { endpoint } from '@/data/endpoints'
+/**
+ * Platform Explorer's REST API, as its routes and handlers declare it at commit 77f0f26
+ * (`packages/api/src/routes.js` and each controller's `request.query`). Descriptions and known issues stay in English,
+ * like PE's own documentation. Loaded on demand by `/api/platform` (`loadPlatformApiCatalogue`).
+ */
 import type { NetworkId } from '@/lib/network'
-
-export const PE_REPO = 'https://github.com/pshenmic/platform-explorer'
-export const PE_ISSUES = `${PE_REPO}/issues`
-
-const PE_DOCS: Readonly<Record<'mainnet' | 'testnet', string>> = {
-  mainnet: 'https://pe.dashhq.org/api',
-  testnet: 'https://testnet.pe.dashhq.org/api',
-}
-
-export const PE_NETWORKS = ['mainnet', 'testnet'] as const
-export type PeNetwork = (typeof PE_NETWORKS)[number]
-
-export const isPeNetwork = (net: NetworkId): net is PeNetwork =>
-  (PE_NETWORKS as readonly string[]).includes(net)
-
-/** Platform Explorer's API on `net`, or null where it has none (devnets). */
-export const peApiBase = (net: NetworkId): string | null => endpoint(net, 'pe')
-
-/** Platform Explorer's own API documentation for `net`, mainnet's on a devnet. */
-export const peDocsUrl = (net: NetworkId): string => PE_DOCS[isPeNetwork(net) ? net : 'mainnet']
-
-export type PlatformApiGroup =
-  | 'status'
-  | 'blocks'
-  | 'transactions'
-  | 'identities'
-  | 'contracts'
-  | 'documents'
-  | 'tokens'
-  | 'contested'
-  | 'validators'
-  | 'addresses'
-  | 'shielded'
-  | 'search'
-
-export const PLATFORM_API_GROUPS: readonly { id: PlatformApiGroup; title: MessageDescriptor }[] = [
-  { id: 'status', title: msg`Status and epochs` },
-  { id: 'blocks', title: msg`Blocks` },
-  { id: 'transactions', title: msg`Transactions` },
-  { id: 'identities', title: msg`Identities` },
-  { id: 'contracts', title: msg`Data contracts` },
-  { id: 'documents', title: msg`Documents` },
-  { id: 'tokens', title: msg`Tokens` },
-  { id: 'contested', title: msg`Contested resources and votes` },
-  { id: 'validators', title: msg`Validators and quorums` },
-  { id: 'addresses', title: msg`Platform addresses` },
-  { id: 'shielded', title: msg`Shielded pool` },
-  { id: 'search', title: msg`Search` },
-]
+import { isPeNetwork, peApiBase, type PeNetwork, type PlatformApiGroup } from './platform-api'
 
 /** Live ids an example URL is filled with, one set per network. */
 export interface PlatformApiSamples {
@@ -117,7 +71,7 @@ export const PLATFORM_API_SAMPLES: Readonly<Record<PeNetwork, PlatformApiSamples
 }
 
 export interface PlatformApiIssue {
-  text: MessageDescriptor
+  text: string
   /** The upstream issue in pshenmic/platform-explorer, when one is filed. */
   upstream?: number
 }
@@ -133,7 +87,7 @@ export interface PlatformEndpoint {
   query: readonly string[]
   /** Query parameters the request fails without. */
   required?: readonly string[]
-  summary: MessageDescriptor
+  summary: string
   /** The request the copy and Open controls make: the path and query with `{sample}` placeholders. */
   example?: string
   /** The JSON body of a POST, with `{sample}` placeholders. */
@@ -157,10 +111,10 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/status',
     query: [],
-    summary: msg`The indexer's and the network's state: Platform and Tenderdash heights, versions, the current epoch and totals.`,
+    summary: `The indexer's and the network's state: Platform and Tenderdash heights, versions, the current epoch and totals.`,
     radar: true,
     issue: {
-      text: msg`The identity and data contract counts include every revision, so they are higher than the list totals.`,
+      text: `The identity and data contract counts include every revision, so they are higher than the list totals.`,
     },
   },
   {
@@ -169,7 +123,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/epoch',
     query: [],
-    summary: msg`The current epoch: its start, end, fees, transactions and best validator.`,
+    summary: `The current epoch: its start, end, fees, transactions and best validator.`,
     radar: true,
   },
   {
@@ -178,11 +132,11 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/epoch/:index',
     query: [],
-    summary: msg`One epoch by its number.`,
+    summary: `One epoch by its number.`,
     example: '/epoch/{epoch}',
     radar: true,
     issue: {
-      text: msg`Some existing testnet epochs answer 400 "not found". The current epoch's finalized-only fields are null.`,
+      text: `Some existing testnet epochs answer 400 "not found". The current epoch's finalized-only fields are null.`,
       upstream: 819,
     },
   },
@@ -192,7 +146,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/rate',
     query: [],
-    summary: msg`The DASH price in USD that PE shows. Radar reads mainnet's for its USD estimates.`,
+    summary: `The DASH price in USD that PE shows. Radar reads mainnet's for its USD estimates.`,
     radar: true,
   },
   {
@@ -214,11 +168,11 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
       'tx_count_max',
       ...WINDOW,
     ],
-    summary: msg`Blocks, newest or oldest first, filtered by epoch, height, gas, transaction count, proposer or quorum.`,
+    summary: `Blocks, newest or oldest first, filtered by epoch, height, gas, transaction count, proposer or quorum.`,
     example: `/blocks${LIST}`,
     radar: true,
     issue: {
-      text: msg`The time range check is inverted: a start before the end answers 400. Use one bound at a time.`,
+      text: `The time range check is inverted: a start before the end answers 400. Use one bound at a time.`,
     },
   },
   {
@@ -227,7 +181,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/block/:hash',
     query: [],
-    summary: msg`One block by hash, with its header, quorum and transactions.`,
+    summary: `One block by hash, with its header, quorum and transactions.`,
     example: '/block/{block}',
     radar: true,
   },
@@ -237,7 +191,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/validator/:validator/blocks',
     query: PAGE,
-    summary: msg`The blocks one validator proposed.`,
+    summary: `The blocks one validator proposed.`,
     example: `/validator/{validator}/blocks${LIST}`,
   },
   {
@@ -246,7 +200,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/blocks/proposerSchedule',
     query: ['page', 'limit'],
-    summary: msg`Which validators propose the next blocks.`,
+    summary: `Which validators propose the next blocks.`,
     example: '/blocks/proposerSchedule?limit=10',
   },
   {
@@ -255,7 +209,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/blocks/avgBlockTime/history',
     query: SERIES,
-    summary: msg`Average block time over a window, cut into intervals.`,
+    summary: `Average block time over a window, cut into intervals.`,
     example: `/blocks/avgBlockTime/history${SERIES_EXAMPLE}`,
     radar: true,
   },
@@ -276,11 +230,11 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
       'token_name',
       ...WINDOW,
     ],
-    summary: msg`State transitions, filtered by type, batch action, status, owner, gas, token or time. Repeat transaction_type and batch_type for several.`,
+    summary: `State transitions, filtered by type, batch action, status, owner, gas, token or time. Repeat transaction_type and batch_type for several.`,
     example: `/transactions?limit=10&order=desc&orderBy=timestamp`,
     radar: true,
     issue: {
-      text: msg`The sort key is orderBy here, not order_by, and the hash filter is ignored.`,
+      text: `The sort key is orderBy here, not order_by, and the hash filter is ignored.`,
     },
   },
   {
@@ -289,7 +243,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/transaction/:hash',
     query: [],
-    summary: msg`One state transition by hash, decoded, with its status, fees and error.`,
+    summary: `One state transition by hash, decoded, with its status, fees and error.`,
     example: '/transaction/{tx}',
     radar: true,
   },
@@ -299,7 +253,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/transactions/duplicates',
     query: PAGE,
-    summary: msg`State transitions whose hash was included more than once.`,
+    summary: `State transitions whose hash was included more than once.`,
     example: `/transactions/duplicates${LIST}`,
   },
   {
@@ -308,7 +262,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/transactions/history',
     query: SERIES,
-    summary: msg`Transaction counts over a window, cut into intervals.`,
+    summary: `Transaction counts over a window, cut into intervals.`,
     example: `/transactions/history${SERIES_EXAMPLE}`,
     radar: true,
   },
@@ -318,7 +272,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/transactions/gas/history',
     query: SERIES,
-    summary: msg`Fees paid over a window, cut into intervals.`,
+    summary: `Fees paid over a window, cut into intervals.`,
     example: `/transactions/gas/history${SERIES_EXAMPLE}`,
     radar: true,
   },
@@ -328,7 +282,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/transactions/statistic',
     query: WINDOW,
-    summary: msg`How many transitions of each type and batch action a window had.`,
+    summary: `How many transitions of each type and batch action a window had.`,
     example: `/transactions/statistic?${DAY}`,
     radar: true,
   },
@@ -338,7 +292,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'POST',
     path: '/transaction/decode',
     query: [],
-    summary: msg`Decodes a serialized state transition sent as base64.`,
+    summary: `Decodes a serialized state transition sent as base64.`,
     body: '{"base64":"<state transition>"}',
   },
   {
@@ -347,7 +301,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'POST',
     path: '/transaction/verify',
     query: [],
-    summary: msg`Asks Tenderdash whether a signed state transition would be accepted (CheckTx), without broadcasting it.`,
+    summary: `Asks Tenderdash whether a signed state transition would be accepted (CheckTx), without broadcasting it.`,
     body: '{"base64":"<state transition>"}',
     radar: true,
   },
@@ -357,7 +311,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'POST',
     path: '/transaction/broadcast',
     query: [],
-    summary: msg`Broadcasts a signed state transition, as base64 or hex.`,
+    summary: `Broadcasts a signed state transition, as base64 or hex.`,
     body: '{"base64":"<state transition>"}',
   },
   {
@@ -366,10 +320,10 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/waitForStateTransitionResult/:hash',
     query: [],
-    summary: msg`Waits until a broadcast state transition leaves the mempool.`,
+    summary: `Waits until a broadcast state transition leaves the mempool.`,
     example: '/waitForStateTransitionResult/{tx}',
     issue: {
-      text: msg`It waits as long as the transition stays in the mempool, with no time limit.`,
+      text: `It waits as long as the transition stays in the mempool, with no time limit.`,
     },
   },
   {
@@ -390,11 +344,11 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
       'data_contracts_min',
       'data_contracts_max',
     ],
-    summary: msg`Identities, filtered by type, balance and activity, sorted by balance or transaction count.`,
+    summary: `Identities, filtered by type, balance and activity, sorted by balance or transaction count.`,
     example: `/identities?limit=10&order=desc&order_by=balance`,
     radar: true,
     issue: {
-      text: msg`The balance range is compared as text, so some valid ranges answer 400. order_by=documents_count is ignored.`,
+      text: `The balance range is compared as text, so some valid ranges answer 400. order_by=documents_count is ignored.`,
       upstream: 791,
     },
   },
@@ -404,7 +358,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/identity/:identifier',
     query: [],
-    summary: msg`One identity: balance, keys, names, revision and counts.`,
+    summary: `One identity: balance, keys, names, revision and counts.`,
     example: '/identity/{identity}',
     radar: true,
   },
@@ -415,7 +369,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     path: '/dpns/identity',
     query: ['dpns'],
     required: ['dpns'],
-    summary: msg`The identity that owns a DPNS name.`,
+    summary: `The identity that owns a DPNS name.`,
     example: '/dpns/identity?dpns={dpns}',
   },
   {
@@ -424,7 +378,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/identities/active',
     query: [...WINDOW, ...PAGE],
-    summary: msg`The identities with the most transactions in a window.`,
+    summary: `The identities with the most transactions in a window.`,
     example: `/identities/active?${DAY}&limit=10&order=desc`,
     radar: true,
   },
@@ -434,7 +388,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/identities/history',
     query: SERIES,
-    summary: msg`New identities over a window, cut into intervals.`,
+    summary: `New identities over a window, cut into intervals.`,
     example: `/identities/history${SERIES_EXAMPLE}`,
     radar: true,
   },
@@ -444,7 +398,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/identity/:identifier/transactions',
     query: PAGE,
-    summary: msg`The state transitions one identity signed.`,
+    summary: `The state transitions one identity signed.`,
     example: `/identity/{identity}/transactions${LIST}`,
     radar: true,
   },
@@ -454,7 +408,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/identity/:identifier/dataContracts',
     query: PAGE,
-    summary: msg`The data contracts one identity owns.`,
+    summary: `The data contracts one identity owns.`,
     example: `/identity/{contractOwner}/dataContracts${LIST}`,
     radar: true,
   },
@@ -464,7 +418,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/identity/:identifier/documents',
     query: [...PAGE, 'document_type_name', ...WINDOW, 'deleted'],
-    summary: msg`The documents one identity owns, optionally of one type or deleted ones.`,
+    summary: `The documents one identity owns, optionally of one type or deleted ones.`,
     example: `/identity/{identity}/documents${LIST}`,
     radar: true,
   },
@@ -474,7 +428,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/identity/:identifier/transfers',
     query: [...PAGE, 'type', 'hash'],
-    summary: msg`Credit movements in and out of one identity: top-ups, transfers and withdrawals.`,
+    summary: `Credit movements in and out of one identity: top-ups, transfers and withdrawals.`,
     example: `/identity/{identity}/transfers${LIST}`,
     radar: true,
   },
@@ -484,9 +438,9 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/identity/:identifier/withdrawals',
     query: ['order'],
-    summary: msg`One identity's withdrawals to Core and their status, read from DAPI.`,
+    summary: `One identity's withdrawals to Core and their status, read from DAPI.`,
     example: '/identity/{validatorIdentity}/withdrawals?order=desc',
-    issue: { text: msg`It returns every withdrawal at once and ignores page and limit.` },
+    issue: { text: `It returns every withdrawal at once and ignores page and limit.` },
   },
   {
     id: 'identity-tokens',
@@ -494,7 +448,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/identity/:identifier/tokens',
     query: PAGE,
-    summary: msg`The tokens one identity created.`,
+    summary: `The tokens one identity created.`,
     example: `/identity/{contractOwner}/tokens${LIST}`,
     radar: true,
   },
@@ -504,7 +458,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/identity/:identifier/nonce',
     query: [],
-    summary: msg`One identity's current nonce, for signing its next transition.`,
+    summary: `One identity's current nonce, for signing its next transition.`,
     example: '/identity/{identity}/nonce',
   },
   {
@@ -513,7 +467,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/identity/:identifier/contract/:data_contract_id/nonce',
     query: [],
-    summary: msg`One identity's nonce for one data contract.`,
+    summary: `One identity's nonce for one data contract.`,
     example: '/identity/{identity}/contract/{contract}/nonce',
   },
   {
@@ -533,7 +487,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
       'description',
       'keywords',
     ],
-    summary: msg`Data contracts, filtered by owner, system or token contracts, document count, description or keywords.`,
+    summary: `Data contracts, filtered by owner, system or token contracts, document count, description or keywords.`,
     example: `/dataContracts?limit=10&order=desc&order_by=block_height`,
     radar: true,
   },
@@ -543,7 +497,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/dataContract/:identifier',
     query: [],
-    summary: msg`One data contract: its schema, owner, version, tokens and counts.`,
+    summary: `One data contract: its schema, owner, version, tokens and counts.`,
     example: '/dataContract/{contract}',
     radar: true,
   },
@@ -553,7 +507,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/dataContract/:identifier/raw',
     query: [],
-    summary: msg`One data contract, serialized as Platform stores it.`,
+    summary: `One data contract, serialized as Platform stores it.`,
     example: '/dataContract/{contract}/raw',
   },
   {
@@ -562,7 +516,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/dataContract/:identifier/transactions',
     query: PAGE,
-    summary: msg`The state transitions that touched one data contract.`,
+    summary: `The state transitions that touched one data contract.`,
     example: `/dataContract/{contract}/transactions${LIST}`,
     radar: true,
   },
@@ -572,7 +526,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/dataContracts/active',
     query: [...WINDOW, ...PAGE],
-    summary: msg`The data contracts with the most transitions in a window.`,
+    summary: `The data contracts with the most transitions in a window.`,
     example: `/dataContracts/active?${DAY}&limit=10&order=desc`,
     radar: true,
   },
@@ -582,7 +536,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/dataContracts/rating',
     query: [...PAGE, ...WINDOW],
-    summary: msg`Data contracts ranked by activity in a window.`,
+    summary: `Data contracts ranked by activity in a window.`,
     example: `/dataContracts/rating?limit=10&order=desc`,
   },
   {
@@ -591,10 +545,10 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/dataContract/:identifier/documents',
     query: [...PAGE, 'document_type_name', 'owner', 'revision_min', 'revision_max', ...WINDOW],
-    summary: msg`The documents of one data contract, optionally of one type, owner or revision range.`,
+    summary: `The documents of one data contract, optionally of one type, owner or revision range.`,
     example: `/dataContract/{contract}/documents?document_type_name={documentType}&limit=10&order=desc`,
     radar: true,
-    issue: { text: msg`Slow on testnet; a large contract can time out with a 500.` },
+    issue: { text: `Slow on testnet; a large contract can time out with a 500.` },
   },
   {
     id: 'document',
@@ -602,11 +556,11 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/document/:identifier',
     query: ['document_type_name', 'contract_id'],
-    summary: msg`One document by id. Its contract and type are meant to let PE read one that isn't indexed yet.`,
+    summary: `One document by id. Its contract and type are meant to let PE read one that isn't indexed yet.`,
     example: '/document/{document}?contract_id={contract}&document_type_name={documentType}',
     radar: true,
     issue: {
-      text: msg`A document that isn't indexed yet answers 500 instead of being read from Platform.`,
+      text: `A document that isn't indexed yet answers 500 instead of being read from Platform.`,
     },
   },
   {
@@ -616,9 +570,9 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     path: '/document/:identifier/raw',
     query: ['document_type_name', 'contract_id'],
     required: ['document_type_name', 'contract_id'],
-    summary: msg`One document, serialized as Platform stores it.`,
+    summary: `One document, serialized as Platform stores it.`,
     example: '/document/{document}/raw?contract_id={contract}&document_type_name={documentType}',
-    issue: { text: msg`Always answers 500 at the moment.` },
+    issue: { text: `Always answers 500 at the moment.` },
   },
   {
     id: 'document-revisions',
@@ -626,7 +580,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/document/:identifier/revisions',
     query: PAGE,
-    summary: msg`Every revision of one document.`,
+    summary: `Every revision of one document.`,
     example: `/document/{document}/revisions${LIST}`,
     radar: true,
   },
@@ -636,7 +590,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/tokens',
     query: [...PAGE, 'owner', 'position', 'contract_id', 'token_name', 'token_id'],
-    summary: msg`Tokens, filtered by owner, contract, position, name or id.`,
+    summary: `Tokens, filtered by owner, contract, position, name or id.`,
     example: `/tokens${LIST}`,
     radar: true,
   },
@@ -646,7 +600,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/token/:identifier',
     query: [],
-    summary: msg`One token: its configuration, supply, distribution rules and price.`,
+    summary: `One token: its configuration, supply, distribution rules and price.`,
     example: '/token/{token}',
     radar: true,
   },
@@ -656,7 +610,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/token/:identifier/transitions',
     query: PAGE,
-    summary: msg`Mints, burns, transfers and other actions on one token.`,
+    summary: `Mints, burns, transfers and other actions on one token.`,
     example: `/token/{token}/transitions${LIST}`,
     radar: true,
   },
@@ -666,7 +620,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/token/:identifier/holders',
     query: PAGE,
-    summary: msg`The identities that hold one token, with their balances.`,
+    summary: `The identities that hold one token, with their balances.`,
     example: `/token/{token}/holders${LIST}`,
     radar: true,
   },
@@ -676,7 +630,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/tokens/:name/info',
     query: PAGE,
-    summary: msg`Tokens whose name contains the given text.`,
+    summary: `Tokens whose name contains the given text.`,
     example: `/tokens/{tokenName}/info${LIST}`,
   },
   {
@@ -685,11 +639,11 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/tokens/rating',
     query: [...PAGE, ...WINDOW],
-    summary: msg`Tokens ranked by transitions in a window.`,
+    summary: `Tokens ranked by transitions in a window.`,
     example: `/tokens/rating${LIST}`,
     radar: true,
     issue: {
-      text: msg`The total counts every token, not the ranked ones, and pages can come back short.`,
+      text: `The total counts every token, not the ranked ones, and pages can come back short.`,
     },
   },
   {
@@ -698,10 +652,10 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/contestedResources',
     query: [...PAGE, 'document_type_name', 'contract_id', 'voting_finished', ...WINDOW],
-    summary: msg`Contested resources (such as DPNS names), filtered by contract, type, time and whether voting has ended.`,
+    summary: `Contested resources (such as DPNS names), filtered by contract, type, time and whether voting has ended.`,
     example: `/contestedResources${LIST}`,
     radar: true,
-    issue: { text: msg`order_by is ignored, and the list is slow.`, upstream: 722 },
+    issue: { text: `order_by is ignored, and the list is slow.`, upstream: 722 },
   },
   {
     id: 'contested-resources-stats',
@@ -709,7 +663,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/contestedResources/stats',
     query: [],
-    summary: msg`How many contests there are, how many are pending and how many votes were cast.`,
+    summary: `How many contests there are, how many are pending and how many votes were cast.`,
     radar: true,
   },
   {
@@ -718,10 +672,10 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/contestedResource/:resourceValue',
     query: [],
-    summary: msg`One contest, keyed by its index values as base64 JSON (["dash","label"] for a DPNS name), with its contenders and tallies.`,
+    summary: `One contest, keyed by its index values as base64 JSON (["dash","label"] for a DPNS name), with its contenders and tallies.`,
     example: '/contestedResource/{contested}',
     radar: true,
-    issue: { text: msg`A value that isn't base64 JSON answers 500 instead of 400.` },
+    issue: { text: `A value that isn't base64 JSON answers 500 instead of 400.` },
   },
   {
     id: 'contested-resource-votes',
@@ -729,7 +683,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/contestedResource/:resourceValue/votes',
     query: [...PAGE, 'choice', 'pro_tx_hash'],
-    summary: msg`The votes cast in one contest, optionally by choice or masternode.`,
+    summary: `The votes cast in one contest, optionally by choice or masternode.`,
     example: `/contestedResource/{contested}/votes${LIST}`,
     radar: true,
   },
@@ -739,7 +693,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/masternodes/votes',
     query: [...PAGE, ...WINDOW, 'voter_identity', 'towards_identity', 'choice', 'power'],
-    summary: msg`Masternode votes across all contests, filtered by voter, contender, choice, power or time.`,
+    summary: `Masternode votes across all contests, filtered by voter, contender, choice, power or time.`,
     example: `/masternodes/votes${LIST}`,
     radar: true,
   },
@@ -762,11 +716,11 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
       'last_proposed_block_timestamp_end',
       'last_proposed_block_hash',
     ],
-    summary: msg`Evonodes as Platform validators, filtered by active or banned, blocks proposed and their last block.`,
+    summary: `Evonodes as Platform validators, filtered by active or banned, blocks proposed and their last block.`,
     example: '/validators?isActive=true&limit=10',
     radar: true,
     issue: {
-      text: msg`On mainnet the last-block fields in the list can be stale. It can intermittently answer 500; retry.`,
+      text: `On mainnet the last-block fields in the list can be stale. It can intermittently answer 500; retry.`,
       upstream: 915,
     },
   },
@@ -776,10 +730,10 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/validator/:hash',
     query: [],
-    summary: msg`One validator by proTxHash: its blocks, rewards, identities and Core payout.`,
+    summary: `One validator by proTxHash: its blocks, rewards, identities and Core payout.`,
     example: '/validator/{validator}',
     radar: true,
-    issue: { text: msg`It can intermittently answer 500, like /validators; retry.`, upstream: 915 },
+    issue: { text: `It can intermittently answer 500, like /validators; retry.`, upstream: 915 },
   },
   {
     id: 'validator-by-identity',
@@ -787,7 +741,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/validator/identity/:identifier',
     query: [],
-    summary: msg`One validator by its masternode identity.`,
+    summary: `One validator by its masternode identity.`,
     example: '/validator/identity/{validatorIdentity}',
   },
   {
@@ -796,7 +750,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/validator/:hash/stats',
     query: SERIES,
-    summary: msg`Blocks one validator proposed over a window, cut into intervals.`,
+    summary: `Blocks one validator proposed over a window, cut into intervals.`,
     example: `/validator/{validator}/stats${SERIES_EXAMPLE}`,
     radar: true,
   },
@@ -806,7 +760,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/validator/:hash/rewards/stats',
     query: SERIES,
-    summary: msg`Fees one validator earned over a window, cut into intervals.`,
+    summary: `Fees one validator earned over a window, cut into intervals.`,
     example: `/validator/{validator}/rewards/stats${SERIES_EXAMPLE}`,
     radar: true,
   },
@@ -816,7 +770,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/validator/:hash/income/stats',
     query: SERIES,
-    summary: msg`One validator's income over a window, cut into intervals.`,
+    summary: `One validator's income over a window, cut into intervals.`,
     example: `/validator/{validator}/income/stats${SERIES_EXAMPLE}`,
   },
   {
@@ -825,7 +779,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/validator/:hash/epochs/stats',
     query: SERIES,
-    summary: msg`One validator's blocks, fees and rewards per epoch.`,
+    summary: `One validator's blocks, fees and rewards per epoch.`,
     example: `/validator/{validator}/epochs/stats${SERIES_EXAMPLE}`,
   },
   {
@@ -834,7 +788,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/validator/:hash/earnings',
     query: WINDOW,
-    summary: msg`One validator's Core and Platform earnings in a window, with an estimate.`,
+    summary: `One validator's Core and Platform earnings in a window, with an estimate.`,
     example: `/validator/{validator}/earnings?${DAY}`,
     radar: true,
   },
@@ -844,7 +798,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/validator/:hash/quorums',
     query: [],
-    summary: msg`The quorums one validator is a member of.`,
+    summary: `The quorums one validator is a member of.`,
     example: '/validator/{validator}/quorums',
   },
   {
@@ -853,7 +807,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/quorums',
     query: [],
-    summary: msg`Platform's validator quorums and their health.`,
+    summary: `Platform's validator quorums and their health.`,
   },
   {
     id: 'quorum-current',
@@ -861,7 +815,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/quorums/current',
     query: [],
-    summary: msg`The quorum signing Platform blocks now.`,
+    summary: `The quorum signing Platform blocks now.`,
   },
   {
     id: 'quorum',
@@ -869,7 +823,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/quorum/:hash',
     query: [],
-    summary: msg`One of the quorums /quorums lists, by hash, with its members. Older quorums answer 404.`,
+    summary: `One of the quorums /quorums lists, by hash, with its members. Older quorums answer 404.`,
   },
   {
     id: 'quorum-info',
@@ -878,7 +832,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     path: '/quorum/info',
     query: ['quorumType', 'quorumHash'],
     required: ['quorumType'],
-    summary: msg`Core's quorum info for one quorum type and hash.`,
+    summary: `Core's quorum info for one quorum type and hash.`,
     example: '/quorum/info?quorumType={quorumType}&quorumHash={quorum}',
   },
   {
@@ -887,11 +841,11 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/platformAddresses',
     query: PAGE,
-    summary: msg`Platform addresses and their balances.`,
+    summary: `Platform addresses and their balances.`,
     example: `/platformAddresses${LIST}`,
     radar: true,
     issue: {
-      text: msg`The list's transaction counts are null; /platformAddress/:address/info has them.`,
+      text: `The list's transaction counts are null; /platformAddress/:address/info has them.`,
     },
   },
   {
@@ -900,7 +854,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/platformAddress/:platform_address/info',
     query: [],
-    summary: msg`One Platform address (base58 or bech32m): balance, nonce and transaction counts.`,
+    summary: `One Platform address (base58 or bech32m): balance, nonce and transaction counts.`,
     example: '/platformAddress/{address}/info',
     radar: true,
   },
@@ -910,7 +864,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/platformAddress/:platform_address/transitions',
     query: [...PAGE, 'transaction_type'],
-    summary: msg`The state transitions that moved credits to or from one Platform address.`,
+    summary: `The state transitions that moved credits to or from one Platform address.`,
     example: `/platformAddress/{address}/transitions${LIST}`,
     radar: true,
   },
@@ -920,7 +874,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'POST',
     path: '/platformAddresses/info',
     query: [],
-    summary: msg`Several Platform addresses at once, up to 100.`,
+    summary: `Several Platform addresses at once, up to 100.`,
     body: '{"addresses":["{address}"]}',
   },
   {
@@ -929,7 +883,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'POST',
     path: '/platformAddresses/transitions',
     query: [...PAGE, 'transaction_type'],
-    summary: msg`The state transitions of several Platform addresses at once.`,
+    summary: `The state transitions of several Platform addresses at once.`,
     example: `/platformAddresses/transitions${LIST}`,
     body: '{"addresses":["{address}"]}',
   },
@@ -939,9 +893,9 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/transactions/shielded/pool',
     query: [],
-    summary: msg`The shielded pool's balance and note count.`,
+    summary: `The shielded pool's balance and note count.`,
     radar: true,
-    issue: { text: msg`Answers 500 on testnet at the moment.` },
+    issue: { text: `Answers 500 on testnet at the moment.` },
   },
   {
     id: 'shielded-statistic',
@@ -949,7 +903,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/transactions/shielded/statistic',
     query: WINDOW,
-    summary: msg`Credits shielded and unshielded in a window, and transitions of each shielded type.`,
+    summary: `Credits shielded and unshielded in a window, and transitions of each shielded type.`,
     example: `/transactions/shielded/statistic?${DAY}`,
     radar: true,
   },
@@ -959,7 +913,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/transactions/shield/history',
     query: SERIES,
-    summary: msg`Credits shielded over a window, cut into intervals.`,
+    summary: `Credits shielded over a window, cut into intervals.`,
     example: `/transactions/shield/history${SERIES_EXAMPLE}`,
     radar: true,
   },
@@ -969,7 +923,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/transactions/unshield/history',
     query: SERIES,
-    summary: msg`Credits unshielded over a window, cut into intervals.`,
+    summary: `Credits unshielded over a window, cut into intervals.`,
     example: `/transactions/unshield/history${SERIES_EXAMPLE}`,
     radar: true,
   },
@@ -979,7 +933,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/transactions/input/history',
     query: SERIES,
-    summary: msg`Credits entering the shielded pool over a window, cut into intervals.`,
+    summary: `Credits entering the shielded pool over a window, cut into intervals.`,
     example: `/transactions/input/history${SERIES_EXAMPLE}`,
   },
   {
@@ -988,7 +942,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/transactions/output/history',
     query: SERIES,
-    summary: msg`Credits leaving the shielded pool over a window, cut into intervals.`,
+    summary: `Credits leaving the shielded pool over a window, cut into intervals.`,
     example: `/transactions/output/history${SERIES_EXAMPLE}`,
   },
   {
@@ -997,11 +951,11 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     method: 'GET',
     path: '/search',
     query: ['query'],
-    summary: msg`Finds blocks, transitions, identities, names, contracts, documents, tokens and validators by id, height or name.`,
+    summary: `Finds blocks, transitions, identities, names, contracts, documents, tokens and validators by id, height or name.`,
     example: '/search?query={dpns}',
     radar: true,
     issue: {
-      text: msg`It never finds Platform addresses, and an empty query or one with characters other than letters, digits, spaces, dots and dashes answers 500.`,
+      text: `It never finds Platform addresses, and an empty query or one with characters other than letters, digits, spaces, dots and dashes answers 500.`,
     },
   },
 ]

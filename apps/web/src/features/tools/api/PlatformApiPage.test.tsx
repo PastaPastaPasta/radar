@@ -10,7 +10,12 @@ afterEach(() => {
   localStorage.clear()
 })
 
-const heading = () => screen.findByRole('heading', { level: 1, name: 'Platform API' })
+/** The page and its lazily loaded endpoint catalogue. */
+async function heading() {
+  await screen.findByRole('heading', { level: 1, name: 'Platform API' })
+  await waitFor(() => expect(document.querySelector('[data-endpoint]')).not.toBeNull())
+  expect(document.querySelector('[data-pe-loading]')).toBeNull()
+}
 
 describe('the Platform API page', () => {
   it('lists every endpoint by resource, with an anchor, a mainnet curl command and an Open link @PE-39', async () => {
@@ -74,6 +79,13 @@ describe('the Platform API page', () => {
     )
     expect(sdk.querySelector('[data-pe-proved] li')).not.toBeNull()
     expect(sdk.querySelector('[data-pe-indexed] li')).not.toBeNull()
+  })
+
+  it('keeps endpoint descriptions in English, like PE’s own docs, and marks them so @PE-39', async () => {
+    renderAt('/api/platform')
+    await heading()
+    const summary = document.querySelector('#status [lang="en"]')
+    expect(summary).toHaveTextContent(/The indexer's and the network's state/)
   })
 
   it('filters by ?q= and as you type, and clears a filter that matches nothing @PE-39', async () => {

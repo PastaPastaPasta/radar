@@ -135,9 +135,6 @@ msgstr "<%0,1"
 msgid "200 while every network's data is fresh and saved, 503 with what is wrong otherwise. For uptime checks."
 msgstr "Her ağın verisi güncel ve kayıtlıyken 200, aksi halde sorunu belirten 503 döner. Çalışma süresi kontrolleri için."
 
-msgid "A document that isn't indexed yet answers 500 instead of being read from Platform."
-msgstr "Henüz dizinlenmemiş bir belge, Platform’dan okunmak yerine 500 yanıtı verir."
-
 msgid "A node reachable on both IPv4 and IPv6 counts at each address."
 msgstr "Hem IPv4 hem IPv6 üzerinden erişilebilen bir düğüm her adreste sayılır."
 
@@ -146,9 +143,6 @@ msgstr "Her gözlem noktasından yapılan hız testlerinin özeti."
 
 msgid "A time series of one distribution. days is 1, 7, 14, 30, 90 or 365; top is 1 to 20; dim=totals returns reachable addresses, enabled masternodes and reachable masternodes instead; addresses are not nodes, since one node can answer on several networks."
 msgstr "Tek bir dağılımın zaman serisi. days 1, 7, 14, 30, 90 veya 365; top 1 ile 20 arası; dim=totals bunun yerine erişilebilir adresleri, etkin masternode’ları ve erişilebilir masternode’ları döndürür; bir düğüm birkaç ağda yanıt verebildiği için adresler düğüm değildir."
-
-msgid "A value that isn't base64 JSON answers 500 instead of 400."
-msgstr "base64 JSON olmayan bir değer 400 yerine 500 yanıtı verir."
 
 msgid "Address"
 msgstr "Adres"
@@ -161,9 +155,6 @@ msgstr "Masternode olmayan düğümlerin adresleri hiçbir zaman yayımlanmaz, y
 
 msgid "All reachable addresses"
 msgstr "Tüm erişilebilir adresler"
-
-msgid "Always answers 500 at the moment."
-msgstr "Şu anda her zaman 500 yanıtı verir."
 
 msgid "Americas"
 msgstr "Amerika"
@@ -181,21 +172,12 @@ msgstr "Taramaya yanıt verdi"
 msgid "Answered the last crawl"
 msgstr "Son taramaya yanıt verdi"
 
-msgid "Answers 500 on testnet at the moment."
-msgstr "Şu anda testnet’te 500 yanıtı verir."
-
 msgid "Asia and Oceania"
 msgstr "Asya ve Okyanusya"
-
-msgid "Asks Tenderdash whether a signed state transition would be accepted (CheckTx), without broadcasting it."
-msgstr "İmzalı bir durum geçişinin kabul edilip edilmeyeceğini, yayınlamadan Tenderdash’e sorar (CheckTx)."
 
 #. placeholder {0}: formatInt(smallest)
 msgid "At this size, cities with fewer than {0} are drawn at the smallest size."
 msgstr "Bu boyutta {0} altındaki şehirler en küçük boyutta çizilir."
-
-msgid "Average block time over a window, cut into intervals."
-msgstr "Bir zaman aralığındaki ortalama blok süresi, dilimlere bölünmüş."
 
 msgid "Back in the list"
 msgstr "Listeye geri döndü"
@@ -224,17 +206,8 @@ msgstr "Bloklar"
 msgid "Blocks and state transitions: Platform keeps state, not history"
 msgstr "Bloklar ve durum geçişleri: Platform geçmişi değil, durumu tutar"
 
-msgid "Blocks one validator proposed over a window, cut into intervals."
-msgstr "Bir doğrulayıcının bir zaman aralığında önerdiği bloklar, dilimlere bölünmüş."
-
-msgid "Blocks, newest or oldest first, filtered by epoch, height, gas, transaction count, proposer or quorum."
-msgstr "Bloklar; en yeni veya en eski önce, epoch, yükseklik, gas, işlem sayısı, önerici veya quorum’a göre filtrelenir."
-
 msgid "Both networks"
 msgstr "Her iki ağ"
-
-msgid "Broadcasts a signed state transition, as base64 or hex."
-msgstr "İmzalı bir durum geçişini base64 veya hex olarak yayınlar."
 
 msgid "Change"
 msgstr "Para üstü"
@@ -272,9 +245,6 @@ msgstr "Temizle"
 msgid "Close"
 msgstr "Kapat"
 
-msgid "Contested resources (such as DPNS names), filtered by contract, type, time and whether voting has ended."
-msgstr "Çekişmeli kaynaklar (DPNS adları gibi); sözleşme, tür, zaman ve oylamanın bitip bitmediğine göre filtrelenir."
-
 msgid "Contested resources and votes"
 msgstr "Çekişmeli kaynaklar ve oylar"
 
@@ -299,9 +269,6 @@ msgstr "{title} URL’sini kopyala"
 
 msgid "Core P2P address"
 msgstr "Core P2P adresi"
-
-msgid "Core's quorum info for one quorum type and hash."
-msgstr "Bir quorum türü ve hash’i için Core’un quorum bilgisi."
 
 msgid "Core's version-bits deployments (Dash Core 24 and evo_shares): their state, windows, signalling and outlook."
 msgstr "Core’un version-bits dağıtımları (Dash Core 24 ve evo_shares): durumları, pencereleri, sinyalleri ve görünümü."
@@ -331,24 +298,6 @@ msgstr "Ülkeler, en büyükten başlayarak"
 msgid "Country: {0}"
 msgstr "Ülke: {0}"
 
-msgid "Credit movements in and out of one identity: top-ups, transfers and withdrawals."
-msgstr "Bir kimliğe giren ve çıkan kredi hareketleri: bakiye yüklemeleri, transferler ve çekimler."
-
-msgid "Credits entering the shielded pool over a window, cut into intervals."
-msgstr "Bir zaman aralığında gizli havuza giren krediler, dilimlere bölünmüş."
-
-msgid "Credits leaving the shielded pool over a window, cut into intervals."
-msgstr "Bir zaman aralığında gizli havuzdan çıkan krediler, dilimlere bölünmüş."
-
-msgid "Credits shielded and unshielded in a window, and transitions of each shielded type."
-msgstr "Bir zaman aralığında gizlenen ve gizliliği kaldırılan krediler ile her gizli türdeki geçişler."
-
-msgid "Credits shielded over a window, cut into intervals."
-msgstr "Bir zaman aralığında gizlenen krediler, dilimlere bölünmüş."
-
-msgid "Credits unshielded over a window, cut into intervals."
-msgstr "Bir zaman aralığında gizliliği kaldırılan krediler, dilimlere bölünmüş."
-
 msgid "DAPI proves"
 msgstr "DAPI kanıtlar"
 
@@ -358,17 +307,8 @@ msgstr "Dash Core’un GitHub’daki yayımlanmış sürümleri, en yeniden eski
 msgid "Data contracts"
 msgstr "Veri sözleşmeleri"
 
-msgid "Data contracts ranked by activity in a window."
-msgstr "Bir zaman aralığındaki etkinliğe göre sıralanmış veri sözleşmeleri."
-
 msgid "Data contracts, and documents by id or by one of the contract's indexes"
 msgstr "Veri sözleşmeleri ve ID’ye veya sözleşmenin dizinlerinden birine göre belgeler"
-
-msgid "Data contracts, filtered by owner, system or token contracts, document count, description or keywords."
-msgstr "Veri sözleşmeleri; sahibe, sistem veya token sözleşmesi olmasına, belge sayısına, açıklamaya veya anahtar kelimelere göre filtrelenir."
-
-msgid "Decodes a serialized state transition sent as base64."
-msgstr "base64 olarak gönderilen serileştirilmiş bir durum geçişini çözer."
 
 msgid "Devnets"
 msgstr "Devnet’ler"
@@ -406,9 +346,6 @@ msgstr "Son taramanın bulduğu her erişilebilir adres, adreslerin kendisi olma
 msgid "Every registered masternode with its latest port check, user agent, location, hosting, uptime and DKG readiness. The map is drawn from this."
 msgstr "Kayıtlı her masternode; son bağlantı noktası kontrolü, kullanıcı aracısı, konum, barındırma, çalışma süresi ve DKG hazırlığıyla. Harita bundan çizilir."
 
-msgid "Every revision of one document."
-msgstr "Bir belgenin tüm revizyonları."
-
 msgid "Everything"
 msgstr "Her şey"
 
@@ -421,20 +358,11 @@ msgstr "Evo"
 msgid "Evonodes"
 msgstr "Evonode’lar"
 
-msgid "Evonodes as Platform validators, filtered by active or banned, blocks proposed and their last block."
-msgstr "Platform doğrulayıcısı olarak evonode’lar; etkin veya yasaklı olmaya, önerilen bloklara ve son bloklarına göre filtrelenir."
-
 msgid "Evonodes' Platform rewards in credits: the current epoch, the protocol upgrade vote, returns, up to 120 epochs, who proposes next and every evonode."
 msgstr "Evonode’ların kredi cinsinden Platform ödülleri: mevcut dönem, protokol yükseltme oylaması, getiriler, en fazla 120 dönem, sıradaki teklif sahibi ve her Evonode."
 
 msgid "Examples"
 msgstr "Örnekler"
-
-msgid "Fees one validator earned over a window, cut into intervals."
-msgstr "Bir doğrulayıcının bir zaman aralığında kazandığı ücretler, dilimlere bölünmüş."
-
-msgid "Fees paid over a window, cut into intervals."
-msgstr "Bir zaman aralığında ödenen ücretler, dilimlere bölünmüş."
 
 msgid "Filter by path, parameter or description"
 msgstr "Yola, parametreye veya açıklamaya göre filtrele"
@@ -444,9 +372,6 @@ msgstr "Masternode’ları filtrele"
 
 msgid "Filters"
 msgstr "Filtreler"
-
-msgid "Finds blocks, transitions, identities, names, contracts, documents, tokens and validators by id, height or name."
-msgstr "Blokları, geçişleri, kimlikleri, adları, sözleşmeleri, belgeleri, token’ları ve doğrulayıcıları ID, yükseklik veya ada göre bulur."
 
 msgid "Full documentation"
 msgstr "Tam belgeler"
@@ -476,29 +401,17 @@ msgstr "Barındırma sağlayıcıları, en büyükten başlayarak"
 msgid "Hosting: {0}"
 msgstr "Barındırma: {0}"
 
-msgid "How many contests there are, how many are pending and how many votes were cast."
-msgstr "Kaç çekişme olduğu, kaçının beklemede olduğu ve kaç oy verildiği."
-
-msgid "How many transitions of each type and batch action a window had."
-msgstr "Bir zaman aralığında her tür ve toplu işlem eyleminden kaç geçiş olduğu."
-
 msgid "How the data is collected"
 msgstr "Veriler nasıl toplanır"
 
 msgid "Identities"
 msgstr "Kimlikler"
 
-msgid "Identities, filtered by type, balance and activity, sorted by balance or transaction count."
-msgstr "Kimlikler; türe, bakiyeye ve etkinliğe göre filtrelenir, bakiyeye veya işlem sayısına göre sıralanır."
-
 msgid "Identities: balance, keys, nonces and names"
 msgstr "Kimlikler: bakiye, anahtarlar, nonce’lar ve adlar"
 
 msgid "In the paths, {NET} is mainnet or testnet. Amounts are in duffs (1 DASH = 100,000,000 duffs) except Platform amounts, which are in credits (1 DASH = 100,000,000,000 credits). Times are unix seconds."
 msgstr "Yollarda {NET}, mainnet veya testnet’tir. Tutarlar duff cinsindendir (1 DASH = 100.000.000 duff); yalnızca Platform tutarları kredi cinsindendir (1 DASH = 100.000.000.000 kredi). Zamanlar unix saniyesidir."
-
-msgid "It can intermittently answer 500, like /validators; retry."
-msgstr "/validators gibi aralıklı olarak 500 yanıtı verebilir; yeniden deneyin."
 
 msgid "It is a regular masternode, and this view counts evonodes. The ring marks where it is."
 msgstr "Bu normal bir masternode ve bu görünüm Evonode’ları sayıyor. Halka nerede olduğunu gösterir."
@@ -514,15 +427,6 @@ msgstr "PoSe tarafından yasaklı, bu yüzden burada sayılmıyor. Halka nerede 
 
 msgid "It is the only counted masternode in {city}."
 msgstr "{city} içinde sayılan tek masternode bu."
-
-msgid "It never finds Platform addresses, and an empty query or one with characters other than letters, digits, spaces, dots and dashes answers 500."
-msgstr "Platform adreslerini hiç bulmaz; boş bir sorgu ya da harf, rakam, boşluk, nokta ve tire dışında karakter içeren sorgu 500 döner."
-
-msgid "It returns every withdrawal at once and ignores page and limit."
-msgstr "Tüm çekimleri tek seferde döndürür ve page ile limit parametrelerini yok sayar."
-
-msgid "It waits as long as the transition stays in the mempool, with no time limit."
-msgstr "Geçiş mempool’da kaldığı sürece, zaman sınırı olmadan bekler."
 
 msgid "Kind of change"
 msgstr "Değişiklik türü"
@@ -556,6 +460,9 @@ msgstr "Bakiyeye veya etkinliğe göre sıralanmış tüm kimlik, sözleşme vey
 
 msgid "Lists take page (from 1), limit (up to 100) and order (asc or desc) and answer with resultSet and pagination; an empty page reports a total of -1. Time windows are ISO 8601 timestamps, and series take intervalsCount (2 to 100). Amounts are in credits (1 DASH = 100,000,000,000 credits). A value PE's schema rejects (a limit over 100, an unknown order) answers 500, not 400."
 msgstr "Listeler page (1’den başlar), limit (en fazla 100) ve order (asc veya desc) alır ve resultSet ile pagination döndürür; boş bir sayfa total değerini -1 olarak bildirir. Zaman aralıkları ISO 8601 zaman damgalarıdır ve seriler intervalsCount (2 ile 100 arası) alır. Tutarlar kredi cinsindendir (1 DASH = 100,000,000,000 kredi). PE şemasının reddettiği bir değer (100’den büyük limit, bilinmeyen order) 400 değil 500 döner."
+
+msgid "Loading the endpoint list…"
+msgstr "Uç nokta listesi yükleniyor…"
 
 msgid "Location"
 msgstr "Konum"
@@ -591,14 +498,8 @@ msgstr "Masternode listesi değişiklikleri için Radar’ın taraması gerekir"
 msgid "Masternode registrations and payments come from our own Dash node. Platform data comes from evonodes' DAPI, each answer confirmed by a second evonode. Reachability is measured from one vantage point, so a node that blocks or rate-limits the crawler shows as unreachable even when others can reach it."
 msgstr "Masternode kayıtları ve ödemeleri kendi Dash düğümümüzden gelir. Platform verileri Evonode’ların DAPI’sinden gelir ve her yanıt ikinci bir Evonode tarafından doğrulanır. Erişilebilirlik tek bir gözlem noktasından ölçülür; bu yüzden tarayıcıyı engelleyen veya hız sınırına alan bir düğüm, başkaları ona ulaşabilse bile erişilemez görünür."
 
-msgid "Masternode votes across all contests, filtered by voter, contender, choice, power or time."
-msgstr "Tüm çekişmelerdeki masternode oyları; oy verene, adaya, seçime, ağırlığa veya zamana göre filtrelenir."
-
 msgid "Masternodes"
 msgstr "Masternode’lar"
-
-msgid "Mints, burns, transfers and other actions on one token."
-msgstr "Bir token üzerindeki basım, yakma, transfer ve diğer eylemler."
 
 msgid "More than half in one"
 msgstr "Yarıdan fazlası tek birinde"
@@ -611,9 +512,6 @@ msgstr "Ağ"
 
 msgid "never"
 msgstr "hiç"
-
-msgid "New identities over a window, cut into intervals."
-msgstr "Bir zaman aralığındaki yeni kimlikler, dilimlere bölünmüş."
 
 msgid "No changes of this kind lately."
 msgstr "Son zamanlarda bu türde değişiklik yok."
@@ -660,77 +558,14 @@ msgstr "Kontrol edilmedi"
 msgid "Older payments of one masternode, newest first. Page with before set to the last height you got."
 msgstr "Bir masternode’un eski ödemeleri, en yeniden eskiye. Sayfalamak için before değerini aldığınız son yüksekliğe ayarlayın."
 
-msgid "On mainnet the last-block fields in the list can be stale. It can intermittently answer 500; retry."
-msgstr "Mainnet’te listedeki son blok alanları eski olabilir. Ara sıra 500 dönebilir; yeniden deneyin."
-
-msgid "One block by hash, with its header, quorum and transactions."
-msgstr "Hash’e göre bir blok; başlığı, quorum’u ve işlemleriyle."
-
-msgid "One contest, keyed by its index values as base64 JSON ([\"dash\",\"label\"] for a DPNS name), with its contenders and tallies."
-msgstr "Dizin değerlerinin base64 JSON hâliyle anahtarlanan bir çekişme (bir DPNS adı için [\"dash\",\"label\"]); adayları ve sayımlarıyla."
-
-msgid "One data contract, serialized as Platform stores it."
-msgstr "Platform’un sakladığı biçimde serileştirilmiş bir veri sözleşmesi."
-
-msgid "One data contract: its schema, owner, version, tokens and counts."
-msgstr "Bir veri sözleşmesi: şeması, sahibi, sürümü, token’ları ve sayıları."
-
 msgid "One disc per city; its area is the count. A city is where the node's IP address is registered, so it marks a data centre's region, not a building."
 msgstr "Her şehir için bir daire; alanı sayıyı gösterir. Şehir, düğümün IP adresinin kayıtlı olduğu yerdir; yani bir binayı değil, bir veri merkezinin bölgesini gösterir."
-
-msgid "One document by id. Its contract and type are meant to let PE read one that isn't indexed yet."
-msgstr "ID ile tek bir belge. Sözleşmesi ve türü, PE’nin henüz dizinlenmemiş bir belgeyi okuyabilmesi içindir."
-
-msgid "One document, serialized as Platform stores it."
-msgstr "Platform’un sakladığı biçimde serileştirilmiş bir belge."
-
-msgid "One epoch by its number."
-msgstr "Numarasına göre bir epoch."
-
-msgid "One identity: balance, keys, names, revision and counts."
-msgstr "Bir kimlik: bakiye, anahtarlar, adlar, revizyon ve sayılar."
-
-msgid "One identity's current nonce, for signing its next transition."
-msgstr "Bir kimliğin, sonraki geçişini imzalamak için geçerli nonce’u."
-
-msgid "One identity's nonce for one data contract."
-msgstr "Bir kimliğin bir veri sözleşmesi için nonce’u."
-
-msgid "One identity's withdrawals to Core and their status, read from DAPI."
-msgstr "Bir kimliğin Core’a yaptığı çekimler ve durumları, DAPI’den okunur."
 
 msgid "One masternode: its list entry, collateral, keys, addresses, version history, uptime, payments, returns, changes and, for an evonode, Platform rewards."
 msgstr "Tek bir masternode: liste girdisi, teminat, anahtarlar, adresler, sürüm geçmişi, çalışma süresi, ödemeler, getiriler, değişiklikler ve Evonode ise Platform ödülleri."
 
 msgid "One masternode's speed-test runs from each vantage point, with its rank and combined grade."
 msgstr "Bir masternode’un her gözlem noktasından hız testi çalıştırmaları, sıralaması ve birleşik notuyla."
-
-msgid "One of the quorums /quorums lists, by hash, with its members. Older quorums answer 404."
-msgstr "/quorums tarafından listelenen quorum’lardan biri, hash’e göre, üyeleriyle. Eski quorum’lar 404 yanıtı verir."
-
-msgid "One Platform address (base58 or bech32m): balance, nonce and transaction counts."
-msgstr "Bir Platform adresi (base58 veya bech32m): bakiye, nonce ve işlem sayıları."
-
-msgid "One state transition by hash, decoded, with its status, fees and error."
-msgstr "Hash’e göre bir durum geçişi, çözülmüş hâlde; durumu, ücretleri ve hatasıyla."
-
-msgid "One token: its configuration, supply, distribution rules and price."
-msgstr "Bir token: yapılandırması, arzı, dağıtım kuralları ve fiyatı."
-
-msgid "One validator by its masternode identity."
-msgstr "Masternode kimliğine göre bir doğrulayıcı."
-
-msgid "One validator by proTxHash: its blocks, rewards, identities and Core payout."
-msgstr "proTxHash ile bir doğrulayıcı: blokları, ödülleri, kimlikleri ve Core ödemesi."
-
-msgid "One validator's blocks, fees and rewards per epoch."
-msgstr "Bir doğrulayıcının epoch başına blokları, ücretleri ve ödülleri."
-
-msgid "One validator's Core and Platform earnings in a window, with an estimate."
-msgstr "Bir doğrulayıcının bir zaman aralığındaki Core ve Platform kazançları, bir tahminle birlikte."
-
-msgid "One validator's income over a window, cut into intervals."
-msgstr "Bir doğrulayıcının bir zaman aralığındaki geliri, dilimlere bölünmüş."
 
 msgid "Open"
 msgstr "Aç"
@@ -749,9 +584,6 @@ msgstr "Operatör ödeme adresi"
 
 msgid "Operator reward"
 msgstr "Operatör ödülü"
-
-msgid "order_by is ignored, and the list is slow."
-msgstr "order_by yok sayılır ve liste yavaştır."
 
 msgid "Other versions"
 msgstr "Diğer sürümler"
@@ -777,9 +609,6 @@ msgstr "Platform adresi bakiyeleri ve gizli havuz"
 msgid "Platform addresses"
 msgstr "Platform adresleri"
 
-msgid "Platform addresses and their balances."
-msgstr "Platform adresleri ve bakiyeleri."
-
 msgid "Platform API"
 msgstr "Platform API"
 
@@ -804,9 +633,6 @@ msgstr "Platform P2P adresi"
 
 msgid "Platform's state can also be read straight from evonodes over DAPI with the Dash Evo SDK. Each answer comes with a proof that the SDK checks against the quorum's public key, so no single server has to be trusted. Radar does this in your browser for records, and the SDK reference lists which call backs each page."
 msgstr "Platform’un durumu, Dash Evo SDK ile DAPI üzerinden doğrudan evonode’lardan da okunabilir. Her yanıt, SDK’nın quorum’un açık anahtarına karşı denetlediği bir kanıtla gelir; böylece tek bir sunucuya güvenmek gerekmez. Radar bunu kayıtlar için tarayıcınızda yapar; hangi sayfanın hangi çağrıya dayandığını SDK başvurusu listeler."
-
-msgid "Platform's validator quorums and their health."
-msgstr "Platform’un doğrulayıcı quorum’ları ve sağlıkları."
 
 msgid "PoSe bans and revivals"
 msgstr "PoSe yasakları ve geri dönüşler"
@@ -919,9 +745,6 @@ msgstr "Seçim ve son bloklar"
 msgid "Several cities"
 msgstr "Birkaç şehir"
 
-msgid "Several Platform addresses at once, up to 100."
-msgstr "Aynı anda birden çok Platform adresi, en fazla 100."
-
 msgid "Shielded pool"
 msgstr "Gizli havuz"
 
@@ -943,18 +766,6 @@ msgstr "{1} ülkeden {0} tanesi gösteriliyor"
 msgid "Showing {0} of {1} hosting providers"
 msgstr "{1} barındırma sağlayıcısından {0} tanesi gösteriliyor"
 
-msgid "Slow on testnet; a large contract can time out with a 500."
-msgstr "Testnet’te yavaş; büyük bir sözleşme 500 ile zaman aşımına uğrayabilir."
-
-msgid "Some existing testnet epochs answer 400 \"not found\". The current epoch's finalized-only fields are null."
-msgstr "Bazı mevcut testnet epoch’ları 400 \"not found\" döner. Geçerli epoch’ta yalnızca kapanışta dolan alanlar null’dır."
-
-msgid "State transitions whose hash was included more than once."
-msgstr "Hash’i birden fazla kez dahil edilmiş durum geçişleri."
-
-msgid "State transitions, filtered by type, batch action, status, owner, gas, token or time. Repeat transaction_type and batch_type for several."
-msgstr "Durum geçişleri; türe, toplu işlem eylemine, duruma, sahibe, gas’a, token’a veya zamana göre filtrelenir. Birden çok değer için transaction_type ve batch_type parametrelerini tekrarlayın."
-
 msgid "Status and epochs"
 msgstr "Durum ve epoch’lar"
 
@@ -967,14 +778,8 @@ msgstr "API’nin kendisi barındırılan bir hizmettir; bu yüzden bu sayfa onu
 msgid "The API URLs are unchanged: https://radar.dashhq.org/api/v1/* returns the same documents as before."
 msgstr "API URL’leri değişmedi: https://radar.dashhq.org/api/v1/* eskisiyle aynı belgeleri döndürür."
 
-msgid "The balance range is compared as text, so some valid ranges answer 400. order_by=documents_count is ignored."
-msgstr "Bakiye aralığı metin olarak karşılaştırılır, bu yüzden bazı geçerli aralıklar 400 yanıtı verir. order_by=documents_count yok sayılır."
-
 msgid "The block hashes the speed tests use."
 msgstr "Hız testlerinin kullandığı blok özetleri."
-
-msgid "The blocks one validator proposed."
-msgstr "Bir doğrulayıcının önerdiği bloklar."
 
 msgid "The crawl found no location for it, so it is not on the map."
 msgstr "Tarama konumunu bulamadı, bu yüzden haritada yok."
@@ -991,41 +796,11 @@ msgstr "Taramada etkin masternode yok."
 msgid "The crawler's and the chain's state for each network: the latest crawl, our Dash node's sync and the payment index range."
 msgstr "Her ağ için tarayıcının ve zincirin durumu: son tarama, Dash düğümümüzün eşitlenmesi ve ödeme dizini aralığı."
 
-msgid "The current epoch: its start, end, fees, transactions and best validator."
-msgstr "Geçerli epoch: başlangıcı, bitişi, ücretleri, işlemleri ve en iyi doğrulayıcısı."
-
-msgid "The DASH price in USD that PE shows. Radar reads mainnet's for its USD estimates."
-msgstr "PE’nin gösterdiği USD cinsinden DASH fiyatı. Radar, USD tahminleri için mainnet’inkini okur."
-
-msgid "The data contracts one identity owns."
-msgstr "Bir kimliğin sahip olduğu veri sözleşmeleri."
-
-msgid "The data contracts with the most transitions in a window."
-msgstr "Bir zaman aralığında en çok geçişe sahip veri sözleşmeleri."
-
-msgid "The documents of one data contract, optionally of one type, owner or revision range."
-msgstr "Bir veri sözleşmesinin belgeleri; isteğe bağlı olarak tek bir tür, sahip veya revizyon aralığıyla."
-
-msgid "The documents one identity owns, optionally of one type or deleted ones."
-msgstr "Bir kimliğin sahip olduğu belgeler; isteğe bağlı olarak tek bir türden veya silinmiş olanlar."
+msgid "The endpoint list didn't load."
+msgstr "Uç nokta listesi yüklenemedi."
 
 msgid "The filters leave it out, so it is not counted here. The ring marks where it is."
 msgstr "Filtreler onu dışarıda bırakıyor, bu yüzden burada sayılmıyor. Halka nerede olduğunu gösterir."
-
-msgid "The identities that hold one token, with their balances."
-msgstr "Bir token’ı tutan kimlikler, bakiyeleriyle."
-
-msgid "The identities with the most transactions in a window."
-msgstr "Bir zaman aralığında en çok işleme sahip kimlikler."
-
-msgid "The identity and data contract counts include every revision, so they are higher than the list totals."
-msgstr "Kimlik ve veri sözleşmesi sayıları her revizyonu içerir, bu yüzden liste toplamlarından yüksektir."
-
-msgid "The identity that owns a DPNS name."
-msgstr "Bir DPNS adının sahibi olan kimlik."
-
-msgid "The indexer's and the network's state: Platform and Tenderdash heights, versions, the current epoch and totals."
-msgstr "Dizinleyicinin ve ağın durumu: Platform ve Tenderdash yükseklikleri, sürümler, geçerli epoch ve toplamlar."
 
 msgid "The latest changes to masternode registrations, newest first: new and removed masternodes, PoSe bans and revivals, changed addresses and keys."
 msgstr "Masternode kayıtlarındaki son değişiklikler, en yeniden eskiye: yeni ve kaldırılan masternode’lar, PoSe yasakları ve geri dönüşler, değişen adresler ve anahtarlar."
@@ -1035,9 +810,6 @@ msgstr "Son tarama erişilebilir hiçbir adresin yerini bulamadı."
 
 msgid "The latest finished crawl, the one a day before it and every distribution (dists[scope][dim]), with yields, Platform health and DKG readiness."
 msgstr "Son tamamlanan tarama, bir gün öncekisi ve her dağılım (dists[scope][dim]); getiriler, Platform sağlığı ve DKG hazırlığıyla birlikte."
-
-msgid "The list's transaction counts are null; /platformAddress/:address/info has them."
-msgstr "Listedeki işlem sayıları null; /platformAddress/:address/info bunları içerir."
 
 msgid "The map is drawn from Radar's crawl of mainnet and testnet."
 msgstr "Harita, Radar’ın mainnet ve testnet taramasından çizilir."
@@ -1060,53 +832,17 @@ msgstr "Sayılan tek masternode {where} içinde çalışıyor"
 msgid "The only reachable address is in {where}"
 msgstr "Tek erişilebilir adres {where} içinde"
 
-msgid "The quorum signing Platform blocks now."
-msgstr "Şu anda Platform bloklarını imzalayan quorum."
-
-msgid "The quorums one validator is a member of."
-msgstr "Bir doğrulayıcının üyesi olduğu quorum’lar."
-
 msgid "The rest"
 msgstr "Geri kalanı"
 
-msgid "The shielded pool's balance and note count."
-msgstr "Gizli havuzun bakiyesi ve not sayısı."
-
 msgid "The site and the API are served from documents the crawler publishes after each crawl, so they stay up when the crawler doesn't."
 msgstr "Site ve API, tarayıcının her taramadan sonra yayımladığı belgelerden sunulur; bu yüzden tarayıcı çalışmasa bile erişilebilir kalır."
-
-msgid "The sort key is orderBy here, not order_by, and the hash filter is ignored."
-msgstr "Burada sıralama anahtarı order_by değil, orderBy; hash filtresi de yok sayılır."
-
-msgid "The state transitions of several Platform addresses at once."
-msgstr "Aynı anda birden çok Platform adresinin durum geçişleri."
-
-msgid "The state transitions one identity signed."
-msgstr "Bir kimliğin imzaladığı durum geçişleri."
-
-msgid "The state transitions that moved credits to or from one Platform address."
-msgstr "Bir Platform adresine veya adresinden kredi taşıyan durum geçişleri."
-
-msgid "The state transitions that touched one data contract."
-msgstr "Bir veri sözleşmesine dokunan durum geçişleri."
 
 msgid "The tick on each bar marks half of every reachable address."
 msgstr "Her çubuktaki çentik, tüm erişilebilir adreslerin yarısını işaretler."
 
 msgid "The tick on each bar marks half. Pick a city to ring it on the map, or a country or a provider to count only its masternodes."
 msgstr "Her çubuktaki çentik yarıyı işaretler. Haritada halkayla göstermek için bir şehir, yalnızca onun masternode’larını saymak için bir ülke veya sağlayıcı seçin."
-
-msgid "The time range check is inverted: a start before the end answers 400. Use one bound at a time."
-msgstr "Zaman aralığı denetimi ters çalışır: bitişten önce bir başlangıç 400 yanıtı verir. Bir seferde tek bir sınır kullanın."
-
-msgid "The tokens one identity created."
-msgstr "Bir kimliğin oluşturduğu token’lar."
-
-msgid "The total counts every token, not the ranked ones, and pages can come back short."
-msgstr "Toplam, yalnızca sıralananları değil her token’ı sayar ve sayfalar eksik gelebilir."
-
-msgid "The votes cast in one contest, optionally by choice or masternode."
-msgstr "Bir çekişmede verilen oylar; isteğe bağlı olarak seçime veya masternode’a göre."
 
 msgid "This block couldn’t be read."
 msgstr "Bu blok okunamadı."
@@ -1120,26 +856,17 @@ msgstr "Bu ağ"
 msgid "Tokens"
 msgstr "Token’lar"
 
-msgid "Tokens ranked by transitions in a window."
-msgstr "Bir zaman aralığındaki geçişlere göre sıralanmış token’lar."
-
-msgid "Tokens whose name contains the given text."
-msgstr "Adı verilen metni içeren token’lar."
-
-msgid "Tokens, filtered by owner, contract, position, name or id."
-msgstr "Token’lar; sahibe, sözleşmeye, konuma, ada veya ID’ye göre filtrelenir."
-
 msgid "Tokens: supply, configuration, balances and prices"
 msgstr "Token’lar: arz, yapılandırma, bakiyeler ve fiyatlar"
 
 msgid "Tools"
 msgstr "Araçlar"
 
-msgid "Transaction counts over a window, cut into intervals."
-msgstr "Bir zaman aralığındaki işlem sayıları, dilimlere bölünmüş."
-
 msgid "Transactions"
 msgstr "İşlemler"
+
+msgid "Try again"
+msgstr "Tekrar dene"
 
 msgid "Unknown version"
 msgstr "Bilinmeyen sürüm"
@@ -1165,9 +892,6 @@ msgstr "Oylama adresi"
 msgid "Waiting for the chain’s tip…"
 msgstr "Zincir ucu bekleniyor…"
 
-msgid "Waits until a broadcast state transition leaves the mempool."
-msgstr "Yayınlanan bir durum geçişi mempool’dan çıkana kadar bekler."
-
 msgid "What to count"
 msgstr "Neyin sayılacağı"
 
@@ -1176,9 +900,6 @@ msgstr "Ne zaman"
 
 msgid "Where the network runs, by city, country and hosting provider, from Radar's latest crawl."
 msgstr "Ağın nerede çalıştığı: Radar’ın son taramasına göre şehir, ülke ve barındırma sağlayıcısı."
-
-msgid "Which validators propose the next blocks."
-msgstr "Sonraki blokları hangi doğrulayıcıların önereceği."
 
 msgid "Without a hosted API: the Evo SDK and DAPI"
 msgstr "Barındırılan API olmadan: Evo SDK ve DAPI"
