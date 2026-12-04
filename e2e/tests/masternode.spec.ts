@@ -476,7 +476,9 @@ test.describe('masternode page', () => {
       .getByRole('group', { name: 'Activity' })
       .getByRole('button', { name: /Votes/ })
       .click()
-    await expect(card).toContainText('This evonode hasn’t voted on a contested resource.')
+    await expect(card).toContainText(
+      'No contested-resource votes were cast as this voting identity.',
+    )
   })
 
   test('works on testnet, with testnet Governance @HY-19', async ({ page }) => {

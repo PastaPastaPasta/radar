@@ -2,12 +2,13 @@ import { Trans, useLingui } from '@lingui/react/macro'
 import { useQuery } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
-import { stampOf, type Sourced } from '@/data/envelope'
+import type { Sourced } from '@/data/envelope'
 import type { Page } from '@/data/page'
 import type { PeQuery } from '@/data/pe/params'
 import { peQueries } from '@/data/pe/queries'
 import type { PeBlockSummary } from '@/data/pe/schemas'
 import {
+  chainStamps,
   IdentityRef,
   PlatformBlockTable,
   ScrollList,
@@ -38,6 +39,25 @@ export const activityQuery = (n: number, extra: PeQuery = {}): PeQuery => ({
  */
 export function moreBlocks(page: Page<PeBlockSummary>): boolean {
   return page.items.reduce((n, b) => n + Math.max(1, b.txs.length), 0) >= ACTIVITY_PAGE
+}
+
+/**
+ * The blocks with every transition the loaded pages list for them: a block whose pairs straddle two pages comes back on
+ * both, each time with part of its transitions.
+ */
+export function withAllTxs(
+  rows: readonly PeBlockSummary[],
+  pages: readonly { data: Sourced<Page<PeBlockSummary>> | undefined }[],
+): PeBlockSummary[] {
+  const txs = new Map<number, Set<unknown>>()
+  for (const page of pages) {
+    for (const b of page.data?.data.items ?? []) {
+      const seen = txs.get(b.header.height) ?? new Set()
+      b.txs.forEach((tx) => seen.add(tx))
+      txs.set(b.header.height, seen)
+    }
+  }
+  return rows.map((b) => ({ ...b, txs: [...(txs.get(b.header.height) ?? b.txs)] }))
 }
 
 const morePages = <Row,>(page: Page<Row>, n: number) =>
@@ -169,12 +189,12 @@ function Blocks({ query, protx }: { query: Queries['blocks']; protx: string }) {
   return (
     <ScrollList chain={chain}>
       <PlatformBlockTable
-        rows={chain.rows}
+        rows={withAllTxs(chain.rows, chain.pages)}
         state={chain.state}
         error={chain.error}
         onRetry={chain.onRetry}
         paging={chain.paging}
-        source={chain.pages.flatMap((p) => (p.data ? [stampOf(p.data)] : []))}
+        source={chainStamps(chain.pages)}
         columns={['height', 'hash', 'transitions', 'time']}
         caption={t`Blocks proposed`}
         empty={<Empty kind="none-yet" title={t`This evonode hasn’t proposed a block yet.`} />}
@@ -202,11 +222,14 @@ function Votes({ query, voter }: { query: Queries['votes']; voter: string }) {
         error={chain.error}
         onRetry={chain.onRetry}
         paging={chain.paging}
-        source={chain.pages.flatMap((p) => (p.data ? [stampOf(p.data)] : []))}
+        source={chainStamps(chain.pages)}
         columns={['resource', 'choice', 'towards', 'power', 'transition', 'time']}
         caption={t`Votes`}
         empty={
-          <Empty kind="none-yet" title={t`This evonode hasn’t voted on a contested resource.`} />
+          <Empty
+            kind="none-yet"
+            title={t`No contested-resource votes were cast as this voting identity.`}
+          />
         }
       />
     </ScrollList>
@@ -232,7 +255,7 @@ function Transitions({ query, identity }: { query: Queries['transitions']; ident
         error={chain.error}
         onRetry={chain.onRetry}
         paging={chain.paging}
-        source={chain.pages.flatMap((p) => (p.data ? [stampOf(p.data)] : []))}
+        source={chainStamps(chain.pages)}
         columns={['type', 'hash', 'status', 'block', 'time']}
         caption={t`Transitions`}
         empty={<Empty kind="none-yet" title={t`This evonode’s identity has no transitions yet.`} />}

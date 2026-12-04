@@ -34,9 +34,9 @@ const VOTE_COLUMNS: readonly VoteColumn[] = [
   'time',
 ]
 
-/** A vote's row id: Platform Explorer gives votes no id of their own. */
+/** A vote's row id: its transition, or what tells it apart when Platform Explorer gives none. */
 export const voteRowId = (v: PeVote) =>
-  `${v.proTxHash}:${v.timestamp}:${(v.indexValues ?? []).join('/')}`
+  v.txHash ?? `${v.proTxHash}:${v.timestamp}:${(v.indexValues ?? []).join('/')}`
 
 export interface VoteTableProps {
   rows: PeVote[]
