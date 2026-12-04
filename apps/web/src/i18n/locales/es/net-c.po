@@ -159,6 +159,9 @@ msgstr "Un colateral compartido, que ninguna clave sola controla"
 msgid "About every two weeks, from each test location"
 msgstr "Cada dos semanas aproximadamente, desde cada ubicación de prueba"
 
+msgid "Activity"
+msgstr "Actividad"
+
 msgid "Address type"
 msgstr "Tipo de dirección"
 
@@ -329,6 +332,9 @@ msgstr "Conexión"
 msgid "Connect and handshake"
 msgstr "Conexión y handshake"
 
+msgid "Contested-resource votes cast as its voting identity <0/>. That identity comes from the current voting key, so votes cast with an earlier key aren’t listed."
+msgstr "Votos de recursos en disputa emitidos como su identidad de voto <0/>. Esa identidad se deriva de la clave de voto actual, así que no aparecen los votos emitidos con una clave anterior."
+
 msgid "Core P2P"
 msgstr "Core P2P"
 
@@ -345,6 +351,9 @@ msgstr "no se pudo comprobar: {0}"
 #. placeholder {0}: message(withdrawals.error)
 msgid "Couldn’t list withdrawals: {0}"
 msgstr "No se pudieron listar los retiros: {0}"
+
+msgid "count unavailable"
+msgstr "recuento no disponible"
 
 msgid "Daily health"
 msgstr "Estado diario"
@@ -470,6 +479,9 @@ msgstr "desde {0}"
 #. placeholder {0}: returns?.window_days ?? 90
 msgid "from its payments over {0} days"
 msgstr "a partir de sus pagos en {0} días"
+
+msgid "From Platform Explorer’s index of Platform."
+msgstr "Del índice de Platform de Platform Explorer."
 
 msgid "from Radar’s count"
 msgstr "según el recuento de Radar"
@@ -704,6 +716,9 @@ msgstr "No se propuso ningún bloque en este rango."
 
 msgid "No changes since Radar started recording them."
 msgstr "Sin cambios desde que Radar empezó a registrarlos."
+
+msgid "No contested-resource votes were cast as this voting identity."
+msgstr "No se emitieron votos de recursos en disputa con esta identidad de voto."
 
 msgid "no epochs to compare yet"
 msgstr "aún no hay épocas que comparar"
@@ -1048,6 +1063,9 @@ msgstr "Comprobaciones de preparación para quórums"
 msgid "Radar doesn’t crawl devnets."
 msgstr "Radar no rastrea las devnets."
 
+msgid "Radar doesn’t know this evonode’s voting key, so it can’t name the identity it votes as."
+msgstr "Radar no conoce la clave de voto de este evonode, así que no puede indicar la identidad con la que vota."
+
 msgid "Radar has no checks for this node yet"
 msgstr "Radar aún no tiene comprobaciones de este nodo"
 
@@ -1170,8 +1188,8 @@ msgstr "reutilizado de"
 msgid "Revived at block {0}"
 msgstr "Reactivado en el bloque {0}"
 
-msgid "Reward estimates, endpoint health and Platform Explorer’s record need indexers"
-msgstr "Las estimaciones de recompensas, el estado de los endpoints y el registro de Platform Explorer necesitan indexadores"
+msgid "Reward estimates, endpoint health, and Platform Explorer’s record and activity lists need indexers"
+msgstr "Las estimaciones de recompensas, el estado de los endpoints y el registro y las listas de actividad de Platform Explorer necesitan indexadores"
 
 msgid "Rewards"
 msgstr "Recompensas"
@@ -1294,6 +1312,9 @@ msgstr "El nodo respondió."
 msgid "The node did not answer."
 msgstr "El nodo no respondió."
 
+msgid "The Platform blocks this evonode proposed, newest first."
+msgstr "Los bloques de Platform que propuso este evonode, los más recientes primero."
+
 msgid "The port check, location, speed test and endpoint health need Radar’s crawl"
 msgstr "La comprobación de puertos, la ubicación, la prueba de velocidad y el estado de los endpoints necesitan el rastreo de Radar"
 
@@ -1315,6 +1336,12 @@ msgstr "Esta época, bloques"
 
 msgid "This evonode"
 msgstr "Este evonode"
+
+msgid "This evonode hasn’t proposed a block yet."
+msgstr "Este evonode aún no ha propuesto ningún bloque."
+
+msgid "This evonode’s identity has no transitions yet."
+msgstr "La identidad de este evonode aún no tiene transiciones."
 
 msgid "This masternode is no longer on the masternode list, so it isn’t paid and can’t vote."
 msgstr "Este masternode ya no está en la lista de masternodes, así que no cobra ni puede votar."
@@ -1345,6 +1372,12 @@ msgstr "Transacción"
 
 msgid "Transaction relay"
 msgstr "Retransmisión de transacciones"
+
+msgid "Transitions"
+msgstr "Transiciones"
+
+msgid "Transitions its Platform identity <0/> sent or received. Platform credits its rewards without a transition, so they aren’t listed here."
+msgstr "Transiciones que su identidad de Platform <0/> envió o recibió. Platform acredita sus recompensas sin una transición, así que no aparecen aquí."
 
 msgid "Type"
 msgstr "Tipo"
@@ -1403,6 +1436,9 @@ msgstr "Versiones que este masternode ha anunciado"
 
 msgid "Vote in Governance"
 msgstr "Votar en Governance"
+
+msgid "Votes"
+msgstr "Votos"
 
 msgid "votes are not kept per epoch"
 msgstr "los votos no se guardan por época"

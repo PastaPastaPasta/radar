@@ -1,6 +1,7 @@
 import type { DapiMnEntry } from '@/data/core/types'
 import type { RadarMasternodeDetail } from '@/data/radar/schemas'
-import { base58Encode } from '@/lib/base58'
+import { sha256 } from '@noble/hashes/sha2.js'
+import { base58CheckDecode, base58Encode } from '@/lib/base58'
 import { formatNumber } from '@/lib/format'
 import { hexToBytes } from '@/lib/hex'
 import type { NetworkId } from '@/lib/network'
@@ -132,8 +133,26 @@ export function checkState(value: string): CheckState {
 /** A ProTx hash is a Platform identity id once written in base58. */
 export const protxToBase58 = (hex: string): string => base58Encode(hexToBytes(hex.toLowerCase()))
 
+/**
+ * The identity a masternode casts Platform votes as: the sha256 of its ProTx and its voting key's hash, in base58.
+ * It changes with the voting key. Null when the voting address isn't a key-hash address.
+ */
+export function voterIdentity(protx: string, votingAddress: string): string | null {
+  const key = base58CheckDecode(votingAddress)?.payload
+  if (key?.length !== 20) return null
+  const pro = hexToBytes(protx.toLowerCase())
+  const data = new Uint8Array(pro.length + key.length)
+  data.set(pro)
+  data.set(key, pro.length)
+  return base58Encode(sha256(data))
+}
+
 export const MN_TABS = ['overview', 'network', 'platform', 'history', 'payments'] as const
 export type MnTab = (typeof MN_TABS)[number]
+
+/** The lists of an evonode's Platform activity, blocks proposed first. */
+export const MN_ACTIVITY = ['blocks', 'votes', 'transitions'] as const
+export type MnActivity = (typeof MN_ACTIVITY)[number]
 
 /** What DAPI's masternode list says about a ProTx, in the page's own terms. */
 export interface DapiFacts {

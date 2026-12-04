@@ -159,6 +159,9 @@ msgstr "Общий залог, которым не владеет ни один 
 msgid "About every two weeks, from each test location"
 msgstr "Примерно раз в две недели, из каждой тестовой локации"
 
+msgid "Activity"
+msgstr "Активность"
+
 msgid "Address type"
 msgstr "Тип адреса"
 
@@ -329,6 +332,9 @@ msgstr "Подключение"
 msgid "Connect and handshake"
 msgstr "Подключение и рукопожатие"
 
+msgid "Contested-resource votes cast as its voting identity <0/>. That identity comes from the current voting key, so votes cast with an earlier key aren’t listed."
+msgstr "Голоса по спорным ресурсам, поданные от его голосующей идентичности <0/>. Эта идентичность выводится из текущего ключа голосования, поэтому голоса, поданные прежним ключом, не показаны."
+
 msgid "Core P2P"
 msgstr "Core P2P"
 
@@ -345,6 +351,9 @@ msgstr "не удалось проверить: {0}"
 #. placeholder {0}: message(withdrawals.error)
 msgid "Couldn’t list withdrawals: {0}"
 msgstr "Не удалось получить список выводов: {0}"
+
+msgid "count unavailable"
+msgstr "количество недоступно"
 
 msgid "Daily health"
 msgstr "Состояние по дням"
@@ -470,6 +479,9 @@ msgstr "с {0}"
 #. placeholder {0}: returns?.window_days ?? 90
 msgid "from its payments over {0} days"
 msgstr "по её выплатам за {0} дн."
+
+msgid "From Platform Explorer’s index of Platform."
+msgstr "По индексу Platform от Platform Explorer."
 
 msgid "from Radar’s count"
 msgstr "по подсчёту Radar"
@@ -704,6 +716,9 @@ msgstr "В этом диапазоне блоки не предлагались.
 
 msgid "No changes since Radar started recording them."
 msgstr "Изменений с начала записи Radar нет."
+
+msgid "No contested-resource votes were cast as this voting identity."
+msgstr "От этой голосующей идентичности не подано голосов по спорным ресурсам."
 
 msgid "no epochs to compare yet"
 msgstr "эпох для сравнения пока нет"
@@ -1048,6 +1063,9 @@ msgstr "Проверки готовности кворума"
 msgid "Radar doesn’t crawl devnets."
 msgstr "Radar не обходит devnet."
 
+msgid "Radar doesn’t know this evonode’s voting key, so it can’t name the identity it votes as."
+msgstr "Radar не знает ключ голосования этой эвоноды, поэтому не может назвать идентичность, от которой она голосует."
+
 msgid "Radar has no checks for this node yet"
 msgstr "У Radar пока нет проверок этого узла"
 
@@ -1170,8 +1188,8 @@ msgstr "переиспользовано из"
 msgid "Revived at block {0}"
 msgstr "Восстановлена на блоке {0}"
 
-msgid "Reward estimates, endpoint health and Platform Explorer’s record need indexers"
-msgstr "Для оценок наград, состояния конечных точек и записи Platform Explorer нужны индексаторы"
+msgid "Reward estimates, endpoint health, and Platform Explorer’s record and activity lists need indexers"
+msgstr "Для оценок наград, состояния конечных точек, а также записи и списков активности Platform Explorer нужны индексаторы"
 
 msgid "Rewards"
 msgstr "Награды"
@@ -1294,6 +1312,9 @@ msgstr "Узел ответил."
 msgid "The node did not answer."
 msgstr "Узел не ответил."
 
+msgid "The Platform blocks this evonode proposed, newest first."
+msgstr "Блоки Platform, предложенные этой эвонодой, сначала новые."
+
 msgid "The port check, location, speed test and endpoint health need Radar’s crawl"
 msgstr "Для проверки порта, локации, теста скорости и состояния конечных точек нужен обход Radar"
 
@@ -1315,6 +1336,12 @@ msgstr "Эта эпоха, блоки"
 
 msgid "This evonode"
 msgstr "Эта эвонода"
+
+msgid "This evonode hasn’t proposed a block yet."
+msgstr "Эта эвонода ещё не предлагала блоков."
+
+msgid "This evonode’s identity has no transitions yet."
+msgstr "У идентичности этой эвоноды пока нет переходов."
 
 msgid "This masternode is no longer on the masternode list, so it isn’t paid and can’t vote."
 msgstr "Этой мастерноды больше нет в списке мастернод, поэтому она не получает выплат и не может голосовать."
@@ -1345,6 +1372,12 @@ msgstr "Транзакция"
 
 msgid "Transaction relay"
 msgstr "Ретрансляция транзакций"
+
+msgid "Transitions"
+msgstr "Переходы"
+
+msgid "Transitions its Platform identity <0/> sent or received. Platform credits its rewards without a transition, so they aren’t listed here."
+msgstr "Переходы, отправленные или полученные её идентичностью Platform <0/>. Platform начисляет награды без перехода, поэтому их здесь нет."
 
 msgid "Type"
 msgstr "Тип"
@@ -1403,6 +1436,9 @@ msgstr "Версии, которые объявляла эта мастерно�
 
 msgid "Vote in Governance"
 msgstr "Голосовать в Governance"
+
+msgid "Votes"
+msgstr "Голоса"
 
 msgid "votes are not kept per epoch"
 msgstr "голоса не хранятся по эпохам"

@@ -193,6 +193,7 @@ export const PLATFORM_ENDPOINTS: readonly PlatformEndpoint[] = [
     query: PAGE,
     summary: `The blocks one validator proposed.`,
     example: `/validator/{validator}/blocks${LIST}`,
+    radar: true,
   },
   {
     id: 'proposer-schedule',
