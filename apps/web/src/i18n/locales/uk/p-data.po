@@ -131,8 +131,8 @@ msgstr "Застосувати"
 msgid "at block {height}"
 msgstr "на блоці {height}"
 
-msgid "Average gas spent"
-msgstr "У середньому витрачено газу"
+msgid "Average gas per document or contract change"
+msgstr "Середній газ на документ або зміну контракту"
 
 msgid "Back to the contract"
 msgstr "Назад до контракту"
@@ -263,6 +263,9 @@ msgstr "Документи цього контракту"
 msgid "Documents of type {type}"
 msgstr "Документи типу {type}"
 
+msgid "Each document or token transition in a batch counts once."
+msgstr "Кожен перехід документа чи токена в пакеті рахується окремо."
+
 msgid "Featured contracts"
 msgstr "Вибрані контракти"
 
@@ -271,6 +274,9 @@ msgstr "Фільтр документів"
 
 msgid "Filters"
 msgstr "Фільтри"
+
+msgid "Gas on documents and contract changes"
+msgstr "Газ на документи та зміни контракту"
 
 msgid "Group"
 msgstr "Група"
@@ -402,6 +408,9 @@ msgstr "Групи є лише в контракту, який їх визнач
 msgid "Only one property may have a range (<, ≤, >, ≥, starts with): “{field}” and “{other}” both do."
 msgstr "Діапазон (<, ≤, >, ≥, починається з) може бути лише в однієї властивості: він заданий і для «{field}», і для «{other}»."
 
+msgid "Only this contract’s registration and updates: token transitions aren’t counted."
+msgstr "Лише реєстрація й оновлення цього контракту: переходи токенів не враховуються."
+
 msgid "Open"
 msgstr "Відкрити"
 
@@ -503,6 +512,9 @@ msgstr "Походження"
 
 msgid "Query"
 msgstr "Запит"
+
+msgid "Ranked by the documents it has written to this contract."
+msgstr "Ранжується за документами, записаними в цей контракт."
 
 msgid "Read-only"
 msgstr "Лише читання"
@@ -663,6 +675,9 @@ msgstr "ID токена"
 msgid "token position {tokenPosition}"
 msgstr "позиція токена {tokenPosition}"
 
+msgid "Token transitions aren’t counted."
+msgstr "Переходи токенів не враховуються."
+
 msgid "Tokens"
 msgstr "Токени"
 
@@ -670,10 +685,7 @@ msgid "Tokens of this contract"
 msgstr "Токени цього контракту"
 
 msgid "Top identity"
-msgstr "Найактивніша ідентичність"
-
-msgid "Total gas spent"
-msgstr "Усього витрачено газу"
+msgstr "Провідна ідентичність"
 
 msgid "Total power"
 msgstr "Загальна вага"

@@ -131,8 +131,8 @@ msgstr "適用"
 msgid "at block {height}"
 msgstr "ブロック {height} 時点"
 
-msgid "Average gas spent"
-msgstr "平均ガス消費量"
+msgid "Average gas per document or contract change"
+msgstr "ドキュメントまたはコントラクト変更あたりの平均ガス"
 
 msgid "Back to the contract"
 msgstr "コントラクトに戻る"
@@ -263,6 +263,9 @@ msgstr "このコントラクトのドキュメント"
 msgid "Documents of type {type}"
 msgstr "{type} 型のドキュメント"
 
+msgid "Each document or token transition in a batch counts once."
+msgstr "バッチ内の各ドキュメントまたはトークンのトランジションを1件として数えます。"
+
 msgid "Featured contracts"
 msgstr "注目のコントラクト"
 
@@ -271,6 +274,9 @@ msgstr "ドキュメントを絞り込む"
 
 msgid "Filters"
 msgstr "フィルター"
+
+msgid "Gas on documents and contract changes"
+msgstr "ドキュメントとコントラクト変更のガス"
 
 msgid "Group"
 msgstr "グループ"
@@ -402,6 +408,9 @@ msgstr "グループを持つのは、主にトークン用にグループを定
 msgid "Only one property may have a range (<, ≤, >, ≥, starts with): “{field}” and “{other}” both do."
 msgstr "範囲条件（<、≤、>、≥、で始まる）を指定できるプロパティは 1 つだけです。「{field}」と「{other}」の両方に指定されています。"
 
+msgid "Only this contract’s registration and updates: token transitions aren’t counted."
+msgstr "このコントラクトの登録と更新のみ：トークンのトランジションは含まれません。"
+
 msgid "Open"
 msgstr "開く"
 
@@ -503,6 +512,9 @@ msgstr "出所"
 
 msgid "Query"
 msgstr "クエリ"
+
+msgid "Ranked by the documents it has written to this contract."
+msgstr "このコントラクトに書き込んだドキュメントの数で順位付けしています。"
 
 msgid "Read-only"
 msgstr "読み取り専用"
@@ -663,6 +675,9 @@ msgstr "トークン ID"
 msgid "token position {tokenPosition}"
 msgstr "トークン位置 {tokenPosition}"
 
+msgid "Token transitions aren’t counted."
+msgstr "トークンのトランジションは含まれません。"
+
 msgid "Tokens"
 msgstr "トークン"
 
@@ -670,10 +685,7 @@ msgid "Tokens of this contract"
 msgstr "このコントラクトのトークン"
 
 msgid "Top identity"
-msgstr "最も活発なアイデンティティ"
-
-msgid "Total gas spent"
-msgstr "ガス消費量の合計"
+msgstr "トップのアイデンティティ"
 
 msgid "Total power"
 msgstr "重みの合計"

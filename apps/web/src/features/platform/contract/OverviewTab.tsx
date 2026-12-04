@@ -47,6 +47,9 @@ export function OverviewTab({
     NONE
   )
 
+  const tokensOnly = record != null && !record.documentsCount && (record.tokensCount ?? 0) > 0
+  const busy = loading || (record != null && transitions.isPending)
+
   const rows = (r: PeDataContract | null) => [
     {
       label: t`Registered`,
@@ -56,13 +59,27 @@ export function OverviewTab({
       label: t`Total transitions`,
       value: r ? totalTransitions : pending,
       source: transitions.data ? stampOf(transitions.data) : undefined,
+      hint: t`Each document or token transition in a batch counts once.`,
     },
     { label: t`Documents`, value: r ? count(r.documentsCount) : pending },
     { label: t`Tokens`, value: r ? count(r.tokensCount) : pending },
     { label: t`Identities interacted`, value: r ? count(r.identitiesInteracted) : pending },
-    { label: t`Top identity`, value: r ? topIdentity : pending },
-    { label: t`Total gas spent`, value: r ? gas(r.totalGasUsed) : pending },
-    { label: t`Average gas spent`, value: r ? gas(r.averageGasUsed) : pending },
+    {
+      label: t`Top identity`,
+      value: r ? topIdentity : pending,
+      hint: t`Ranked by the documents it has written to this contract.`,
+    },
+    {
+      label: t`Gas on documents and contract changes`,
+      value: r ? gas(r.totalGasUsed) : pending,
+      hint: tokensOnly
+        ? t`Only this contract’s registration and updates: token transitions aren’t counted.`
+        : t`Token transitions aren’t counted.`,
+    },
+    {
+      label: t`Average gas per document or contract change`,
+      value: r ? gas(r.averageGasUsed) : pending,
+    },
   ]
 
   return (
@@ -86,7 +103,9 @@ export function OverviewTab({
           onRetry={() => void pe.refetch()}
         >
           {record || loading ? (
-            <KeyValue columns={2} items={rows(record)} />
+            <div aria-busy={busy || undefined}>
+              <KeyValue columns={2} items={rows(record)} />
+            </div>
           ) : (
             <Empty
               kind="none-yet"

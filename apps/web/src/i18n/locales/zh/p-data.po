@@ -131,8 +131,8 @@ msgstr "应用"
 msgid "at block {height}"
 msgstr "区块 {height}"
 
-msgid "Average gas spent"
-msgstr "平均 Gas 消耗"
+msgid "Average gas per document or contract change"
+msgstr "每个文档或合约变更的平均 Gas"
 
 msgid "Back to the contract"
 msgstr "返回合约"
@@ -263,6 +263,9 @@ msgstr "此合约的文档"
 msgid "Documents of type {type}"
 msgstr "类型为 {type} 的文档"
 
+msgid "Each document or token transition in a batch counts once."
+msgstr "批次中的每个文档或代币状态转换各计一次。"
+
 msgid "Featured contracts"
 msgstr "精选合约"
 
@@ -271,6 +274,9 @@ msgstr "筛选文档"
 
 msgid "Filters"
 msgstr "筛选"
+
+msgid "Gas on documents and contract changes"
+msgstr "文档和合约变更的 Gas"
 
 msgid "Group"
 msgstr "群组"
@@ -402,6 +408,9 @@ msgstr "只有定义了群组（通常用于其代币）的合约才有群组。
 msgid "Only one property may have a range (<, ≤, >, ≥, starts with): “{field}” and “{other}” both do."
 msgstr "只有一个属性可以使用范围条件（<、≤、>、≥、开头为）：“{field}”和“{other}”都用了。"
 
+msgid "Only this contract’s registration and updates: token transitions aren’t counted."
+msgstr "仅包含此合约的注册和更新：不计入代币状态转换。"
+
 msgid "Open"
 msgstr "打开"
 
@@ -503,6 +512,9 @@ msgstr "来源"
 
 msgid "Query"
 msgstr "查询"
+
+msgid "Ranked by the documents it has written to this contract."
+msgstr "按其向此合约写入的文档数排名。"
 
 msgid "Read-only"
 msgstr "只读"
@@ -663,6 +675,9 @@ msgstr "代币 ID"
 msgid "token position {tokenPosition}"
 msgstr "代币位置 {tokenPosition}"
 
+msgid "Token transitions aren’t counted."
+msgstr "不计入代币状态转换。"
+
 msgid "Tokens"
 msgstr "代币"
 
@@ -670,10 +685,7 @@ msgid "Tokens of this contract"
 msgstr "此合约的代币"
 
 msgid "Top identity"
-msgstr "最活跃的身份"
-
-msgid "Total gas spent"
-msgstr "Gas 总消耗"
+msgstr "排名第一的身份"
 
 msgid "Total power"
 msgstr "总权重"

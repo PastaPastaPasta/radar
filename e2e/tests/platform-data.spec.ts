@@ -80,10 +80,14 @@ test.describe('contract page', () => {
     }) => {
       await go(page, `/contract/${DPNS}`, net)
       const value = activityValue(page)
-      await expect(value('Total transitions')).toHaveText(/^\d{1,3}(,\d{3})*$/)
+      await expect(value('Total transitions')).toContainText(/^\d{1,3}(,\d{3})*(?!\d)/)
       await expect(value('Top identity').getByRole('link')).toHaveAttribute('href', /\/identity\//)
-      await expect(value('Total gas spent').locator('[data-amount]')).toBeVisible()
-      await expect(value('Average gas spent').locator('[data-amount]')).toBeVisible()
+      await expect(
+        value('Gas on documents and contract changes').locator('[data-amount]'),
+      ).toBeVisible()
+      await expect(
+        value('Average gas per document or contract change').locator('[data-amount]'),
+      ).toBeVisible()
       await expectAccessible(page)
     })
 
@@ -164,8 +168,13 @@ test.describe('contract page', () => {
   }) => {
     await go(page, `/contract/${MAIN.contract}`, 'mainnet')
     const value = activityValue(page)
-    await expect(value('Top identity')).toHaveText('None')
-    await expect(value('Total gas spent').locator('[data-amount]')).toBeVisible()
+    await expect(value('Top identity')).toContainText(/^None/)
+    await expect(value('Gas on documents and contract changes')).toContainText(
+      'token transitions aren’t counted',
+    )
+    await expect(
+      value('Gas on documents and contract changes').locator('[data-amount]'),
+    ).toBeVisible()
   })
 
   test('a contract that does not keep its history says so @NX-24', async ({ page }) => {

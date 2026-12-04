@@ -131,8 +131,8 @@ msgstr "Aplicar"
 msgid "at block {height}"
 msgstr "en el bloque {height}"
 
-msgid "Average gas spent"
-msgstr "Gas medio gastado"
+msgid "Average gas per document or contract change"
+msgstr "Gas medio por documento o cambio del contrato"
 
 msgid "Back to the contract"
 msgstr "Volver al contrato"
@@ -263,6 +263,9 @@ msgstr "Documentos de este contrato"
 msgid "Documents of type {type}"
 msgstr "Documentos de tipo {type}"
 
+msgid "Each document or token transition in a batch counts once."
+msgstr "Cada transición de documento o token de un lote cuenta una vez."
+
 msgid "Featured contracts"
 msgstr "Contratos destacados"
 
@@ -271,6 +274,9 @@ msgstr "Filtrar documentos"
 
 msgid "Filters"
 msgstr "Filtros"
+
+msgid "Gas on documents and contract changes"
+msgstr "Gas en documentos y cambios del contrato"
 
 msgid "Group"
 msgstr "Grupo"
@@ -402,6 +408,9 @@ msgstr "Solo un contrato que define grupos, normalmente para sus tokens, los tie
 msgid "Only one property may have a range (<, ≤, >, ≥, starts with): “{field}” and “{other}” both do."
 msgstr "Solo una propiedad puede tener un rango (<, ≤, >, ≥, empieza por): “{field}” y “{other}” lo tienen."
 
+msgid "Only this contract’s registration and updates: token transitions aren’t counted."
+msgstr "Solo el registro y las actualizaciones de este contrato: no se cuentan las transiciones de tokens."
+
 msgid "Open"
 msgstr "Abrir"
 
@@ -503,6 +512,9 @@ msgstr "Procedencia"
 
 msgid "Query"
 msgstr "Consulta"
+
+msgid "Ranked by the documents it has written to this contract."
+msgstr "Clasificada por los documentos que ha escrito en este contrato."
 
 msgid "Read-only"
 msgstr "Solo lectura"
@@ -663,6 +675,9 @@ msgstr "ID del token"
 msgid "token position {tokenPosition}"
 msgstr "posición del token {tokenPosition}"
 
+msgid "Token transitions aren’t counted."
+msgstr "No se cuentan las transiciones de tokens."
+
 msgid "Tokens"
 msgstr "Tokens"
 
@@ -670,10 +685,7 @@ msgid "Tokens of this contract"
 msgstr "Tokens de este contrato"
 
 msgid "Top identity"
-msgstr "Identidad más activa"
-
-msgid "Total gas spent"
-msgstr "Gas total gastado"
+msgstr "Identidad principal"
 
 msgid "Total power"
 msgstr "Peso total"
