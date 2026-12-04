@@ -635,8 +635,9 @@ test.describe('Identity list', () => {
   test('narrows the list to a balance range @PE-14', async ({ page }) => {
     await page.goto('/identities')
     await settled(page)
-    const filters = page.getByRole('button', { name: /^Filters/ })
-    if (await filters.isVisible()) await filters.click()
+    if ((page.viewportSize()?.width ?? 1000) <= 640) {
+      await page.getByRole('button', { name: /^Filters/ }).click()
+    }
     const min = page.getByRole('textbox', { name: 'Balance (DASH) minimum' })
     await min.fill('10')
     await min.press('Enter')

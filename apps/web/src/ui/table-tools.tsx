@@ -314,8 +314,7 @@ export function DateRangeFilter({ label, from, to, onChange }: DateRangeFilterPr
   const field = (side: 'from' | 'to', text: string) => (
     <input
       type="date"
-      className="dh-input dh-input--sm"
-      style={{ width: '9rem', maxWidth: '100%' }}
+      className="dh-input dh-input--sm w-36 max-w-full"
       value={draft[side]}
       min={side === 'to' && validDate(draft.from) ? draft.from : undefined}
       max={side === 'from' && validDate(draft.to) ? draft.to : undefined}

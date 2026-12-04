@@ -20,7 +20,7 @@ export function FilterPanel({ count, children }: { count: number; children: Reac
         />
       </div>
       <div
-        className={`flex flex-wrap items-center gap-2 border-b border-line py-2.5 max-sm:mb-2 max-sm:rounded-2 max-sm:border max-sm:bg-sunken max-sm:p-3${open ? '' : ' rx-hide-sm'}`}
+        className={`flex flex-wrap items-center gap-2 border-b border-line py-2.5 max-[640px]:mb-2 max-[640px]:rounded-2 max-[640px]:border max-[640px]:bg-sunken max-[640px]:p-3 ${open ? '' : 'rx-hide-sm'}`}
         data-filter-panel
       >
         {children}
@@ -76,7 +76,7 @@ export function TextFilter({
   const active = value !== undefined && value !== ''
   return (
     <div
-      className={`inline-flex min-h-[var(--dh-ctl-h-sm)] flex-wrap items-center gap-x-2 gap-y-1 rounded-2 border px-2.5 py-1 text-[length:var(--dh-fs-sm)] ${
+      className={`inline-flex min-h-[var(--dh-ctl-h-sm)] flex-wrap items-center gap-x-2 gap-y-1 rounded-2 border px-2.5 py-1 text-[length:var(--dh-fs-sm)] max-[640px]:w-full ${
         active
           ? 'border-select bg-select-soft shadow-[inset_0_0_0_1px_var(--dh-select)]'
           : 'border-line-2 bg-surface'
@@ -90,8 +90,7 @@ export function TextFilter({
       <input
         id={id}
         type="text"
-        className="dh-input dh-input--sm"
-        style={{ width: 'min(100%, 11.5rem)' }}
+        className="dh-input dh-input--sm min-w-0 flex-1 sm:w-[11.5rem] sm:flex-none"
         value={draft}
         placeholder={placeholder}
         spellCheck={false}
