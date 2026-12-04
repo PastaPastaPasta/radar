@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'
 import { DataContract, PlatformVersion, initSync } from '@dashevo/evo-sdk'
 import { beforeAll, describe, expect, it } from 'vitest'
 import type { ContractFullDto } from '@/data/sdk/methods'
-import { base64UrlJson } from '@/lib/linkouts'
+import { BRIDGE_URL_LIMIT, base64UrlJson, linkOutUrl } from '@/lib/linkouts'
 import { decodeValue } from '@/test/fixtures/sdk-codec'
 import { listSdkFixtures } from '@/test/fixtures/sdk-load'
 import {
@@ -15,6 +15,7 @@ import {
   type ContractDraft,
 } from './templates'
 import { claimForOwner } from './claim'
+import { TOKEN_TEMPLATE_IDS, TOKEN_TEMPLATES, draftFromToken } from './token-templates'
 
 const OWNER = '4EfA9Jrvv3nnCFdSf7fad59851iiTRZ6Wcu6YVJ4iSeF'
 
@@ -94,6 +95,160 @@ describe('contract templates', () => {
     }
     profile.properties.displayName.maxLength = 64
     expect(() => registerAsBridge(handOff(tooLong))).toThrow(/maxLength/)
+  })
+})
+
+type TokenJson = Record<string, Record<string, unknown>>
+type Json = Record<string, unknown>
+
+const I64_MAX = 2n ** 63n - 1n
+const MAX_DISTRIBUTION_PARAM = 2 ** 48 - 1
+/** rs-dpp `validate_localizations`' language code pattern. */
+const LANGUAGE_CODE =
+  /^[a-zA-Z]{2,3}(-[a-zA-Z]{4})?(-[a-zA-Z]{2}|\d{3})?(-[a-zA-Z0-9]{4,8})*(-[a-wy-zA-WY-Z0-9](-[a-zA-Z0-9]{2,8})+)*(-x(-[a-zA-Z0-9]{1,8})+)?$/
+
+/**
+ * Some of the token checks Platform runs on a new contract that `DataContract.fromJSON` leaves out (drive-abci
+ * `data_contract_create/basic_structure`, rs-dpp `validate_localizations`, the mainnet distribution intervals), plus the
+ * templates' own promises: a base supply within the maximum, and every rule naming the contract owner or no one.
+ */
+function platformTokenProblems(config: Json): string[] {
+  const problems: string[] = []
+  const conventions = config.conventions as {
+    localizations: Record<string, Json>
+    decimals: number
+  }
+  if (!conventions.localizations.en) problems.push('no en localization')
+  for (const [language, l] of Object.entries(conventions.localizations)) {
+    for (const form of [l.singularForm, l.pluralForm] as string[])
+      if (form.length < 3 || form.length > 25 || /\s/.test(form)) problems.push(`name ${form}`)
+    if (language.length < 2 || language.length > 12 || !LANGUAGE_CODE.test(language))
+      problems.push(`language ${language}`)
+  }
+  if (conventions.decimals > 16) problems.push('decimals')
+  const base = BigInt(config.baseSupply as number)
+  if (base > I64_MAX) problems.push('base supply')
+  if (config.maxSupply !== null && base > BigInt(config.maxSupply as number))
+    problems.push('base supply over max supply')
+  const rules = config.distributionRules as Json
+  const perpetual = rules.perpetualDistribution as {
+    distributionType: { $type: string; interval: number; function: Json }
+  } | null
+  if (perpetual) {
+    const { $type, interval, function: fn } = perpetual.distributionType
+    const amount = fn.amount as number
+    if (fn.$type === 'fixedAmount' && (amount < 1 || amount > MAX_DISTRIBUTION_PARAM))
+      problems.push('fixed amount')
+    if ($type === 'timeBasedDistribution' && (interval < 3_600_000 || interval % 60_000 !== 0))
+      problems.push('time interval')
+    if ($type === 'blockBasedDistribution' && interval < 100) problems.push('block interval')
+  }
+  if (rules.newTokensDestinationIdentity === null && rules.mintingAllowChoosingDestination !== true)
+    problems.push('nowhere to mint')
+  const takers = JSON.stringify(config).match(/"\$type":"(\w+)"/g) ?? []
+  for (const taker of takers) {
+    const type = taker.slice(9, -1)
+    if (!['contractOwner', 'noOne', 'timeBasedDistribution', 'fixedAmount'].includes(type))
+      problems.push(`taker ${type}`)
+  }
+  return problems
+}
+
+describe('token templates', () => {
+  it.each(TOKEN_TEMPLATE_IDS)(
+    '%s is a contract of one token that Bridge and Platform accept',
+    (id) => {
+      const draft = TOKEN_TEMPLATES[id].draft
+      expect(draft.documentSchemas).toEqual({})
+      expect(handOff(draft)).toEqual(draft)
+      const contract = registerAsBridge(handOff(draft))
+      expect(contract.schemas).toEqual({})
+      const tokens = (contract.toJSON(PlatformVersion.latest()) as unknown as { tokens: TokenJson })
+        .tokens
+      expect(Object.keys(tokens)).toEqual(['0'])
+      expect(tokens['0']).toEqual({ ...(draft.tokens!['0'] as object), description: null })
+      expect(platformTokenProblems(tokens['0']!)).toEqual([])
+      expect(unsafeIntegers(draft)).toEqual([])
+      expect(claimForOwner(draft)).toEqual({ draft, changes: [], removed: [], foreign: [] })
+      const url = linkOutUrl({
+        app: 'bridge',
+        action: 'new-contract',
+        contract: draftJson(draft),
+        net: 'mainnet',
+      })!
+      expect(url.length).toBeLessThanOrEqual(BRIDGE_URL_LIMIT)
+    },
+  )
+
+  it('finds a token Platform would refuse, so the check above means something', () => {
+    const broken = (change: (config: Json) => void) => {
+      const config = structuredClone(TOKEN_TEMPLATES.perpetual.draft.tokens!['0']) as Json
+      change(config)
+      return platformTokenProblems(config)
+    }
+    const conventions = (c: Json) => c.conventions as { localizations: Json; decimals: number }
+    expect(broken((c) => (conventions(c).localizations = {}))).toContain('no en localization')
+    expect(broken((c) => (conventions(c).decimals = 17))).toContain('decimals')
+    expect(
+      broken((c) => {
+        const { localizations } = conventions(c)
+        localizations['en-'] = localizations.en
+      }),
+    ).toEqual(['language en-'])
+    const amount = (value: number) => (c: Json) => {
+      const rules = c.distributionRules as { perpetualDistribution: { distributionType: Json } }
+      ;(rules.perpetualDistribution.distributionType.function as Json).amount = value
+    }
+    expect(broken(amount(0))).toEqual(['fixed amount'])
+    expect(broken(amount(2 ** 48))).toEqual(['fixed amount'])
+    expect(broken(amount(2 ** 48 - 1))).toEqual([])
+    expect(broken((c) => (c.baseSupply = (c.maxSupply as number) + 1))).toEqual([
+      'base supply over max supply',
+    ])
+    expect(
+      broken((c) => {
+        const rules = c.distributionRules as { perpetualDistribution: { distributionType: Json } }
+        rules.perpetualDistribution.distributionType.interval = 90_000
+      }),
+    ).toEqual(['time interval'])
+    expect(
+      broken((c) => ((c.distributionRules as Json).mintingAllowChoosingDestination = false)),
+    ).toEqual(['nowhere to mint'])
+    expect(
+      broken(
+        (c) => ((c.manualMintingRules as Json).authorizedToMakeChange = { $type: 'mainGroup' }),
+      ),
+    ).toEqual(['taker mainGroup'])
+  })
+})
+
+describe('a draft from an existing token', () => {
+  it.each(['mainnet', 'testnet'] as const)(
+    'carries every token of a recorded %s contract to Bridge on its own',
+    async (net) => {
+      const recorded = await listSdkFixtures(net, 'contracts.fetch')
+      const contracts = recorded
+        .map((f) => decodeValue((f.result as { data: unknown }).data) as ContractFullDto | null)
+        .filter((c): c is ContractFullDto => c !== null && c.tokens.length > 0)
+      expect(contracts.length).toBeGreaterThan(0)
+      for (const contract of contracts) {
+        for (const { position, config } of contract.tokens) {
+          const draft = draftFromToken(contract, position)!
+          expect(draft).toEqual({ documentSchemas: {}, tokens: { '0': config } })
+          const claimed = claimForOwner(draft)
+          expect(claimed.foreign, contract.id).toEqual([])
+          expect(() => registerAsBridge(handOff(claimed.draft)), contract.id).not.toThrow()
+        }
+      }
+    },
+  )
+
+  it('finds nothing at a position the contract does not use', async () => {
+    const recorded = await listSdkFixtures('testnet', 'contracts.fetch')
+    const contract = recorded
+      .map((f) => decodeValue((f.result as { data: unknown }).data) as ContractFullDto | null)
+      .find((c) => c?.id === '8vLiDsbJXzJUjHGmgrGMw1VQryLW8Tsc8Mn2PaXq6FBt')!
+    expect(draftFromToken(contract, 1)).toBeNull()
   })
 })
 

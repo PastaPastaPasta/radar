@@ -439,6 +439,18 @@ export const SITE_MAP: SitePage[] = [
     nav: true,
   }),
   page({
+    path: '/tokens/new',
+    under: '/tokens',
+    title: msg`Create a token`,
+    section: 'platform',
+    layer: 'platform',
+    summary: msg`Start a token from a template or an existing token and register it in Bridge.`,
+    sources: ['local', 'sdk'],
+    nav: true,
+    rail: false,
+    keywords: ['new token', 'register token', 'deploy token', 'token template'],
+  }),
+  page({
     path: '/token/$id',
     under: '/tokens',
     title: msg`Token`,
