@@ -391,8 +391,8 @@ msgstr "O índice {index} não tem a propriedade “{field}” para ordenar."
 msgid "Indices of {type}"
 msgstr "Índices de {type}"
 
-msgid "It keeps that token’s names, decimals, description and rules, with the changes listed below: check them in Bridge’s contract step before you register."
-msgstr "Mantém os nomes, as casas decimais, a descrição e as regras desse token, com as alterações listadas abaixo: confira-os na etapa de contrato do Bridge antes de registrar."
+msgid "It keeps that token’s names, decimals, description, rules, base supply and maximum supply, with the changes listed below. The base supply is minted to you when you register. Check them in Bridge’s contract step first."
+msgstr "Mantém os nomes, as casas decimais, a descrição, as regras, o fornecimento base e o fornecimento máximo desse token, com as alterações listadas abaixo. O fornecimento base é cunhado para você ao registrar. Confira-os antes na etapa de contrato do Bridge."
 
 msgid "Keeps history"
 msgstr "Guarda histórico"
@@ -924,5 +924,5 @@ msgstr "Não será executada"
 msgid "Yes"
 msgstr "Sim"
 
-msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand each of those powers to another identity, or give it up."
-msgstr "Sua identidade é dona do novo contrato. Cada modelo dá ao proprietário do contrato apenas os poderes que seu resumo cita; todas as outras regras ficam com ninguém, e ninguém poderá usá-las nem alterá-las. O proprietário pode passar cada um desses poderes a outra identidade ou abrir mão dele."
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand minting, burning or pausing to another identity, or give it up; the daily claim always goes to the owner."
+msgstr "Sua identidade é dona do novo contrato. Cada modelo dá ao proprietário do contrato apenas os poderes que seu resumo cita; todas as outras regras ficam com ninguém, e ninguém poderá usá-las nem alterá-las. O proprietário pode passar a cunhagem, a queima ou a pausa a outra identidade, ou abrir mão delas; o resgate diário sempre vai para o proprietário."

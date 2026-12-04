@@ -391,8 +391,8 @@ msgstr "В индексе {index} нет свойства «{field}» для с�
 msgid "Indices of {type}"
 msgstr "Индексы {type}"
 
-msgid "It keeps that token’s names, decimals, description and rules, with the changes listed below: check them in Bridge’s contract step before you register."
-msgstr "Сохраняются названия, десятичные знаки, описание и правила этого токена с изменениями, перечисленными ниже: проверьте их на шаге контракта в Bridge перед регистрацией."
+msgid "It keeps that token’s names, decimals, description, rules, base supply and maximum supply, with the changes listed below. The base supply is minted to you when you register. Check them in Bridge’s contract step first."
+msgstr "Сохраняются названия, десятичные знаки, описание, правила, базовое и максимальное предложение этого токена с изменениями, перечисленными ниже. Базовое предложение выпускается вам при регистрации. Сначала проверьте их на шаге контракта в Bridge."
 
 msgid "Keeps history"
 msgstr "Хранит историю"
@@ -924,5 +924,5 @@ msgstr "Не будет выполнен"
 msgid "Yes"
 msgstr "Да"
 
-msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand each of those powers to another identity, or give it up."
-msgstr "Новый контракт принадлежит вашей идентичности. Каждый шаблон даёт владельцу контракта только те полномочия, которые названы в его описании; все остальные правила установлены на «никто», и никто никогда не сможет ими воспользоваться или изменить их. Владелец может передать каждое из этих полномочий другой идентичности или отказаться от него."
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand minting, burning or pausing to another identity, or give it up; the daily claim always goes to the owner."
+msgstr "Новый контракт принадлежит вашей идентичности. Каждый шаблон даёт владельцу контракта только те полномочия, которые названы в его описании; все остальные правила установлены на «никто», и никто никогда не сможет ими воспользоваться или изменить их. Владелец может передать выпуск, сжигание или приостановку другой идентичности или отказаться от них; ежедневное получение всегда достаётся владельцу."

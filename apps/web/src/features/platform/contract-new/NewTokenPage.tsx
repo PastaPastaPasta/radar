@@ -30,13 +30,20 @@ export function NewTokenPage({ search }: { search: NewTokenSearch }) {
       layer="platform"
       lede={t`A token on Platform belongs to a data contract: registering the contract creates the token. Pick a starting point here, then edit, sign and register it in Bridge.`}
     >
-      {search.from === undefined ? <Controls /> : null}
       <Needs />
+      {search.from === undefined ? <Controls /> : null}
       <Picker
-        to="/tokens/new"
         templates={TOKEN_TEMPLATES}
-        first="fixed"
         current={search.from === undefined ? search.template : undefined}
+        link={(id, look) => (
+          <Link
+            to="/tokens/new"
+            search={(s) => ({ ...s, template: id === 'fixed' ? undefined : id, from: undefined })}
+            activeOptions={{ exact: true }}
+            data-template={id}
+            {...look}
+          />
+        )}
       />
       {search.from === undefined ? (
         <TemplateDraft
@@ -53,13 +60,13 @@ export function NewTokenPage({ search }: { search: NewTokenSearch }) {
 function Controls() {
   const { t } = useLingui()
   const items = [
-    t`Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand each of those powers to another identity, or give it up.`,
+    t`Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand minting, burning or pausing to another identity, or give it up; the daily claim always goes to the owner.`,
     t`The names and the decimals are permanent: the templates let no one change them after registration. Rename the token (MyToken, MyTokens) in Bridge’s contract step, under conventions.localizations, before you sign.`,
     t`The base supply goes to your identity when the contract is registered. The token’s ID follows from the new contract’s ID and the token’s position, 0.`,
     t`Amounts in the JSON are base units: with 8 decimals, 100000000 is one token.`,
   ]
   return (
-    <Card title={t`What you control`} layer="platform" id="controls">
+    <Card title={t`What you control`} layer="platform" id="controls" className="max-sm:order-1">
       <ul className="grid gap-2 sm:grid-cols-2" data-controls>
         {items.map((text) => (
           <li key={text} className="flex gap-2">
@@ -139,7 +146,7 @@ function TokenDraftFrom({ id }: { id: string }) {
                       </Link>
                       , as the only token of a new contract.
                     </Trans>{' '}
-                    {t`It keeps that token’s names, decimals, description and rules, with the changes listed below: check them in Bridge’s contract step before you register.`}
+                    {t`It keeps that token’s names, decimals, description, rules, base supply and maximum supply, with the changes listed below. The base supply is minted to you when you register. Check them in Bridge’s contract step first.`}
                   </p>
                   <Claimed claimed={claimed} />
                 </>

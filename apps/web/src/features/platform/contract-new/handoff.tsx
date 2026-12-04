@@ -1,5 +1,4 @@
 import { useLingui } from '@lingui/react/macro'
-import { Link } from '@tanstack/react-router'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { SourceStamp } from '@/data/envelope'
 import { useNetwork } from '@/features/entity'
@@ -37,18 +36,21 @@ export function Needs() {
   )
 }
 
-/** The templates a page offers, as links that keep the rest of the address; none is marked while `current` is undefined. */
+/** How a picker entry looks; the page draws the link, typed against its own route. */
+export interface TemplateLook {
+  className: string
+  children: ReactNode
+}
+
+/** The templates a page offers, each drawn by `link`; none is marked while `current` is undefined. */
 export function Picker<Id extends string>({
-  to,
   templates,
-  first,
   current,
+  link,
 }: {
-  to: '/contracts/new' | '/tokens/new'
   templates: Record<Id, ContractTemplate>
-  /** The template the route opens without `?template=`. */
-  first: Id
   current: Id | undefined
+  link: (id: Id, look: TemplateLook) => ReactNode
 }) {
   const { t, i18n } = useLingui()
   const ids = Object.keys(templates) as Id[]
@@ -57,28 +59,21 @@ export function Picker<Id extends string>({
       <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {ids.map((id) => (
           <li key={id} className="min-w-0">
-            <Link
-              to={to}
-              search={
-                ((s: Record<string, unknown>) => ({
-                  ...s,
-                  template: id === first ? undefined : id,
-                  from: undefined,
-                })) as never
-              }
-              activeOptions={{ exact: true }}
-              data-template={id}
-              className={`grid h-full content-start gap-1 rounded-[var(--dh-r2)] border p-3 no-underline ${
+            {link(id, {
+              className: `grid h-full content-start gap-1 rounded-[var(--dh-r2)] border p-3 no-underline ${
                 id === current
                   ? 'border-[var(--rx-l,#008DE4)] bg-[var(--rx-l-soft,transparent)]'
                   : 'border-[var(--dh-line)]'
-              }`}
-            >
-              <span className="font-semibold">{i18n._(templates[id].title)}</span>
-              <span className="text-sm text-[var(--dh-ink-2)]">
-                {i18n._(templates[id].summary)}
-              </span>
-            </Link>
+              }`,
+              children: (
+                <>
+                  <span className="font-semibold">{i18n._(templates[id].title)}</span>
+                  <span className="text-sm text-[var(--dh-ink-2)]">
+                    {i18n._(templates[id].summary)}
+                  </span>
+                </>
+              ),
+            })}
           </li>
         ))}
       </ul>

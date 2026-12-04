@@ -28,10 +28,17 @@ export function NewContractPage({ search }: { search: NewContractSearch }) {
     >
       <Needs />
       <Picker
-        to="/contracts/new"
         templates={TEMPLATES}
-        first="notes"
         current={search.from === undefined ? search.template : undefined}
+        link={(id, look) => (
+          <Link
+            to="/contracts/new"
+            search={(s) => ({ ...s, template: id === 'notes' ? undefined : id, from: undefined })}
+            activeOptions={{ exact: true }}
+            data-template={id}
+            {...look}
+          />
+        )}
       />
       {search.from === undefined ? (
         <TemplateDraft

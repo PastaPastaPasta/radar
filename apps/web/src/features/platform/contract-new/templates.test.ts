@@ -102,6 +102,10 @@ type TokenJson = Record<string, Record<string, unknown>>
 type Json = Record<string, unknown>
 
 const I64_MAX = 2n ** 63n - 1n
+const MAX_DISTRIBUTION_PARAM = 2 ** 48 - 1
+/** rs-dpp `validate_localizations`' language code pattern. */
+const LANGUAGE_CODE =
+  /^[a-zA-Z]{2,3}(-[a-zA-Z]{4})?(-[a-zA-Z]{2}|\d{3})?(-[a-zA-Z0-9]{4,8})*(-[a-wy-zA-WY-Z0-9](-[a-zA-Z0-9]{2,8})+)*(-x(-[a-zA-Z0-9]{1,8})+)?$/
 
 /**
  * Some of the token checks Platform runs on a new contract that `DataContract.fromJSON` leaves out (drive-abci
@@ -118,7 +122,8 @@ function platformTokenProblems(config: Json): string[] {
   for (const [language, l] of Object.entries(conventions.localizations)) {
     for (const form of [l.singularForm, l.pluralForm] as string[])
       if (form.length < 3 || form.length > 25 || /\s/.test(form)) problems.push(`name ${form}`)
-    if (language.length < 2 || language.length > 12) problems.push(`language ${language}`)
+    if (language.length < 2 || language.length > 12 || !LANGUAGE_CODE.test(language))
+      problems.push(`language ${language}`)
   }
   if (conventions.decimals > 16) problems.push('decimals')
   const base = BigInt(config.baseSupply as number)
@@ -127,10 +132,13 @@ function platformTokenProblems(config: Json): string[] {
     problems.push('base supply over max supply')
   const rules = config.distributionRules as Json
   const perpetual = rules.perpetualDistribution as {
-    distributionType: { $type: string; interval: number }
+    distributionType: { $type: string; interval: number; function: Json }
   } | null
   if (perpetual) {
-    const { $type, interval } = perpetual.distributionType
+    const { $type, interval, function: fn } = perpetual.distributionType
+    const amount = fn.amount as number
+    if (fn.$type === 'fixedAmount' && (amount < 1 || amount > MAX_DISTRIBUTION_PARAM))
+      problems.push('fixed amount')
     if ($type === 'timeBasedDistribution' && (interval < 3_600_000 || interval % 60_000 !== 0))
       problems.push('time interval')
     if ($type === 'blockBasedDistribution' && interval < 100) problems.push('block interval')
@@ -181,6 +189,19 @@ describe('token templates', () => {
     const conventions = (c: Json) => c.conventions as { localizations: Json; decimals: number }
     expect(broken((c) => (conventions(c).localizations = {}))).toContain('no en localization')
     expect(broken((c) => (conventions(c).decimals = 17))).toContain('decimals')
+    expect(
+      broken((c) => {
+        const { localizations } = conventions(c)
+        localizations['en-'] = localizations.en
+      }),
+    ).toEqual(['language en-'])
+    const amount = (value: number) => (c: Json) => {
+      const rules = c.distributionRules as { perpetualDistribution: { distributionType: Json } }
+      ;(rules.perpetualDistribution.distributionType.function as Json).amount = value
+    }
+    expect(broken(amount(0))).toEqual(['fixed amount'])
+    expect(broken(amount(2 ** 48))).toEqual(['fixed amount'])
+    expect(broken(amount(2 ** 48 - 1))).toEqual([])
     expect(broken((c) => (c.baseSupply = (c.maxSupply as number) + 1))).toEqual([
       'base supply over max supply',
     ])

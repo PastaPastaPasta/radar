@@ -391,8 +391,8 @@ msgstr "El índice {index} no tiene la propiedad “{field}” para ordenar."
 msgid "Indices of {type}"
 msgstr "Índices de {type}"
 
-msgid "It keeps that token’s names, decimals, description and rules, with the changes listed below: check them in Bridge’s contract step before you register."
-msgstr "Conserva los nombres, los decimales, la descripción y las reglas de ese token, con los cambios indicados abajo: revísalos en el paso de contrato de Bridge antes de registrarlo."
+msgid "It keeps that token’s names, decimals, description, rules, base supply and maximum supply, with the changes listed below. The base supply is minted to you when you register. Check them in Bridge’s contract step first."
+msgstr "Conserva los nombres, los decimales, la descripción, las reglas, el suministro base y el suministro máximo de ese token, con los cambios indicados abajo. El suministro base se acuña para ti al registrarlo. Revísalos antes en el paso de contrato de Bridge."
 
 msgid "Keeps history"
 msgstr "Guarda historial"
@@ -924,5 +924,5 @@ msgstr "No se ejecutará"
 msgid "Yes"
 msgstr "Sí"
 
-msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand each of those powers to another identity, or give it up."
-msgstr "Tu identidad es propietaria del contrato nuevo. Cada plantilla da al propietario del contrato solo los poderes que nombra su resumen; las demás reglas quedan en nadie, y nadie podrá usarlas ni cambiarlas. El propietario puede ceder cada uno de esos poderes a otra identidad o renunciar a él."
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand minting, burning or pausing to another identity, or give it up; the daily claim always goes to the owner."
+msgstr "Tu identidad es propietaria del contrato nuevo. Cada plantilla da al propietario del contrato solo los poderes que nombra su resumen; las demás reglas quedan en nadie, y nadie podrá usarlas ni cambiarlas. El propietario puede ceder la acuñación, la quema o la pausa a otra identidad, o renunciar a ellas; el cobro diario siempre va al propietario."

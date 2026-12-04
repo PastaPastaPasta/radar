@@ -391,8 +391,8 @@ msgstr "L’index {index} n’a pas de propriété « {field} » pour trier."
 msgid "Indices of {type}"
 msgstr "Index de {type}"
 
-msgid "It keeps that token’s names, decimals, description and rules, with the changes listed below: check them in Bridge’s contract step before you register."
-msgstr "Il garde les noms, les décimales, la description et les règles de ce jeton, avec les changements listés ci-dessous : vérifiez-les à l’étape contrat de Bridge avant d’enregistrer."
+msgid "It keeps that token’s names, decimals, description, rules, base supply and maximum supply, with the changes listed below. The base supply is minted to you when you register. Check them in Bridge’s contract step first."
+msgstr "Il garde les noms, les décimales, la description, les règles, l’offre de base et l’offre maximale de ce jeton, avec les changements listés ci-dessous. L’offre de base vous est frappée à l’enregistrement. Vérifiez-les d’abord à l’étape contrat de Bridge."
 
 msgid "Keeps history"
 msgstr "Garde l’historique"
@@ -924,5 +924,5 @@ msgstr "Ne sera pas exécutée"
 msgid "Yes"
 msgstr "Oui"
 
-msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand each of those powers to another identity, or give it up."
-msgstr "Votre identité possède le nouveau contrat. Chaque modèle ne donne au propriétaire du contrat que les pouvoirs que nomme son résumé ; toutes les autres règles sont réglées sur personne, et nul ne pourra jamais les utiliser ni les changer. Le propriétaire peut céder chacun de ces pouvoirs à une autre identité, ou y renoncer."
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand minting, burning or pausing to another identity, or give it up; the daily claim always goes to the owner."
+msgstr "Votre identité possède le nouveau contrat. Chaque modèle ne donne au propriétaire du contrat que les pouvoirs que nomme son résumé ; toutes les autres règles sont réglées sur personne, et nul ne pourra jamais les utiliser ni les changer. Le propriétaire peut céder la frappe, le brûlage ou la mise en pause à une autre identité, ou y renoncer ; la réclamation quotidienne revient toujours au propriétaire."
