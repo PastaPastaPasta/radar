@@ -1,6 +1,7 @@
 import { msg } from '@lingui/core/macro'
 import type { MessageDescriptor } from '@lingui/core'
 import { endpoint } from '@/data/endpoints'
+import { retryChunk } from '@/lib/chunk-recovery'
 import type { NetworkId } from '@/lib/network'
 import type * as Catalogue from './platform-endpoints'
 
@@ -62,11 +63,11 @@ let loaded: PlatformApiCatalogue | undefined
 let pending: Promise<PlatformApiCatalogue> | undefined
 
 /**
- * Loads the endpoint catalogue, a chunk of its own that only this page needs. A failed
- * load is forgotten, so the next call tries again.
+ * Loads the endpoint catalogue, a chunk of its own that only this page needs, retrying a failed fetch once. A load
+ * that still fails is forgotten, so the next call tries again.
  */
 export function loadPlatformApiCatalogue(): Promise<PlatformApiCatalogue> {
-  pending ??= import('./platform-endpoints').then(
+  pending ??= retryChunk(() => import('./platform-endpoints')).then(
     (m) => (loaded = m),
     (error: unknown) => {
       pending = undefined

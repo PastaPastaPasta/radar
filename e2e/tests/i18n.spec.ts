@@ -146,7 +146,7 @@ function englishRuns(page: Page): Promise<string[]> {
     (english) => {
       const words = new Set(english)
       const skip =
-        'script, style, code, pre, kbd, samp, [data-json-view], [translate="no"], [lang="en"]'
+        'script, style, code, pre, kbd, samp, [data-json-view], [translate="no"], body [lang="en"]'
       const found = new Set<string>()
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {

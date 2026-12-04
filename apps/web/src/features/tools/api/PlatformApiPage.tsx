@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useDecentralizedOnly } from '@/data/health'
 import { PageFrame, PageGroupTabs, PageLink, networkName, useNetwork } from '@/features/entity'
 import { formatInt } from '@/lib/format'
+import { isChunkFailure, reloadForChunk } from '@/lib/chunk-recovery'
 import type { NetworkId } from '@/lib/network'
 import { Badge, Card, Copy, Empty, Icon, Skeleton } from '@/ui'
 import { CopyAnchor } from './CopyAnchor'
@@ -22,7 +23,8 @@ import type { PlatformEndpoint } from './platform-endpoints'
 
 type CatalogueState =
   | { status: 'ready'; catalogue: PlatformApiCatalogue; late: boolean }
-  | { status: 'loading' | 'failed' }
+  | { status: 'loading' }
+  | { status: 'failed'; error: unknown }
 
 /** The endpoint catalogue, a chunk of its own: ready at once when this page has loaded it before. */
 function useCatalogue(): { state: CatalogueState; retry: () => void } {
@@ -39,8 +41,8 @@ function useCatalogue(): { state: CatalogueState; retry: () => void } {
       (catalogue) => {
         if (live) setState({ status: 'ready', catalogue, late: true })
       },
-      () => {
-        if (live) setState({ status: 'failed' })
+      (error: unknown) => {
+        if (live) setState({ status: 'failed', error })
       },
     )
     return () => {
@@ -50,6 +52,7 @@ function useCatalogue(): { state: CatalogueState; retry: () => void } {
   return {
     state,
     retry: () => {
+      if (state.status === 'failed' && isChunkFailure(state.error) && reloadForChunk()) return
       setState({ status: 'loading' })
       setAttempt((n) => n + 1)
     },
