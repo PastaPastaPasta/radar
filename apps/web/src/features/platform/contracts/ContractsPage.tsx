@@ -23,6 +23,7 @@ import {
   DataTable,
   DateRangeFilter,
   Empty,
+  FilterPanel,
   Icon,
   RangeFilter,
   SegFilter,
@@ -30,7 +31,6 @@ import {
   Time,
   Unavailable,
 } from '@/ui'
-import { FilterPanel } from '../blocks/list-chrome'
 import { usePeEnabled } from '../contract/contract-data'
 import { usePeScroll } from '../pe-scroll'
 import { peParams, rangeText, type ContractsSearch } from './contracts-query'
