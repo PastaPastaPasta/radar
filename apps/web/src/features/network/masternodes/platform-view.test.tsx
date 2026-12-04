@@ -187,6 +187,39 @@ describe('Platform Explorer’s validator filters on the Platform view @PE-22', 
     await waitFor(() => expect(idsOf(rows())).toEqual([queued]))
   })
 
+  const activeWithoutTotal = async (empty: boolean) => {
+    const active = await fixtureBody<Active>('pe', 'mainnet', 'validators--isActive-true,limit-100')
+    server.use(
+      http.get('https://api.pe.dashhq.org/validators', ({ request }) =>
+        new URL(request.url).searchParams.get('isActive') === 'true'
+          ? HttpResponse.json({
+              resultSet: empty ? [] : active.resultSet,
+              pagination: { page: 1, limit: 100, total: -1 },
+            })
+          : undefined,
+      ),
+      http.get('https://api.pe.dashhq.org/validator/:hash', ({ params }) =>
+        HttpResponse.json({ proTxHash: String(params.hash), isActive: false }),
+      ),
+    )
+  }
+
+  it('takes a short active list with no total as the whole set', async () => {
+    await activeWithoutTotal(false)
+    renderAt(`${path}&set=active`)
+    const rows = await bodyRows()
+    await waitFor(() => expect(rows().length).toBeGreaterThan(0))
+    expect(document.querySelector('[data-filters-held]')).toBeNull()
+  })
+
+  it('holds the set filter when the active list comes back empty with no total', async () => {
+    await activeWithoutTotal(true)
+    renderAt(`${path}&set=active`)
+    await waitFor(() =>
+      expect(document.querySelector('[data-filters-held="partial"]')).not.toBeNull(),
+    )
+  })
+
   it('does not apply a filter Platform Explorer did not answer for, and says so', async () => {
     const { queued } = await wholeList()
     server.use(

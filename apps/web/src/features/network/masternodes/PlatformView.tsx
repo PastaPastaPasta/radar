@@ -70,7 +70,7 @@ const proposedOf = (results: readonly UseQueryResult<Sourced<Map<string, bigint>
 
 const ACTIVE_LIMIT = 100
 
-/** How far Platform Explorer's list of active validators goes: a full page with no total may be cut short. */
+/** How far Platform Explorer's list of active validators goes: a full or empty page with no total may not be the whole set. */
 function activeSetState(
   q: UseQueryResult<Sourced<{ items: readonly PeValidator[]; total?: number | undefined }>>,
 ): ReadState {
@@ -78,7 +78,7 @@ function activeSetState(
   if (!q.data) return 'pending'
   const { items, total } = q.data.data
   if (total !== undefined) return total <= items.length ? 'done' : 'partial'
-  return items.length < ACTIVE_LIMIT ? 'done' : 'partial'
+  return items.length > 0 && items.length < ACTIVE_LIMIT ? 'done' : 'partial'
 }
 
 export function PlatformView({ data, net, controls, indexers }: PlatformViewProps) {
