@@ -9,19 +9,22 @@ const defaults = { tab: 'overview', page: 1 } as const
 
 const identitySearch = z.object({
   tab: zDefault(
-    z.enum([
-      'overview',
-      'keys',
-      'names',
-      'tokens',
-      'groups',
-      'votes',
-      'transactions',
-      'contracts',
-      'documents',
-      'transfers',
-      'advanced',
-    ]),
+    z.preprocess(
+      (v) => (typeof v === 'string' && v.toLowerCase() === 'datacontracts' ? 'contracts' : v),
+      z.enum([
+        'overview',
+        'keys',
+        'names',
+        'tokens',
+        'groups',
+        'votes',
+        'transactions',
+        'contracts',
+        'documents',
+        'transfers',
+        'advanced',
+      ]),
+    ),
     defaults.tab,
   ),
   page: zDefault(zPage, defaults.page),

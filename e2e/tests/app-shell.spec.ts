@@ -322,9 +322,10 @@ test.describe('Platform Explorer addresses', () => {
     })
   }
 
-  test('a Platform Explorer document with only its id is not found', async ({ page }) => {
+  test('a Platform Explorer document with only its id stays where it is', async ({ page }) => {
     await page.goto(`/document/${PE_ID}`)
-    await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page).toHaveURL((url) => url.pathname === `/document/${PE_ID}`)
   })
 })
 

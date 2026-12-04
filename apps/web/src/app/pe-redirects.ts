@@ -53,7 +53,7 @@ export function contestLabel(encoded: string): string | null {
  * Every page of PE's router (pshenmic/platform-explorer `packages/frontend/src/app`) whose path does not already mean
  * the same thing on Radar. A row that returns null has no Radar page and falls through to Not found. PE's `/`, `/api`,
  * `/block/<hash>` and `/blocks` keep Radar's meaning (Radar home, census API, Core blocks); `/identities`,
- * `/identity/<id>`, `/tokens`, `/token/<id>` and `/validators` are already the same path.
+ * `/identity/<id>` (whose `tab=datacontracts` the route reads as `contracts`), `/tokens`, `/token/<id>` and `/validators` are already the same path.
  */
 export const PE_RULES: readonly PeRule[] = [
   {
@@ -109,13 +109,6 @@ export const PE_RULES: readonly PeRule[] = [
   },
   { path: 'tokens/create', map: fixed('/tokens/new') },
   { path: 'developers/broadcast', map: fixed('/tools/transition') },
-  {
-    path: 'identity/:id',
-    map: ([id], q) =>
-      tabOf(q) === 'datacontracts'
-        ? { to: '/identity/$id', params: { id: id! }, search: { tab: 'contracts' } }
-        : null,
-  },
 ]
 
 function decode(segment: string): string {

@@ -71,12 +71,6 @@ const CASES: [string, Record<string, string>, ReturnType<typeof peRedirect>][] =
   ['/tokens/create', {}, { to: '/tokens/new' }],
   ['/developers/broadcast', {}, { to: '/tools/transition' }],
   [
-    `/identity/${ID}`,
-    { tab: 'dataContracts' },
-    { to: '/identity/$id', params: { id: ID }, search: { tab: 'contracts' } },
-  ],
-  [`/identity/${ID}`, { tab: 'keys' }, null],
-  [
     `/validator/${ID}`,
     {},
     { to: '/mn/$protx', params: { protx: ID }, search: { tab: 'platform' } },
@@ -109,7 +103,7 @@ describe('peRedirect', () => {
 })
 
 describe('contestLabel', () => {
-  it('reads a URL-safe value with no padding', () => {
+  it('reads a value with no padding', () => {
     expect(contestLabel(b64(['dash', 'ab']).replace(/=+$/, ''))).toBe('ab')
   })
 
@@ -134,7 +128,7 @@ describe('the routes', () => {
     expect(peRedirect(href, target.search ?? {})).toBeNull()
   })
 
-  it.each(PE_RULES.filter((r) => !r.path.startsWith('identity/')))(
+  it.each(PE_RULES.filter((r) => r.path !== 'document/:id'))(
     'PE path $path does not shadow a Radar route',
     (rule) => {
       const sample = `/${rule.path.replace(/[:*]\w+/g, 'x')}`

@@ -14,7 +14,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     if (mayBePePath(location.pathname, location.search)) {
       const { peRedirect } = await import('@/app/pe-redirects')
       const pe = peRedirect(location.pathname, location.search)
-      if (pe) throwRedirect({ ...pe, search: { ...pe.search, sources: search.sources } }, search)
+      if (pe) throwRedirect(pe, search)
     }
     activateSourceMode(search)
     activateNetwork(search)
