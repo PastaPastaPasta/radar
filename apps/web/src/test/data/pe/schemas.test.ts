@@ -104,6 +104,36 @@ describe('pe schema behaviour', () => {
     })
   })
 
+  it('reads a contract digest, with or without its top identity and gas totals', () => {
+    const id = 'GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec'
+    const full = S.PeDataContractSchema.parse({
+      identifier: id,
+      topIdentity: { identifier: 'CFfgyqMohQ7eJqqwXcbSgwp35AaodNBcF3kHg1qUc6xX', aliases: null },
+      totalGasUsed: 357488636094,
+      averageGasUsed: 36965013,
+    })
+    expect(full.topIdentity).toEqual({
+      identifier: 'CFfgyqMohQ7eJqqwXcbSgwp35AaodNBcF3kHg1qUc6xX',
+      aliases: [],
+    })
+    expect(full.totalGasUsed).toBe(357488636094)
+    expect(
+      S.PeDataContractSchema.parse({
+        identifier: id,
+        topIdentity: { identifier: null, aliases: [] },
+      }).topIdentity,
+    ).toEqual({ identifier: null, aliases: [] })
+    const bare = S.PeDataContractSchema.parse({
+      identifier: id,
+      topIdentity: null,
+      totalGasUsed: null,
+      averageGasUsed: null,
+    })
+    expect([bare.topIdentity, bare.totalGasUsed, bare.averageGasUsed]).toEqual([null, null, null])
+    const missing = S.PeDataContractSchema.parse({ identifier: id })
+    expect([missing.topIdentity, missing.totalGasUsed]).toEqual([undefined, undefined])
+  })
+
   it('flattens series rows into timestamped points', () => {
     const rows = S.peSeries(S.PeBlocksCountPointSchema).parse([
       { timestamp: '2026-11-10T14:01:49.420Z', data: { blocksCount: 4 } },

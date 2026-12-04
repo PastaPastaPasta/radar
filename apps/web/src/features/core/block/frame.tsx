@@ -14,7 +14,7 @@ interface Crumb {
 export function CoreBand({ crumbs, children }: { crumbs: Crumb[]; children: ReactNode }) {
   const { t } = useLingui()
   return (
-    <section className="rx-band" data-layer="core" aria-labelledby="h-page">
+    <section className="rx-band rx-page__band" data-layer="core" aria-labelledby="h-page">
       <div className="dh-container">
         <ol className="rx-crumbs" aria-label={t`Where this is`}>
           {crumbs.map((c, i) => (
@@ -166,7 +166,7 @@ export function NotFound({
   const { t } = useLingui()
   const other = net === 'mainnet' || net === 'testnet' ? OTHER[net] : undefined
   return (
-    <div className="dh-container" style={{ paddingBlock: '48px 80px' }}>
+    <div style={{ paddingBlock: '48px 80px' }}>
       <h1 className="sr-only">{title}</h1>
       <Empty
         kind="not-found"

@@ -397,23 +397,29 @@ export interface PlacedLabel {
   /** Top-left corner of the label, in map units. */
   x: number
   y: number
-  anchor: 'start' | 'end'
+  anchor: 'start' | 'middle' | 'end'
 }
 
 const overlaps = (
   a: { x: number; y: number; w: number; h: number },
   b: { x: number; y: number; w: number; h: number },
-) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
+  padX = 0,
+  padY = 0,
+) =>
+  a.x - padX < b.x + b.w &&
+  b.x - padX < a.x + a.w &&
+  a.y - padY < b.y + b.h &&
+  b.y - padY < a.y + a.h
 
-/** The square inside a disc: a label may graze the disc's edge but not cover its middle. */
+/** The keep-clear square around a disc: a label may not cover another city's disc. */
 const disc = (o: LabelBox) => {
-  const h = o.r * 0.7
+  const h = Math.max(o.r * 0.85, 1.5)
   return { x: o.x - h, y: o.y - h, w: 2 * h, h: 2 * h }
 }
 
 /**
- * Labels the largest places first, beside their disc (right, left, above, below), skipping any that would cover
- * a label already placed or a bigger city's disc, or run off the map. The rest are named on hover and in the list.
+ * Labels the largest places first, beside their disc (right, left, above, below, or diagonal), skipping any that
+ * would cover a label already placed or another city's disc, or run off the map. The rest are named on hover and in the list.
  */
 export function placeLabels(
   boxes: readonly LabelBox[],
@@ -421,24 +427,27 @@ export function placeLabels(
   max: number,
 ): PlacedLabel[] {
   const placed: (PlacedLabel & { w: number; h: number })[] = []
+  const discs = boxes.map((o) => ({ id: o.id, r: o.r, box: disc(o) }))
+  const minR = boxes.reduce((m, o) => Math.min(m, o.r), Infinity)
+  const significant = discs.filter((o) => o.r > minR * 1.15)
   for (const b of boxes) {
     if (placed.length >= max) break
     const gap = b.r * 0.25 + b.h * 0.2
     const side = b.r + gap
     const diag = b.r * 0.72 + gap
+    const padX = b.h * 0.3
+    const padY = b.h * 0.2
     const tries: PlacedLabel[] = [
       { id: b.id, x: b.x + side, y: b.y - b.h / 2, anchor: 'start' },
       { id: b.id, x: b.x - side - b.w, y: b.y - b.h / 2, anchor: 'end' },
-      { id: b.id, x: b.x - b.w / 2, y: b.y - side - b.h, anchor: 'start' },
-      { id: b.id, x: b.x - b.w / 2, y: b.y + side, anchor: 'start' },
+      { id: b.id, x: b.x - b.w / 2, y: b.y - side - b.h, anchor: 'middle' },
+      { id: b.id, x: b.x - b.w / 2, y: b.y + side, anchor: 'middle' },
       { id: b.id, x: b.x + diag, y: b.y - diag - b.h, anchor: 'start' },
       { id: b.id, x: b.x - diag - b.w, y: b.y - diag - b.h, anchor: 'end' },
       { id: b.id, x: b.x + diag, y: b.y + diag, anchor: 'start' },
       { id: b.id, x: b.x - diag - b.w, y: b.y + diag, anchor: 'end' },
     ]
-    // A label may lie over smaller cities, never over a bigger city's disc.
-    const bigger = boxes.filter((o) => o.id !== b.id && o.r >= b.r).map(disc)
-    const fit = tries.find((p) => {
+    const fits = (p: PlacedLabel, avoid: typeof discs) => {
       const box = { x: p.x, y: p.y, w: b.w, h: b.h }
       const inside =
         box.x >= bounds.x &&
@@ -446,9 +455,15 @@ export function placeLabels(
         box.x + box.w <= bounds.x + bounds.w &&
         box.y + box.h <= bounds.y + bounds.h
       return (
-        inside && !placed.some((q) => overlaps(box, q)) && !bigger.some((o) => overlaps(box, o))
+        inside &&
+        !placed.some((q) => overlaps(box, q, padX, padY)) &&
+        !avoid.some((o) => o.id !== b.id && overlaps(box, o.box))
       )
-    })
+    }
+    // Prefer a spot clear of every disc; for major cities ringed by tiny dots, still avoid all significant discs.
+    const fit =
+      tries.find((p) => fits(p, discs)) ??
+      (b.r > minR * 1.15 ? tries.find((p) => fits(p, significant)) : undefined)
     if (fit) placed.push({ ...fit, w: b.w, h: b.h })
   }
   return placed.map(({ id, x, y, anchor }) => ({ id, x, y, anchor }))

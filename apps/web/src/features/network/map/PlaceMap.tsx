@@ -94,6 +94,21 @@ export function PlaceMap({
   )
   const font = (px < 520 ? 11.5 : 12.5) * unit
   const placed = useMemo(() => {
+    const labelWidth = (text: string): number => {
+      let units = 0
+      for (const ch of text) {
+        if (ch === ' ' || ch === '.' || ch === ',' || ch === 'i' || ch === 'l' || ch === '1') {
+          units += 0.36
+        } else if (ch === 'W' || ch === 'M' || ch === 'm' || ch === 'w') {
+          units += 0.88
+        } else if (ch >= 'A' && ch <= 'Z') {
+          units += 0.72
+        } else {
+          units += 0.62
+        }
+      }
+      return units * font + font * 0.9
+    }
     const boxes = discs
       .filter((d) => inBox(box, d.x, d.y))
       .map((d) => {
@@ -103,12 +118,22 @@ export function PlaceMap({
           x: d.x,
           y: d.y,
           r: radius(d.p.n),
-          w: text.length * font * 0.56 + font * 0.4,
-          h: font * 1.25,
+          w: labelWidth(text),
+          h: font * 1.45,
         }
       })
+    const widthById = new Map(boxes.map((b) => [b.id, b.w]))
+    const pad = font * 0.25
+    const inset = {
+      x: box.x + pad,
+      y: box.y + pad,
+      w: Math.max(0, box.w - 2 * pad),
+      h: Math.max(0, box.h - 2 * pad),
+    }
     const max = px < 520 ? Math.min(labels, 4) : labels
-    return new Map(placeLabels(boxes, box, max).map((l) => [l.id, l]))
+    return new Map(
+      placeLabels(boxes, inset, max).map((l) => [l.id, { ...l, w: widthById.get(l.id) ?? 0 }]),
+    )
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `box` follows `region`
   }, [discs, region, scale, font, labels, px])
 
@@ -230,8 +255,16 @@ export function PlaceMap({
             {discs.map(({ p }) => {
               const l = placed.get(p.id)
               if (!l) return null
+              const tx =
+                l.anchor === 'end' ? l.x + l.w : l.anchor === 'middle' ? l.x + l.w / 2 : l.x
               return (
-                <text key={p.id} x={l.x} y={l.y + font * 0.95} style={{ strokeWidth: 3 * unit }}>
+                <text
+                  key={p.id}
+                  x={tx}
+                  y={l.y + font * 1.05}
+                  textAnchor={l.anchor}
+                  style={{ strokeWidth: 3 * unit }}
+                >
                   {p.city ?? p.country} <tspan className="rx-pmap__n">{formatInt(p.n)}</tspan>
                 </text>
               )

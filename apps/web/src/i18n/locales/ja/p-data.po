@@ -148,6 +148,9 @@ msgstr "リンクにするとこのコントラクトは Bridge には長すぎ�
 msgid "at block {height}"
 msgstr "ブロック {height} 時点"
 
+msgid "Average gas per document or contract change"
+msgstr "ドキュメントまたはコントラクト変更あたりの平均ガス"
+
 msgid "Back to the contract"
 msgstr "コントラクトに戻る"
 
@@ -319,6 +322,9 @@ msgstr "このコントラクトのドキュメント"
 msgid "Documents of type {type}"
 msgstr "{type} 型のドキュメント"
 
+msgid "Each document or token transition in a batch counts once."
+msgstr "バッチ内の各ドキュメントまたはトークンのトランジションを1件として数えます。"
+
 msgid "Featured contracts"
 msgstr "注目のコントラクト"
 
@@ -330,6 +336,9 @@ msgstr "フィルター"
 
 msgid "From an existing contract"
 msgstr "既存のコントラクトから"
+
+msgid "Gas on documents and contract changes"
+msgstr "ドキュメントとコントラクト変更のガス"
 
 msgid "Group"
 msgstr "グループ"
@@ -451,6 +460,10 @@ msgstr "一致するトランジションはありません。"
 msgid "Nobody has created a document of this type yet."
 msgstr "この種類のドキュメントはまだ作成されていません。"
 
+msgctxt "top identity"
+msgid "None"
+msgstr "なし"
+
 msgid "Not kept"
 msgstr "保持しない"
 
@@ -471,6 +484,9 @@ msgstr "グループを持つのは、主にトークン用にグループを定
 
 msgid "Only one property may have a range (<, ≤, >, ≥, starts with): “{field}” and “{other}” both do."
 msgstr "範囲条件（<、≤、>、≥、で始まる）を指定できるプロパティは 1 つだけです。「{field}」と「{other}」の両方に指定されています。"
+
+msgid "Only this contract’s registration and updates: token transitions aren’t counted."
+msgstr "このコントラクトの登録と更新のみ：トークンのトランジションは含まれません。"
 
 msgid "Open"
 msgstr "開く"
@@ -544,6 +560,9 @@ msgstr "Platform Explorer が応答しなかったため、トランジション
 msgid "Platform Explorer doesn’t cover devnets."
 msgstr "Platform Explorer は devnet に対応していません。"
 
+msgid "Platform Explorer has no record of this contract yet."
+msgstr "Platform Explorer にはこのコントラクトの記録がまだありません。"
+
 msgid "Platform Explorer has no record of this document yet."
 msgstr "Platform Explorer にはこのドキュメントの記録がまだありません。"
 
@@ -591,6 +610,9 @@ msgstr "クエリ"
 
 msgid "Radar can’t tell what they do here, so it won’t open Bridge with them. Copy the JSON, replace each one with your own identity or remove it in Bridge’s contract step, then register."
 msgstr "Radar にはここでの役割が判断できないため、これらを含んだまま Bridge は開きません。JSON をコピーし、Bridge のコントラクト手順でそれぞれを自分のアイデンティティに置き換えるか削除してから登録してください。"
+
+msgid "Ranked by the documents it has written to this contract."
+msgstr "このコントラクトに書き込んだドキュメントの数で順位付けしています。"
 
 msgid "Read-only"
 msgstr "読み取り専用"
@@ -775,14 +797,23 @@ msgstr "トークン ID"
 msgid "token position {tokenPosition}"
 msgstr "トークン位置 {tokenPosition}"
 
+msgid "Token transitions aren’t counted."
+msgstr "トークンのトランジションは含まれません。"
+
 msgid "Tokens"
 msgstr "トークン"
 
 msgid "Tokens of this contract"
 msgstr "このコントラクトのトークン"
 
+msgid "Top identity"
+msgstr "トップのアイデンティティ"
+
 msgid "Total power"
 msgstr "重みの合計"
+
+msgid "Total transitions"
+msgstr "トランジション総数"
 
 msgid "Transferred"
 msgstr "移転"

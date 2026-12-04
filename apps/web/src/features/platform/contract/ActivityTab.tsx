@@ -8,7 +8,12 @@ import { IdentityRef, ScrollList, TransitionTable, pagePosition } from '@/featur
 import { isDevnet } from '@/lib/network'
 import { Badge, Card, DataTable, DateRangeFilter, Empty, Hash, Time, Unavailable } from '@/ui'
 import { usePeScroll } from '../pe-scroll'
-import { typeNames, usePeEnabled } from './contract-data'
+import {
+  TRANSITIONS_PAGE_SIZE,
+  contractTransitionsPage,
+  typeNames,
+  usePeEnabled,
+} from './contract-data'
 import type { ContractContext } from './contract-context'
 
 const PAGE_SIZE = 25
@@ -146,9 +151,8 @@ function TransactionsView({ ctx }: { ctx: ContractContext }) {
   const list = usePeScroll({
     listKey: [id, 'transitions', search.owner, search.from, search.to].join('\u0000'),
     start: search.page,
-    limit: PAGE_SIZE,
-    page: (page) =>
-      peQueries.dataContractTransactions(net, id, { page, limit: PAGE_SIZE, order: 'desc' }),
+    limit: TRANSITIONS_PAGE_SIZE,
+    page: (page) => contractTransitionsPage(net, id, page),
     getRowId: (r: PeContractTransaction) => r.hash,
     keep: (r) =>
       (!search.owner || r.owner?.identifier === search.owner) &&

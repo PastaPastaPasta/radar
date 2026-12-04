@@ -26,9 +26,11 @@ import {
   Icon,
   RangeFilter,
   SegFilter,
+  TableTools,
   Time,
   Unavailable,
 } from '@/ui'
+import { FilterPanel } from '../blocks/list-chrome'
 import { usePeEnabled } from '../contract/contract-data'
 import { usePeScroll } from '../pe-scroll'
 import { peParams, rangeText, type ContractsSearch } from './contracts-query'
@@ -252,87 +254,97 @@ function ContractTable({
     search.from !== undefined ||
     search.to !== undefined
 
+  const panelCount =
+    (search.owner !== undefined ? 1 : 0) +
+    (search.docs !== undefined ? 1 : 0) +
+    (search.from !== undefined || search.to !== undefined ? 1 : 0)
+
   return (
-    <div className="grid gap-4">
-      <div className="flex flex-wrap items-end gap-3" data-contract-filters>
-        <form
-          className="flex items-end gap-2"
-          onSubmit={(e) => {
-            e.preventDefault()
-            const owner = ownerDraft.trim()
-            change({ owner: owner === '' ? undefined : owner })
-          }}
-        >
-          <label className="grid gap-1">
-            <span className="text-ink-2">{t`Owner`}</span>
-            <input
-              className="dh-input dh-input--sm font-mono"
-              value={ownerDraft}
-              placeholder={t`Identity ID`}
-              spellCheck={false}
-              autoComplete="off"
-              onChange={(e) => {
-                setOwnerDraft(e.target.value)
-              }}
-            />
-          </label>
-          <button type="submit" className="dh-btn dh-btn--sm">
-            {t`Apply`}
-          </button>
-        </form>
-        <SegFilter
-          label={t`System contracts`}
-          value={search.system === true ? 'only' : 'all'}
-          onChange={(id) => {
-            change({ system: id === 'only' ? 1 : undefined })
-          }}
-          options={[
-            { id: 'all', label: t`All` },
-            { id: 'only', label: t`System only` },
-          ]}
-        />
-        <SegFilter
-          label={t`Tokens`}
-          value={search.tokens === true ? 'with' : 'all'}
-          onChange={(id) => {
-            change({ tokens: id === 'with' ? 1 : undefined })
-          }}
-          options={[
-            { id: 'all', label: t`All` },
-            { id: 'with', label: t`With tokens` },
-          ]}
-        />
-        <RangeFilter
-          label={t`Documents`}
-          {...(search.docs === undefined ? {} : { value: rangeText(search.docs) ?? '' })}
-          onChange={(value) => {
-            change({ docs: value })
-          }}
-        />
-        <DateRangeFilter
-          label={t`Registered`}
-          {...(search.from === undefined ? {} : { from: search.from })}
-          {...(search.to === undefined ? {} : { to: search.to })}
-          onChange={(range) => {
-            change({ from: range.from, to: range.to })
-          }}
-        />
-        {filtered ? (
-          <Link
-            className="dh-btn dh-btn--sm"
-            {...patchLink({
-              page: undefined,
-              owner: undefined,
-              system: undefined,
-              tokens: undefined,
-              docs: undefined,
-              from: undefined,
-              to: undefined,
-            })}
+    <div className="grid gap-3">
+      <div data-contract-filters>
+        <TableTools>
+          <SegFilter
+            label={t`System contracts`}
+            value={search.system === true ? 'only' : 'all'}
+            onChange={(id) => {
+              change({ system: id === 'only' ? 1 : undefined })
+            }}
+            options={[
+              { id: 'all', label: t`All` },
+              { id: 'only', label: t`System only` },
+            ]}
+          />
+          <SegFilter
+            label={t`Tokens`}
+            value={search.tokens === true ? 'with' : 'all'}
+            onChange={(id) => {
+              change({ tokens: id === 'with' ? 1 : undefined })
+            }}
+            options={[
+              { id: 'all', label: t`All` },
+              { id: 'with', label: t`With tokens` },
+            ]}
+          />
+          {filtered ? (
+            <Link
+              className="dh-btn dh-btn--sm"
+              {...patchLink({
+                page: undefined,
+                owner: undefined,
+                system: undefined,
+                tokens: undefined,
+                docs: undefined,
+                from: undefined,
+                to: undefined,
+              })}
+            >
+              {t`Clear filters`}
+            </Link>
+          ) : null}
+        </TableTools>
+        <FilterPanel count={panelCount}>
+          <form
+            className="inline-flex min-h-[var(--dh-ctl-h-sm)] flex-wrap items-center gap-2 rounded-2 border border-line-2 bg-surface px-2.5 py-1 text-[length:var(--dh-fs-sm)]"
+            onSubmit={(e) => {
+              e.preventDefault()
+              const owner = ownerDraft.trim()
+              change({ owner: owner === '' ? undefined : owner })
+            }}
           >
-            {t`Clear filters`}
-          </Link>
-        ) : null}
+            <label className="inline-flex items-center gap-2">
+              <span className="whitespace-nowrap font-[var(--dh-w-ui)]">{t`Owner`}</span>
+              <input
+                className="dh-input dh-input--sm font-mono"
+                style={{ width: 'min(100%, 14rem)' }}
+                value={ownerDraft}
+                placeholder={t`Identity ID`}
+                spellCheck={false}
+                autoComplete="off"
+                onChange={(e) => {
+                  setOwnerDraft(e.target.value)
+                }}
+              />
+            </label>
+            <button type="submit" className="dh-btn dh-btn--sm">
+              {t`Apply`}
+            </button>
+          </form>
+          <RangeFilter
+            label={t`Documents`}
+            {...(search.docs === undefined ? {} : { value: rangeText(search.docs) ?? '' })}
+            onChange={(value) => {
+              change({ docs: value })
+            }}
+          />
+          <DateRangeFilter
+            label={t`Registered`}
+            {...(search.from === undefined ? {} : { from: search.from })}
+            {...(search.to === undefined ? {} : { to: search.to })}
+            onChange={(range) => {
+              change({ from: range.from, to: range.to })
+            }}
+          />
+        </FilterPanel>
       </div>
       <ScrollList chain={list} position={pagePosition}>
         <DataTable
