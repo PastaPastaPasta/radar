@@ -293,7 +293,7 @@ test.describe('Platform overview', () => {
     await expect(rows('chart-identities').first()).toContainText('2024')
 
     await range.getByRole('button', { name: 'Custom' }).click()
-    await expect(page).toHaveURL(/range=custom&.*from=2024-08-27/)
+    await expect(page).toHaveURL(/from=2024-08-27&range=custom/)
     const dates = page.getByRole('group', { name: 'Dates (UTC)' })
     await dates.getByLabel('Dates (UTC) from').fill('2026-10-01')
     await dates.getByLabel('Dates (UTC) to').fill('2026-10-31')

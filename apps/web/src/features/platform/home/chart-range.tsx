@@ -1,5 +1,6 @@
 import { useLingui } from '@lingui/react/macro'
-import { useQuery } from '@tanstack/react-query'
+import { skipToken, useQuery } from '@tanstack/react-query'
+import { useMemo } from 'react'
 import { rangeBounds, type PeRange } from '@/data/pe/params'
 import { peQueries } from '@/data/pe/queries'
 import { useNetwork } from '@/features/entity'
@@ -26,6 +27,10 @@ export interface ChartWindow {
   failed?: { error: unknown; retry: () => void } | undefined
 }
 
+/** A read that cannot run until its window is known: even a retry asks PE nothing. */
+export const untilKnown = <T extends object>(options: T, known: boolean): T =>
+  known ? options : { ...options, queryFn: skipToken }
+
 const isoDay = (ms: number): string => new Date(ms).toISOString().slice(0, 10)
 
 /** The window a chart range stands for, with its wording and the name of each bucket. */
@@ -34,41 +39,42 @@ export function useChartWindow(
   active: boolean,
 ): ChartWindow {
   const { t } = useLingui()
-  const now = useNow(false)
+  const now = useNow()
   const net = useNetwork()
   const names = useRangeNames()
   const genesis = useQuery({ ...peQueries.genesisTime(net), enabled: active && range === 'all' })
-  if (range === 'custom' && from !== undefined && to !== undefined) {
-    const days = daySpan(from, to)
-    const ahead = days.from >= now
+  const first = genesis.data?.data
+  const fixed = isFixedRange(range)
+  const days = !fixed && range === 'custom' && from !== undefined && to !== undefined
+  const span = useMemo((): PeRange | undefined => {
+    if (fixed) return range
+    if (days) return daySpan(from, to)
+    return first === undefined ? undefined : { from: first }
+  }, [fixed, days, range, from, to, first])
+  const label = useMemo(() => bucketLabeller(span ?? '1y', now, days), [span, now, days])
+  if (days && span !== undefined && typeof span !== 'string') {
+    const ahead = span.from >= now
     const day = (ms: number) => formatDate(ms, { time: false, utc: true })
     return {
-      span: ahead ? undefined : days,
+      span: ahead ? undefined : span,
       ahead,
-      phrase: t`from ${day(days.from)} to ${day(days.to - 1)} (UTC)`,
-      label: bucketLabeller(days, now, true),
+      phrase: t`from ${day(span.from)} to ${day((span.to ?? span.from) - 1)} (UTC)`,
+      label,
     }
   }
-  if (range === 'all' || range === 'custom') {
-    const first = genesis.data?.data
-    const span = first === undefined ? undefined : { from: first }
+  if (!fixed) {
     return {
       span,
       ahead: false,
       phrase: t`since the first block`,
-      label: bucketLabeller(span ?? '1y', now),
+      label,
       failed:
         genesis.isError && span === undefined
           ? { error: genesis.error, retry: () => void genesis.refetch() }
           : undefined,
     }
   }
-  return {
-    span: range,
-    ahead: false,
-    phrase: t`over the last ${names[range]}`,
-    label: bucketLabeller(range, now),
-  }
+  return { span, ahead: false, phrase: t`over the last ${names[range]}`, label }
 }
 
 function useRangeNames(): Record<ChartRange, string> {
@@ -92,12 +98,12 @@ function useRangeNames(): Record<ChartRange, string> {
  */
 export function RangePicker({
   value,
-  window,
+  chartWindow,
   fallback,
   onChange,
 }: {
   value: ChartRangeSearch
-  window: ChartWindow
+  chartWindow: ChartWindow
   fallback: ChartRange
   onChange: (next: ChartRangeSearch) => void
 }) {
@@ -105,7 +111,7 @@ export function RangePicker({
   const names = useRangeNames()
   const startOf = (now: number): number | undefined => {
     if (isFixedRange(value.range)) return rangeBounds(value.range, now)?.start
-    const span = window.span
+    const span = chartWindow.span
     return span === undefined || typeof span === 'string' ? undefined : span.from
   }
   return (

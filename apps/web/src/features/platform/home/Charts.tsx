@@ -19,7 +19,7 @@ import {
 import { poolSeries } from '../shielded/pool-series'
 import type { ChartRangeSearch } from '@/lib/chart-range'
 import { barsOption, timeOption } from './chart-options'
-import { RangePicker, useChartWindow } from './chart-range'
+import { RangePicker, untilKnown, useChartWindow } from './chart-range'
 import { keepWithinNetwork } from './queries'
 
 const TYPES_SHOWN = 8
@@ -73,12 +73,30 @@ export function PlatformCharts({ range, active }: { range: ChartRangeSearch; act
   const win = useChartWindow(range, active)
   const span = win.span ?? range.range
   const on = active && win.span !== undefined
-  const keep = { placeholderData: keepWithinNetwork(net), enabled: on }
-  const txs = useQuery({ ...peQueries.transactionsHistory(net, span), ...keep })
-  const identities = useQuery({ ...peQueries.identitiesHistory(net, span), ...keep })
-  const types = useQuery({ ...peQueries.transactionsStatistic(net, span), ...keep })
-  const shield = useQuery({ ...peQueries.shieldHistory(net, span), ...keep })
-  const unshield = useQuery({ ...peQueries.unshieldHistory(net, span), ...keep })
+  const keep = {
+    placeholderData: keepWithinNetwork(net),
+    enabled: on,
+  }
+  const txs = useQuery({
+    ...untilKnown(peQueries.transactionsHistory(net, span), win.span !== undefined),
+    ...keep,
+  })
+  const identities = useQuery({
+    ...untilKnown(peQueries.identitiesHistory(net, span), win.span !== undefined),
+    ...keep,
+  })
+  const types = useQuery({
+    ...untilKnown(peQueries.transactionsStatistic(net, span), win.span !== undefined),
+    ...keep,
+  })
+  const shield = useQuery({
+    ...untilKnown(peQueries.shieldHistory(net, span), win.span !== undefined),
+    ...keep,
+  })
+  const unshield = useQuery({
+    ...untilKnown(peQueries.unshieldHistory(net, span), win.span !== undefined),
+    ...keep,
+  })
   const viewOf = (q: Parameters<typeof queryView>[0]): QueryState =>
     win.failed
       ? { state: 'error', error: win.failed.error, onRetry: win.failed.retry }
@@ -105,7 +123,7 @@ export function PlatformCharts({ range, active }: { range: ChartRangeSearch; act
     <div className="rx-pile" data-charts>
       <RangePicker
         value={range}
-        window={win}
+        chartWindow={win}
         fallback="24h"
         onChange={(next) => {
           void navigate({

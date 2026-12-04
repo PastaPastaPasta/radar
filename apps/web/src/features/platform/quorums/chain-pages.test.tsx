@@ -192,6 +192,15 @@ describe('Shielded pool', () => {
     expect(within(chart).getByLabelText('Dates (UTC) from')).toHaveValue('2026-10-01')
   })
 
+  it('says days still to come have nothing to draw, on a first visit too @PE-04', async () => {
+    renderAt('/shielded?range=custom&from=2099-01-01&to=2099-01-31')
+    const chart = await card('chart-shielded')
+    await waitFor(() => expect(chart).toHaveAttribute('data-state', 'ready'))
+    expect(chart).toHaveTextContent(
+      'These days are still to come, so there is nothing to draw yet.',
+    )
+  })
+
   it('keeps the proved state and says the history needs the index in Decentralized only mode @NX-58', async () => {
     writeSourceMode('decentralized')
     renderAt('/shielded')

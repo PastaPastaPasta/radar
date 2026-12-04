@@ -10,7 +10,7 @@ import { formatNumber } from '@/lib/format'
 import { isDevnet } from '@/lib/network'
 import type { ChartRangeSearch } from '@/lib/chart-range'
 import { Card, Chart, Empty, Unavailable, queryView, stampsOf } from '@/ui'
-import { RangePicker, useChartWindow } from '../home/chart-range'
+import { RangePicker, untilKnown, useChartWindow } from '../home/chart-range'
 import { keepWithinNetwork } from '../home/queries'
 import { poolSeries } from './pool-series'
 
@@ -27,8 +27,14 @@ export function ShieldedChart({ range }: { range: ChartRangeSearch }) {
     placeholderData: keepWithinNetwork(net),
     enabled: indexed && win.span !== undefined,
   }
-  const shield = useQuery({ ...peQueries.shieldHistory(net, span), ...keep })
-  const unshield = useQuery({ ...peQueries.unshieldHistory(net, span), ...keep })
+  const shield = useQuery({
+    ...untilKnown(peQueries.shieldHistory(net, span), win.span !== undefined),
+    ...keep,
+  })
+  const unshield = useQuery({
+    ...untilKnown(peQueries.unshieldHistory(net, span), win.span !== undefined),
+    ...keep,
+  })
   const { label, phrase } = win
   const pool = useMemo(
     () => poolSeries(shield.data?.data ?? [], unshield.data?.data ?? []),
@@ -75,7 +81,7 @@ export function ShieldedChart({ range }: { range: ChartRangeSearch }) {
           actions={
             <RangePicker
               value={range}
-              window={win}
+              chartWindow={win}
               fallback="1w"
               onChange={(next) => {
                 void navigate({
@@ -91,16 +97,18 @@ export function ShieldedChart({ range }: { range: ChartRangeSearch }) {
               }}
             />
           }
-          {...(win.failed
-            ? { state: 'error' as const, error: win.failed.error, onRetry: win.failed.retry }
-            : {
-                ...queryView(shield),
-                error: shield.error ?? unshield.error,
-                onRetry: () => {
-                  void shield.refetch()
-                  void unshield.refetch()
-                },
-              })}
+          {...(win.ahead
+            ? { state: 'ready' as const }
+            : win.failed
+              ? { state: 'error' as const, error: win.failed.error, onRetry: win.failed.retry }
+              : {
+                  ...queryView(shield),
+                  error: shield.error ?? unshield.error,
+                  onRetry: () => {
+                    void shield.refetch()
+                    void unshield.refetch()
+                  },
+                })}
         >
           {win.ahead ? (
             <Empty
