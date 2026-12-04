@@ -190,13 +190,13 @@ export const pe = {
   },
 
   epoch(net: NetworkId, index?: number, signal?: AbortSignal): Promise<Sourced<PeEpochDetail>> {
-    // PE counts an epoch's activity on every read: a range of them, batched at the edge, takes seconds.
+    // PE recounts the epoch's activity on every read, so a direct read can run past the 10 s default.
     return get(
       net,
       index === undefined ? '/epoch' : `/epoch/${index}`,
       PeEpochDetailSchema,
       signal,
-      { timeoutMs: 20_000 },
+      { timeoutMs: 12_000 },
     )
   },
 

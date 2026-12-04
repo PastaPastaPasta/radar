@@ -393,8 +393,9 @@ describe('Epoch activity', () => {
       activity.querySelector('a[href="/identity/4oGEMpjpaj3qfZfaUMnC8nPLFjyYpGHgVuzrTHBgKQj4"]'),
     ).not.toBeNull()
     expect(figure(activity, 'Most-voted resource')).toBe(
-      'dash / chr1st1anIts votes in every epoch: 14 towards, 0 abstain, 0 lock',
+      'chr1st1an.dashIts votes in every epoch: 14 towards, 0 abstain, 0 lock',
     )
+    expect(activity.querySelector('a[href^="/contest/chr1st1an"]')).not.toBeNull()
   })
 
   it('shows a dash for what Platform Explorer did not count @G11', async () => {

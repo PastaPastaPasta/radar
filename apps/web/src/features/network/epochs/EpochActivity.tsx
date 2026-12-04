@@ -3,13 +3,16 @@ import { useQuery } from '@tanstack/react-query'
 import { useDecentralizedOnly } from '@/data/health'
 import { peQueries } from '@/data/pe/queries'
 import type { PeEpochDetail } from '@/data/pe/schemas'
-import { IdentityRef, useNetwork } from '@/features/entity'
+import { Entity, IdentityRef, useNetwork } from '@/features/entity'
 import { formatInt, formatNumber } from '@/lib/format'
 import { isDevnet } from '@/lib/network'
 import { Card, Empty, KeyValue, Unavailable, queryView, stampsOf, useAfterIdle } from '@/ui'
 import { useCurrentEpoch } from './current-epoch'
 
 const count = (n: number | null | undefined) => (n == null ? '—' : formatInt(n))
+const ENDED_STALE_MS = 5 * 60_000
+/** A read that has not started: while the epoch's number is unknown, nothing cached under another number counts. */
+const NOT_YET = { data: undefined, isError: false, error: null, refetch: () => Promise.resolve() }
 
 /**
  * G11: Platform Explorer's per-epoch activity: transitions, documents, names, votes and block time, from its index.
@@ -30,11 +33,14 @@ export function EpochActivity({
   const off = useDecentralizedOnly()
   const devnet = isDevnet(net)
   const ready = useAfterIdle()
+  const known = index !== undefined
   const query = useQuery({
     ...peQueries.epoch(net, index ?? 0),
-    enabled: ready && index !== undefined && !off && !devnet,
+    enabled: ready && known && !off && !devnet,
+    ...(current ? {} : { staleTime: ENDED_STALE_MS }),
   })
-  const detail = !off && !devnet ? query.data?.data : undefined
+  const shown = known && !off && !devnet ? query.data : undefined
+  const detail = shown?.data
   return (
     <Card
       id="epoch-activity"
@@ -42,11 +48,11 @@ export function EpochActivity({
       title={current ? t`Activity so far` : t`Activity`}
       subtitle={
         current
-          ? t`Platform Explorer’s counts from its index, not proof-checked. The rate per second comes once the epoch ends.`
-          : t`Platform Explorer’s counts from its index, not proof-checked.`
+          ? t`Platform Explorer’s counts so far from the epoch’s second block, not proof-checked. The rate per second comes once the epoch ends.`
+          : t`Platform Explorer’s counts from the epoch’s second block to the next epoch’s first, not proof-checked.`
       }
-      source={off || devnet ? [] : stampsOf(query.data)}
-      {...(off || devnet ? {} : queryView(query, after))}
+      source={stampsOf(shown)}
+      {...(off || devnet ? {} : queryView(known ? query : NOT_YET, after))}
     >
       {off ? (
         <Unavailable compact source="pe" />
@@ -136,7 +142,7 @@ function Figures({ detail, current }: { detail: PeEpochDetail; current: boolean 
         {
           label: t`Most-voted resource`,
           value: resource?.resourceValue?.length ? (
-            <span className="rx-mono">{resource.resourceValue.map(String).join(' / ')}</span>
+            <Resource values={resource.resourceValue} />
           ) : (
             '—'
           ),
@@ -145,4 +151,13 @@ function Figures({ detail, current }: { detail: PeEpochDetail; current: boolean 
       ]}
     />
   )
+}
+
+/** PE's normalized index values: a DPNS name (`dash`, label) links to its contest. */
+function Resource({ values }: { values: unknown[] }) {
+  const [parent, label] = values
+  if (values.length === 2 && parent === 'dash' && typeof label === 'string') {
+    return <Entity kind="contest" id={label} label={`${label}.dash`} />
+  }
+  return <span className="rx-mono">{values.map(String).join(' / ')}</span>
 }

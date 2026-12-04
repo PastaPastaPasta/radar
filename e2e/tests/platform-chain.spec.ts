@@ -405,8 +405,11 @@ test.describe('One epoch', () => {
     await expect(figure('Masternode votes')).toHaveText(/^152Vote/)
     await expect(figure('Top voter').locator('a[href^="/identity/"]')).toBeVisible()
     await expect(figure('Most-voted resource')).toHaveText(
-      'dash / chr1st1anIts votes in every epoch: 14 towards, 0 abstain, 0 lock',
+      'chr1st1an.dashIts votes in every epoch: 14 towards, 0 abstain, 0 lock',
     )
+    await expect(
+      figure('Most-voted resource').locator('a[href^="/contest/chr1st1an"]'),
+    ).toBeVisible()
     await expectReports(activity, 'pe')
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0)
     await audit(page)
