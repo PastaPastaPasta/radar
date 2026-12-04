@@ -21,6 +21,10 @@ msgstr "{0, plural, one {Sözleşmeyle ilgili türdeki son geçişinden.} other 
 msgid "{0, plural, one {From its one transition of a type that acts on a contract.} other {From all # of its transitions of the types that act on a contract.}}"
 msgstr "{0, plural, one {Sözleşmeyle ilgili türdeki tek geçişinden.} other {Sözleşmeyle ilgili türlerdeki tüm # geçişinden.}}"
 
+#. placeholder {0}: r.totalTxs ?? 0
+msgid "{0, plural, one {transition} other {transitions}}"
+msgstr "{0, plural, one {geçiş} other {geçiş}}"
+
 #. placeholder {0}: formatInt(found.balance)
 #. placeholder {0}: formatInt(n)
 msgid "{0} credits"
@@ -277,6 +281,9 @@ msgstr "Bridge’de yönet"
 
 msgid "Masternode"
 msgstr "Masternode"
+
+msgid "More filters"
+msgstr "Diğer filtreler"
 
 msgid "Name a contract to see this identity’s groups in it."
 msgstr "Bu kimliğin gruplarını görmek için bir sözleşme belirtin."

@@ -21,6 +21,10 @@ msgstr "{0, plural, one {D’après sa dernière transition d’un type qui port
 msgid "{0, plural, one {From its one transition of a type that acts on a contract.} other {From all # of its transitions of the types that act on a contract.}}"
 msgstr "{0, plural, one {D’après son unique transition d’un type qui porte sur un contrat.} other {D’après ses # transitions des types qui portent sur un contrat.}}"
 
+#. placeholder {0}: r.totalTxs ?? 0
+msgid "{0, plural, one {transition} other {transitions}}"
+msgstr "{0, plural, one {transition} other {transitions}}"
+
 #. placeholder {0}: formatInt(found.balance)
 #. placeholder {0}: formatInt(n)
 msgid "{0} credits"
@@ -277,6 +281,9 @@ msgstr "Gérer dans Bridge"
 
 msgid "Masternode"
 msgstr "Masternode"
+
+msgid "More filters"
+msgstr "Plus de filtres"
 
 msgid "Name a contract to see this identity’s groups in it."
 msgstr "Indiquez un contrat pour voir les groupes de cette identité qui s’y trouvent."

@@ -11,6 +11,12 @@ afterEach(() => {
 })
 
 const rows = () => document.querySelectorAll('#identities-list tbody tr')
+const colCells = (headerName: string) => {
+  const headers = Array.from(document.querySelectorAll('#identities-list thead th'))
+  const idx = headers.findIndex((th) => th.textContent?.trim().startsWith(headerName))
+  expect(idx).toBeGreaterThanOrEqual(0)
+  return Array.from(document.querySelectorAll(`#identities-list tbody tr td:nth-child(${idx + 1})`))
+}
 
 describe('Identity list @PE-14', () => {
   it('lists identities with type, balance and counts, each linking to its page @PE-14', async () => {
@@ -31,6 +37,59 @@ describe('Identity list @PE-14', () => {
       expect(rows().length).toBe(25)
     })
     expect(rows()[0]?.querySelector('a[href^="/identity/"]')).not.toBeNull()
+  })
+
+  it('places undated identities last within each loaded page under Created descending and labels phone transitions @PE-14', async () => {
+    const user = userEvent.setup()
+    renderAt('/identities')
+    await waitFor(() => {
+      expect(rows().length).toBe(25)
+    })
+    const assertDatedBeforeUndated = (cells: Element[]) => {
+      const texts = cells.map((c) => c.textContent?.trim() ?? '')
+      const firstUndated = texts.indexOf('—')
+      expect(firstUndated).toBeGreaterThan(0)
+      expect(texts.slice(0, firstUndated).every((text) => text !== '—')).toBe(true)
+      expect(texts.slice(firstUndated).every((text) => text === '—')).toBe(true)
+    }
+
+    const page1Ids = Array.from(rows()).map((r) => r.getAttribute('data-row-id'))
+    assertDatedBeforeUndated(colCells('Created'))
+
+    const txCells = colCells('Transitions')
+    expect(txCells.length).toBe(25)
+    for (const cell of txCells) {
+      const count = Number((cell.textContent ?? '').replace(/,/g, ''))
+      expect(cell.getAttribute('data-u')).toBe(count === 1 ? 'transition' : 'transitions')
+    }
+
+    // Loading page 2 preserves page 1's row order (scroll anchoring / ?page= ownership) and sorts page 2 cleanly too.
+    await user.click(await screen.findByRole('button', { name: 'Show more' }))
+    await waitFor(() => {
+      expect(rows().length).toBe(50)
+    })
+    const allIds = Array.from(rows()).map((r) => r.getAttribute('data-row-id'))
+    expect(allIds.slice(0, 25)).toEqual(page1Ids)
+    assertDatedBeforeUndated(colCells('Created').slice(25, 50))
+  })
+
+  it('opens More filters popover for Documents and Contracts and closes on Escape @PE-14', async () => {
+    const user = userEvent.setup()
+    renderAt('/identities')
+    await waitFor(() => {
+      expect(rows().length).toBe(25)
+    })
+    const toggle = screen.getByRole('button', { name: /More filters/ })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await user.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    const docsMin = screen.getByRole('textbox', { name: 'Documents minimum' })
+    expect(docsMin).toBeInTheDocument()
+    expect(screen.getByRole('textbox', { name: 'Contracts minimum' })).toBeInTheDocument()
+    docsMin.focus()
+    await user.keyboard('{Escape}')
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(toggle).toHaveFocus()
   })
 
   it('shows a USD estimate on every balance @PE-37', async () => {
