@@ -536,6 +536,34 @@ describe('Platform overview', () => {
     )
   })
 
+  it('shows an error rather than a partial ranking when the most-blocks read runs past its page cap @PE-05', async () => {
+    const PE = 'https://api.pe.dashhq.org'
+    const pages = new Set<string>()
+    server.use(
+      http.get(`${PE}/validators`, ({ request }) => {
+        const q = new URL(request.url).searchParams
+        if (!q.has('blocks_proposed_min')) return undefined
+        const page = Number(q.get('page'))
+        pages.add(String(page))
+        return HttpResponse.json({
+          pagination: { page, limit: 100, total: 5000 },
+          resultSet: Array.from({ length: 100 }, (_, i) => ({
+            proTxHash: (page * 1000 + i).toString(16).padStart(64, '0'),
+            isActive: false,
+            proposedBlocksAmount: 5000 - page,
+          })),
+        })
+      }),
+    )
+    renderAt('/platform')
+    const most = await card('board-validator-blocks')
+    await waitFor(() => expect(most).toHaveAttribute('data-state', 'error'), { timeout: 15_000 })
+    expect(most.querySelectorAll('[data-board] li')).toHaveLength(0)
+    expect([...pages].sort((a, b) => Number(a) - Number(b))).toEqual(
+      Array.from({ length: 10 }, (_, i) => String(i + 1)),
+    )
+  })
+
   it('shows the current set’s failure on the most-blocks board, which waits for it @PE-05', async () => {
     const PE = 'https://api.pe.dashhq.org'
     server.use(

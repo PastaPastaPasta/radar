@@ -156,7 +156,8 @@ export const peQueries = {
       queryFn: async ({ signal }): Promise<Sourced<PeValidator[]>> => {
         const answers: Sourced<Page<PeValidator>>[] = []
         let read = 0
-        for (let page = 1; page <= MAX_VALIDATOR_PAGES; page++) {
+        let complete = false
+        for (let page = 1; page <= MAX_VALIDATOR_PAGES && !complete; page++) {
           const answer = await pe.validators(
             net,
             { blocks_proposed_min: min, limit: VALIDATORS_PAGE, page },
@@ -164,12 +165,14 @@ export const peQueries = {
           )
           answers.push(answer)
           read += answer.data.items.length
-          if (
+          complete =
             answer.data.items.length < VALIDATORS_PAGE ||
             (answer.data.total !== undefined && read >= answer.data.total)
-          )
-            break
         }
+        if (!complete)
+          throw new Error(
+            `More than ${MAX_VALIDATOR_PAGES} pages of validators reach ${min} blocks`,
+          )
         const joined = joinPages(answers)
         // Offset pages can repeat a validator that moved while they were read; it counts once, at its larger figure.
         const byHash = new Map<string, PeValidator>()

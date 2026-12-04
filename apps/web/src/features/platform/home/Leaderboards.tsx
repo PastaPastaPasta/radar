@@ -129,11 +129,12 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
     }),
     enabled: active,
   })
+  const settled = { enabled: active, staleTime: SPAN_FRESH_MS, refetchOnWindowFocus: false }
   const documents = useQuery({
     ...peQueries.dataContracts(net, { limit: TOP, order: 'desc', order_by: 'documents_count' }),
-    enabled: active,
+    ...settled,
   })
-  const currentSet = useQuery({ ...peQueries.validators(net, SET_PAGE), enabled: active })
+  const currentSet = useQuery({ ...peQueries.validators(net, SET_PAGE), ...settled })
   const floor = currentSet.data
     ? topFloor(
         currentSet.data.data.items.map((v) => v.proposedBlocksAmount ?? 0),
@@ -142,6 +143,7 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
     : undefined
   const mostBlocks = useQuery({
     ...peQueries.validatorsWithBlocks(net, floor ?? 1),
+    ...settled,
     enabled: active && floor !== undefined,
     placeholderData: keepWithinNetwork(net),
   })
@@ -282,7 +284,7 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
     board({
       id: 'board-validator-set',
       title: t`Current validator set`,
-      unit: t`The validators active now, by blocks proposed`,
+      unit: t`The validators active now, by blocks ever proposed`,
       query: currentSet,
       rows: (page) => page.items.map(byBlocks),
       figure: count,
