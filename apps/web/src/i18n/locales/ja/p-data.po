@@ -76,8 +76,8 @@ msgstr "{token} トークンコントラクト"
 msgid "1,000,000 tokens to the owner at registration. Nobody can mint, burn or change a rule afterwards."
 msgstr "登録時に 1,000,000 トークンをオーナーへ。以後は誰もミント、バーン、ルール変更ができません。"
 
-msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token."
-msgstr "1,000,000 トークンをオーナーへ。オーナーがトークンを再開するまで誰も移動できません。"
+msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token, and the owner can pause it again at any time."
+msgstr "1,000,000 トークンをオーナーへ。オーナーがトークンを再開するまで誰も移動できず、オーナーはいつでも再び一時停止できます。"
 
 msgid "A contract can hold only tokens or groups."
 msgstr "コントラクトに含められるのはトークンかグループのどちらか一方だけです。"
@@ -210,6 +210,9 @@ msgstr "変更"
 
 msgid "Choose a version to see what it changed."
 msgstr "バージョンを選ぶと、その変更内容が表示されます。"
+
+msgid "Claimed daily"
+msgstr "毎日請求"
 
 msgid "Clear"
 msgstr "クリア"
@@ -388,8 +391,8 @@ msgstr "インデックス {index} には並べ替えに使えるプロパティ
 msgid "Indices of {type}"
 msgstr "{type} のインデックス"
 
-msgid "It keeps that token’s names, decimals and description: change them in Bridge’s contract step before you register."
-msgstr "そのトークンの名前、小数桁数、説明はそのまま残ります。登録前に Bridge のコントラクト手順で変更してください。"
+msgid "It keeps that token’s names, decimals, description and rules, with the changes listed below: check them in Bridge’s contract step before you register."
+msgstr "そのトークンの名前、小数桁数、説明、ルールは、下に挙げた変更を除いてそのまま残ります。登録前に Bridge のコントラクト手順で確認してください。"
 
 msgid "Keeps history"
 msgstr "履歴を保持"
@@ -561,9 +564,6 @@ msgstr "所有者と日付は、読み込まれた行を順に絞り込みます
 
 msgid "Owner names are unavailable: the Platform SDK didn’t answer."
 msgstr "オーナー名を取得できません。Platform SDK が応答しませんでした。"
-
-msgid "Paid out daily"
-msgstr "毎日支払い"
 
 msgid "Permissions held by an identity or a group of the original contract now belong to the contract owner."
 msgstr "元のコントラクトのアイデンティティやグループが持っていた権限は、コントラクトのオーナーに移りました。"
@@ -924,5 +924,5 @@ msgstr "実行されません"
 msgid "Yes"
 msgstr "はい"
 
-msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it."
-msgstr "新しいコントラクトはあなたの ID が所有します。各テンプレートはコントラクトのオーナーに概要に書かれた権限だけを与え、ほかのルールはすべて「誰もいない」に設定されるため、誰も使うことも変更することもできません。"
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand each of those powers to another identity, or give it up."
+msgstr "新しいコントラクトはあなたの ID が所有します。各テンプレートはコントラクトのオーナーに概要に書かれた権限だけを与え、ほかのルールはすべて「誰もいない」に設定されるため、誰も使うことも変更することもできません。オーナーはそれぞれの権限を別の ID に譲るか、放棄できます。"

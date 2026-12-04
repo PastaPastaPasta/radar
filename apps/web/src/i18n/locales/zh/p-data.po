@@ -76,8 +76,8 @@ msgstr "{token} 代币合约"
 msgid "1,000,000 tokens to the owner at registration. Nobody can mint, burn or change a rule afterwards."
 msgstr "注册时向所有者发放 1,000,000 个代币。此后任何人都不能铸造、销毁或更改规则。"
 
-msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token."
-msgstr "向所有者发放 1,000,000 个代币。在所有者恢复该代币之前，任何人都不能转移它们。"
+msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token, and the owner can pause it again at any time."
+msgstr "向所有者发放 1,000,000 个代币。在所有者恢复该代币之前，任何人都不能转移它们，且所有者可随时再次暂停。"
 
 msgid "A contract can hold only tokens or groups."
 msgstr "合约只能包含代币或群组之一。"
@@ -210,6 +210,9 @@ msgstr "变更"
 
 msgid "Choose a version to see what it changed."
 msgstr "选择一个版本，查看它改了什么。"
+
+msgid "Claimed daily"
+msgstr "每日领取"
 
 msgid "Clear"
 msgstr "清除"
@@ -388,8 +391,8 @@ msgstr "索引 {index} 没有可用于排序的属性“{field}”。"
 msgid "Indices of {type}"
 msgstr "{type} 的索引"
 
-msgid "It keeps that token’s names, decimals and description: change them in Bridge’s contract step before you register."
-msgstr "它保留该代币的名称、小数位数和描述：请在注册前于 Bridge 的合约步骤中修改。"
+msgid "It keeps that token’s names, decimals, description and rules, with the changes listed below: check them in Bridge’s contract step before you register."
+msgstr "它保留该代币的名称、小数位数、描述和规则，并做了下方列出的更改：请在注册前于 Bridge 的合约步骤中检查。"
 
 msgid "Keeps history"
 msgstr "保留历史"
@@ -561,9 +564,6 @@ msgstr "所有者和日期会在行加载时逐步筛选；Platform Explorer 按
 
 msgid "Owner names are unavailable: the Platform SDK didn’t answer."
 msgstr "无法获取所有者名称：Platform SDK 没有响应。"
-
-msgid "Paid out daily"
-msgstr "每日发放"
 
 msgid "Permissions held by an identity or a group of the original contract now belong to the contract owner."
 msgstr "原合约的身份或群组持有的权限现归合约所有者。"
@@ -924,5 +924,5 @@ msgstr "不会运行"
 msgid "Yes"
 msgstr "是"
 
-msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it."
-msgstr "新合约归你的身份所有。每个模板只赋予合约所有者其摘要中列出的权限；其他规则一律设为无人，任何人都永远无法使用或更改。"
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand each of those powers to another identity, or give it up."
+msgstr "新合约归你的身份所有。每个模板只赋予合约所有者其摘要中列出的权限；其他规则一律设为无人，任何人都永远无法使用或更改。所有者可以把每项权限交给另一个身份，或放弃它。"

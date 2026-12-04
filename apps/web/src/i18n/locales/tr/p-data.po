@@ -76,8 +76,8 @@ msgstr "{token} token sözleşmesi"
 msgid "1,000,000 tokens to the owner at registration. Nobody can mint, burn or change a rule afterwards."
 msgstr "Kayıtta sahibe 1.000.000 token. Sonrasında kimse basamaz, yakamaz veya bir kuralı değiştiremez."
 
-msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token."
-msgstr "Sahibe 1.000.000 token. Sahip token’ı devam ettirene kadar kimse onları taşıyamaz."
+msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token, and the owner can pause it again at any time."
+msgstr "Sahibe 1.000.000 token. Sahip token’ı devam ettirene kadar kimse onları taşıyamaz ve sahip onu istediği zaman yeniden duraklatabilir."
 
 msgid "A contract can hold only tokens or groups."
 msgstr "Bir sözleşme yalnızca token’lar ya da yalnızca gruplar içerebilir."
@@ -210,6 +210,9 @@ msgstr "Değişiklikler"
 
 msgid "Choose a version to see what it changed."
 msgstr "Neyi değiştirdiğini görmek için bir sürüm seçin."
+
+msgid "Claimed daily"
+msgstr "Günlük talep edilir"
 
 msgid "Clear"
 msgstr "Temizle"
@@ -388,8 +391,8 @@ msgstr "{index} dizininde sıralanacak “{field}” özelliği yok."
 msgid "Indices of {type}"
 msgstr "{type} dizinleri"
 
-msgid "It keeps that token’s names, decimals and description: change them in Bridge’s contract step before you register."
-msgstr "O token’ın adlarını, ondalık basamaklarını ve açıklamasını korur: kaydetmeden önce Bridge’in sözleşme adımında değiştirin."
+msgid "It keeps that token’s names, decimals, description and rules, with the changes listed below: check them in Bridge’s contract step before you register."
+msgstr "O token’ın adlarını, ondalık basamaklarını, açıklamasını ve kurallarını aşağıda listelenen değişikliklerle korur: kaydetmeden önce Bridge’in sözleşme adımında kontrol edin."
 
 msgid "Keeps history"
 msgstr "Geçmişi tutar"
@@ -561,9 +564,6 @@ msgstr "Sahip ve tarih satırları yüklendikçe daraltır; Platform Explorer s�
 
 msgid "Owner names are unavailable: the Platform SDK didn’t answer."
 msgstr "Sahip adları kullanılamıyor: Platform SDK yanıt vermedi."
-
-msgid "Paid out daily"
-msgstr "Günlük ödenir"
 
 msgid "Permissions held by an identity or a group of the original contract now belong to the contract owner."
 msgstr "Orijinal sözleşmenin bir kimliğinin veya grubunun sahip olduğu yetkiler artık sözleşme sahibinin."
@@ -924,5 +924,5 @@ msgstr "Çalışmayacak"
 msgid "Yes"
 msgstr "Evet"
 
-msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it."
-msgstr "Yeni sözleşmenin sahibi kimliğinizdir. Her şablon sözleşme sahibine yalnızca özetinde adı geçen yetkileri verir; diğer her kural hiç kimseye ayarlıdır ve kimse onu asla kullanamaz veya değiştiremez."
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand each of those powers to another identity, or give it up."
+msgstr "Yeni sözleşmenin sahibi kimliğinizdir. Her şablon sözleşme sahibine yalnızca özetinde adı geçen yetkileri verir; diğer her kural hiç kimseye ayarlıdır ve kimse onu asla kullanamaz veya değiştiremez. Sahip bu yetkilerin her birini başka bir kimliğe devredebilir ya da bırakabilir."

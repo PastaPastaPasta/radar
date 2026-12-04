@@ -448,7 +448,7 @@ export const SITE_MAP: SitePage[] = [
     sources: ['local', 'sdk'],
     nav: true,
     rail: false,
-    keywords: ['new token', 'register token', 'deploy token', 'mint token', 'token template'],
+    keywords: ['new token', 'register token', 'deploy token', 'token template'],
   }),
   page({
     path: '/token/$id',

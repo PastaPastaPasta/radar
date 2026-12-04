@@ -76,8 +76,8 @@ msgstr "{token} token contract"
 msgid "1,000,000 tokens to the owner at registration. Nobody can mint, burn or change a rule afterwards."
 msgstr "1,000,000 tokens to the owner at registration. Nobody can mint, burn or change a rule afterwards."
 
-msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token."
-msgstr "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token."
+msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token, and the owner can pause it again at any time."
+msgstr "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token, and the owner can pause it again at any time."
 
 msgid "A contract can hold only tokens or groups."
 msgstr "A contract can hold only tokens or groups."
@@ -210,6 +210,9 @@ msgstr "Changes"
 
 msgid "Choose a version to see what it changed."
 msgstr "Choose a version to see what it changed."
+
+msgid "Claimed daily"
+msgstr "Claimed daily"
 
 msgid "Clear"
 msgstr "Clear"
@@ -388,8 +391,8 @@ msgstr "Index {index} has no property “{field}” to order by."
 msgid "Indices of {type}"
 msgstr "Indices of {type}"
 
-msgid "It keeps that token’s names, decimals and description: change them in Bridge’s contract step before you register."
-msgstr "It keeps that token’s names, decimals and description: change them in Bridge’s contract step before you register."
+msgid "It keeps that token’s names, decimals, description and rules, with the changes listed below: check them in Bridge’s contract step before you register."
+msgstr "It keeps that token’s names, decimals, description and rules, with the changes listed below: check them in Bridge’s contract step before you register."
 
 msgid "Keeps history"
 msgstr "Keeps history"
@@ -561,9 +564,6 @@ msgstr "Owner and date narrow the rows as they load; Platform Explorer lists the
 
 msgid "Owner names are unavailable: the Platform SDK didn’t answer."
 msgstr "Owner names are unavailable: the Platform SDK didn’t answer."
-
-msgid "Paid out daily"
-msgstr "Paid out daily"
 
 msgid "Permissions held by an identity or a group of the original contract now belong to the contract owner."
 msgstr "Permissions held by an identity or a group of the original contract now belong to the contract owner."
@@ -924,5 +924,5 @@ msgstr "Won’t run"
 msgid "Yes"
 msgstr "Yes"
 
-msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it."
-msgstr "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it."
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand each of those powers to another identity, or give it up."
+msgstr "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand each of those powers to another identity, or give it up."

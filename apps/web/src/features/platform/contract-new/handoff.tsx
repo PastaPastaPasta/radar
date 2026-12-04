@@ -41,10 +41,13 @@ export function Needs() {
 export function Picker<Id extends string>({
   to,
   templates,
+  first,
   current,
 }: {
   to: '/contracts/new' | '/tokens/new'
   templates: Record<Id, ContractTemplate>
+  /** The template the route opens without `?template=`. */
+  first: Id
   current: Id | undefined
 }) {
   const { t, i18n } = useLingui()
@@ -59,7 +62,7 @@ export function Picker<Id extends string>({
               search={
                 ((s: Record<string, unknown>) => ({
                   ...s,
-                  template: id === ids[0] ? undefined : id,
+                  template: id === first ? undefined : id,
                   from: undefined,
                 })) as never
               }

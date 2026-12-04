@@ -30,6 +30,7 @@ export function NewContractPage({ search }: { search: NewContractSearch }) {
       <Picker
         to="/contracts/new"
         templates={TEMPLATES}
+        first="notes"
         current={search.from === undefined ? search.template : undefined}
       />
       {search.from === undefined ? (

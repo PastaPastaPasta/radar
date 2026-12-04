@@ -115,7 +115,7 @@ export const TOKEN_TEMPLATES: Record<TokenTemplateId, ContractTemplate> = {
     ),
   },
   perpetual: {
-    title: msg`Paid out daily`,
+    title: msg`Claimed daily`,
     summary: msg`The owner can claim 100 new tokens a day, up to 1,000,000 tokens in all.`,
     draft: onlyToken(
       token({
@@ -135,7 +135,7 @@ export const TOKEN_TEMPLATES: Record<TokenTemplateId, ContractTemplate> = {
   },
   paused: {
     title: msg`Starts paused`,
-    summary: msg`1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token.`,
+    summary: msg`1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token, and the owner can pause it again at any time.`,
     draft: onlyToken(
       token({
         baseSupply: 1_000_000 * UNIT,

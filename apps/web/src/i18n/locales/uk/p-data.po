@@ -76,8 +76,8 @@ msgstr "Контракт токена {token}"
 msgid "1,000,000 tokens to the owner at registration. Nobody can mint, burn or change a rule afterwards."
 msgstr "Під час реєстрації власник отримує 1 000 000 токенів. Після цього ніхто не може випускати, спалювати чи змінювати правила."
 
-msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token."
-msgstr "Власник отримує 1 000 000 токенів. Ніхто не може їх переміщати, доки власник не відновить токен."
+msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token, and the owner can pause it again at any time."
+msgstr "Власник отримує 1 000 000 токенів. Ніхто не може їх переміщати, доки власник не відновить токен, і власник може знову призупинити його будь-коли."
 
 msgid "A contract can hold only tokens or groups."
 msgstr "Контракт може містити лише токени або лише групи."
@@ -210,6 +210,9 @@ msgstr "Зміни"
 
 msgid "Choose a version to see what it changed."
 msgstr "Виберіть версію, щоб побачити, що вона змінила."
+
+msgid "Claimed daily"
+msgstr "Отримання щодня"
 
 msgid "Clear"
 msgstr "Очистити"
@@ -388,8 +391,8 @@ msgstr "В індексі {index} немає властивості «{field}» 
 msgid "Indices of {type}"
 msgstr "Індекси {type}"
 
-msgid "It keeps that token’s names, decimals and description: change them in Bridge’s contract step before you register."
-msgstr "Зберігаються назви, десяткові знаки й опис цього токена: змініть їх на кроці контракту в Bridge перед реєстрацією."
+msgid "It keeps that token’s names, decimals, description and rules, with the changes listed below: check them in Bridge’s contract step before you register."
+msgstr "Зберігаються назви, десяткові знаки, опис і правила цього токена зі змінами, переліченими нижче: перевірте їх на кроці контракту в Bridge перед реєстрацією."
 
 msgid "Keeps history"
 msgstr "Зберігає історію"
@@ -561,9 +564,6 @@ msgstr "Власник і дата звужують рядки в міру за�
 
 msgid "Owner names are unavailable: the Platform SDK didn’t answer."
 msgstr "Імена власників недоступні: Platform SDK не відповів."
-
-msgid "Paid out daily"
-msgstr "Щоденні виплати"
 
 msgid "Permissions held by an identity or a group of the original contract now belong to the contract owner."
 msgstr "Права, якими володіли ідентичність або група вихідного контракту, тепер належать власнику контракту."
@@ -924,5 +924,5 @@ msgstr "Не буде виконано"
 msgid "Yes"
 msgstr "Так"
 
-msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it."
-msgstr "Новий контракт належить вашій ідентичності. Кожен шаблон дає власникові контракту лише ті повноваження, що названі в його описі; усі інші правила встановлено на «ніхто», і ніхто ніколи не зможе ними скористатися чи змінити їх."
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand each of those powers to another identity, or give it up."
+msgstr "Новий контракт належить вашій ідентичності. Кожен шаблон дає власникові контракту лише ті повноваження, що названі в його описі; усі інші правила встановлено на «ніхто», і ніхто ніколи не зможе ними скористатися чи змінити їх. Власник може передати кожне з цих повноважень іншій ідентичності або відмовитися від нього."

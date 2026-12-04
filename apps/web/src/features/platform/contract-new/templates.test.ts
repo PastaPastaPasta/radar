@@ -104,9 +104,9 @@ type Json = Record<string, unknown>
 const I64_MAX = 2n ** 63n - 1n
 
 /**
- * The token checks Platform runs on a new contract that `DataContract.fromJSON` leaves out (drive-abci
+ * Some of the token checks Platform runs on a new contract that `DataContract.fromJSON` leaves out (drive-abci
  * `data_contract_create/basic_structure`, rs-dpp `validate_localizations`, the mainnet distribution intervals), plus the
- * templates' own promise: every rule names the contract owner or no one.
+ * templates' own promises: a base supply within the maximum, and every rule naming the contract owner or no one.
  */
 function platformTokenProblems(config: Json): string[] {
   const problems: string[] = []

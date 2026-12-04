@@ -76,8 +76,8 @@ msgstr "Contrat du jeton {token}"
 msgid "1,000,000 tokens to the owner at registration. Nobody can mint, burn or change a rule afterwards."
 msgstr "1 000 000 de jetons au propriétaire à l’enregistrement. Ensuite, personne ne peut frapper, brûler ni changer une règle."
 
-msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token."
-msgstr "1 000 000 de jetons au propriétaire. Personne ne peut les déplacer tant que le propriétaire n’a pas repris le jeton."
+msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token, and the owner can pause it again at any time."
+msgstr "1 000 000 de jetons au propriétaire. Personne ne peut les déplacer tant que le propriétaire n’a pas repris le jeton, et le propriétaire peut le remettre en pause à tout moment."
 
 msgid "A contract can hold only tokens or groups."
 msgstr "Un contrat ne peut contenir que des jetons ou que des groupes."
@@ -210,6 +210,9 @@ msgstr "Changements"
 
 msgid "Choose a version to see what it changed."
 msgstr "Choisissez une version pour voir ce qu’elle a modifié."
+
+msgid "Claimed daily"
+msgstr "Réclamé chaque jour"
 
 msgid "Clear"
 msgstr "Effacer"
@@ -388,8 +391,8 @@ msgstr "L’index {index} n’a pas de propriété « {field} » pour trier."
 msgid "Indices of {type}"
 msgstr "Index de {type}"
 
-msgid "It keeps that token’s names, decimals and description: change them in Bridge’s contract step before you register."
-msgstr "Il garde les noms, les décimales et la description de ce jeton : changez-les à l’étape contrat de Bridge avant d’enregistrer."
+msgid "It keeps that token’s names, decimals, description and rules, with the changes listed below: check them in Bridge’s contract step before you register."
+msgstr "Il garde les noms, les décimales, la description et les règles de ce jeton, avec les changements listés ci-dessous : vérifiez-les à l’étape contrat de Bridge avant d’enregistrer."
 
 msgid "Keeps history"
 msgstr "Garde l’historique"
@@ -561,9 +564,6 @@ msgstr "Le propriétaire et la date restreignent les lignes au fil du chargement
 
 msgid "Owner names are unavailable: the Platform SDK didn’t answer."
 msgstr "Les noms des propriétaires sont indisponibles : le SDK Platform n’a pas répondu."
-
-msgid "Paid out daily"
-msgstr "Versé chaque jour"
 
 msgid "Permissions held by an identity or a group of the original contract now belong to the contract owner."
 msgstr "Les autorisations détenues par une identité ou un groupe du contrat d’origine appartiennent désormais au propriétaire du contrat."
@@ -924,5 +924,5 @@ msgstr "Ne sera pas exécutée"
 msgid "Yes"
 msgstr "Oui"
 
-msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it."
-msgstr "Votre identité possède le nouveau contrat. Chaque modèle ne donne au propriétaire du contrat que les pouvoirs que nomme son résumé ; toutes les autres règles sont réglées sur personne, et nul ne pourra jamais les utiliser ni les changer."
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand each of those powers to another identity, or give it up."
+msgstr "Votre identité possède le nouveau contrat. Chaque modèle ne donne au propriétaire du contrat que les pouvoirs que nomme son résumé ; toutes les autres règles sont réglées sur personne, et nul ne pourra jamais les utiliser ni les changer. Le propriétaire peut céder chacun de ces pouvoirs à une autre identité, ou y renoncer."

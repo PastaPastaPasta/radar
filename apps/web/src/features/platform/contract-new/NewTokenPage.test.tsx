@@ -4,8 +4,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import type * as ClientModule from '@/data/core/client'
 import { App } from '@/app'
 import { FixtureSdkTransport, installFixtureSdk } from '@/test/msw/sdk-transport'
-import type { ContractDraft } from './templates'
-import { TOKEN_TEMPLATES } from './token-templates'
+import type { ContractFullDto } from '@/data/sdk/methods'
+import { decodeValue } from '@/test/fixtures/sdk-codec'
+import { listSdkFixtures } from '@/test/fixtures/sdk-load'
+import { claimForOwner } from './claim'
+import { draftJson, type ContractDraft } from './templates'
+import { TOKEN_TEMPLATES, draftFromToken } from './token-templates'
 
 vi.mock('@/data/core/client', async (original) => {
   const actual = await original<typeof ClientModule>()
@@ -109,8 +113,13 @@ describe('the create-a-token page', () => {
     expect(anchor('[data-open-bridge]')).toHaveTextContent('Open in Bridge with this token')
     const { contract, network } = handOff('[data-open-bridge]')
     expect(network).toBe('mainnet')
-    expect(contract!.documentSchemas).toEqual({})
-    expect(Object.keys(contract!.tokens!)).toEqual(['0'])
+    const recorded = await listSdkFixtures('mainnet', 'contracts.fetch')
+    const source = recorded
+      .map((f) => decodeValue((f.result as { data: unknown }).data) as ContractFullDto | null)
+      .find((c) => c?.id === MAINNET_TOKEN_CONTRACT)!
+    const expected = claimForOwner(draftFromToken(source, 0)!).draft
+    expect(contract).toEqual(JSON.parse(draftJson(expected)))
+    expect(document.querySelector('[data-controls]')).toBeNull()
   })
 
   it('starts from a testnet token', async () => {

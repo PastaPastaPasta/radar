@@ -76,8 +76,8 @@ msgstr "Contrato do token {token}"
 msgid "1,000,000 tokens to the owner at registration. Nobody can mint, burn or change a rule afterwards."
 msgstr "1.000.000 de tokens para o proprietário no registro. Depois, ninguém pode cunhar, queimar nem mudar uma regra."
 
-msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token."
-msgstr "1.000.000 de tokens para o proprietário. Ninguém pode movê-los até que o proprietário retome o token."
+msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token, and the owner can pause it again at any time."
+msgstr "1.000.000 de tokens para o proprietário. Ninguém pode movê-los até que o proprietário retome o token, e o proprietário pode pausá-lo de novo a qualquer momento."
 
 msgid "A contract can hold only tokens or groups."
 msgstr "Um contrato só pode conter tokens ou grupos."
@@ -210,6 +210,9 @@ msgstr "Mudanças"
 
 msgid "Choose a version to see what it changed."
 msgstr "Escolha uma versão para ver o que ela alterou."
+
+msgid "Claimed daily"
+msgstr "Resgatado diariamente"
 
 msgid "Clear"
 msgstr "Limpar"
@@ -388,8 +391,8 @@ msgstr "O índice {index} não tem a propriedade “{field}” para ordenar."
 msgid "Indices of {type}"
 msgstr "Índices de {type}"
 
-msgid "It keeps that token’s names, decimals and description: change them in Bridge’s contract step before you register."
-msgstr "Mantém os nomes, as casas decimais e a descrição desse token: altere-os na etapa de contrato do Bridge antes de registrar."
+msgid "It keeps that token’s names, decimals, description and rules, with the changes listed below: check them in Bridge’s contract step before you register."
+msgstr "Mantém os nomes, as casas decimais, a descrição e as regras desse token, com as alterações listadas abaixo: confira-os na etapa de contrato do Bridge antes de registrar."
 
 msgid "Keeps history"
 msgstr "Guarda histórico"
@@ -561,9 +564,6 @@ msgstr "O proprietário e a data restringem as linhas à medida que carregam; o 
 
 msgid "Owner names are unavailable: the Platform SDK didn’t answer."
 msgstr "Os nomes dos proprietários não estão disponíveis: o SDK da Platform não respondeu."
-
-msgid "Paid out daily"
-msgstr "Pago diariamente"
 
 msgid "Permissions held by an identity or a group of the original contract now belong to the contract owner."
 msgstr "As permissões de uma identidade ou de um grupo do contrato original passam a pertencer ao proprietário do contrato."
@@ -924,5 +924,5 @@ msgstr "Não será executada"
 msgid "Yes"
 msgstr "Sim"
 
-msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it."
-msgstr "Sua identidade é dona do novo contrato. Cada modelo dá ao proprietário do contrato apenas os poderes que seu resumo cita; todas as outras regras ficam com ninguém, e ninguém poderá usá-las nem alterá-las."
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand each of those powers to another identity, or give it up."
+msgstr "Sua identidade é dona do novo contrato. Cada modelo dá ao proprietário do contrato apenas os poderes que seu resumo cita; todas as outras regras ficam com ninguém, e ninguém poderá usá-las nem alterá-las. O proprietário pode passar cada um desses poderes a outra identidade ou abrir mão dele."
