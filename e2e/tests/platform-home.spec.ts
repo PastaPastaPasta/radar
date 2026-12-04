@@ -10,8 +10,12 @@ const card = (page: Page, id: string) => page.locator(`#${id}`)
 
 const heading = (page: Page) => page.getByRole('heading', { level: 1, name: H1.platform })
 
-async function open(page: Page, url = '/platform'): Promise<void> {
-  await pinClockToFixtures(page)
+async function open(
+  page: Page,
+  url = '/platform',
+  pin: (page: Page) => Promise<Date> = pinClockToFixtures,
+): Promise<void> {
+  await pin(page)
   await page.goto(url)
   await expect(heading(page)).toBeVisible()
   await settled(page)
@@ -169,8 +173,7 @@ test.describe('Platform overview', () => {
   test('groups quorums by size, counts the polls and names the contracts @NX-04', async ({
     page,
   }) => {
-    await pinClockToPolls(page)
-    await open(page)
+    await open(page, '/platform', pinClockToPolls)
     await card(page, 'quorums').scrollIntoViewIfNeeded()
     await expect(card(page, 'quorums').locator('[data-quorum-sizes]')).toBeVisible()
     await expect(card(page, 'polls').locator('[data-poll-count]')).toBeVisible()
