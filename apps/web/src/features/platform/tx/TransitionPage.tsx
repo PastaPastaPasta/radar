@@ -26,6 +26,7 @@ import {
   Hash,
   KeyValue,
   Skeleton,
+  Stat,
   Time,
   TypeBadge,
   Unavailable,
@@ -41,33 +42,34 @@ export function TransitionPage({ hash }: { hash: string }) {
   const { t } = useLingui()
   const net = useNetwork()
   const valid = HASH.test(hash)
-  return (
-    <PageFrame
-      path="/platform/tx/$hash"
-      title={t`State transition`}
-      eyebrow={t`Platform`}
-      layer="platform"
-      share
-    >
-      {isDevnet(net) ? (
-        <Empty kind="unsupported-network" title={t`Platform Explorer doesn't index devnets`} />
-      ) : !valid ? (
-        <Empty
-          kind="not-found"
-          title={t`That isn't a state transition hash.`}
-          body={
-            <>
-              <span className="block">{t`A state transition is named by a hash of 64 hexadecimal characters.`}</span>
-              <code className="rx-mono">{hash}</code>
-            </>
-          }
-          action={<BlockLookup />}
-        />
-      ) : (
-        <Record hash={hash.toLowerCase()} />
-      )}
-    </PageFrame>
-  )
+  if (isDevnet(net) || !valid) {
+    return (
+      <PageFrame
+        path="/platform/tx/$hash"
+        title={t`State transition`}
+        eyebrow={t`Platform`}
+        layer="platform"
+        share
+      >
+        {isDevnet(net) ? (
+          <Empty kind="unsupported-network" title={t`Platform Explorer doesn't index devnets`} />
+        ) : (
+          <Empty
+            kind="not-found"
+            title={t`That isn't a state transition hash.`}
+            body={
+              <>
+                <span className="block">{t`A state transition is named by a hash of 64 hexadecimal characters.`}</span>
+                <code className="rx-mono">{hash}</code>
+              </>
+            }
+            action={<BlockLookup />}
+          />
+        )}
+      </PageFrame>
+    )
+  }
+  return <TransitionView hash={hash.toLowerCase()} />
 }
 
 const statusOf = (tx: PeTransaction | undefined): PeStatus => {
@@ -79,7 +81,19 @@ const statusOf = (tx: PeTransaction | undefined): PeStatus => {
       : undefined
 }
 
-function Record({ hash }: { hash: string }) {
+function StatusBadge({ tx }: { tx: PeTransaction }) {
+  const { t } = useLingui()
+  const status = statusOf(tx)
+  return status === 'success' ? (
+    <Badge tone="success">{t`Success`}</Badge>
+  ) : status === 'failed' ? (
+    <Badge tone="danger">{t`Failed`}</Badge>
+  ) : (
+    <Badge>{humanize(tx.status)}</Badge>
+  )
+}
+
+function TransitionView({ hash }: { hash: string }) {
   const { t } = useLingui()
   const net = useNetwork()
   const off = useDecentralizedOnly()
@@ -92,48 +106,100 @@ function Record({ hash }: { hash: string }) {
     retry: false,
   })
   const decoded = decodedQuery.data?.data
+  const feeNote =
+    decoded?.userFeeIncrease === undefined
+      ? undefined
+      : `×${(1 + decoded.userFeeIncrease / 100).toFixed(2)}`
 
-  if (off) {
-    return (
-      <div className="grid gap-4">
-        <Unavailable
-          source="pe"
-          title={t`The indexed details of a transition need Platform Explorer's index`}
-        />
-        <LiveResult hash={hash} indexed={undefined} />
-      </div>
-    )
-  }
   return (
-    <div className="grid gap-4">
-      {pe.isError ? (
-        <ErrorState
-          error={pe.error}
-          source="pe"
-          onRetry={() => {
-            void pe.refetch()
-          }}
-        />
-      ) : pe.isPending ? (
-        <Skeleton shape="block" height={220} />
-      ) : tx && stamp ? (
-        <Summary tx={tx} stamp={stamp} feeIncrease={decoded?.userFeeIncrease} />
+    <PageFrame
+      path="/platform/tx/$hash"
+      title={t`State transition`}
+      eyebrow={t`Platform`}
+      layer="platform"
+      share
+      record={{
+        kind: 'transition',
+        id: hash,
+        noun: t`State transition`,
+        facts:
+          tx && stamp ? (
+            <>
+              <Stat label={t`Status`} value={<StatusBadge tx={tx} />} source={stamp} />
+              <Stat
+                label={t`Block`}
+                value={
+                  tx.blockHeight == null ? (
+                    '—'
+                  ) : (
+                    <Entity
+                      kind="platform-block"
+                      id={String(tx.blockHeight)}
+                      label={formatInt(tx.blockHeight)}
+                    />
+                  )
+                }
+                note={
+                  tx.index == null ? undefined : t`Position in block: ${formatInt(tx.index + 1)}`
+                }
+                source={stamp}
+              />
+              <Stat
+                label={t`Gas used`}
+                value={tx.gasUsed == null ? '—' : formatInt(tx.gasUsed)}
+                note={feeNote}
+                source={stamp}
+              />
+              <Stat
+                label={t`Time`}
+                value={<Time ms={tx.timestamp} mode="relative" live />}
+                note={<Time ms={tx.timestamp} mode="absolute" seconds />}
+                source={stamp}
+              />
+            </>
+          ) : undefined,
+      }}
+    >
+      {off ? (
+        <div className="grid gap-4">
+          <Unavailable
+            source="pe"
+            title={t`The indexed details of a transition need Platform Explorer's index`}
+          />
+          <LiveResult hash={hash} indexed={undefined} />
+        </div>
       ) : (
-        <Card layer="platform" title={t`Not in Platform Explorer's index`}>
-          <p className="rx-note" data-not-indexed>
-            {t`Platform Explorer has no record of this transition. It may be newer than the index, or it may never have been sent. The node's answer is below.`}
-          </p>
-        </Card>
+        <div className="grid gap-4">
+          {pe.isError ? (
+            <ErrorState
+              error={pe.error}
+              source="pe"
+              onRetry={() => {
+                void pe.refetch()
+              }}
+            />
+          ) : pe.isPending ? (
+            <Skeleton shape="block" height={180} />
+          ) : tx && stamp ? (
+            <Summary tx={tx} stamp={stamp} feeIncrease={decoded?.userFeeIncrease} />
+          ) : (
+            <Card layer="platform" title={t`Not in Platform Explorer's index`}>
+              <p className="rx-note" data-not-indexed>
+                {t`Platform Explorer has no record of this transition. It may be newer than the index, or it may never have been sent. The node's answer is below.`}
+              </p>
+            </Card>
+          )}
+          <LiveResult hash={hash} indexed={statusOf(tx)} />
+          {tx && stamp ? (
+            <>
+              <Details query={decodedQuery} net={net} hasBytes={Boolean(tx.data)} stamp={stamp} />
+              <Duplicates tx={tx} stamp={stamp} />
+              <RawCard tx={tx} decoded={decoded} source={stamp} />
+            </>
+          ) : null}
+        </div>
       )}
-      <LiveResult hash={hash} indexed={statusOf(tx)} />
-      {tx && stamp ? (
-        <>
-          <Details query={decodedQuery} net={net} hasBytes={Boolean(tx.data)} stamp={stamp} />
-          <Duplicates tx={tx} stamp={stamp} />
-          <RawCard tx={tx} decoded={decoded} source={stamp} />
-        </>
-      ) : null}
-    </div>
+    </PageFrame>
   )
 }
 
@@ -148,46 +214,15 @@ function Summary({
 }) {
   const { t } = useLingui()
   const badge = transitionBadgeType(tx.type, tx.batchType)
-  const status = statusOf(tx)
   const owner = tx.owner?.identifier
   const items: Fact[] = [
     {
       label: t`Type`,
       value: badge ? <TypeBadge type={badge} /> : <Badge>{humanize(tx.type)}</Badge>,
     },
-    {
-      label: t`Status`,
-      value:
-        status === 'success' ? (
-          <Badge tone="success">{t`Success`}</Badge>
-        ) : status === 'failed' ? (
-          <Badge tone="danger">{t`Failed`}</Badge>
-        ) : (
-          <Badge>{humanize(tx.status)}</Badge>
-        ),
-    },
     ...(tx.error ? [{ label: t`Error`, value: tx.error }] : []),
-    { label: t`Hash`, value: <Hash value={tx.hash} display="wrap" /> },
-    { label: t`Time`, value: <Time ms={tx.timestamp} mode="both" seconds /> },
-    {
-      label: t`Block`,
-      value:
-        tx.blockHeight == null ? (
-          '—'
-        ) : (
-          <Entity
-            kind="platform-block"
-            id={String(tx.blockHeight)}
-            label={formatInt(tx.blockHeight)}
-          />
-        ),
-    },
-    { label: t`Position in block`, value: tx.index == null ? '—' : formatInt(tx.index + 1) },
     { label: t`Sent by`, value: owner ? <IdentityRef id={owner} /> : '—' },
-    {
-      label: t`Gas used`,
-      value: tx.gasUsed == null ? '—' : formatInt(tx.gasUsed),
-    },
+    { label: t`Position in block`, value: tx.index == null ? '—' : formatInt(tx.index + 1) },
     {
       label: t`Fee multiplier`,
       value: feeIncrease === undefined ? '—' : `×${(1 + feeIncrease / 100).toFixed(2)}`,
@@ -210,7 +245,7 @@ function Summary({
         .join(' · '),
     })
   return (
-    <Card layer="platform" title={t`State transition`} source={stamp}>
+    <Card layer="platform" title={t`Overview`} source={stamp}>
       <KeyValue columns={2} items={items} />
     </Card>
   )
@@ -277,7 +312,13 @@ function Details({
             {t`Radar could not read this transition's fields from its bytes. Its raw data is below.`}
           </p>
         ) : (
-          <Skeleton shape="block" height={140} />
+          <div aria-busy="true" className="grid gap-3">
+            <p className="rx-note flex items-center gap-2">
+              <span className="dh-spin" aria-hidden="true" />
+              {t`Decoding transition bytes…`}
+            </p>
+            <Skeleton shape="line" count={3} />
+          </div>
         )}
       </Card>
     </div>

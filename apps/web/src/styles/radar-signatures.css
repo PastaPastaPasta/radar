@@ -1071,6 +1071,9 @@
   align-items: center;
   line-height: 0;
 }
+.rx-lockmark .rx-lock {
+  color: var(--dh-good);
+}
 .rx-lockmark[data-claim='one-node'] {
   color: var(--dh-warn);
 }

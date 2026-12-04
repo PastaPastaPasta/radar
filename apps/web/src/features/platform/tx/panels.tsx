@@ -430,5 +430,9 @@ export function TypePanel({
   const body = isRecord(decoded.body) ? decoded.body : undefined
   if (!body) return null
   const Panel = PANELS[decoded.typeNumber]
-  return Panel ? <Panel body={body} net={net} /> : <Fields value={body} label={t`Fields as sent`} />
+  return Panel ? (
+    <Panel body={body} net={net} />
+  ) : (
+    <Fields value={body} label={t`Fields as sent`} collapsible={false} />
+  )
 }
