@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import { expectAccessible } from '../helpers/a11y'
-import { pinClockToFixtures } from '../helpers/clock'
+import { pinClockToFixtures, pinClockToPolls } from '../helpers/clock'
 import { horizontalOverflow, settled } from '../helpers/settled'
 import { expectReports, expectShown, expectTucked, ownMarkOf } from '../helpers/sources'
 import { expect, test } from '../helpers/test'
@@ -169,6 +169,7 @@ test.describe('Platform overview', () => {
   test('groups quorums by size, counts the polls and names the contracts @NX-04', async ({
     page,
   }) => {
+    await pinClockToPolls(page)
     await open(page)
     await card(page, 'quorums').scrollIntoViewIfNeeded()
     await expect(card(page, 'quorums').locator('[data-quorum-sizes]')).toBeVisible()
