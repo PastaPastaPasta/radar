@@ -448,6 +448,94 @@ describe('Platform overview', () => {
     expect(document.querySelector('[data-quiet-boards]')).toBeNull()
   })
 
+  it('ranks contracts by documents created and validators by blocks, in the current set and by their newest block @PE-05', async () => {
+    renderAt('/platform')
+    const figures = (el: HTMLElement) =>
+      [...el.querySelectorAll('.rx-board__fig')].map((f) => Number(f.textContent.replace(/,/g, '')))
+    const descending = (xs: number[]) => xs.every((x, i) => i === 0 || xs[i - 1]! >= x)
+
+    const docs = await ready('board-contract-documents')
+    await waitFor(() => expect(docs.querySelectorAll('[data-board] li').length).toBeGreaterThan(4))
+    expect(docs).toHaveTextContent('Most documents')
+    expect(docs).toHaveTextContent('By documents ever created, deleted ones included')
+    expect(descending(figures(docs))).toBe(true)
+    expect(within(docs).getByRole('link', { name: 'All contracts' })).toHaveAttribute(
+      'href',
+      '/contracts?sort=-docs',
+    )
+
+    const set = await ready('board-validator-set')
+    const most = await ready('board-validator-blocks')
+    await waitFor(() => expect(most.querySelectorAll('[data-board] li').length).toBeGreaterThan(4))
+    for (const board of [set, most]) {
+      expect(descending(figures(board))).toBe(true)
+      const node = board.querySelector('[data-board] li [data-entity="evonode"]')!
+      expect(node.closest('a') ?? node.querySelector('a')).toHaveAttribute(
+        'href',
+        expect.stringMatching(/^\/mn\/[0-9a-f]{64}\?tab=platform$/i),
+      )
+    }
+    // Every validator ever seen includes the current set, so its leader proposed at least as many blocks.
+    expect(figures(most)[0]).toBeGreaterThanOrEqual(figures(set)[0]!)
+
+    const recent = await ready('board-validator-recent')
+    await waitFor(() =>
+      expect(recent.querySelectorAll('[data-board] li').length).toBeGreaterThan(4),
+    )
+    const ids = [...recent.querySelectorAll('[data-board] [data-entity="evonode"]')].map((el) =>
+      el.getAttribute('data-id')!.toLowerCase(),
+    )
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+
+  it('finds the most blocks among every validator from the current set’s tenth, reading every page @PE-05', async () => {
+    const PE = 'https://api.pe.dashhq.org'
+    const hex = (n: number) => n.toString(16).padStart(64, '0')
+    const validator = (n: number, blocks: number) => ({
+      proTxHash: hex(n),
+      isActive: false,
+      proposedBlocksAmount: blocks,
+    })
+    const asked: URLSearchParams[] = []
+    server.use(
+      http.get(`${PE}/validators`, ({ request }) => {
+        const q = new URL(request.url).searchParams
+        if (q.get('isActive') === 'true' && q.get('limit') === '100')
+          return HttpResponse.json({
+            pagination: { page: 1, limit: 100, total: 12 },
+            resultSet: Array.from({ length: 12 }, (_, i) => ({
+              ...validator(i + 1, 100 - i * 5),
+              isActive: true,
+            })),
+          })
+        if (!q.has('blocks_proposed_min')) return undefined
+        asked.push(q)
+        const page = Number(q.get('page'))
+        const rows =
+          page === 1
+            ? Array.from({ length: 100 }, (_, i) => validator(200 + i, 55 + (i % 3)))
+            : [validator(999, 400), validator(998, 55)]
+        return HttpResponse.json({
+          pagination: { page, limit: 100, total: 102 },
+          resultSet: rows,
+        })
+      }),
+    )
+    renderAt('/platform')
+    const most = await ready('board-validator-blocks')
+    await waitFor(() =>
+      expect(most.querySelector('[data-board] li .rx-board__fig')).toHaveTextContent('400'),
+    )
+    expect(asked.map((q) => [q.get('blocks_proposed_min'), q.get('page')])).toEqual([
+      ['55', '1'],
+      ['55', '2'],
+    ])
+    expect(most.querySelector('[data-board] li [data-entity="evonode"]')).toHaveAttribute(
+      'data-id',
+      hex(999),
+    )
+  })
+
   it('counts validators, linking to the platform masternode view @PE-06', async () => {
     renderAt('/platform')
     const validators = await card('validators')
@@ -527,6 +615,7 @@ describe('Platform overview', () => {
     expect(document.querySelector('[data-epoch-rewards]')).toBeNull()
     expect(document.getElementById('pulse')).toBeNull()
     expect(document.getElementById('chart-transitions')).toBeNull()
+    expect(document.querySelector('[data-leaderboards]')).toBeNull()
     expect(hosted).toEqual([])
     await waitFor(() => expect(document.querySelector('#vitals .rx-amt .rx-fiat')).toBeNull())
   })

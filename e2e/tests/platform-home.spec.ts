@@ -336,6 +336,40 @@ test.describe('Platform overview', () => {
     await expectAccessible(page)
   })
 
+  test('ranks contracts by documents and validators by blocks, now and by their newest block @PE-05', async ({
+    page,
+  }) => {
+    await open(page)
+    const boards = page.locator('[data-leaderboards]')
+    await boards.scrollIntoViewIfNeeded()
+    await settled(page)
+    const docs = card(page, 'board-contract-documents')
+    await expect(docs.locator('[data-board] li:visible')).toHaveCount(isPhone(page) ? 5 : 10)
+    await expect(docs.locator('[data-board] li').first()).toContainText('DPNS')
+    await expect(docs.getByRole('link', { name: 'All contracts' })).toHaveAttribute(
+      'href',
+      '/contracts?sort=-docs',
+    )
+    for (const id of ['board-validator-blocks', 'board-validator-set', 'board-validator-recent']) {
+      const board = card(page, id)
+      await board.scrollIntoViewIfNeeded()
+      await expect(board).toHaveAttribute('data-state', 'ready')
+      await expect(board.locator('[data-board] li:visible')).toHaveCount(isPhone(page) ? 5 : 10)
+      await expect(board.locator('[data-board] li a[href^="/mn/"]').first()).toHaveAttribute(
+        'href',
+        /^\/mn\/[0-9a-f]{64}\?tab=platform$/i,
+      )
+    }
+    const top = async (id: string) =>
+      Number(
+        (await card(page, id).locator('.rx-board__fig').first().textContent())!.replace(/,/g, ''),
+      )
+    expect(await top('board-validator-blocks')).toBeGreaterThanOrEqual(
+      await top('board-validator-set'),
+    )
+    await expectAccessible(page)
+  })
+
   test('counts validators, linking to the platform masternode view @PE-06', async ({ page }) => {
     await open(page)
     const validators = card(page, 'validators')
@@ -440,6 +474,10 @@ test.describe('Platform overview', () => {
     await expect(page.locator('[data-group="short"] #board-tokens')).toBeVisible()
     await expect(page.locator('#board-tokens li')).toHaveCount(2)
     await expect(page.locator('[data-board="board-contracts"]')).toHaveAttribute(
+      'data-layout',
+      'half',
+    )
+    await expect(page.locator('[data-board="board-validator-recent"]')).toHaveAttribute(
       'data-layout',
       'wide',
     )

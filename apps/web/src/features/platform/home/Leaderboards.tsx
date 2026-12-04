@@ -7,16 +7,20 @@ import { rangeWindow } from '@/data/pe/params'
 import { peQueries } from '@/data/pe/queries'
 import { Entity, IdentityRef, PageLink, useNetwork } from '@/features/entity'
 import { formatInt } from '@/lib/format'
-import { Amount, Card, SegFilter, queryView, stampsOf } from '@/ui'
+import { Amount, Card, SegFilter, Time, queryView, stampsOf } from '@/ui'
 import { arrangeBoards, type Placement } from './arrange'
 import { keepWithinNetwork } from './queries'
-import { BOARD_PAGE, boardRows, type Ranked } from './rank'
+import { BOARD_PAGE, boardRows, newestFirst, topFloor, type Ranked } from './rank'
 
 const TOP = 10
 /** The span the activity boards count over, the one PE's own trend lists use. */
 const SPAN = '30d'
 /** The window's ends move on a 5-minute grid, so an answer is as fresh as it can be for 5 minutes. */
 const SPAN_FRESH_MS = 5 * 60_000
+/** PE's largest page: every validator in the current set, which is about a hundred. */
+const SET_PAGE = { isActive: true, limit: 100 } as const
+/** The newest blocks, the page the blocks list opens on, whose proposers are the recently active validators. */
+const NEWEST_BLOCKS = { limit: 25, order: 'desc', page: 1 } as const
 
 interface BoardRow {
   key: string
@@ -30,6 +34,8 @@ interface Board {
   title: string
   unit: string
   query: UseQueryResult<Sourced<unknown>>
+  /** The read this board's query waits for, whose failure is the board's. */
+  after?: UseQueryResult<unknown>
   /** Every row above zero, merged by key and ranked. */
   ranked: Ranked<BoardRow>[]
   figure: (value: bigint | number) => ReactNode
@@ -53,7 +59,7 @@ function board<T>({
 const count = (v: bigint | number) => formatInt(Number(v))
 
 function BoardCard({
-  board: { id, title, unit, query, ranked, figure, none, actions },
+  board: { id, title, unit, query, after, ranked, figure, none, actions },
   place: { group, order, span, shown },
 }: {
   board: Board
@@ -67,7 +73,7 @@ function BoardCard({
         layer="platform"
         title={title}
         subtitle={unit}
-        {...queryView(query)}
+        {...queryView(query, after)}
         source={stampsOf(query.data)}
         actions={actions}
         className="rx-board"
@@ -123,7 +129,33 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
     }),
     enabled: active,
   })
+  const documents = useQuery({
+    ...peQueries.dataContracts(net, { limit: TOP, order: 'desc', order_by: 'documents_count' }),
+    enabled: active,
+  })
+  const currentSet = useQuery({ ...peQueries.validators(net, SET_PAGE), enabled: active })
+  const floor = currentSet.data
+    ? topFloor(
+        currentSet.data.data.items.map((v) => v.proposedBlocksAmount ?? 0),
+        TOP,
+      )
+    : undefined
+  const mostBlocks = useQuery({
+    ...peQueries.validatorsWithBlocks(net, floor ?? 1),
+    enabled: active && floor !== undefined,
+  })
+  const newest = useQuery({ ...peQueries.blocks(net, NEWEST_BLOCKS), enabled: active })
   const quiet = t`No activity in the last 30 days.`
+  const evonodes = (
+    <PageLink to="/masternodes" search={{ view: 'platform' }} className="rx-go">
+      {t`All evonodes`}
+    </PageLink>
+  )
+  const byBlocks = (v: { proTxHash: string; proposedBlocksAmount?: number | null }) => ({
+    key: v.proTxHash.toLowerCase(),
+    who: <Entity kind="evonode" id={v.proTxHash} />,
+    value: v.proposedBlocksAmount ?? 0,
+  })
 
   const boards = [
     board({
@@ -198,6 +230,25 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
       ),
     }),
     board({
+      id: 'board-contract-documents',
+      title: t`Most documents`,
+      unit: t`By documents ever created, deleted ones included`,
+      query: documents,
+      rows: (page) =>
+        page.items.map((r) => ({
+          key: r.identifier,
+          who: <Entity kind="contract" id={r.identifier} />,
+          value: r.documentsCount ?? 0,
+        })),
+      figure: count,
+      none: t`No contract has documents yet.`,
+      actions: (
+        <PageLink to="/contracts" search={{ sort: '-docs' }} className="rx-go">
+          {t`All contracts`}
+        </PageLink>
+      ),
+    }),
+    board({
       id: 'board-tokens',
       title: t`Trending tokens`,
       unit: t`By token actions in the last 30 days`,
@@ -215,6 +266,42 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
           {t`All tokens`}
         </PageLink>
       ),
+    }),
+    board({
+      id: 'board-validator-blocks',
+      title: t`Most blocks proposed`,
+      unit: t`Every validator Platform Explorer has seen, by blocks proposed`,
+      query: mostBlocks,
+      after: currentSet,
+      rows: (validators) => validators.map(byBlocks),
+      figure: count,
+      none: t`No validator has proposed a block yet.`,
+      actions: evonodes,
+    }),
+    board({
+      id: 'board-validator-set',
+      title: t`Current validator set`,
+      unit: t`The validators active now, by blocks proposed`,
+      query: currentSet,
+      rows: (page) => page.items.map(byBlocks),
+      figure: count,
+      none: t`No validator in the current set has proposed a block yet.`,
+      actions: evonodes,
+    }),
+    board({
+      id: 'board-validator-recent',
+      title: t`Recently active validators`,
+      unit: t`By the newest block they proposed`,
+      query: newest,
+      rows: (page) =>
+        newestFirst(page.items.map((b) => b.header)).map((h) => ({
+          key: h.validator.toLowerCase(),
+          who: <Entity kind="evonode" id={h.validator} />,
+          value: h.timestamp,
+        })),
+      figure: (ms) => <Time ms={Number(ms)} />,
+      none: t`Platform Explorer has indexed no block yet.`,
+      actions: evonodes,
     }),
   ]
 

@@ -70,3 +70,23 @@ export function boardRows<T extends { key: string; value: bigint | number }>(
     byKey,
   )
 }
+
+/**
+ * The figure the `top`-th highest positive value reaches, or 1 when fewer than `top` are positive: at least `top`
+ * items reach it, so every item of a wider set's top `top` does too.
+ */
+export function topFloor(values: readonly number[], top: number): number {
+  const positive = values.filter((v) => v > 0).sort((a, b) => b - a)
+  return positive.length >= top ? positive[top - 1]! : 1
+}
+
+/** One block per validator, the newest it proposed, from blocks listed newest first. */
+export function newestFirst<T extends { validator: string }>(blocks: readonly T[]): T[] {
+  const seen = new Set<string>()
+  return blocks.filter((b) => {
+    const key = b.validator.toLowerCase()
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+}

@@ -1,12 +1,30 @@
 import { queryOptions } from '@tanstack/react-query'
 import type { NetworkId } from '@/lib/network'
-import { mapSourced, type Sourced } from '../envelope'
+import { mapSourced, stampOf, type Sourced } from '../envelope'
+import type { Page } from '../page'
 import type { PlatformTip } from '../sdk/queries'
 import { peKeys } from '../query/keys'
 import { dataClass, POLL_MS } from '../query/stale'
 import { pe } from './client'
 import type { PeQuery, PeRange, PeTimeframe } from './params'
-import type { PeStatus } from './schemas'
+import type { PeStatus, PeValidator } from './schemas'
+
+/** PE answers at most this many validators per call. */
+const VALIDATORS_PAGE = 100
+/** More pages than any network has validators for; a runaway answer stops here. */
+const MAX_VALIDATOR_PAGES = 8
+
+/** Several pages read as one answer: the newest of their times, and a height only when there is one page. */
+function joinPages<T>(answers: readonly Sourced<Page<T>>[]): Sourced<T[]> {
+  const last = stampOf(answers[answers.length - 1]!)
+  return {
+    ...last,
+    asOf: Math.max(...answers.map((a) => a.asOf)),
+    fetchedAt: Math.max(...answers.map((a) => a.fetchedAt)),
+    height: answers.length === 1 ? last.height : undefined,
+    data: answers.flatMap((a) => a.data.items),
+  }
+}
 
 const params = (q: PeQuery): Record<string, string | number | boolean | undefined> => {
   const out: Record<string, string | number | boolean | undefined> = {}
@@ -128,6 +146,31 @@ export const peQueries = {
   identityTokens: child('identity-tokens', (n, id, q, sig) => pe.identityTokens(n, id, q, sig)),
   activeIdentities: list('identities-active', (n, q, sig) => pe.activeIdentities(n, q, sig)),
   validators: list('validators', (n, q, sig) => pe.validators(n, q, sig)),
+  /**
+   * Every validator that proposed at least `min` blocks, all pages read. PE cannot sort validators by blocks, so a
+   * ranking asks for those at or above a count enough of them reach, and sorts them itself.
+   */
+  validatorsWithBlocks: (net: NetworkId, min: number) =>
+    queryOptions({
+      queryKey: peKeys(net, 'validators-with-blocks', { min }),
+      queryFn: async ({ signal }): Promise<Sourced<PeValidator[]>> => {
+        const answers: Sourced<Page<PeValidator>>[] = []
+        let read = 0
+        for (let page = 1; page <= MAX_VALIDATOR_PAGES; page++) {
+          const answer = await pe.validators(
+            net,
+            { blocks_proposed_min: min, limit: VALIDATORS_PAGE, page },
+            signal,
+          )
+          answers.push(answer)
+          read += answer.data.items.length
+          if (answer.data.items.length < VALIDATORS_PAGE || read >= (answer.data.total ?? read))
+            break
+        }
+        return joinPages(answers)
+      },
+      ...dataClass('index'),
+    }),
   validator: (net: NetworkId, proTxHash: string) =>
     queryOptions({
       queryKey: peKeys(net, 'validator', { proTxHash: proTxHash.toLowerCase() }),
