@@ -117,7 +117,7 @@ export function PlatformCharts({ range, active }: { range: ChartRangeSearch; act
   const typeData = types.data ? typeRows(types.data.data, typeLabel) : []
   const pool = poolSeries(shield.data?.data ?? [], unshield.data?.data ?? [])
   const dashText = (v: number) => t`${formatNumber(v, { maximumFractionDigits: 2 })} DASH`
-  const { label, phrase } = win
+  const { label, words } = win
 
   return (
     <div className="rx-pile" data-charts>
@@ -151,7 +151,7 @@ export function PlatformCharts({ range, active }: { range: ChartRangeSearch; act
             view={viewOf(txs)}
             source={stampsOf(txs.data)}
             empty={txData.length === 0 ? t`No transitions in this range` : undefined}
-            label={t`Transitions per interval, ${phrase}`}
+            label={words.transitions}
             updating={updating(txs)}
             option={timeOption(
               txData.map((p) => p.t),
@@ -170,7 +170,7 @@ export function PlatformCharts({ range, active }: { range: ChartRangeSearch; act
             view={viewOf(identities)}
             source={stampsOf(identities.data)}
             empty={idData.length === 0 ? t`No identity history in this range` : undefined}
-            label={t`Registered identities, ${phrase}`}
+            label={words.identities}
             updating={updating(identities)}
             option={timeOption(
               idData.map((p) => p.t),
@@ -189,7 +189,7 @@ export function PlatformCharts({ range, active }: { range: ChartRangeSearch; act
             view={viewOf(types)}
             source={stampsOf(types.data)}
             empty={typeData.length === 0 ? t`No transitions in this range` : undefined}
-            label={t`Transitions by type, ${phrase}`}
+            label={words.types}
             updating={updating(types)}
             option={barsOption(
               typeData.map((r) => r[0]),
@@ -218,7 +218,7 @@ export function PlatformCharts({ range, active }: { range: ChartRangeSearch; act
             }
             source={stampsOf(shield.data, unshield.data)}
             empty={pool.times.length === 0 ? t`Nothing shielded in this range` : undefined}
-            label={t`Shielded and unshielded amounts, ${phrase}`}
+            label={words.amounts}
             updating={updating(shield, unshield)}
             option={timeOption(
               pool.times,

@@ -285,7 +285,7 @@ test.describe('Platform overview', () => {
     await expect(rows('chart-transitions')).toHaveCount(52)
     await expect(card(page, 'chart-types').getByRole('img')).toHaveAttribute(
       'aria-label',
-      'Transitions by type, over the last 1 y',
+      'Transitions by type over the last year',
     )
 
     await range.getByRole('button', { name: 'All' }).click()

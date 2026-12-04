@@ -35,7 +35,7 @@ export function ShieldedChart({ range }: { range: ChartRangeSearch }) {
     ...untilKnown(peQueries.unshieldHistory(net, span), win.span !== undefined),
     ...keep,
   })
-  const { label, phrase } = win
+  const { label, words } = win
   const pool = useMemo(
     () => poolSeries(shield.data?.data ?? [], unshield.data?.data ?? []),
     [shield.data, unshield.data],
@@ -76,7 +76,7 @@ export function ShieldedChart({ range }: { range: ChartRangeSearch }) {
           id="chart-shielded"
           layer="platform"
           title={t`Shielded and unshielded`}
-          subtitle={t`In DASH, ${phrase}.`}
+          subtitle={words.inDash}
           source={stampsOf(shield.data, unshield.data)}
           actions={
             <RangePicker
@@ -121,7 +121,7 @@ export function ShieldedChart({ range }: { range: ChartRangeSearch }) {
             <Chart
               option={option}
               height={260}
-              label={t`Shielded and unshielded amounts, ${phrase}`}
+              label={words.amounts}
               loading={!shield.data || !unshield.data}
               updating={
                 shield.isPlaceholderData ||

@@ -1,33 +1,33 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.pe.dashhq.org/transactions/statistic?timestamp_start=2026-10-01T00%3A00%3A00.000Z&timestamp_end=2026-11-24T21%3A15%3A00.000Z"
+    "url": "https://api.pe.dashhq.org/transactions/statistic?timestamp_start=2026-10-01T00%3A00%3A00.000Z&timestamp_end=2026-11-25T00%3A00%3A00.000Z"
   },
   "recordedAt": "2026-11-24T20:50:00.000Z",
   "status": 200,
   "headers": { "content-type": "application/json; charset=utf-8" },
   "body": [
-    { "transactionType": "DATA_CONTRACT_CREATE", "count": 16 },
+    { "transactionType": "DATA_CONTRACT_CREATE", "count": 17 },
     {
       "transactionType": "BATCH",
-      "count": 3849,
+      "count": 3900,
       "batchTypes": [
         { "batchType": "DOCUMENT_REPLACE", "count": 2614 },
-        { "batchType": "DOCUMENT_CREATE", "count": 1132 },
+        { "batchType": "DOCUMENT_CREATE", "count": 1182 },
         { "batchType": "DOCUMENT_UPDATE_PRICE", "count": 63 },
         { "batchType": "TOKEN_TRANSFER", "count": 20 },
         { "batchType": "DOCUMENT_DELETE", "count": 8 },
         { "batchType": "DOCUMENT_TRANSFER", "count": 6 },
-        { "batchType": "DOCUMENT_INDEX_ONLY_DELETE", "count": 2 },
+        { "batchType": "DOCUMENT_INDEX_ONLY_DELETE", "count": 3 },
         { "batchType": "TOKEN_MINT", "count": 2 },
         { "batchType": "TOKEN_MINT_TO_POOL", "count": 1 },
         { "batchType": "TOKEN_SHIELD", "count": 1 }
       ]
     },
-    { "transactionType": "IDENTITY_CREATE", "count": 81 },
-    { "transactionType": "IDENTITY_TOP_UP", "count": 29 },
-    { "transactionType": "IDENTITY_UPDATE", "count": 60 },
-    { "transactionType": "IDENTITY_CREDIT_WITHDRAWAL", "count": 1138 },
+    { "transactionType": "IDENTITY_CREATE", "count": 84 },
+    { "transactionType": "IDENTITY_TOP_UP", "count": 30 },
+    { "transactionType": "IDENTITY_UPDATE", "count": 69 },
+    { "transactionType": "IDENTITY_CREDIT_WITHDRAWAL", "count": 1139 },
     { "transactionType": "IDENTITY_CREDIT_TRANSFER", "count": 9 },
     { "transactionType": "MASTERNODE_VOTE", "count": 1663 },
     { "transactionType": "IDENTITY_CREDIT_TRANSFER_TO_ADDRESS", "count": 5 },
@@ -37,10 +37,10 @@
     { "transactionType": "ADDRESS_FUNDING_FROM_ASSET_LOCK", "count": 18 },
     { "transactionType": "ADDRESS_CREDIT_WITHDRAWAL", "count": 10 },
     { "transactionType": "SHIELD", "count": 12 },
-    { "transactionType": "SHIELDED_TRANSFER", "count": 182 },
+    { "transactionType": "SHIELDED_TRANSFER", "count": 183 },
     { "transactionType": "UNSHIELD", "count": 54 },
-    { "transactionType": "SHIELD_FROM_ASSET_LOCK", "count": 643 },
-    { "transactionType": "SHIELDED_WITHDRAWAL", "count": 431 },
+    { "transactionType": "SHIELD_FROM_ASSET_LOCK", "count": 649 },
+    { "transactionType": "SHIELDED_WITHDRAWAL", "count": 433 },
     { "transactionType": "IDENTITY_CREATE_FROM_SHIELDED_POOL", "count": 22 },
     { "transactionType": "SHIELD_FROM_IDENTITY", "count": 1 },
     { "transactionType": "IDENTITY_TOP_UP_FROM_SHIELDED_POOL", "count": 1 },

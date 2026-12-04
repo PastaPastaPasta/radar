@@ -181,7 +181,7 @@ describe('Shielded pool', () => {
     const chart = await card('chart-shielded')
     await waitFor(() => expect(chart.querySelectorAll('tbody tr').length).toBeGreaterThan(20))
     expect(screen.getByRole('button', { name: '6 m' })).toHaveAttribute('aria-pressed', 'true')
-    expect(chart).toHaveTextContent('In DASH, over the last 6 m.')
+    expect(chart).toHaveTextContent('In DASH, over the last 6 months.')
   })
 
   it('reads a custom range of days for the shield history @PE-04', async () => {

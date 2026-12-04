@@ -43,26 +43,30 @@ const STEPS: readonly (readonly [upTo: number, step: number])[] = [
 ]
 const MAX_BUCKETS = 60
 
-/** How many buckets a span of `ms` is cut into, at most 60. */
-export function spanBuckets(ms: number): number {
+/** The length of one bucket of a span of `ms`: a whole hour, quarter day, day, week or month, or whole days past 60 months. */
+export function spanStep(ms: number): number {
   const step = STEPS.find(([upTo]) => ms <= upTo)?.[1] ?? 30 * DAY
-  return Math.min(MAX_BUCKETS, Math.max(1, Math.ceil(ms / step)))
+  return ms / step <= MAX_BUCKETS ? step : Math.ceil(ms / MAX_BUCKETS / DAY) * DAY
 }
 
 const GRID = 5 * 60_000
 
-/** Where a range starts and ends in ms and how many buckets it holds; undefined for a name it does not know. */
+/**
+ * Where a range starts and ends in ms and how many buckets it holds; undefined for a name it does not know. A span is
+ * cut into whole buckets from its start, a day's or longer starting at midnight UTC; the last bucket runs on past
+ * now (or past the span's end), so today has a bucket of its own and every bucket is the same whole length.
+ */
 export function rangeBounds(
   range: PeRange,
   now: number = Date.now(),
 ): { start: number; end: number; buckets: number } | undefined {
   const grid = Math.floor(now / GRID) * GRID
   if (typeof range !== 'string') {
+    const step = spanStep(Math.max((range.to ?? grid) - range.from, GRID))
+    const start = step >= DAY ? Math.floor(range.from / DAY) * DAY : range.from
     const end = Math.min(range.to ?? grid, grid)
-    const start = Math.min(range.from, end - GRID)
-    const buckets = spanBuckets(end - start)
-    const whole = buckets * 60_000
-    return { start, end: start + Math.ceil((end - start) / whole) * whole, buckets }
+    const buckets = Math.max(1, Math.ceil((end - start) / step))
+    return { start, end: start + buckets * step, buckets }
   }
   const spec = RANGE_SPECS[range]
   return spec ? { start: grid - spec.span, end: grid, buckets: spec.buckets } : undefined
@@ -81,9 +85,8 @@ export function rangeWindow(range: PeRange, now: number = Date.now()): PeQuery {
 /**
  * PE ignores `timeframe` on its history and stats reads (every name answers with the last hour in 5-minute
  * buckets); it honours a time window and a bucket count. The window ends on a 5-minute grid, so the shield and
- * unshield reads, made a moment apart, cut identical buckets. A span ending after now is cut at now, since PE
- * answers for the future too; its end then moves on to a whole minute per bucket, as PE leaves the last bucket out
- * of a window its buckets do not divide into whole seconds.
+ * unshield reads, made a moment apart, cut identical buckets. Every bucket is a whole number of minutes long: PE
+ * leaves the last bucket out of a window its buckets do not divide into whole seconds.
  */
 export function rangeQuery(range: PeRange, now: number = Date.now(), intervals?: number): PeQuery {
   const b = rangeBounds(range, now)

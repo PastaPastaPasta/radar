@@ -266,7 +266,7 @@ describe('Platform overview', () => {
     )
     expect(types.querySelector('[role="img"]')).toHaveAttribute(
       'aria-label',
-      'Transitions by type, over the last 1 y',
+      'Transitions by type over the last year',
     )
     await ready('chart-transitions')
 
@@ -294,7 +294,7 @@ describe('Platform overview', () => {
     expect(screen.getByLabelText('Dates (UTC) to')).toHaveValue('2026-10-31')
     await waitFor(() => expect(txs.querySelectorAll('tbody tr')).toHaveLength(31))
     expect(txs.querySelector('[role="img"]')?.getAttribute('aria-label')).toMatch(
-      /^Transitions per interval, from 1 Oct 2026 to 31 Oct 2026 \(UTC\)$/,
+      /^Transitions per interval from 1 Oct 2026 to 31 Oct 2026 \(UTC\)$/,
     )
   })
 
@@ -348,7 +348,7 @@ describe('Platform overview', () => {
       expect(txs.querySelector('figure')).not.toHaveAttribute('aria-busy')
       expect(txs.querySelector('[role="img"]')).toHaveAttribute(
         'aria-label',
-        'Transitions per interval, since the first block',
+        'Transitions per interval since the first block',
       )
       expect(txs.querySelector('tbody tr th, tbody tr td')?.textContent).toMatch(/2024/)
     } finally {

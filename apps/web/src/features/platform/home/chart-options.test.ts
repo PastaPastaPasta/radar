@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { rangeBounds, type PeRange } from '@/data/pe/params'
 import { CHART_RANGES, daySpan, isFixedRange } from '@/lib/chart-range'
-import { barsOption, bucketLabeller, timeOption } from './chart-options'
+import { barsOption, bucketLabeller as styled, labelStyle, timeOption } from './chart-options'
+
+const bucketLabeller = (range: PeRange, now: number, utc?: boolean) =>
+  styled(labelStyle(range, now), utc)
 
 const NOW = Date.UTC(2026, 10, 14, 22, 33)
 const GENESIS = Date.parse('2024-08-27T21:52:12.000Z')
@@ -50,6 +53,8 @@ describe('chart options @PE-04', () => {
     expect(label(Date.UTC(2026, 9, 1))).toMatch(/1/)
     expect(label(Date.UTC(2026, 9, 1))).toBe(label(Date.UTC(2026, 9, 1, 23, 59)))
     const oneDay = bucketLabeller(daySpan('2026-10-01', '2026-10-01'), NOW, true)
+    expect(labelStyle(daySpan('2026-11-05', '2026-12-04'), Date.UTC(2026, 11, 4, 13))).toBe('day')
+    expect(labelStyle({ from: GENESIS }, NOW)).toBe(labelStyle({ from: GENESIS }, NOW + 86_400_000))
     expect(oneDay(Date.UTC(2026, 9, 1, 0))).not.toBe(oneDay(Date.UTC(2026, 9, 1, 1)))
   })
 

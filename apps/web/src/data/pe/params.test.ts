@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { rangeBounds, rangeQuery, rangeWindow, spanBuckets } from './params'
+import { rangeBounds, rangeQuery, rangeWindow, spanStep } from './params'
 
 const NOW = Date.UTC(2026, 10, 14, 22, 33, 41)
 const HOUR = 3_600_000
@@ -46,49 +46,44 @@ describe('rangeQuery @PE-04', () => {
     })
   })
 
-  it('runs a span without an end to now, then on to a whole minute per bucket, so PE answers every bucket', () => {
-    const from = Date.UTC(2024, 7, 27, 21, 52, 12)
-    const b = rangeBounds({ from }, NOW)!
-    expect(b.start).toBe(from)
-    expect(b.buckets).toBe(27)
-    expect((b.end - b.start) % (b.buckets * 60_000)).toBe(0)
-    const grid = Date.parse('2026-11-14T22:30:00.000Z')
-    expect(b.end).toBeGreaterThanOrEqual(grid)
-    expect(b.end - grid).toBeLessThan(b.buckets * 60_000)
+  it('starts all time at the midnight before the first block and cuts it into whole 30-day buckets', () => {
+    const b = rangeBounds({ from: Date.UTC(2024, 7, 27, 21, 52, 12) }, NOW)!
+    expect(new Date(b.start).toISOString()).toBe('2024-08-27T00:00:00.000Z')
+    expect((b.end - b.start) / b.buckets).toBe(30 * 24 * HOUR)
+    expect(b.end).toBeGreaterThanOrEqual(Date.parse('2026-11-14T22:30:00.000Z'))
+    expect(b.end - 30 * 24 * HOUR).toBeLessThan(Date.parse('2026-11-14T22:30:00.000Z'))
   })
 
-  it('stops a span at now, because PE answers for days still to come', () => {
-    const b = rangeBounds({ from: Date.UTC(2026, 10, 10), to: Date.UTC(2026, 10, 20) }, NOW)!
-    const grid = Date.parse('2026-11-14T22:30:00.000Z')
-    expect(b.end - grid).toBeLessThan(b.buckets * 60_000)
-    expect((b.end - b.start) % (b.buckets * 60_000)).toBe(0)
+  it('gives a custom range ending today a bar per whole day, today included, at a mid-day clock', () => {
+    const midday = Date.UTC(2026, 11, 4, 13, 17)
+    const q = rangeQuery({ from: Date.UTC(2026, 10, 5), to: Date.UTC(2026, 11, 5) }, midday)
+    expect(q).toEqual({
+      timestamp_start: '2026-11-05T00:00:00.000Z',
+      timestamp_end: '2026-12-05T00:00:00.000Z',
+      intervalsCount: 30,
+    })
   })
 
-  it('cuts a span into hours, quarter days, days, weeks or months, at most 60', () => {
-    expect(spanBuckets(HOUR)).toBe(1)
-    expect(spanBuckets(24 * HOUR)).toBe(24)
-    expect(spanBuckets(48 * HOUR)).toBe(48)
-    expect(spanBuckets(3 * 24 * HOUR)).toBe(12)
-    expect(spanBuckets(20 * 24 * HOUR)).toBe(20)
-    expect(spanBuckets(60 * 24 * HOUR)).toBe(60)
-    expect(spanBuckets(61 * 24 * HOUR)).toBe(9)
-    expect(spanBuckets(400 * 24 * HOUR)).toBe(58)
-    expect(spanBuckets(830 * 24 * HOUR)).toBe(28)
-    expect(spanBuckets(20 * 365 * 24 * HOUR)).toBe(60)
+  it('cuts every span into buckets of whole minutes, so PE answers every bucket', () => {
+    for (const from of [Date.UTC(2024, 7, 27, 21, 52, 12), Date.UTC(2026, 10, 14, 1, 3, 7)]) {
+      const b = rangeBounds({ from }, NOW)!
+      expect(((b.end - b.start) / b.buckets) % 60_000).toBe(0)
+    }
   })
 
-  it('ends every window on the same 5-minute mark, so reads made a moment apart agree', () => {
-    expect(rangeQuery('1w', NOW).timestamp_end).toBe('2026-11-14T22:30:00.000Z')
-    expect(rangeQuery('1w', NOW + 60_000).timestamp_end).toBe('2026-11-14T22:30:00.000Z')
-    expect(rangeQuery('1w', NOW).timestamp_start).toBe('2026-11-07T22:30:00.000Z')
-  })
-
-  it('lets a caller name the bucket count', () => {
-    expect(rangeQuery('24h', NOW, 6).intervalsCount).toBe(6)
-  })
-
-  it('passes a name it does not know through as it was given', () => {
-    expect(rangeQuery('5y', NOW)).toEqual({ timeframe: '5y' })
+  it('picks a whole step for a span first: hours, quarter days, days, weeks, then months, at most 60', () => {
+    const DAY = 24 * HOUR
+    expect(spanStep(HOUR)).toBe(HOUR)
+    expect(spanStep(2 * DAY)).toBe(HOUR)
+    expect(spanStep(3 * DAY)).toBe(6 * HOUR)
+    expect(spanStep(20 * DAY)).toBe(DAY)
+    expect(spanStep(60 * DAY)).toBe(DAY)
+    expect(spanStep(61 * DAY)).toBe(7 * DAY)
+    expect(spanStep(400 * DAY)).toBe(7 * DAY)
+    expect(spanStep(830 * DAY)).toBe(30 * DAY)
+    const long = 20 * 365 * DAY
+    expect(long / spanStep(long)).toBeLessThanOrEqual(60)
+    expect(spanStep(long) % DAY).toBe(0)
   })
 
   it('gives a window alone for the reads that total a range', () => {

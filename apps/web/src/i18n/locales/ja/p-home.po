@@ -304,11 +304,6 @@ msgstr "お使いの端末で計算した数値"
 msgid "Find on Platform"
 msgstr "Platform で検索"
 
-#. placeholder {0}: day(span.from)
-#. placeholder {1}: day((span.to ?? span.from) - 1)
-msgid "from {0} to {1} (UTC)"
-msgstr "{0}〜{1}（UTC）"
-
 msgid "Getting tight"
 msgstr "余裕が少なくなっています"
 
@@ -350,6 +345,15 @@ msgstr "アイデンティティ ID、name.dash、トークン ID、またはエ
 
 msgid "Identity ID, name.dash, token ID or epoch number"
 msgstr "アイデンティティ ID、name.dash、トークン ID、またはエポック番号"
+
+msgid "In DASH, {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}."
+msgstr "DASH 建て、{r, select, 24h {直近24時間} 3d {直近3日間} 1w {直近1週間} 1m {直近30日間} 3m {直近3か月} 6m {直近6か月} other {直近1年}}。"
+
+msgid "In DASH, from {first} to {last} (UTC)."
+msgstr "DASH 建て、{first}〜{last}（UTC）。"
+
+msgid "In DASH, since the first block."
+msgstr "DASH 建て、最初のブロック以降。"
 
 msgid "In sync"
 msgstr "同期済み"
@@ -535,10 +539,6 @@ msgstr "このモードではオフ"
 msgid "On the chain"
 msgstr "チェーン上"
 
-#. placeholder {0}: names[range]
-msgid "over the last {0}"
-msgstr "直近 {0}"
-
 msgid "Paused"
 msgstr "一時停止中"
 
@@ -641,8 +641,14 @@ msgstr "最近のエポック"
 msgid "Registered identities"
 msgstr "登録済みアイデンティティ"
 
-msgid "Registered identities, {phrase}"
-msgstr "登録済みアイデンティティ（{phrase}）"
+msgid "Registered identities {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "登録済みアイデンティティ（{r, select, 24h {直近24時間} 3d {直近3日間} 1w {直近1週間} 1m {直近30日間} 3m {直近3か月} 6m {直近6か月} other {直近1年}}）"
+
+msgid "Registered identities from {first} to {last} (UTC)"
+msgstr "登録済みアイデンティティ（{first}〜{last}（UTC））"
+
+msgid "Registered identities since the first block"
+msgstr "登録済みアイデンティティ（最初のブロック以降）"
 
 msgid "Requests in the last minute"
 msgstr "直近1分間のリクエスト"
@@ -659,8 +665,14 @@ msgstr "割合"
 msgid "Shielded"
 msgstr "シールド"
 
-msgid "Shielded and unshielded amounts, {phrase}"
-msgstr "シールド・アンシールドの金額（{phrase}）"
+msgid "Shielded and unshielded amounts {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "シールド・アンシールドの金額（{r, select, 24h {直近24時間} 3d {直近3日間} 1w {直近1週間} 1m {直近30日間} 3m {直近3か月} 6m {直近6か月} other {直近1年}}）"
+
+msgid "Shielded and unshielded amounts from {first} to {last} (UTC)"
+msgstr "シールド・アンシールドの金額（{first}〜{last}（UTC））"
+
+msgid "Shielded and unshielded amounts since the first block"
+msgstr "シールド・アンシールドの金額（最初のブロック以降）"
 
 msgid "Shielded and unshielded, in DASH"
 msgstr "シールドとアンシールド（DASH 建て）"
@@ -670,9 +682,6 @@ msgstr "シールドプール"
 
 msgid "Signed by quorum"
 msgstr "署名したクォーラム"
-
-msgid "since the first block"
-msgstr "最初のブロック以降"
 
 msgid "Software"
 msgstr "ソフトウェア"
@@ -795,11 +804,23 @@ msgstr "トランジション"
 msgid "Transitions"
 msgstr "トランジション"
 
-msgid "Transitions by type, {phrase}"
-msgstr "種類別トランジション（{phrase}）"
+msgid "Transitions by type {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "種類別トランジション（{r, select, 24h {直近24時間} 3d {直近3日間} 1w {直近1週間} 1m {直近30日間} 3m {直近3か月} 6m {直近6か月} other {直近1年}}）"
 
-msgid "Transitions per interval, {phrase}"
-msgstr "期間ごとのトランジション（{phrase}）"
+msgid "Transitions by type from {first} to {last} (UTC)"
+msgstr "種類別トランジション（{first}〜{last}（UTC））"
+
+msgid "Transitions by type since the first block"
+msgstr "種類別トランジション（最初のブロック以降）"
+
+msgid "Transitions per interval {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "期間ごとのトランジション（{r, select, 24h {直近24時間} 3d {直近3日間} 1w {直近1週間} 1m {直近30日間} 3m {直近3か月} 6m {直近6か月} other {直近1年}}）"
+
+msgid "Transitions per interval from {first} to {last} (UTC)"
+msgstr "期間ごとのトランジション（{first}〜{last}（UTC））"
+
+msgid "Transitions per interval since the first block"
+msgstr "期間ごとのトランジション（最初のブロック以降）"
 
 msgid "Trending tokens"
 msgstr "注目のトークン"

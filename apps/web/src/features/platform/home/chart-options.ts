@@ -9,27 +9,34 @@ export interface Series {
 
 const DAY = 86_400_000
 
+/** How a range names its buckets: the hour, date and hour, date, or date with the year. */
+export type LabelStyle = 'hour' | 'datetime' | 'day' | 'year'
+
 /**
- * How a range names its buckets: the hour within a day, date and hour over a few days, the date for buckets of a day or
- * more, with the year once the range is longer than two months. `utc` names them in UTC whatever the reader prefers,
- * for a range drawn from UTC days.
+ * The style for a range, from the length of its buckets alone: the hour within a day, date and hour over a few days,
+ * the date for buckets of a day or more, with the year once the range is longer than two months.
  */
-export function bucketLabeller(
-  range: PeRange,
-  now: number = Date.now(),
-  utc?: boolean,
-): (ms: number) => string {
+export function labelStyle(range: PeRange, now: number = Date.now()): LabelStyle {
   const b = rangeBounds(range, now)
-  const span = b ? b.end - b.start : DAY
-  const step = b ? span / b.buckets : DAY
+  if (!b) return 'day'
+  const span = b.end - b.start
+  if (span / b.buckets < DAY) return span <= DAY ? 'hour' : 'datetime'
+  return span > 62 * DAY ? 'year' : 'day'
+}
+
+/** Names a bucket by its start; `utc` names it in UTC whatever the reader prefers, for a range drawn from UTC days. */
+export function bucketLabeller(style: LabelStyle, utc?: boolean): (ms: number) => string {
   const zone = utc ? { utc: true, zone: false } : { zone: false }
-  if (step < DAY) {
-    return span <= DAY
-      ? (ms) => formatDate(ms, { ...zone, date: false })
-      : (ms) => formatDate(ms, { ...zone, year: false })
+  switch (style) {
+    case 'hour':
+      return (ms) => formatDate(ms, { ...zone, date: false })
+    case 'datetime':
+      return (ms) => formatDate(ms, { ...zone, year: false })
+    case 'day':
+      return (ms) => formatDate(ms, { ...zone, time: false, year: false })
+    case 'year':
+      return (ms) => formatDate(ms, { ...zone, time: false })
   }
-  const year = span > 62 * DAY
-  return (ms) => formatDate(ms, { ...zone, time: false, year })
 }
 
 const compact = (v: number): string =>

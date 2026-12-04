@@ -304,11 +304,6 @@ msgstr "在你的设备上计算的数据"
 msgid "Find on Platform"
 msgstr "在 Platform 上查找"
 
-#. placeholder {0}: day(span.from)
-#. placeholder {1}: day((span.to ?? span.from) - 1)
-msgid "from {0} to {1} (UTC)"
-msgstr "{0} 至 {1}（UTC）"
-
 msgid "Getting tight"
 msgstr "余量吃紧"
 
@@ -350,6 +345,15 @@ msgstr "身份 ID、name.dash、代币 ID 或纪元"
 
 msgid "Identity ID, name.dash, token ID or epoch number"
 msgstr "身份 ID、name.dash、代币 ID 或纪元编号"
+
+msgid "In DASH, {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}."
+msgstr "以 DASH 计，{r, select, 24h {最近 24 小时} 3d {最近 3 天} 1w {最近一周} 1m {最近 30 天} 3m {最近 3 个月} 6m {最近 6 个月} other {最近一年}}。"
+
+msgid "In DASH, from {first} to {last} (UTC)."
+msgstr "以 DASH 计，{first} 至 {last}（UTC）。"
+
+msgid "In DASH, since the first block."
+msgstr "以 DASH 计，自第一个区块以来。"
 
 msgid "In sync"
 msgstr "已同步"
@@ -535,10 +539,6 @@ msgstr "此模式下已关闭"
 msgid "On the chain"
 msgstr "链上"
 
-#. placeholder {0}: names[range]
-msgid "over the last {0}"
-msgstr "最近 {0}"
-
 msgid "Paused"
 msgstr "已暂停"
 
@@ -641,8 +641,14 @@ msgstr "近期纪元"
 msgid "Registered identities"
 msgstr "已注册身份"
 
-msgid "Registered identities, {phrase}"
-msgstr "已注册身份，{phrase}"
+msgid "Registered identities {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "已注册身份（{r, select, 24h {最近 24 小时} 3d {最近 3 天} 1w {最近一周} 1m {最近 30 天} 3m {最近 3 个月} 6m {最近 6 个月} other {最近一年}}）"
+
+msgid "Registered identities from {first} to {last} (UTC)"
+msgstr "已注册身份（{first} 至 {last}（UTC））"
+
+msgid "Registered identities since the first block"
+msgstr "已注册身份（自第一个区块以来）"
 
 msgid "Requests in the last minute"
 msgstr "最近一分钟的请求"
@@ -659,8 +665,14 @@ msgstr "占比"
 msgid "Shielded"
 msgstr "隐私保护"
 
-msgid "Shielded and unshielded amounts, {phrase}"
-msgstr "{phrase}的隐私保护与未隐私保护金额"
+msgid "Shielded and unshielded amounts {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "隐私保护与未隐私保护金额（{r, select, 24h {最近 24 小时} 3d {最近 3 天} 1w {最近一周} 1m {最近 30 天} 3m {最近 3 个月} 6m {最近 6 个月} other {最近一年}}）"
+
+msgid "Shielded and unshielded amounts from {first} to {last} (UTC)"
+msgstr "隐私保护与未隐私保护金额（{first} 至 {last}（UTC））"
+
+msgid "Shielded and unshielded amounts since the first block"
+msgstr "隐私保护与未隐私保护金额（自第一个区块以来）"
 
 msgid "Shielded and unshielded, in DASH"
 msgstr "隐私保护与未隐私保护，以 DASH 计"
@@ -670,9 +682,6 @@ msgstr "隐私池"
 
 msgid "Signed by quorum"
 msgstr "签名仲裁组"
-
-msgid "since the first block"
-msgstr "自第一个区块以来"
 
 msgid "Software"
 msgstr "软件"
@@ -795,11 +804,23 @@ msgstr "状态转换"
 msgid "Transitions"
 msgstr "状态转换"
 
-msgid "Transitions by type, {phrase}"
-msgstr "按类型统计的状态转换（{phrase}）"
+msgid "Transitions by type {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "按类型统计的状态转换（{r, select, 24h {最近 24 小时} 3d {最近 3 天} 1w {最近一周} 1m {最近 30 天} 3m {最近 3 个月} 6m {最近 6 个月} other {最近一年}}）"
 
-msgid "Transitions per interval, {phrase}"
-msgstr "每个区间的状态转换，{phrase}"
+msgid "Transitions by type from {first} to {last} (UTC)"
+msgstr "按类型统计的状态转换（{first} 至 {last}（UTC））"
+
+msgid "Transitions by type since the first block"
+msgstr "按类型统计的状态转换（自第一个区块以来）"
+
+msgid "Transitions per interval {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "每个区间的状态转换（{r, select, 24h {最近 24 小时} 3d {最近 3 天} 1w {最近一周} 1m {最近 30 天} 3m {最近 3 个月} 6m {最近 6 个月} other {最近一年}}）"
+
+msgid "Transitions per interval from {first} to {last} (UTC)"
+msgstr "每个区间的状态转换（{first} 至 {last}（UTC））"
+
+msgid "Transitions per interval since the first block"
+msgstr "每个区间的状态转换（自第一个区块以来）"
 
 msgid "Trending tokens"
 msgstr "热门代币"
