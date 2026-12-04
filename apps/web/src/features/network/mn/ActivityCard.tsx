@@ -1,7 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro'
 import { useQuery } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
-import type { ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import type { Sourced } from '@/data/envelope'
 import type { Page } from '@/data/page'
 import type { PeQuery } from '@/data/pe/params'
@@ -18,7 +18,9 @@ import {
   voteRowId,
 } from '@/features/entity'
 import type { NetworkId } from '@/lib/network'
-import { Card, Empty, SegFilter, TableTools } from '@/ui'
+import { formatInt } from '@/lib/format'
+import { Card, Empty, SegFilter, Skeleton, TableTools } from '@/ui'
+import { observerAvailable, useNear } from '@/ui/infinite'
 import type { MnContext } from './mn-context'
 import { protxToBase58, voterIdentity, type MnActivity } from './mn-info'
 
@@ -72,10 +74,50 @@ const nextOf =
 const prev = (n: number) => (n > 1 ? n - 1 : undefined)
 
 /** A list's size from its first page: Platform Explorer gives an empty list no total. */
-const countOf = (first: Sourced<Page<unknown>> | undefined): number | undefined =>
+export const countOf = (first: Sourced<Page<unknown>> | undefined): number | undefined =>
   first === undefined
     ? undefined
     : (first.data.total ?? (first.data.items.length === 0 ? 0 : undefined))
+
+type CountState =
+  { kind: 'loading' } | { kind: 'failed' } | { kind: 'none' } | { kind: 'n'; n: number }
+
+/** What a list's count query says: still loading, failed, not asked, or a number. */
+function countState(
+  query: { isError: boolean; data: Sourced<Page<unknown>> | undefined },
+  asked: boolean,
+): CountState {
+  if (!asked) return { kind: 'none' }
+  if (query.isError && !query.data) return { kind: 'failed' }
+  const n = countOf(query.data)
+  return n === undefined ? { kind: 'loading' } : { kind: 'n', n }
+}
+
+/**
+ * A switch label with its count. The count's slot is there from the start, so the label doesn't grow as counts
+ * arrive; a count Platform Explorer didn't answer is marked rather than left out.
+ */
+function Counted({ label, count }: { label: string; count: CountState }) {
+  const { t } = useLingui()
+  return (
+    <>
+      {label}
+      <span className="dh-count" data-count={count.kind}>
+        {' '}
+        {count.kind === 'n' ? (
+          formatInt(count.n)
+        ) : count.kind === 'failed' ? (
+          <>
+            <span aria-hidden="true">!</span>
+            <span className="dh-sr">{t`count unavailable`}</span>
+          </>
+        ) : (
+          <span aria-hidden="true">{count.kind === 'loading' ? '…' : '—'}</span>
+        )}
+      </span>
+    </>
+  )
+}
 
 function queriesOf(net: NetworkId, protx: string, identity: string, voter: string | null) {
   return {
@@ -93,15 +135,24 @@ function queriesOf(net: NetworkId, protx: string, identity: string, voter: strin
 export function ActivityCard({ ctx, list }: { ctx: MnContext; list: MnActivity | undefined }) {
   const { t } = useLingui()
   const navigate = useNavigate()
+  const ref = useRef<HTMLDivElement>(null)
+  const [near, setNear] = useState(() => !observerAvailable())
+  useNear(ref, () => setNear(true), !near)
   const current: MnActivity = list ?? 'blocks'
   const identity = protxToBase58(ctx.protx)
-  const votingAddress = ctx.f?.votingAddress ?? ctx.d?.voting_address ?? null
+  // Until DAPI's list answers, the voting key may be newer than Radar's crawl says.
+  const votingAddress = ctx.dapiSettled
+    ? (ctx.f?.votingAddress ?? ctx.d?.voting_address ?? null)
+    : null
   const voter = votingAddress ? voterIdentity(ctx.protx, votingAddress) : null
   const q = queriesOf(ctx.net, ctx.protx, identity, voter)
-  const counts = {
-    blocks: countOf(useQuery(q.blocks(1)).data),
-    votes: countOf(useQuery({ ...q.votes(1), enabled: voter !== null }).data),
-    transitions: countOf(useQuery(q.transitions(1)).data),
+  const blocks = useQuery({ ...q.blocks(1), enabled: near })
+  const votes = useQuery({ ...q.votes(1), enabled: near && voter !== null })
+  const transitions = useQuery({ ...q.transitions(1), enabled: near })
+  const counts: Record<MnActivity, CountState> = {
+    blocks: countState(blocks, true),
+    votes: ctx.dapiSettled ? countState(votes, voter !== null) : { kind: 'loading' },
+    transitions: countState(transitions, true),
   }
   const options: { id: MnActivity; label: string }[] = [
     { id: 'blocks', label: t`Blocks proposed` },
@@ -130,35 +181,44 @@ export function ActivityCard({ ctx, list }: { ctx: MnContext; list: MnActivity |
       id="validator-activity"
       subtitle={t`From Platform Explorer’s index of Platform.`}
     >
-      <div className="grid gap-3" data-activity={current}>
+      <div ref={ref} className="grid gap-3" data-activity={current}>
         <TableTools>
-          <SegFilter
-            label={t`Activity`}
-            value={current}
-            options={options.map((o) => ({ ...o, count: counts[o.id] }))}
-            onChange={(id) => {
-              void navigate({
-                to: '.',
-                search: ((prev: Record<string, unknown>) => ({
-                  ...prev,
-                  activity: id === 'blocks' ? undefined : id,
-                })) as never,
-                replace: true,
-                resetScroll: false,
-              })
-            }}
-          />
+          <div className="max-w-full min-w-0 overflow-x-auto [&_.rx-seg]:flex-nowrap [&_.rx-seg_button]:shrink-0 [&_.rx-seg_button]:whitespace-nowrap">
+            <SegFilter
+              label={t`Activity`}
+              value={current}
+              options={options.map((o) => ({
+                id: o.id,
+                label: <Counted label={o.label} count={counts[o.id]} />,
+              }))}
+              onChange={(id) => {
+                void navigate({
+                  to: '.',
+                  search: ((prev: Record<string, unknown>) => ({
+                    ...prev,
+                    activity: id === 'blocks' ? undefined : id,
+                  })) as never,
+                  replace: true,
+                  resetScroll: false,
+                })
+              }}
+            />
+          </div>
         </TableTools>
         {notes[current] ? (
           <p className="m-0 text-ink-2 text-sm" data-activity-note>
             {notes[current]}
           </p>
         ) : null}
-        {current === 'blocks' ? (
+        {!near ? (
+          <div className="min-h-[400px]" data-activity-waiting />
+        ) : current === 'blocks' ? (
           <Blocks query={q.blocks} protx={ctx.protx} />
         ) : current === 'votes' ? (
           voter ? (
             <Votes query={q.votes} voter={voter} />
+          ) : !ctx.dapiSettled ? (
+            <Skeleton shape="block" height={400} />
           ) : (
             <Empty
               kind="none-yet"

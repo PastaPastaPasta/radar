@@ -31,6 +31,15 @@ describe('voterIdentity', () => {
     )
   })
 
+  it('matches Platform Explorer’s voting identity on mainnet', () => {
+    expect(
+      voterIdentity(
+        'b5c4d7bba1b11f98497c419c4d81b72a525fe30ae788028c570dd4eb77255e77',
+        'Xt1QAgTHunL7tFNU6KjiC8xBKdX5sm6DoL',
+      ),
+    ).toBe('e73ZaW2airbBZ7saALtPDJEjpWHGn3Fx4FjzDf5Fwvz')
+  })
+
   it('is null for a voting address that is not a key hash', () => {
     expect(voterIdentity(TESTNET_EVO, 'not-an-address')).toBeNull()
   })

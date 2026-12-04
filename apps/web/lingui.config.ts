@@ -50,6 +50,7 @@ const PACKAGES = {
     'features/platform/contest',
     'features/platform/votes',
     'features/platform/polls',
+    'features/entity/platform/vote-table.tsx',
   ],
   tools: [
     'features/tools/query',
@@ -80,6 +81,7 @@ const BELONGS_ELSEWHERE: Partial<Record<keyof typeof PACKAGES, readonly string[]
   'uni-l': [
     'features/entity/platform/transition-table.tsx',
     'features/entity/platform/block-table.tsx',
+    'features/entity/platform/vote-table.tsx',
   ],
 }
 

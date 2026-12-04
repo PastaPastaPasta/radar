@@ -421,6 +421,7 @@ test.describe('masternode page', () => {
   }) => {
     await openTab(page, MAINNET.listedEvo, 'platform')
     const card = page.locator('#validator-activity')
+    await card.scrollIntoViewIfNeeded()
     const lists = card.getByRole('group', { name: 'Activity' })
     await expect(lists.getByRole('button', { name: /Blocks proposed/ })).toContainText('1,625')
     await expect(lists.getByRole('button', { name: /Votes/ })).toContainText('507')
@@ -469,6 +470,7 @@ test.describe('masternode page', () => {
   }) => {
     await openTab(page, TESTNET.listedEvo, 'platform', '&network=testnet')
     const card = page.locator('#validator-activity')
+    await card.scrollIntoViewIfNeeded()
     await expect(
       card.getByRole('table', { name: 'Blocks proposed' }).locator('tbody tr[data-row-id]'),
     ).toHaveCount(25)

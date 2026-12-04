@@ -512,6 +512,20 @@ describe('Masternode page', () => {
       ).not.toBeNull()
     })
 
+    it('marks a count Platform Explorer didn’t give, keeping its place in the switch', async () => {
+      server.use(
+        http.get('*/identity/*/transactions', () => new HttpResponse(null, { status: 500 })),
+      )
+      renderAt(`/mn/${EVO}?tab=platform`)
+      const el = await card()
+      await waitFor(
+        () => expect(segment(el, /Transitions/)).toHaveTextContent('count unavailable'),
+        { timeout: 15_000 },
+      )
+      expect(segment(el, /Transitions/).querySelector('[data-count="failed"]')).not.toBeNull()
+      await waitFor(() => expect(segment(el, /Blocks proposed/)).toHaveTextContent('1,625'))
+    })
+
     it('switches lists from the address', async () => {
       renderAt(`/mn/${EVO}?tab=platform`)
       const el = await card()

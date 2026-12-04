@@ -3,6 +3,7 @@ import type { ColumnDef } from '@tanstack/react-table'
 import { useMemo, type ReactNode } from 'react'
 import type { SourceStamp } from '@/data/envelope'
 import type { PeVote } from '@/data/pe/schemas'
+import { VOTE_CHOICE } from '@/data/pe/vote-choice'
 import { formatInt } from '@/lib/format'
 import { systemContract } from '@/lib/well-known'
 import { Badge, DataTable, Time, type DataTableProps, type LoadState } from '@/ui'
@@ -19,9 +20,6 @@ export type VoteColumn =
   | 'contract'
   | 'transition'
   | 'time'
-
-/** Platform Explorer's numbers for a vote's choice. */
-const CHOICE = { abstain: 1, lock: 2 } as const
 
 const VOTE_COLUMNS: readonly VoteColumn[] = [
   'voter',
@@ -84,9 +82,9 @@ export function VoteTable({
         id: 'choice',
         header: t`Choice`,
         cell: ({ row }) =>
-          row.original.choice === CHOICE.lock ? (
+          row.original.choice === VOTE_CHOICE.lock ? (
             <Badge tone="danger">{t`Lock`}</Badge>
-          ) : row.original.choice === CHOICE.abstain ? (
+          ) : row.original.choice === VOTE_CHOICE.abstain ? (
             <Badge tone="warning">{t`Abstain`}</Badge>
           ) : (
             <Badge>{t`Towards`}</Badge>

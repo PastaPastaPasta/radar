@@ -182,6 +182,7 @@ function Record({ net, protx, off, tab, epoch, before, activity }: RecordProps) 
     radar: radar.data ? stampOf(radar.data) : null,
     f,
     dapi: dapi.data ? stampOf(dapi.data) : null,
+    dapiSettled: !dapi.isPending,
     evo,
     left: departureOf(d, f, dapi.isSuccess),
     off,

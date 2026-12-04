@@ -3,6 +3,7 @@ import { decentralizedOnly } from '@/lib/source-mode'
 import { systemContract } from '@/lib/well-known'
 import { peQueries } from '../../pe/queries'
 import type { PeQuery } from '../../pe/params'
+import { VOTE_CHOICE } from '../../pe/vote-choice'
 import { sdkQueries } from '../../sdk/queries'
 import { prefetchItem } from '../loader'
 import type { NoParams, Prefetch, RouteSearch } from './types'
@@ -98,7 +99,7 @@ export function customPollsArgs(from: string | undefined, to: string | undefined
 const peFrom = (from: string | undefined) => (from ? `${from}T00:00:00.000Z` : undefined)
 const peTo = (to: string | undefined) => (to ? `${to}T23:59:59.999Z` : undefined)
 
-export const VOTE_CHOICE = { towards: 0, abstain: 1, lock: 2 } as const
+export { VOTE_CHOICE } from '../../pe/vote-choice'
 
 export interface ContestsFilters {
   contract?: string | undefined

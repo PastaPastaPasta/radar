@@ -182,6 +182,7 @@ const MAINNET_TX = '8acce06e01135b73f1acc26c8cb1084917e9bcf4a83ef1d1068df96a7c42
 const TESTNET_TX = '92fe2c05fde07f7cb7d1e2189b352e2003f76b536e6b81d78458ac096c1e9cf6'
 const PROPOSAL = '0f44c3013cb2703ba00b226457189374c8881f855ec1232b24251fe039d6159c'
 const PROTX = '219edddca6b0973d4b9fd24ae62d9b8a8c4addd0d1c44de577e1ef127f37fb32'
+const EVO = 'b5c4d7bba1b11f98497c419c4d81b72a525fe30ae788028c570dd4eb77255e77'
 
 interface Visit {
   url: string
@@ -234,6 +235,7 @@ const VISITS: Visit[] = [
   { url: '/governance?network=testnet', path: '/governance', unavailable: 1 },
   { url: `/governance/${PROPOSAL}`, path: '/governance/$hash', unavailable: 1 },
   { url: `/mn/${PROTX}`, path: '/mn/$protx', unavailable: 1 },
+  { url: `/mn/${EVO}?tab=platform`, path: '/mn/$protx', unavailable: 1 },
   { url: '/status', path: '/status', unavailable: 0, shows: /Off in this mode/ },
   { url: '/status?network=testnet', path: '/status', unavailable: 0, shows: /Off in this mode/ },
   { url: '/settings', path: '/settings', unavailable: 1, shows: /Decentralized only/ },
