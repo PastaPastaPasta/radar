@@ -148,6 +148,9 @@ msgstr "Sous forme de lien, ce contrat est trop long pour Bridge (longueur {0}, 
 msgid "at block {height}"
 msgstr "au bloc {height}"
 
+msgid "Average gas per document or contract change"
+msgstr "Gaz moyen par document ou modification du contrat"
+
 msgid "Back to the contract"
 msgstr "Retour au contrat"
 
@@ -319,6 +322,9 @@ msgstr "Documents de ce contrat"
 msgid "Documents of type {type}"
 msgstr "Documents de type {type}"
 
+msgid "Each document or token transition in a batch counts once."
+msgstr "Chaque transition de document ou de token d’un lot compte une fois."
+
 msgid "Featured contracts"
 msgstr "Contrats à la une"
 
@@ -330,6 +336,9 @@ msgstr "Filtres"
 
 msgid "From an existing contract"
 msgstr "À partir d’un contrat existant"
+
+msgid "Gas on documents and contract changes"
+msgstr "Gaz des documents et des modifications du contrat"
 
 msgid "Group"
 msgstr "Groupe"
@@ -451,6 +460,10 @@ msgstr "Aucune transition ne correspond."
 msgid "Nobody has created a document of this type yet."
 msgstr "Personne n’a encore créé de document de ce type."
 
+msgctxt "top identity"
+msgid "None"
+msgstr "Aucune"
+
 msgid "Not kept"
 msgstr "Non conservé"
 
@@ -471,6 +484,9 @@ msgstr "Seul un contrat qui définit des groupes, généralement pour ses jetons
 
 msgid "Only one property may have a range (<, ≤, >, ≥, starts with): “{field}” and “{other}” both do."
 msgstr "Une seule propriété peut avoir une plage (<, ≤, >, ≥, commence par) : « {field} » et « {other} » en ont une chacune."
+
+msgid "Only this contract’s registration and updates: token transitions aren’t counted."
+msgstr "Seulement l’enregistrement et les mises à jour de ce contrat : les transitions de tokens ne sont pas comptées."
 
 msgid "Open"
 msgstr "Ouvrir"
@@ -544,6 +560,9 @@ msgstr "Platform Explorer n’a pas répondu, la transition est donc inconnue."
 msgid "Platform Explorer doesn’t cover devnets."
 msgstr "Platform Explorer ne couvre pas les devnets."
 
+msgid "Platform Explorer has no record of this contract yet."
+msgstr "Platform Explorer n’a pas encore d’enregistrement de ce contrat."
+
 msgid "Platform Explorer has no record of this document yet."
 msgstr "Platform Explorer n’a pas encore d’enregistrement de ce document."
 
@@ -591,6 +610,9 @@ msgstr "Requête"
 
 msgid "Radar can’t tell what they do here, so it won’t open Bridge with them. Copy the JSON, replace each one with your own identity or remove it in Bridge’s contract step, then register."
 msgstr "Radar ne peut pas savoir à quoi elles servent ici, il n’ouvre donc pas Bridge avec elles. Copiez le JSON, remplacez chacune par votre propre identité ou supprimez-la dans l’étape contrat de Bridge, puis enregistrez."
+
+msgid "Ranked by the documents it has written to this contract."
+msgstr "Classée selon les documents qu’elle a écrits dans ce contrat."
 
 msgid "Read-only"
 msgstr "Lecture seule"
@@ -775,14 +797,23 @@ msgstr "ID du jeton"
 msgid "token position {tokenPosition}"
 msgstr "position du jeton {tokenPosition}"
 
+msgid "Token transitions aren’t counted."
+msgstr "Les transitions de tokens ne sont pas comptées."
+
 msgid "Tokens"
 msgstr "Jetons"
 
 msgid "Tokens of this contract"
 msgstr "Jetons de ce contrat"
 
+msgid "Top identity"
+msgstr "Identité en tête"
+
 msgid "Total power"
 msgstr "Poids total"
+
+msgid "Total transitions"
+msgstr "Transitions au total"
 
 msgid "Transferred"
 msgstr "Transféré"
