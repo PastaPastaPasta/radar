@@ -59,11 +59,20 @@ msgstr "1か月"
 msgid "1 w"
 msgstr "1週間"
 
+msgid "1 y"
+msgstr "1年"
+
 msgid "24 h"
 msgstr "24時間"
 
 msgid "3 d"
 msgstr "3日"
+
+msgid "3 m"
+msgstr "3か月"
+
+msgid "6 m"
+msgstr "6か月"
 
 msgid "A second index for addresses, spent outputs, chainwork and governance"
 msgstr "アドレス、使用済み出力、チェーンワーク、ガバナンスのための第2のインデックス"
@@ -77,6 +86,9 @@ msgstr "アクティブ"
 
 msgid "Active quorums"
 msgstr "アクティブなクォーラム"
+
+msgid "All"
+msgstr "すべて"
 
 msgid "All blocks"
 msgstr "すべてのブロック"
@@ -98,9 +110,6 @@ msgstr "すべての投票"
 
 msgid "All quorums"
 msgstr "すべてのクォーラム"
-
-msgid "All time"
-msgstr "全期間"
 
 msgid "All tokens"
 msgstr "すべてのトークン"
@@ -206,6 +215,9 @@ msgstr "コントラクトを作成"
 msgid "Credits"
 msgstr "クレジット"
 
+msgid "Custom"
+msgstr "カスタム"
+
 msgid "DAPI"
 msgstr "DAPI"
 
@@ -230,6 +242,9 @@ msgstr "Dash Core"
 
 msgid "Dash Platform"
 msgstr "Dash Platform"
+
+msgid "Dates (UTC)"
+msgstr "日付（UTC）"
 
 msgid "Decentralized only mode doesn’t contact this source."
 msgstr "「分散型のみ」モードではこのソースに接続しません。"
@@ -333,6 +348,15 @@ msgstr "アイデンティティ ID、name.dash、トークン ID、またはエ
 
 msgid "Identity ID, name.dash, token ID or epoch number"
 msgstr "アイデンティティ ID、name.dash、トークン ID、またはエポック番号"
+
+msgid "In DASH, {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}."
+msgstr "DASH 建て、{r, select, 24h {直近24時間} 3d {直近3日間} 1w {直近1週間} 1m {直近30日間} 3m {直近3か月} 6m {直近6か月} other {直近1年}}。"
+
+msgid "In DASH, from {first} to {last} (UTC)."
+msgstr "DASH 建て、{first}〜{last}（UTC）。"
+
+msgid "In DASH, since the first block."
+msgstr "DASH 建て、最初のブロック以降。"
 
 msgid "In sync"
 msgstr "同期済み"
@@ -475,9 +499,6 @@ msgstr "{0} の間、新しい Platform ブロックはありません。"
 
 msgid "No transitions in this range"
 msgstr "この範囲にトランジションはありません"
-
-msgid "No transitions yet"
-msgstr "トランジションはまだありません"
 
 msgid "No upgrade pending"
 msgstr "保留中のアップグレードはありません"
@@ -623,9 +644,14 @@ msgstr "最近のエポック"
 msgid "Registered identities"
 msgstr "登録済みアイデンティティ"
 
-#. placeholder {0}: labels[range]
-msgid "Registered identities, last {0}"
-msgstr "登録済みアイデンティティ（直近 {0}）"
+msgid "Registered identities {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "登録済みアイデンティティ（{r, select, 24h {直近24時間} 3d {直近3日間} 1w {直近1週間} 1m {直近30日間} 3m {直近3か月} 6m {直近6か月} other {直近1年}}）"
+
+msgid "Registered identities from {first} to {last} (UTC)"
+msgstr "登録済みアイデンティティ（{first}〜{last}（UTC））"
+
+msgid "Registered identities since the first block"
+msgstr "登録済みアイデンティティ（最初のブロック以降）"
 
 msgid "Requests in the last minute"
 msgstr "直近1分間のリクエスト"
@@ -642,9 +668,14 @@ msgstr "割合"
 msgid "Shielded"
 msgstr "シールド"
 
-#. placeholder {0}: labels[range]
-msgid "Shielded and unshielded amounts, last {0}"
-msgstr "シールド・アンシールドの金額（直近 {0}）"
+msgid "Shielded and unshielded amounts {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "シールド・アンシールドの金額（{r, select, 24h {直近24時間} 3d {直近3日間} 1w {直近1週間} 1m {直近30日間} 3m {直近3か月} 6m {直近6か月} other {直近1年}}）"
+
+msgid "Shielded and unshielded amounts from {first} to {last} (UTC)"
+msgstr "シールド・アンシールドの金額（{first}〜{last}（UTC））"
+
+msgid "Shielded and unshielded amounts since the first block"
+msgstr "シールド・アンシールドの金額（最初のブロック以降）"
 
 msgid "Shielded and unshielded, in DASH"
 msgstr "シールドとアンシールド（DASH 建て）"
@@ -737,6 +768,9 @@ msgstr "すべてのネットワークに標準で含まれるシステムコン
 msgid "The USD rate, through Platform Explorer"
 msgstr "Platform Explorer 経由の USD レート"
 
+msgid "These days are still to come, so there is nothing to draw yet."
+msgstr "これらの日はまだ来ていないため、表示できるものはまだありません。"
+
 msgid "This browser"
 msgstr "このブラウザ"
 
@@ -773,12 +807,23 @@ msgstr "トランジション"
 msgid "Transitions"
 msgstr "トランジション"
 
-msgid "Transitions by type, all time"
-msgstr "種類別トランジション（全期間）"
+msgid "Transitions by type {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "種類別トランジション（{r, select, 24h {直近24時間} 3d {直近3日間} 1w {直近1週間} 1m {直近30日間} 3m {直近3か月} 6m {直近6か月} other {直近1年}}）"
 
-#. placeholder {0}: labels[range]
-msgid "Transitions per interval, last {0}"
-msgstr "期間ごとのトランジション（直近 {0}）"
+msgid "Transitions by type from {first} to {last} (UTC)"
+msgstr "種類別トランジション（{first}〜{last}（UTC））"
+
+msgid "Transitions by type since the first block"
+msgstr "種類別トランジション（最初のブロック以降）"
+
+msgid "Transitions per interval {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "期間ごとのトランジション（{r, select, 24h {直近24時間} 3d {直近3日間} 1w {直近1週間} 1m {直近30日間} 3m {直近3か月} 6m {直近6か月} other {直近1年}}）"
+
+msgid "Transitions per interval from {first} to {last} (UTC)"
+msgstr "期間ごとのトランジション（{first}〜{last}（UTC））"
+
+msgid "Transitions per interval since the first block"
+msgstr "期間ごとのトランジション（最初のブロック以降）"
 
 msgid "Trending tokens"
 msgstr "注目のトークン"

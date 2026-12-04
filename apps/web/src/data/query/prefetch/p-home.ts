@@ -1,12 +1,12 @@
 // P-HOME: what each route reads before its page renders (ARCHITECTURE §6.3, §11.5). Loaded on demand by the route's loader.
+import type { ChartRangeSearch } from '@/lib/chart-range'
 import { isDevnet } from '@/lib/network'
 import { peQueries } from '@/data/pe/queries'
 import { sdkQueries } from '@/data/sdk/queries'
 import { prefetchItem } from '../loader'
 import type { NoParams, Prefetch, RouteSearch } from './types'
 
-export interface PlatformHomeSearch extends RouteSearch {
-  range: '24h' | '3d' | '1w' | '1m'
+export interface PlatformHomeSearch extends RouteSearch, ChartRangeSearch {
   rich: 'balance' | 'txs'
 }
 

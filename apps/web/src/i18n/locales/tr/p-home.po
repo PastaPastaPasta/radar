@@ -59,11 +59,20 @@ msgstr "1 ay"
 msgid "1 w"
 msgstr "1 hf"
 
+msgid "1 y"
+msgstr "1 yıl"
+
 msgid "24 h"
 msgstr "24 sa"
 
 msgid "3 d"
 msgstr "3 g"
+
+msgid "3 m"
+msgstr "3 ay"
+
+msgid "6 m"
+msgstr "6 ay"
 
 msgid "A second index for addresses, spent outputs, chainwork and governance"
 msgstr "Adresler, harcanmış çıktılar, chainwork ve yönetişim için ikinci bir dizin"
@@ -77,6 +86,9 @@ msgstr "Etkin"
 
 msgid "Active quorums"
 msgstr "Etkin quorum’lar"
+
+msgid "All"
+msgstr "Tümü"
 
 msgid "All blocks"
 msgstr "Tüm bloklar"
@@ -98,9 +110,6 @@ msgstr "Tüm oylamalar"
 
 msgid "All quorums"
 msgstr "Tüm quorum’lar"
-
-msgid "All time"
-msgstr "Tüm zamanlar"
 
 msgid "All tokens"
 msgstr "Tüm token’lar"
@@ -206,6 +215,9 @@ msgstr "Sözleşme oluştur"
 msgid "Credits"
 msgstr "Krediler"
 
+msgid "Custom"
+msgstr "Özel"
+
 msgid "DAPI"
 msgstr "DAPI"
 
@@ -230,6 +242,9 @@ msgstr "Dash Core"
 
 msgid "Dash Platform"
 msgstr "Dash Platform"
+
+msgid "Dates (UTC)"
+msgstr "Tarihler (UTC)"
 
 msgid "Decentralized only mode doesn’t contact this source."
 msgstr "“Yalnızca merkeziyetsiz” modu bu kaynağa bağlanmaz."
@@ -333,6 +348,15 @@ msgstr "Kimlik ID’si, name.dash, token ID’si veya epoch"
 
 msgid "Identity ID, name.dash, token ID or epoch number"
 msgstr "Kimlik ID’si, name.dash, token ID’si veya epoch numarası"
+
+msgid "In DASH, {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}."
+msgstr "DASH cinsinden, {r, select, 24h {son 24 saat} 3d {son 3 gün} 1w {son hafta} 1m {son 30 gün} 3m {son 3 ay} 6m {son 6 ay} other {son yıl}}."
+
+msgid "In DASH, from {first} to {last} (UTC)."
+msgstr "DASH cinsinden, {first} – {last} (UTC)."
+
+msgid "In DASH, since the first block."
+msgstr "DASH cinsinden, ilk bloktan bu yana."
 
 msgid "In sync"
 msgstr "Eşitlendi"
@@ -475,9 +499,6 @@ msgstr "{0} boyunca yeni Platform bloğu yok."
 
 msgid "No transitions in this range"
 msgstr "Bu aralıkta geçiş yok"
-
-msgid "No transitions yet"
-msgstr "Henüz geçiş yok"
 
 msgid "No upgrade pending"
 msgstr "Bekleyen yükseltme yok"
@@ -623,9 +644,14 @@ msgstr "Son epoch’lar"
 msgid "Registered identities"
 msgstr "Kayıtlı kimlikler"
 
-#. placeholder {0}: labels[range]
-msgid "Registered identities, last {0}"
-msgstr "Kayıtlı kimlikler, son {0}"
+msgid "Registered identities {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "Kayıtlı kimlikler, {r, select, 24h {son 24 saat} 3d {son 3 gün} 1w {son hafta} 1m {son 30 gün} 3m {son 3 ay} 6m {son 6 ay} other {son yıl}}"
+
+msgid "Registered identities from {first} to {last} (UTC)"
+msgstr "Kayıtlı kimlikler, {first} – {last} (UTC)"
+
+msgid "Registered identities since the first block"
+msgstr "Kayıtlı kimlikler, ilk bloktan bu yana"
 
 msgid "Requests in the last minute"
 msgstr "Son dakikadaki istekler"
@@ -642,9 +668,14 @@ msgstr "Pay"
 msgid "Shielded"
 msgstr "Gizlenmiş"
 
-#. placeholder {0}: labels[range]
-msgid "Shielded and unshielded amounts, last {0}"
-msgstr "Gizlenmiş ve gizlenmemiş tutarlar, son {0}"
+msgid "Shielded and unshielded amounts {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "Gizlenmiş ve gizlenmemiş tutarlar, {r, select, 24h {son 24 saat} 3d {son 3 gün} 1w {son hafta} 1m {son 30 gün} 3m {son 3 ay} 6m {son 6 ay} other {son yıl}}"
+
+msgid "Shielded and unshielded amounts from {first} to {last} (UTC)"
+msgstr "Gizlenmiş ve gizlenmemiş tutarlar, {first} – {last} (UTC)"
+
+msgid "Shielded and unshielded amounts since the first block"
+msgstr "Gizlenmiş ve gizlenmemiş tutarlar, ilk bloktan bu yana"
 
 msgid "Shielded and unshielded, in DASH"
 msgstr "Gizlenmiş ve gizlenmemiş, DASH cinsinden"
@@ -737,6 +768,9 @@ msgstr "Her ağın birlikte geldiği sistem sözleşmeleri."
 msgid "The USD rate, through Platform Explorer"
 msgstr "Platform Explorer üzerinden USD kuru"
 
+msgid "These days are still to come, so there is nothing to draw yet."
+msgstr "Bu günler henüz gelmedi, bu yüzden henüz çizilecek bir şey yok."
+
 msgid "This browser"
 msgstr "Bu tarayıcı"
 
@@ -773,12 +807,23 @@ msgstr "geçiş"
 msgid "Transitions"
 msgstr "Geçişler"
 
-msgid "Transitions by type, all time"
-msgstr "Türe göre geçişler, tüm zamanlar"
+msgid "Transitions by type {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "Türe göre geçişler, {r, select, 24h {son 24 saat} 3d {son 3 gün} 1w {son hafta} 1m {son 30 gün} 3m {son 3 ay} 6m {son 6 ay} other {son yıl}}"
 
-#. placeholder {0}: labels[range]
-msgid "Transitions per interval, last {0}"
-msgstr "Aralık başına geçişler, son {0}"
+msgid "Transitions by type from {first} to {last} (UTC)"
+msgstr "Türe göre geçişler, {first} – {last} (UTC)"
+
+msgid "Transitions by type since the first block"
+msgstr "Türe göre geçişler, ilk bloktan bu yana"
+
+msgid "Transitions per interval {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "Aralık başına geçişler, {r, select, 24h {son 24 saat} 3d {son 3 gün} 1w {son hafta} 1m {son 30 gün} 3m {son 3 ay} 6m {son 6 ay} other {son yıl}}"
+
+msgid "Transitions per interval from {first} to {last} (UTC)"
+msgstr "Aralık başına geçişler, {first} – {last} (UTC)"
+
+msgid "Transitions per interval since the first block"
+msgstr "Aralık başına geçişler, ilk bloktan bu yana"
 
 msgid "Trending tokens"
 msgstr "Yükselen token’lar"

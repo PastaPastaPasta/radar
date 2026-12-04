@@ -249,6 +249,113 @@ describe('Platform overview', () => {
     expect(screen.getByRole('button', { name: '1 w' })).toHaveAttribute('aria-pressed', 'true')
   })
 
+  it('offers ranges up to all time and a custom one, and keeps a longer range in the address @PE-04', async () => {
+    const user = userEvent.setup()
+    const history = createMemoryHistory({ initialEntries: ['/platform?range=1y'] })
+    render(<App history={history} />)
+    const types = await ready('chart-types')
+    const picker = screen.getByRole('group', { name: 'Range' })
+    expect(
+      within(picker)
+        .getAllByRole('button')
+        .map((b) => b.textContent),
+    ).toEqual(['24 h', '3 d', '1 w', '1 m', '3 m', '6 m', '1 y', 'All', 'Custom'])
+    expect(within(picker).getByRole('button', { name: '1 y' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(types.querySelector('[role="img"]')).toHaveAttribute(
+      'aria-label',
+      'Transitions by type over the last year',
+    )
+    await ready('chart-transitions')
+
+    const PE = 'https://api.pe.dashhq.org'
+    const none = () => HttpResponse.json([])
+    server.use(
+      ...['history', 'shield/history', 'unshield/history', 'statistic'].map((p) =>
+        http.get(`${PE}/transactions/${p}`, none),
+      ),
+      http.get(`${PE}/identities/history`, none),
+    )
+    await user.click(within(picker).getByRole('button', { name: 'Custom' }))
+    await waitFor(() => expect(history.location.search).toMatch(/range=custom/))
+    const from = new Date(Date.now() - 364 * 86_400_000).toISOString().slice(0, 10)
+    expect(history.location.search).toContain(`from=${from}`)
+    expect(history.location.search).toContain(`to=${new Date().toISOString().slice(0, 10)}`)
+    expect(screen.getByRole('group', { name: 'Dates (UTC)' })).toBeInTheDocument()
+  })
+
+  it('draws a custom range from the address by its UTC days @PE-04', async () => {
+    renderAt('/platform?range=custom&from=2026-10-01&to=2026-10-31')
+    const txs = await ready('chart-transitions')
+    expect(screen.getByRole('button', { name: 'Custom' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByLabelText('Dates (UTC) from')).toHaveValue('2026-10-01')
+    expect(screen.getByLabelText('Dates (UTC) to')).toHaveValue('2026-10-31')
+    await waitFor(() => expect(txs.querySelectorAll('tbody tr')).toHaveLength(31))
+    expect(txs.querySelector('[role="img"]')?.getAttribute('aria-label')).toMatch(
+      /^Transitions per interval from 1 Oct 2026 to 31 Oct 2026 \(UTC\)$/,
+    )
+  })
+
+  it('falls back to a day when a custom range in the address is not two ordered days @PE-04', async () => {
+    const history = createMemoryHistory({
+      initialEntries: ['/platform?range=custom&from=2026-10-31&to=2026-10-01'],
+    })
+    render(<App history={history} />)
+    await card('chart-transitions')
+    expect(screen.getByRole('button', { name: '24 h' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.queryByRole('group', { name: 'Dates (UTC)' })).toBeNull()
+    await waitFor(() => expect(history.location.search).not.toMatch(/range|from|to=/))
+  })
+
+  it('says days still to come have nothing to draw, and asks PE nothing for them @PE-04', async () => {
+    const asked: string[] = []
+    server.events.on('request:start', ({ request }) => {
+      if (request.url.includes('/history')) asked.push(request.url)
+    })
+    renderAt('/platform?range=custom&from=2099-01-01&to=2099-01-31')
+    expect(
+      await screen.findByText('These days are still to come, so there is nothing to draw yet.'),
+    ).toBeInTheDocument()
+    expect(document.getElementById('chart-transitions')).toBeNull()
+    expect(asked).toEqual([])
+  })
+
+  it('starts the all-time charts at the first block and keeps the last chart while they load @PE-04', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.parse('2026-11-24T20:50:59Z') })
+    try {
+      const user = userEvent.setup()
+      const PE = 'https://api.pe.dashhq.org'
+      let release: () => void = () => undefined
+      const held = new Promise<void>((r) => (release = r))
+      server.use(
+        http.get(`${PE}/transactions/history`, async ({ request }) => {
+          if (new URL(request.url).searchParams.get('timestamp_start')?.startsWith('2024-08-27'))
+            await held
+          return undefined
+        }),
+      )
+      renderAt('/platform?range=1w')
+      const txs = await ready('chart-transitions')
+      await waitFor(() => expect(txs.querySelectorAll('tbody tr')).toHaveLength(7))
+      await user.click(screen.getByRole('button', { name: 'All' }))
+      await waitFor(() => expect(txs.querySelector('figure')).toHaveAttribute('aria-busy', 'true'))
+      expect(txs).toHaveAttribute('data-state', 'ready')
+      expect(txs.querySelectorAll('tbody tr')).toHaveLength(7)
+      release()
+      await waitFor(() => expect(txs.querySelectorAll('tbody tr')).toHaveLength(28))
+      expect(txs.querySelector('figure')).not.toHaveAttribute('aria-busy')
+      expect(txs.querySelector('[role="img"]')).toHaveAttribute(
+        'aria-label',
+        'Transitions per interval since the first block',
+      )
+      expect(txs.querySelector('tbody tr th, tbody tr td')?.textContent).toMatch(/2024/)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('ranks identities by balance or by transition count @PE-05', async () => {
     renderAt('/platform?rich=txs')
     const richest = await ready('board-richest')

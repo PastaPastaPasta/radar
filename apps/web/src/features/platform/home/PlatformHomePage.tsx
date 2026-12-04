@@ -3,7 +3,7 @@ import { useDecentralizedOnly } from '@/data/health'
 import { PageFrame, useNetwork } from '@/features/entity'
 import { isDevnet } from '@/lib/network'
 import { Empty, Section, Unavailable, useAfterIdle } from '@/ui'
-import type { HomeRange } from './chart-options'
+import type { ChartRangeSearch } from '@/lib/chart-range'
 import { PlatformCharts } from './Charts'
 import { ContractsCard, PollsCard, QuorumsCard } from './ChainFacts'
 import { EpochNow, useEpochClaim } from './EpochNow'
@@ -18,11 +18,14 @@ import { Validators } from './Validators'
 import { Vitals } from './Vitals'
 
 export interface PlatformHomePageProps {
-  range?: HomeRange
+  range?: ChartRangeSearch
   rich?: 'balance' | 'txs'
 }
 
-export function PlatformHomePage({ range = '24h', rich = 'balance' }: PlatformHomePageProps) {
+export function PlatformHomePage({
+  range = { range: '24h' },
+  rich = 'balance',
+}: PlatformHomePageProps) {
   const { t } = useLingui()
   const net = useNetwork()
   const off = useDecentralizedOnly()

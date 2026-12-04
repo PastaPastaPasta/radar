@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { throwRedirect } from '@/app/redirect'
 import { routePrefetch } from '@/app/route-loader'
 import { zDefault } from '@/app/search'
+import { chartRangeFields, settleChartRange } from '@/lib/chart-range'
 import { PlatformHomePage } from '@/features/platform'
 
 const LEGACY_ANCHORS: Record<string, '/epochs' | '/protocol' | '/validators'> = {
@@ -15,10 +16,12 @@ const LEGACY_ANCHORS: Record<string, '/epochs' | '/protocol' | '/validators'> = 
 
 const defaults = { range: '24h', rich: 'balance' } as const
 
-const platformSearch = z.object({
-  range: zDefault(z.enum(['24h', '3d', '1w', '1m']), defaults.range),
-  rich: zDefault(z.enum(['balance', 'txs']), defaults.rich),
-})
+const platformSearch = z
+  .object({
+    ...chartRangeFields(defaults.range),
+    rich: zDefault(z.enum(['balance', 'txs']), defaults.rich),
+  })
+  .transform(settleChartRange(defaults.range))
 
 export const Route = createFileRoute('/platform/')({
   validateSearch: platformSearch,
@@ -33,6 +36,6 @@ export const Route = createFileRoute('/platform/')({
 })
 
 function PlatformHomeRoute() {
-  const { range, rich } = Route.useSearch()
-  return <PlatformHomePage range={range} rich={rich} />
+  const { range, from, to, rich } = Route.useSearch()
+  return <PlatformHomePage range={{ range, from, to }} rich={rich} />
 }

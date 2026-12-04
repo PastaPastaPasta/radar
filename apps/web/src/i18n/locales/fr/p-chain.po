@@ -71,18 +71,6 @@ msgstr "{pages, plural, one {Combiné à partir de # réponse vérifiée par pre
 msgid "{s} s"
 msgstr "{s} s"
 
-msgid "1 m"
-msgstr "1 m"
-
-msgid "1 w"
-msgstr "1 sem."
-
-msgid "24 h"
-msgstr "24 h"
-
-msgid "3 d"
-msgstr "3 j"
-
 msgid "64 hex characters"
 msgstr "64 caractères hexadécimaux"
 
@@ -321,10 +309,6 @@ msgstr "Combien d’evonodes votent pour chaque version du protocole. {0} des {1
 msgid "How many evonodes vote for each protocol version. {0} votes are on record: {1} from enabled evonodes and {2} from evonodes that are no longer enabled. The shares are of the votes on record; the activation threshold counts all {3} enabled evonodes."
 msgstr "Combien d’evonodes votent pour chaque version du protocole. {0} votes sont enregistrés : {1} d’evonodes activés et {2} d’evonodes qui ne le sont plus. Les parts sont calculées sur les votes enregistrés ; le seuil d’activation compte les {3} evonodes activés."
 
-#. placeholder {0}: names[range]
-msgid "In DASH, over the last {0}."
-msgstr "En DASH, sur les {0} derniers."
-
 msgid "In Platform"
 msgstr "Dans Platform"
 
@@ -552,9 +536,6 @@ msgstr "Radar n’a pas encore d’historique des époques."
 msgid "Radar’s exact threshold, phase and per-candidate counts need Radar’s crawl"
 msgstr "Le seuil exact, la phase et les décomptes par candidat de Radar nécessitent le crawl de Radar"
 
-msgid "Range"
-msgstr "Plage"
-
 #. placeholder {0}: formatInt(upgrade.next_epoch_reported_by)
 #. placeholder {1}: formatInt(total)
 msgid "Reported by {0} evonodes, more than the {1} enabled now"
@@ -579,10 +560,6 @@ msgstr "Blindé"
 
 msgid "Shielded and unshielded"
 msgstr "Blindé et non blindé"
-
-#. placeholder {0}: names[range]
-msgid "Shielded and unshielded amounts, last {0}"
-msgstr "Montants blindés et non blindés, sur {0}"
 
 msgid "Shielded pool"
 msgstr "Pool blindé"
@@ -701,6 +678,9 @@ msgstr "Les quorums que connaissent actuellement les nœuds de Platform, avec le
 
 msgid "The roots of the note tree that a spend may be proved against."
 msgstr "Les racines de l’arbre des notes sur lesquelles une dépense peut être prouvée."
+
+msgid "These days are still to come, so there is nothing to draw yet."
+msgstr "Ces jours sont encore à venir : il n’y a rien à tracer pour l’instant."
 
 msgid "Threshold"
 msgstr "Seuil"

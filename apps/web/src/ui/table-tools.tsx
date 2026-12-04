@@ -335,8 +335,10 @@ export function DateRangeFilter({ label, from, to, onChange }: DateRangeFilterPr
     >
       <span className="font-[var(--dh-w-ui)]">{label}</span>
       {field('from', t`${label} from`)}
-      <span aria-hidden="true">–</span>
-      {field('to', t`${label} to`)}
+      <span className="inline-flex items-center gap-2">
+        <span aria-hidden="true">–</span>
+        {field('to', t`${label} to`)}
+      </span>
       {active || draft.from || draft.to ? (
         <ClearButton
           label={t`Clear ${label}`}

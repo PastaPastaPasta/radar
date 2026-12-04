@@ -59,11 +59,20 @@ msgstr "1 m"
 msgid "1 w"
 msgstr "1 sem"
 
+msgid "1 y"
+msgstr "1 a"
+
 msgid "24 h"
 msgstr "24 h"
 
 msgid "3 d"
 msgstr "3 d"
+
+msgid "3 m"
+msgstr "3 m"
+
+msgid "6 m"
+msgstr "6 m"
 
 msgid "A second index for addresses, spent outputs, chainwork and governance"
 msgstr "Un segundo índice para direcciones, salidas gastadas, chainwork y gobernanza"
@@ -77,6 +86,9 @@ msgstr "Activos"
 
 msgid "Active quorums"
 msgstr "Quórums activos"
+
+msgid "All"
+msgstr "Todo"
 
 msgid "All blocks"
 msgstr "Todos los bloques"
@@ -98,9 +110,6 @@ msgstr "Todas las votaciones"
 
 msgid "All quorums"
 msgstr "Todos los quórums"
-
-msgid "All time"
-msgstr "Todo el tiempo"
 
 msgid "All tokens"
 msgstr "Todos los tokens"
@@ -206,6 +215,9 @@ msgstr "Crear un contrato"
 msgid "Credits"
 msgstr "Créditos"
 
+msgid "Custom"
+msgstr "Personalizado"
+
 msgid "DAPI"
 msgstr "DAPI"
 
@@ -230,6 +242,9 @@ msgstr "Dash Core"
 
 msgid "Dash Platform"
 msgstr "Dash Platform"
+
+msgid "Dates (UTC)"
+msgstr "Fechas (UTC)"
 
 msgid "Decentralized only mode doesn’t contact this source."
 msgstr "El modo «Solo descentralizado» no contacta con esta fuente."
@@ -333,6 +348,15 @@ msgstr "ID de identidad, name.dash, ID de token o época"
 
 msgid "Identity ID, name.dash, token ID or epoch number"
 msgstr "ID de identidad, name.dash, ID de token o número de época"
+
+msgid "In DASH, {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}."
+msgstr "En DASH, {r, select, 24h {en las últimas 24 horas} 3d {en los últimos 3 días} 1w {en la última semana} 1m {en los últimos 30 días} 3m {en los últimos 3 meses} 6m {en los últimos 6 meses} other {en el último año}}."
+
+msgid "In DASH, from {first} to {last} (UTC)."
+msgstr "En DASH, del {first} al {last} (UTC)."
+
+msgid "In DASH, since the first block."
+msgstr "En DASH, desde el primer bloque."
 
 msgid "In sync"
 msgstr "Sincronizado"
@@ -475,9 +499,6 @@ msgstr "Ningún bloque nuevo de Platform desde hace {0}."
 
 msgid "No transitions in this range"
 msgstr "Sin transiciones en este rango"
-
-msgid "No transitions yet"
-msgstr "Aún no hay transiciones"
 
 msgid "No upgrade pending"
 msgstr "Ninguna actualización pendiente"
@@ -623,9 +644,14 @@ msgstr "Épocas recientes"
 msgid "Registered identities"
 msgstr "Identidades registradas"
 
-#. placeholder {0}: labels[range]
-msgid "Registered identities, last {0}"
-msgstr "Identidades registradas, últimos {0}"
+msgid "Registered identities {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "Identidades registradas {r, select, 24h {en las últimas 24 horas} 3d {en los últimos 3 días} 1w {en la última semana} 1m {en los últimos 30 días} 3m {en los últimos 3 meses} 6m {en los últimos 6 meses} other {en el último año}}"
+
+msgid "Registered identities from {first} to {last} (UTC)"
+msgstr "Identidades registradas del {first} al {last} (UTC)"
+
+msgid "Registered identities since the first block"
+msgstr "Identidades registradas desde el primer bloque"
 
 msgid "Requests in the last minute"
 msgstr "Solicitudes del último minuto"
@@ -642,9 +668,14 @@ msgstr "Proporción"
 msgid "Shielded"
 msgstr "Blindado"
 
-#. placeholder {0}: labels[range]
-msgid "Shielded and unshielded amounts, last {0}"
-msgstr "Importes blindados y no blindados, últimos {0}"
+msgid "Shielded and unshielded amounts {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "Importes blindados y no blindados {r, select, 24h {en las últimas 24 horas} 3d {en los últimos 3 días} 1w {en la última semana} 1m {en los últimos 30 días} 3m {en los últimos 3 meses} 6m {en los últimos 6 meses} other {en el último año}}"
+
+msgid "Shielded and unshielded amounts from {first} to {last} (UTC)"
+msgstr "Importes blindados y no blindados del {first} al {last} (UTC)"
+
+msgid "Shielded and unshielded amounts since the first block"
+msgstr "Importes blindados y no blindados desde el primer bloque"
 
 msgid "Shielded and unshielded, in DASH"
 msgstr "Blindado y no blindado, en DASH"
@@ -737,6 +768,9 @@ msgstr "Los contratos del sistema que trae cada red."
 msgid "The USD rate, through Platform Explorer"
 msgstr "La cotización en USD a través de Platform Explorer"
 
+msgid "These days are still to come, so there is nothing to draw yet."
+msgstr "Estos días aún no han llegado, así que todavía no hay nada que mostrar."
+
 msgid "This browser"
 msgstr "Este navegador"
 
@@ -773,12 +807,23 @@ msgstr "transiciones"
 msgid "Transitions"
 msgstr "Transiciones"
 
-msgid "Transitions by type, all time"
-msgstr "Transiciones por tipo, todo el tiempo"
+msgid "Transitions by type {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "Transiciones por tipo {r, select, 24h {en las últimas 24 horas} 3d {en los últimos 3 días} 1w {en la última semana} 1m {en los últimos 30 días} 3m {en los últimos 3 meses} 6m {en los últimos 6 meses} other {en el último año}}"
 
-#. placeholder {0}: labels[range]
-msgid "Transitions per interval, last {0}"
-msgstr "Transiciones por intervalo, últimos {0}"
+msgid "Transitions by type from {first} to {last} (UTC)"
+msgstr "Transiciones por tipo del {first} al {last} (UTC)"
+
+msgid "Transitions by type since the first block"
+msgstr "Transiciones por tipo desde el primer bloque"
+
+msgid "Transitions per interval {r, select, 24h {over the last 24 hours} 3d {over the last 3 days} 1w {over the last week} 1m {over the last 30 days} 3m {over the last 3 months} 6m {over the last 6 months} other {over the last year}}"
+msgstr "Transiciones por intervalo {r, select, 24h {en las últimas 24 horas} 3d {en los últimos 3 días} 1w {en la última semana} 1m {en los últimos 30 días} 3m {en los últimos 3 meses} 6m {en los últimos 6 meses} other {en el último año}}"
+
+msgid "Transitions per interval from {first} to {last} (UTC)"
+msgstr "Transiciones por intervalo del {first} al {last} (UTC)"
+
+msgid "Transitions per interval since the first block"
+msgstr "Transiciones por intervalo desde el primer bloque"
 
 msgid "Trending tokens"
 msgstr "Tokens en tendencia"
