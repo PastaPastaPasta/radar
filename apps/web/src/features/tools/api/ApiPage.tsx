@@ -1,14 +1,11 @@
 import { useLingui } from '@lingui/react/macro'
 import { useQuery } from '@tanstack/react-query'
-import { useRouterState } from '@tanstack/react-router'
-import { useEffect, useRef, useState } from 'react'
 import { stampOf } from '@/data/envelope'
 import { useDecentralizedOnly } from '@/data/health'
 import { radarQueries } from '@/data/radar/queries'
-import { PageFrame, useNetwork } from '@/features/entity'
+import { PageFrame, PageGroupTabs, useNetwork } from '@/features/entity'
 import { isDevnet } from '@/lib/network'
-import { announce, Copy, Icon } from '@/ui'
-import { copyText } from '@/ui/clipboard'
+import { Copy } from '@/ui'
 import { useSectionSource } from '@/ui/section-source'
 import {
   API_ORIGIN,
@@ -18,8 +15,8 @@ import {
   endpointTitle,
   type ApiEndpoint,
 } from './endpoints'
+import { CopyAnchor } from './CopyAnchor'
 
-const COPIED_MS = 1400
 const NET = '{net}'
 
 export function ApiPage() {
@@ -33,6 +30,7 @@ export function ApiPage() {
       layer="neutral"
       lede={t`Everything Radar shows comes from these JSON endpoints. No key is needed, CORS is open and responses are cached for 60 seconds.`}
     >
+      <PageGroupTabs group="apis" layer="neutral" />
       <div className="grid min-w-0 gap-6">
         <CrawlAge />
         <div className="grid gap-2" data-api-intro>
@@ -116,16 +114,7 @@ function Group({ id, title, endpoints }: { id: string; title: string; endpoints:
 
 function Endpoint({ endpoint: e }: { endpoint: ApiEndpoint }) {
   const { t, i18n } = useLingui()
-  const [done, setDone] = useState(false)
-  const timer = useRef<number | undefined>(undefined)
-  useEffect(() => () => window.clearTimeout(timer.current), [])
   const title = endpointTitle(e)
-  const href = useRouterState({ select: (s) => s.location.href })
-  const link = () => {
-    const url = new URL(href, window.location.origin)
-    url.hash = e.id
-    return url.href
-  }
   return (
     <article className="rx-card min-w-0 p-4" id={e.id} data-endpoint={e.id} data-method={e.method}>
       <div className="flex min-w-0 flex-wrap items-start justify-between gap-2">
@@ -136,26 +125,7 @@ function Endpoint({ endpoint: e }: { endpoint: ApiEndpoint }) {
         </h3>
         <div className="flex items-center gap-1">
           <Copy value={`${API_ORIGIN}${e.path}${e.query ?? ''}`} label={t`Copy URL of ${title}`} />
-          <button
-            type="button"
-            className="dh-btn dh-btn--sm"
-            data-copy-anchor={e.id}
-            aria-label={t`Copy link to ${title}`}
-            title={t`Copy link to ${title}`}
-            onClick={() => {
-              void copyText(link()).then((ok) => {
-                if (!ok) return
-                setDone(true)
-                announce(t`Link copied`)
-                window.clearTimeout(timer.current)
-                timer.current = window.setTimeout(() => {
-                  setDone(false)
-                }, COPIED_MS)
-              })
-            }}
-          >
-            <Icon name={done ? 'check' : 'link'} size="sm" />
-          </button>
+          <CopyAnchor id={e.id} title={title} />
         </div>
       </div>
       <p className="mt-2 text-sm text-[var(--dh-ink-2)]">{i18n._(e.summary)}</p>

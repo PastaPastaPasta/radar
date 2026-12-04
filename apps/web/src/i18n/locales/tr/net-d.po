@@ -16,6 +16,9 @@ msgstr ""
 msgid ", so the figures below may be out of date."
 msgstr ", bu yüzden aşağıdaki rakamlar güncel olmayabilir."
 
+msgid "(opens in a new tab)"
+msgstr "(yeni sekmede açılır)"
+
 #. placeholder {0}: b.bannedOut
 msgid "{0, plural, one {# PoSe-banned evonode is not counted: it serves nothing until it is revived.} other {# PoSe-banned evonodes are not counted: they serve nothing until they are revived.}}"
 msgstr "{0, plural, one {PoSe tarafından yasaklı # Evonode sayılmıyor: yeniden canlandırılana kadar hizmet vermez.} other {PoSe tarafından yasaklı # Evonode sayılmıyor: yeniden canlandırılana kadar hizmet vermezler.}}"
@@ -70,6 +73,9 @@ msgstr "{claimTotal, plural, one {# masternode} other {# masternode}}"
 msgid "{claimTotal, plural, one {# reachable address} other {# reachable addresses}}"
 msgstr "{claimTotal, plural, one {# erişilebilir adres} other {# erişilebilir adres}}"
 
+msgid "{count} of {total} endpoints match."
+msgstr "{total} uç noktadan {count} tanesi eşleşiyor."
+
 msgid "{j, plural, one {Half run with # hosting provider.} other {Half run with # hosting providers.}}"
 msgstr "{j, plural, one {Yarısı # barındırma sağlayıcısında çalışıyor.} other {Yarısı # barındırma sağlayıcısında çalışıyor.}}"
 
@@ -111,6 +117,12 @@ msgstr "Bu {tot} içinden {pct} tek bir şehirde çalışıyor: {where}"
 msgid "{since, plural, one {Radar’s list is # block behind the chain.} other {Radar’s list is # blocks behind the chain.}}"
 msgstr "{since, plural, one {Radar’ın listesi zincirin # blok gerisinde.} other {Radar’ın listesi zincirin # blok gerisinde.}}"
 
+msgid "{title} (opens in a new tab)"
+msgstr "{title} (yeni sekmede açılır)"
+
+msgid "{total} endpoints. “Radar reads this” marks the ones Radar itself calls."
+msgstr "{total} uç nokta. “Radar bunu okur” etiketi, Radar’ın kendisinin çağırdıklarını işaretler."
+
 msgid "{unplaced, plural, one {# has no location the crawl could find; the shares count it as unknown.} other {# have no location the crawl could find; the shares count them as unknown.}}"
 msgstr "{unplaced, plural, one {Taramanın konum bulamadığı # düğüm var; paylarda bilinmeyen olarak sayılıyor.} other {Taramanın konum bulamadığı # düğüm var; paylarda bilinmeyen olarak sayılıyorlar.}}"
 
@@ -147,6 +159,9 @@ msgstr "Tüm erişilebilir adresler"
 msgid "Americas"
 msgstr "Amerika"
 
+msgid "An identity's, contract's, token's or address's transitions"
+msgstr "Bir kimliğin, sözleşmenin, token’ın veya adresin geçişleri"
+
 #. placeholder {0}: formatInt(more)
 msgid "and {0} more"
 msgstr "ve {0} tane daha"
@@ -171,6 +186,9 @@ msgstr "Listeye geri döndü"
 msgid "Banned at block {0}"
 msgstr "{0}. blokta yasaklandı"
 
+msgid "Base URLs"
+msgstr "Temel URL’ler"
+
 msgid "Block"
 msgstr "Blok"
 
@@ -182,6 +200,12 @@ msgstr "blok {0}"
 msgid "Block {0}"
 msgstr "Blok {0}"
 
+msgid "Blocks"
+msgstr "Bloklar"
+
+msgid "Blocks and state transitions: Platform keeps state, not history"
+msgstr "Bloklar ve durum geçişleri: Platform geçmişi değil, durumu tutar"
+
 msgid "Both networks"
 msgstr "Her iki ağ"
 
@@ -190,6 +214,9 @@ msgstr "Para üstü"
 
 msgid "Changes"
 msgstr "Değişiklikler"
+
+msgid "Charts and statistics over time"
+msgstr "Zaman içinde grafikler ve istatistikler"
 
 msgid "Checks a masternode now with a P2P handshake to its registered address. Five checks a minute per client; a result under a minute old is returned again."
 msgstr "Bir masternode’u kayıtlı adresine yapılan P2P el sıkışmasıyla hemen kontrol eder. İstemci başına dakikada beş kontrol; bir dakikadan yeni sonuç yeniden döndürülür."
@@ -206,6 +233,9 @@ msgstr "Şehirler, en büyükten başlayarak"
 msgid "Clear all"
 msgstr "Tümünü temizle"
 
+msgid "Clear the filter"
+msgstr "Filtreyi temizle"
+
 msgid "Clear the filters"
 msgstr "Filtreleri temizle"
 
@@ -215,11 +245,24 @@ msgstr "Temizle"
 msgid "Close"
 msgstr "Kapat"
 
+msgid "Contested resources and votes"
+msgstr "Çekişmeli kaynaklar ve oylar"
+
+msgid "Contests: contenders, tallies and each masternode's vote"
+msgstr "Çekişmeler: adaylar, sayımlar ve her masternode’un oyu"
+
 msgid "Copy command"
 msgstr "Komutu kopyala"
 
 msgid "Copy link to {title}"
 msgstr "{title} bağlantısını kopyala"
+
+#. placeholder {0}: networkName(n)
+msgid "Copy the {0} base URL"
+msgstr "{0} temel URL’sini kopyala"
+
+msgid "Copy the curl command for {title}"
+msgstr "{title} için curl komutunu kopyala"
 
 msgid "Copy URL of {title}"
 msgstr "{title} URL’sini kopyala"
@@ -255,8 +298,20 @@ msgstr "Ülkeler, en büyükten başlayarak"
 msgid "Country: {0}"
 msgstr "Ülke: {0}"
 
+msgid "DAPI proves"
+msgstr "DAPI kanıtlar"
+
 msgid "Dash Core's published releases from GitHub, newest first, refreshed hourly."
 msgstr "Dash Core’un GitHub’daki yayımlanmış sürümleri, en yeniden eskiye, saatlik yenilenir."
+
+msgid "Data contracts"
+msgstr "Veri sözleşmeleri"
+
+msgid "Data contracts, and documents by id or by one of the contract's indexes"
+msgstr "Veri sözleşmeleri ve ID’ye veya sözleşmenin dizinlerinden birine göre belgeler"
+
+msgid "Devnets"
+msgstr "Devnet’ler"
 
 msgid "Did not answer the crawl"
 msgstr "Taramaya yanıt vermedi"
@@ -264,11 +319,20 @@ msgstr "Taramaya yanıt vermedi"
 msgid "DKG: {d}"
 msgstr "DKG: {d}"
 
+msgid "Documents"
+msgstr "Belgeler"
+
 msgid "Each block pays one masternode. The newest one’s city is ringed on the map."
 msgstr "Her blok bir masternode’a ödeme yapar. En yenisinin şehri haritada halkayla gösterilir."
 
 msgid "Enabled"
 msgstr "Etkin"
+
+msgid "Endpoints"
+msgstr "Uç noktalar"
+
+msgid "Epochs, evonodes' blocks in an epoch and the protocol upgrade vote"
+msgstr "Epoch’lar, bir epoch’taki evonode blokları ve protokol yükseltmesi oylaması"
 
 msgid "Europe"
 msgstr "Avrupa"
@@ -300,11 +364,17 @@ msgstr "Evonode’ların kredi cinsinden Platform ödülleri: mevcut dönem, pro
 msgid "Examples"
 msgstr "Örnekler"
 
+msgid "Filter by path, parameter or description"
+msgstr "Yola, parametreye veya açıklamaya göre filtrele"
+
 msgid "Filter masternodes"
 msgstr "Masternode’ları filtrele"
 
 msgid "Filters"
 msgstr "Filtreler"
+
+msgid "Full documentation"
+msgstr "Tam belgeler"
 
 msgid "Half of the {tot} are in {cities}"
 msgstr "{tot} içinden yarısı {cities} içinde"
@@ -334,6 +404,12 @@ msgstr "Barındırma: {0}"
 msgid "How the data is collected"
 msgstr "Veriler nasıl toplanır"
 
+msgid "Identities"
+msgstr "Kimlikler"
+
+msgid "Identities: balance, keys, nonces and names"
+msgstr "Kimlikler: bakiye, anahtarlar, nonce’lar ve adlar"
+
 msgid "In the paths, {NET} is mainnet or testnet. Amounts are in duffs (1 DASH = 100,000,000 duffs) except Platform amounts, which are in credits (1 DASH = 100,000,000,000 credits). Times are unix seconds."
 msgstr "Yollarda {NET}, mainnet veya testnet’tir. Tutarlar duff cinsindendir (1 DASH = 100.000.000 duff); yalnızca Platform tutarları kredi cinsindendir (1 DASH = 100.000.000.000 kredi). Zamanlar unix saniyesidir."
 
@@ -355,6 +431,9 @@ msgstr "{city} içinde sayılan tek masternode bu."
 msgid "Kind of change"
 msgstr "Değişiklik türü"
 
+msgid "Known issue:"
+msgstr "Bilinen sorun:"
+
 msgid "Last paid"
 msgstr "Son ödeme"
 
@@ -375,6 +454,15 @@ msgstr "Listeden çıktı"
 
 msgid "Link copied"
 msgstr "Bağlantı kopyalandı"
+
+msgid "Lists of every identity, contract or token sorted by balance or activity"
+msgstr "Bakiyeye veya etkinliğe göre sıralanmış tüm kimlik, sözleşme veya token listeleri"
+
+msgid "Lists take page (from 1), limit (up to 100) and order (asc or desc) and answer with resultSet and pagination; an empty page reports a total of -1. Time windows are ISO 8601 timestamps, and series take intervalsCount (2 to 100). Amounts are in credits (1 DASH = 100,000,000,000 credits). A value PE's schema rejects (a limit over 100, an unknown order) answers 500, not 400."
+msgstr "Listeler page (1’den başlar), limit (en fazla 100) ve order (asc veya desc) alır ve resultSet ile pagination döndürür; boş bir sayfa total değerini -1 olarak bildirir. Zaman aralıkları ISO 8601 zaman damgalarıdır ve seriler intervalsCount (2 ile 100 arası) alır. Tutarlar kredi cinsindendir (1 DASH = 100,000,000,000 kredi). PE şemasının reddettiği bir değer (100’den büyük limit, bilinmeyen order) 400 değil 500 döner."
+
+msgid "Loading the endpoint list…"
+msgstr "Uç nokta listesi yükleniyor…"
 
 msgid "Location"
 msgstr "Konum"
@@ -416,6 +504,9 @@ msgstr "Masternode’lar"
 msgid "More than half in one"
 msgstr "Yarıdan fazlası tek birinde"
 
+msgid "Needs an index such as Platform Explorer"
+msgstr "Platform Explorer gibi bir dizin gerektirir"
+
 msgid "Network"
 msgstr "Ağ"
 
@@ -430,6 +521,9 @@ msgstr "Henüz kaydedilmiş değişiklik yok."
 
 msgid "No changes to the masternode list in the last 24 hours"
 msgstr "Son 24 saatte masternode listesinde değişiklik yok"
+
+msgid "No endpoint matches this filter."
+msgstr "Bu filtreyle eşleşen uç nokta yok."
 
 msgid "No evonode matches these filters."
 msgstr "Bu filtrelere uyan Evonode yok."
@@ -455,6 +549,9 @@ msgstr "Kayıtlı sağlayıcı yok"
 msgid "No provider on record (mostly Tor and I2P)"
 msgstr "Kayıtlı sağlayıcı yok (çoğu Tor ve I2P)"
 
+msgid "None: Platform Explorer doesn't index devnets."
+msgstr "Yok: Platform Explorer devnet’leri dizinlemez."
+
 msgid "Not checked"
 msgstr "Kontrol edilmedi"
 
@@ -469,6 +566,9 @@ msgstr "Tek bir masternode: liste girdisi, teminat, anahtarlar, adresler, sürü
 
 msgid "One masternode's speed-test runs from each vantage point, with its rank and combined grade."
 msgstr "Bir masternode’un her gözlem noktasından hız testi çalıştırmaları, sıralaması ve birleşik notuyla."
+
+msgid "Open"
+msgstr "Aç"
 
 msgid "Open masternode"
 msgstr "Masternode’u aç"
@@ -503,6 +603,25 @@ msgstr "Ödeme ve anahtar değişiklikleri"
 msgid "Per network"
 msgstr "Ağ başına"
 
+msgid "Platform address balances and the shielded pool"
+msgstr "Platform adresi bakiyeleri ve gizli havuz"
+
+msgid "Platform addresses"
+msgstr "Platform adresleri"
+
+msgid "Platform API"
+msgstr "Platform API"
+
+#. placeholder {0}: networkName(net)
+msgid "Platform Explorer doesn't index {0}, so there is nothing to call there. The paths below are the same on mainnet and testnet; the Evo SDK reads a devnet directly."
+msgstr "Platform Explorer {0} dizinlemez, bu yüzden orada çağrılacak bir şey yok. Aşağıdaki yollar mainnet ve testnet’te aynıdır; Evo SDK bir devnet’i doğrudan okur."
+
+msgid "Platform Explorer is a hosted service. Radar doesn't contact it in Decentralized only mode; this page only describes it, and its examples go from your browser or terminal straight to Platform Explorer."
+msgstr "Platform Explorer barındırılan bir hizmettir. Radar, “Yalnızca merkeziyetsiz” modunda ona bağlanmaz; bu sayfa yalnızca onu açıklar ve örnekleri tarayıcınızdan veya terminalinizden doğrudan Platform Explorer’a gider."
+
+msgid "Platform Explorer's REST API, which Radar reads for Platform lists, search and charts. No key is needed and CORS is open."
+msgstr "Radar’ın Platform listeleri, arama ve grafikler için okuduğu Platform Explorer REST API’si. Anahtar gerekmez ve CORS açıktır."
+
 msgid "Platform HTTPS address"
 msgstr "Platform HTTPS adresi"
 
@@ -511,6 +630,9 @@ msgstr "Platform düğüm kimliği"
 
 msgid "Platform P2P address"
 msgstr "Platform P2P adresi"
+
+msgid "Platform's state can also be read straight from evonodes over DAPI with the Dash Evo SDK. Each answer comes with a proof that the SDK checks against the quorum's public key, so no single server has to be trusted. Radar does this in your browser for records, and the SDK reference lists which call backs each page."
+msgstr "Platform’un durumu, Dash Evo SDK ile DAPI üzerinden doğrudan evonode’lardan da okunabilir. Her yanıt, SDK’nın quorum’un açık anahtarına karşı denetlediği bir kanıtla gelir; böylece tek bir sunucuya güvenmek gerekmez. Radar bunu kayıtlar için tarayıcınızda yapar; hangi sayfanın hangi çağrıya dayandığını SDK başvurusu listeler."
 
 msgid "PoSe bans and revivals"
 msgstr "PoSe yasakları ve geri dönüşler"
@@ -536,17 +658,27 @@ msgstr "Sağlayıcılar"
 msgid "Public key on chain"
 msgstr "Genel anahtar zincirde"
 
+#. placeholder {0}: needs.map((n) => `:${n}`).join(', ')
+msgid "Put a value in for {0} to call it."
+msgstr "Çağırmak için {0} alanına bir değer girin."
+
 msgid "Quantum safe"
 msgstr "Kuantuma karşı güvenli"
 
 msgid "Quantum safety unknown"
 msgstr "Kuantum güvenliği bilinmiyor"
 
+msgid "Query:"
+msgstr "Sorgu:"
+
 msgid "Radar API"
 msgstr "Radar API"
 
 msgid "Radar doesn't crawl devnets."
 msgstr "Radar devnet’leri taramaz."
+
+msgid "Radar reads this"
+msgstr "Radar bunu okur"
 
 msgid "Radar's last crawl finished"
 msgstr "Radar’ın son taraması tamamlandı"
@@ -582,6 +714,27 @@ msgstr "Yalnızca normal masternode’lar"
 msgid "Remove the filter {0}"
 msgstr "{0} filtresini kaldır"
 
+msgid "required"
+msgstr "zorunlu"
+
+msgid "Resources"
+msgstr "Kaynaklar"
+
+msgid "Response shapes and more examples are in Platform Explorer's own documentation. The routes come from its source code, which this list follows."
+msgstr "Yanıt biçimleri ve daha fazla örnek Platform Explorer’ın kendi belgelerinde. Yollar, bu listenin izlediği kaynak kodundan gelir."
+
+msgid "Routes in the source"
+msgstr "Kaynak koddaki yollar"
+
+msgid "SDK reference"
+msgstr "SDK başvurusu"
+
+msgid "Search"
+msgstr "Ara"
+
+msgid "Search across every kind of record"
+msgstr "Her tür kayıtta ara"
+
 #. placeholder {0}: filter.q
 msgid "Search: {0}"
 msgstr "Arama: {0}"
@@ -591,6 +744,9 @@ msgstr "Seçim ve son bloklar"
 
 msgid "Several cities"
 msgstr "Birkaç şehir"
+
+msgid "Shielded pool"
+msgstr "Gizli havuz"
 
 msgid "Show more"
 msgstr "Daha fazla göster"
@@ -609,6 +765,9 @@ msgstr "{1} ülkeden {0} tanesi gösteriliyor"
 #. placeholder {1}: formatInt(all)
 msgid "Showing {0} of {1} hosting providers"
 msgstr "{1} barındırma sağlayıcısından {0} tanesi gösteriliyor"
+
+msgid "Status and epochs"
+msgstr "Durum ve epoch’lar"
 
 msgid "The 300 latest masternode list changes, newest first, and when recording started."
 msgstr "Masternode listesindeki son 300 değişiklik, en yeniden eskiye, ve kaydın ne zaman başladığı."
@@ -636,6 +795,9 @@ msgstr "Taramada etkin masternode yok."
 
 msgid "The crawler's and the chain's state for each network: the latest crawl, our Dash node's sync and the payment index range."
 msgstr "Her ağ için tarayıcının ve zincirin durumu: son tarama, Dash düğümümüzün eşitlenmesi ve ödeme dizini aralığı."
+
+msgid "The endpoint list didn't load."
+msgstr "Uç nokta listesi yüklenemedi."
 
 msgid "The filters leave it out, so it is not counted here. The ring marks where it is."
 msgstr "Filtreler onu dışarıda bırakıyor, bu yüzden burada sayılmıyor. Halka nerede olduğunu gösterir."
@@ -688,8 +850,23 @@ msgstr "Bu blok okunamadı."
 msgid "This masternode"
 msgstr "Bu masternode"
 
+msgid "This network"
+msgstr "Bu ağ"
+
+msgid "Tokens"
+msgstr "Token’lar"
+
+msgid "Tokens: supply, configuration, balances and prices"
+msgstr "Token’lar: arz, yapılandırma, bakiyeler ve fiyatlar"
+
 msgid "Tools"
 msgstr "Araçlar"
+
+msgid "Transactions"
+msgstr "İşlemler"
+
+msgid "Try again"
+msgstr "Tekrar dene"
 
 msgid "Unknown version"
 msgstr "Bilinmeyen sürüm"
@@ -699,6 +876,9 @@ msgstr "Erişilemez"
 
 msgid "Uptime, 7 days"
 msgstr "Çalışma süresi, 7 gün"
+
+msgid "Validators and quorums"
+msgstr "Doğrulayıcılar ve quorum’lar"
 
 msgid "Version"
 msgstr "Sürüm"
@@ -720,6 +900,9 @@ msgstr "Ne zaman"
 
 msgid "Where the network runs, by city, country and hosting provider, from Radar's latest crawl."
 msgstr "Ağın nerede çalıştığı: Radar’ın son taramasına göre şehir, ülke ve barındırma sağlayıcısı."
+
+msgid "Without a hosted API: the Evo SDK and DAPI"
+msgstr "Barındırılan API olmadan: Evo SDK ve DAPI"
 
 msgid "World"
 msgstr "Dünya"

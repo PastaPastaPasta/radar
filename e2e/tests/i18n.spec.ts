@@ -138,13 +138,15 @@ const ENGLISH_WORDS = new Set(
 
 /**
  * Visible text runs that read as English: three or more words, a fifth or more of them English function words. What a
- * contract's author or a miner wrote stays as written (`translate="no"`), and SQL and JSON are not prose.
+ * contract's author or a miner wrote stays as written (`translate="no"`), and SQL and JSON are not prose. Text a page
+ * keeps in English on purpose says so with `lang="en"` (the Platform API's endpoint notes, like PE's own docs).
  */
 function englishRuns(page: Page): Promise<string[]> {
   return page.evaluate(
     (english) => {
       const words = new Set(english)
-      const skip = 'script, style, code, pre, kbd, samp, [data-json-view], [translate="no"]'
+      const skip =
+        'script, style, code, pre, kbd, samp, [data-json-view], [translate="no"], body [lang="en"]'
       const found = new Set<string>()
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {

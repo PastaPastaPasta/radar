@@ -42,9 +42,12 @@ function useWords(): Record<BackendId, Words> {
       name: 'Platform Explorer',
       use: t`Indexed Platform lists and search, and Platform's height until the SDK has answered.`,
       more: (
-        <a href={PE_API_DOCS} target="_blank" rel="noreferrer">
-          {t`Platform Explorer's API documentation`}
-        </a>
+        <span className="flex flex-wrap gap-x-4 gap-y-1">
+          <PageLink to="/api/platform">{t`Platform API`}</PageLink>
+          <a href={PE_API_DOCS} target="_blank" rel="noreferrer">
+            {t`Platform Explorer's API documentation`}
+          </a>
+        </span>
       ),
     },
     rate: {

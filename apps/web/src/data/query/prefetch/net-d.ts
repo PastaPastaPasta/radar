@@ -16,6 +16,13 @@ export type ApiSearch = RouteSearch
 
 export const apiPrefetch: Prefetch<NoParams, ApiSearch> = () => []
 
+export interface PlatformApiSearch extends RouteSearch {
+  q?: string | undefined
+}
+
+/** The Platform API reference is static: its examples run in the reader's browser or terminal, not here. */
+export const platformApiPrefetch: Prefetch<NoParams, PlatformApiSearch> = () => []
+
 export interface MapSearch extends RouteSearch {
   q?: string | undefined
   type?: ('regular' | 'evo')[] | undefined

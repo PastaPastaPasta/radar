@@ -16,6 +16,9 @@ msgstr ""
 msgid ", so the figures below may be out of date."
 msgstr ", тож наведені нижче цифри можуть бути застарілими."
 
+msgid "(opens in a new tab)"
+msgstr "(відкриється в новій вкладці)"
+
 #. placeholder {0}: b.bannedOut
 msgid "{0, plural, one {# PoSe-banned evonode is not counted: it serves nothing until it is revived.} other {# PoSe-banned evonodes are not counted: they serve nothing until they are revived.}}"
 msgstr "{0, plural, one {# Evonode, забанена PoSe, не враховується: вона нічого не обслуговує, доки її не відновлять.} few {# Evonode, забанені PoSe, не враховуються: вони нічого не обслуговують, доки їх не відновлять.} many {# Evonode, забанених PoSe, не враховуються: вони нічого не обслуговують, доки їх не відновлять.} other {# Evonode, забаненої PoSe, не враховуються: вони нічого не обслуговують, доки їх не відновлять.}}"
@@ -70,6 +73,9 @@ msgstr "{claimTotal, plural, one {# мастерноди} few {# мастерн�
 msgid "{claimTotal, plural, one {# reachable address} other {# reachable addresses}}"
 msgstr "{claimTotal, plural, one {# доступна адреса} few {# доступні адреси} many {# доступних адрес} other {# доступної адреси}}"
 
+msgid "{count} of {total} endpoints match."
+msgstr "Збігів: {count} із {total}."
+
 msgid "{j, plural, one {Half run with # hosting provider.} other {Half run with # hosting providers.}}"
 msgstr "{j, plural, one {Половина працює в # хостинг-провайдера.} few {Половина працює в # хостинг-провайдерів.} many {Половина працює в # хостинг-провайдерів.} other {Половина працює в # хостинг-провайдера.}}"
 
@@ -111,6 +117,12 @@ msgstr "{pct} з цих {tot} працюють в одному місті — {w
 msgid "{since, plural, one {Radar’s list is # block behind the chain.} other {Radar’s list is # blocks behind the chain.}}"
 msgstr "{since, plural, one {Список Radar відстає від ланцюга на # блок.} few {Список Radar відстає від ланцюга на # блоки.} many {Список Radar відстає від ланцюга на # блоків.} other {Список Radar відстає від ланцюга на # блоку.}}"
 
+msgid "{title} (opens in a new tab)"
+msgstr "{title} (відкриється в новій вкладці)"
+
+msgid "{total} endpoints. “Radar reads this” marks the ones Radar itself calls."
+msgstr "Кінцевих точок: {total}. «Radar читає це» позначає ті, які викликає сам Radar."
+
 msgid "{unplaced, plural, one {# has no location the crawl could find; the shares count it as unknown.} other {# have no location the crawl could find; the shares count them as unknown.}}"
 msgstr "{unplaced, plural, one {Для # обхід не знайшов розташування; у частках її враховано як невідому.} few {Для # обхід не знайшов розташування; у частках їх враховано як невідомі.} many {Для # обхід не знайшов розташування; у частках їх враховано як невідомі.} other {Для # обхід не знайшов розташування; у частках їх враховано як невідомі.}}"
 
@@ -147,6 +159,9 @@ msgstr "Усі доступні адреси"
 msgid "Americas"
 msgstr "Америка"
 
+msgid "An identity's, contract's, token's or address's transitions"
+msgstr "Переходи ідентичності, контракту, токена або адреси"
+
 #. placeholder {0}: formatInt(more)
 msgid "and {0} more"
 msgstr "і ще {0}"
@@ -171,6 +186,9 @@ msgstr "Назад до списку"
 msgid "Banned at block {0}"
 msgstr "Забанено на блоці {0}"
 
+msgid "Base URLs"
+msgstr "Базові URL"
+
 msgid "Block"
 msgstr "Блок"
 
@@ -182,6 +200,12 @@ msgstr "блок {0}"
 msgid "Block {0}"
 msgstr "Блок {0}"
 
+msgid "Blocks"
+msgstr "Блоки"
+
+msgid "Blocks and state transitions: Platform keeps state, not history"
+msgstr "Блоки й переходи стану: Platform зберігає стан, а не історію"
+
 msgid "Both networks"
 msgstr "Обидві мережі"
 
@@ -190,6 +214,9 @@ msgstr "Решта"
 
 msgid "Changes"
 msgstr "Зміни"
+
+msgid "Charts and statistics over time"
+msgstr "Графіки та статистика в часі"
 
 msgid "Checks a masternode now with a P2P handshake to its registered address. Five checks a minute per client; a result under a minute old is returned again."
 msgstr "Одразу перевіряє мастернод P2P-рукостисканням за його зареєстрованою адресою. П’ять перевірок на хвилину на клієнта; результат, молодший за хвилину, повертається повторно."
@@ -206,6 +233,9 @@ msgstr "Міста, найбільші першими"
 msgid "Clear all"
 msgstr "Скинути все"
 
+msgid "Clear the filter"
+msgstr "Скинути фільтр"
+
 msgid "Clear the filters"
 msgstr "Скинути фільтри"
 
@@ -215,11 +245,24 @@ msgstr "Скинути їх"
 msgid "Close"
 msgstr "Закрити"
 
+msgid "Contested resources and votes"
+msgstr "Спірні ресурси та голоси"
+
+msgid "Contests: contenders, tallies and each masternode's vote"
+msgstr "Суперечки: претенденти, підрахунки й голос кожної мастерноди"
+
 msgid "Copy command"
 msgstr "Копіювати команду"
 
 msgid "Copy link to {title}"
 msgstr "Копіювати посилання на «{title}»"
+
+#. placeholder {0}: networkName(n)
+msgid "Copy the {0} base URL"
+msgstr "Копіювати базовий URL: {0}"
+
+msgid "Copy the curl command for {title}"
+msgstr "Копіювати команду curl для «{title}»"
 
 msgid "Copy URL of {title}"
 msgstr "Копіювати URL «{title}»"
@@ -255,8 +298,20 @@ msgstr "Країни, найбільші першими"
 msgid "Country: {0}"
 msgstr "Країна: {0}"
 
+msgid "DAPI proves"
+msgstr "DAPI доводить"
+
 msgid "Dash Core's published releases from GitHub, newest first, refreshed hourly."
 msgstr "Опубліковані релізи Dash Core на GitHub, нові спочатку, оновлюються щогодини."
+
+msgid "Data contracts"
+msgstr "Контракти даних"
+
+msgid "Data contracts, and documents by id or by one of the contract's indexes"
+msgstr "Контракти даних і документи за ID або за одним з індексів контракту"
+
+msgid "Devnets"
+msgstr "Devnet"
 
 msgid "Did not answer the crawl"
 msgstr "Не відповіла на обхід"
@@ -264,11 +319,20 @@ msgstr "Не відповіла на обхід"
 msgid "DKG: {d}"
 msgstr "DKG: {d}"
 
+msgid "Documents"
+msgstr "Документи"
+
 msgid "Each block pays one masternode. The newest one’s city is ringed on the map."
 msgstr "Кожен блок платить одній мастерноді. Місто найновішої обведено кільцем на мапі."
 
 msgid "Enabled"
 msgstr "Увімкнена"
+
+msgid "Endpoints"
+msgstr "Кінцеві точки"
+
+msgid "Epochs, evonodes' blocks in an epoch and the protocol upgrade vote"
+msgstr "Епохи, блоки евонод за епоху й голосування за оновлення протоколу"
 
 msgid "Europe"
 msgstr "Європа"
@@ -300,11 +364,17 @@ msgstr "Нагороди Platform евонод у кредитах: поточн
 msgid "Examples"
 msgstr "Приклади"
 
+msgid "Filter by path, parameter or description"
+msgstr "Фільтр за шляхом, параметром або описом"
+
 msgid "Filter masternodes"
 msgstr "Фільтр мастернод"
 
 msgid "Filters"
 msgstr "Фільтри"
+
+msgid "Full documentation"
+msgstr "Повна документація"
 
 msgid "Half of the {tot} are in {cities}"
 msgstr "Половина з {tot} розташована в {cities}"
@@ -334,6 +404,12 @@ msgstr "Хостинг: {0}"
 msgid "How the data is collected"
 msgstr "Як збираються дані"
 
+msgid "Identities"
+msgstr "Ідентичності"
+
+msgid "Identities: balance, keys, nonces and names"
+msgstr "Ідентичності: баланс, ключі, nonce та імена"
+
 msgid "In the paths, {NET} is mainnet or testnet. Amounts are in duffs (1 DASH = 100,000,000 duffs) except Platform amounts, which are in credits (1 DASH = 100,000,000,000 credits). Times are unix seconds."
 msgstr "У шляхах {NET} — це mainnet або testnet. Суми вказано в даффах (1 DASH = 100 000 000 даффів), крім сум Platform — вони в кредитах (1 DASH = 100 000 000 000 кредитів). Час — у секундах unix."
 
@@ -355,6 +431,9 @@ msgstr "Це єдина врахована мастернода в місті {c
 msgid "Kind of change"
 msgstr "Вид зміни"
 
+msgid "Known issue:"
+msgstr "Відома проблема:"
+
 msgid "Last paid"
 msgstr "Остання виплата"
 
@@ -375,6 +454,15 @@ msgstr "Вибув зі списку"
 
 msgid "Link copied"
 msgstr "Посилання скопійовано"
+
+msgid "Lists of every identity, contract or token sorted by balance or activity"
+msgstr "Списки всіх ідентичностей, контрактів або токенів за балансом або активністю"
+
+msgid "Lists take page (from 1), limit (up to 100) and order (asc or desc) and answer with resultSet and pagination; an empty page reports a total of -1. Time windows are ISO 8601 timestamps, and series take intervalsCount (2 to 100). Amounts are in credits (1 DASH = 100,000,000,000 credits). A value PE's schema rejects (a limit over 100, an unknown order) answers 500, not 400."
+msgstr "Списки приймають page (з 1), limit (до 100) і order (asc або desc) і відповідають із resultSet і pagination; порожня сторінка повідомляє total, що дорівнює -1. Часові вікна задаються мітками часу ISO 8601, а ряди приймають intervalsCount (від 2 до 100). Суми вказано в кредитах (1 DASH = 100,000,000,000 кредитів). Значення, яке відхиляє схема PE (limit понад 100, невідомий order), відповідає 500, а не 400."
+
+msgid "Loading the endpoint list…"
+msgstr "Завантаження списку кінцевих точок…"
 
 msgid "Location"
 msgstr "Розташування"
@@ -416,6 +504,9 @@ msgstr "Мастерноди"
 msgid "More than half in one"
 msgstr "Понад половину в одному"
 
+msgid "Needs an index such as Platform Explorer"
+msgstr "Потрібен індекс, наприклад Platform Explorer"
+
 msgid "Network"
 msgstr "Мережа"
 
@@ -430,6 +521,9 @@ msgstr "Змін поки не записано."
 
 msgid "No changes to the masternode list in the last 24 hours"
 msgstr "За останні 24 години список мастернод не змінювався"
+
+msgid "No endpoint matches this filter."
+msgstr "Жодна кінцева точка не відповідає цьому фільтру."
 
 msgid "No evonode matches these filters."
 msgstr "Жодна Evonode не відповідає цим фільтрам."
@@ -455,6 +549,9 @@ msgstr "Провайдер невідомий"
 msgid "No provider on record (mostly Tor and I2P)"
 msgstr "Провайдер невідомий (переважно Tor та I2P)"
 
+msgid "None: Platform Explorer doesn't index devnets."
+msgstr "Немає: Platform Explorer не індексує devnet."
+
 msgid "Not checked"
 msgstr "Не перевірено"
 
@@ -469,6 +566,9 @@ msgstr "Один мастернод: запис у списку, застава,
 
 msgid "One masternode's speed-test runs from each vantage point, with its rank and combined grade."
 msgstr "Тести швидкості одного мастернода з кожної точки спостереження, з його місцем і загальною оцінкою."
+
+msgid "Open"
+msgstr "Відкрити"
 
 msgid "Open masternode"
 msgstr "Відкрити мастернод"
@@ -503,6 +603,25 @@ msgstr "Зміни виплат і ключів"
 msgid "Per network"
 msgstr "За мережами"
 
+msgid "Platform address balances and the shielded pool"
+msgstr "Баланси адрес Platform і захищений пул"
+
+msgid "Platform addresses"
+msgstr "Адреси Platform"
+
+msgid "Platform API"
+msgstr "API Platform"
+
+#. placeholder {0}: networkName(net)
+msgid "Platform Explorer doesn't index {0}, so there is nothing to call there. The paths below are the same on mainnet and testnet; the Evo SDK reads a devnet directly."
+msgstr "Platform Explorer не індексує {0}, тому викликати там нічого. Шляхи нижче однакові в mainnet і testnet; Evo SDK читає devnet напряму."
+
+msgid "Platform Explorer is a hosted service. Radar doesn't contact it in Decentralized only mode; this page only describes it, and its examples go from your browser or terminal straight to Platform Explorer."
+msgstr "Platform Explorer — розміщений сервіс. У режимі «Лише децентралізовано» Radar до нього не звертається; ця сторінка лише описує його, а приклади йдуть із вашого браузера чи термінала прямо до Platform Explorer."
+
+msgid "Platform Explorer's REST API, which Radar reads for Platform lists, search and charts. No key is needed and CORS is open."
+msgstr "REST API Platform Explorer, з якого Radar читає списки, пошук і графіки Platform. Ключ не потрібен, CORS відкритий."
+
 msgid "Platform HTTPS address"
 msgstr "Адреса HTTPS Platform"
 
@@ -511,6 +630,9 @@ msgstr "ID вузла Platform"
 
 msgid "Platform P2P address"
 msgstr "Адреса Platform P2P"
+
+msgid "Platform's state can also be read straight from evonodes over DAPI with the Dash Evo SDK. Each answer comes with a proof that the SDK checks against the quorum's public key, so no single server has to be trusted. Radar does this in your browser for records, and the SDK reference lists which call backs each page."
+msgstr "Стан Platform можна читати й напряму з евонод через DAPI за допомогою Dash Evo SDK. Кожна відповідь надходить із доказом, який SDK перевіряє за відкритим ключем кворуму, тож довіряти якомусь одному серверу не потрібно. Radar робить це у вашому браузері для записів, а в довіднику SDK указано, який виклик стоїть за кожною сторінкою."
 
 msgid "PoSe bans and revivals"
 msgstr "Бани та повернення PoSe"
@@ -536,17 +658,27 @@ msgstr "Провайдери"
 msgid "Public key on chain"
 msgstr "Відкритий ключ у ланцюжку"
 
+#. placeholder {0}: needs.map((n) => `:${n}`).join(', ')
+msgid "Put a value in for {0} to call it."
+msgstr "Вкажіть значення для {0}, щоб викликати."
+
 msgid "Quantum safe"
 msgstr "Квантово-безпечний"
 
 msgid "Quantum safety unknown"
 msgstr "Квантова безпека невідома"
 
+msgid "Query:"
+msgstr "Запит:"
+
 msgid "Radar API"
 msgstr "API Radar"
 
 msgid "Radar doesn't crawl devnets."
 msgstr "Radar не обходить devnet."
+
+msgid "Radar reads this"
+msgstr "Radar читає це"
 
 msgid "Radar's last crawl finished"
 msgstr "Останній обхід Radar завершився"
@@ -582,6 +714,27 @@ msgstr "Лише звичайні мастерноди"
 msgid "Remove the filter {0}"
 msgstr "Прибрати фільтр {0}"
 
+msgid "required"
+msgstr "обов’язково"
+
+msgid "Resources"
+msgstr "Ресурси"
+
+msgid "Response shapes and more examples are in Platform Explorer's own documentation. The routes come from its source code, which this list follows."
+msgstr "Формати відповідей та інші приклади є в документації самого Platform Explorer. Маршрути взято з його вихідного коду, за яким іде цей список."
+
+msgid "Routes in the source"
+msgstr "Маршрути у вихідному коді"
+
+msgid "SDK reference"
+msgstr "Довідник SDK"
+
+msgid "Search"
+msgstr "Пошук"
+
+msgid "Search across every kind of record"
+msgstr "Пошук за всіма видами записів"
+
 #. placeholder {0}: filter.q
 msgid "Search: {0}"
 msgstr "Пошук: {0}"
@@ -591,6 +744,9 @@ msgstr "Вибір і останні блоки"
 
 msgid "Several cities"
 msgstr "Кілька міст"
+
+msgid "Shielded pool"
+msgstr "Захищений пул"
 
 msgid "Show more"
 msgstr "Показати ще"
@@ -609,6 +765,9 @@ msgstr "Показано {0} з {1} країн"
 #. placeholder {1}: formatInt(all)
 msgid "Showing {0} of {1} hosting providers"
 msgstr "Показано {0} з {1} хостинг-провайдерів"
+
+msgid "Status and epochs"
+msgstr "Статус і епохи"
 
 msgid "The 300 latest masternode list changes, newest first, and when recording started."
 msgstr "300 останніх змін списку мастернод, нові спочатку, і час початку запису."
@@ -636,6 +795,9 @@ msgstr "В обході немає жодної активної мастерн�
 
 msgid "The crawler's and the chain's state for each network: the latest crawl, our Dash node's sync and the payment index range."
 msgstr "Стан краулера й блокчейна для кожної мережі: останній обхід, синхронізація нашого вузла Dash і діапазон індексу виплат."
+
+msgid "The endpoint list didn't load."
+msgstr "Список кінцевих точок не завантажився."
 
 msgid "The filters leave it out, so it is not counted here. The ring marks where it is."
 msgstr "Фільтри її виключають, тому тут вона не враховується. Кільце показує, де вона."
@@ -688,8 +850,23 @@ msgstr "Не вдалося прочитати цей блок."
 msgid "This masternode"
 msgstr "Ця мастернода"
 
+msgid "This network"
+msgstr "Ця мережа"
+
+msgid "Tokens"
+msgstr "Токени"
+
+msgid "Tokens: supply, configuration, balances and prices"
+msgstr "Токени: пропозиція, конфігурація, баланси й ціни"
+
 msgid "Tools"
 msgstr "Інструменти"
+
+msgid "Transactions"
+msgstr "Транзакції"
+
+msgid "Try again"
+msgstr "Спробувати знову"
 
 msgid "Unknown version"
 msgstr "Невідома версія"
@@ -699,6 +876,9 @@ msgstr "Недоступний"
 
 msgid "Uptime, 7 days"
 msgstr "Доступність за 7 днів"
+
+msgid "Validators and quorums"
+msgstr "Валідатори й кворуми"
 
 msgid "Version"
 msgstr "Версія"
@@ -720,6 +900,9 @@ msgstr "Коли"
 
 msgid "Where the network runs, by city, country and hosting provider, from Radar's latest crawl."
 msgstr "Де працює мережа — за містами, країнами та хостинг-провайдерами, за останнім обходом Radar."
+
+msgid "Without a hosted API: the Evo SDK and DAPI"
+msgstr "Без розміщеного API: Evo SDK і DAPI"
 
 msgid "World"
 msgstr "Світ"

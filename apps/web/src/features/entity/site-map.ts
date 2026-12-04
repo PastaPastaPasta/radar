@@ -4,7 +4,7 @@ import type { MessageDescriptor } from '@lingui/core'
 import type { SourceId } from '@/data/envelope'
 import type { Layer } from '@/ui'
 
-export type SiteGroup = 'voting' | 'chain'
+export type SiteGroup = 'voting' | 'chain' | 'apis'
 
 export type SiteSection = 'home' | 'search' | 'core' | 'network' | 'platform' | 'tools' | 'you'
 
@@ -675,11 +675,23 @@ export const SITE_MAP: SitePage[] = [
     path: '/api',
     title: msg`Radar API`,
     section: 'tools',
+    group: 'apis',
     layer: 'neutral',
     summary: msg`The public API behind the node census and masternode pages, with examples.`,
     sources: ['radar'],
     nav: true,
     keywords: ['docs', 'endpoints'],
+  }),
+  page({
+    path: '/api/platform',
+    title: msg`Platform API`,
+    section: 'tools',
+    group: 'apis',
+    layer: 'neutral',
+    summary: msg`Platform Explorer's REST API for indexed Platform data: every endpoint with a ready-to-run example, and what the SDK reads without it.`,
+    sources: ['local'],
+    nav: true,
+    keywords: ['docs', 'endpoints', 'rest', 'curl', 'explorer'],
   }),
   page({
     path: '/status',
@@ -748,6 +760,7 @@ export const SITE_MAP: SitePage[] = [
 export const SITE_GROUPS: Record<SiteGroup, { title: MessageDescriptor; pages: string[] }> = {
   voting: { title: msg`Voting`, pages: ['/contests', '/votes', '/polls'] },
   chain: { title: msg`Chain state`, pages: ['/quorums', '/credits', '/shielded'] },
+  apis: { title: msg`APIs`, pages: ['/api', '/api/platform'] },
 }
 
 const BY_PATH = new Map(SITE_MAP.map((p) => [p.path, p]))

@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as _kitRouteImport } from './routes/[_][_]kit'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as ApiRouteImport } from './routes/api'
 import { Route as BlocksRouteImport } from './routes/blocks'
 import { Route as ChangesRouteImport } from './routes/changes'
 import { Route as ChartsRouteImport } from './routes/charts'
@@ -45,6 +44,8 @@ import { Route as V24RouteImport } from './routes/v24'
 import { Route as ValidatorsRouteImport } from './routes/validators'
 import { Route as VotesRouteImport } from './routes/votes'
 import { Route as AddressAddressRouteImport } from './routes/address.$address'
+import { Route as ApiIndexRouteImport } from './routes/api.index'
+import { Route as ApiPlatformRouteImport } from './routes/api.platform'
 import { Route as BlockIndexHeightRouteImport } from './routes/block-index.$height'
 import { Route as BlockIdRouteImport } from './routes/block.$id'
 import { Route as ContestLabelRouteImport } from './routes/contest.$label'
@@ -89,11 +90,6 @@ const _kitRoute = _kitRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiRoute = ApiRouteImport.update({
-  id: '/api',
-  path: '/api',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlocksRoute = BlocksRouteImport.update({
@@ -256,6 +252,16 @@ const AddressAddressRoute = AddressAddressRouteImport.update({
   path: '/address/$address',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiIndexRoute = ApiIndexRouteImport.update({
+  id: '/api/',
+  path: '/api/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPlatformRoute = ApiPlatformRouteImport.update({
+  id: '/api/platform',
+  path: '/api/platform',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlockIndexHeightRoute = BlockIndexHeightRouteImport.update({
   id: '/block-index/$height',
   path: '/block-index/$height',
@@ -411,7 +417,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/__kit': typeof _kitRoute
   '/about': typeof AboutRoute
-  '/api': typeof ApiRoute
   '/blocks': typeof BlocksRoute
   '/changes': typeof ChangesRoute
   '/charts': typeof ChartsRoute
@@ -444,6 +449,7 @@ export interface FileRoutesByFullPath {
   '/validators': typeof ValidatorsRoute
   '/votes': typeof VotesRoute
   '/address/$address': typeof AddressAddressRoute
+  '/api/platform': typeof ApiPlatformRoute
   '/block-index/$height': typeof BlockIndexHeightRoute
   '/block/$id': typeof BlockIdRoute
   '/contest/$label': typeof ContestLabelRoute
@@ -464,6 +470,7 @@ export interface FileRoutesByFullPath {
   '/tools/transition': typeof ToolsTransitionRoute
   '/tools/verify-message': typeof ToolsVerifyMessageRoute
   '/tx/$txid': typeof TxTxidRoute
+  '/api/': typeof ApiIndexRoute
   '/governance/': typeof GovernanceIndexRoute
   '/platform/': typeof PlatformIndexRoute
   '/group/$contract/$pos': typeof GroupContractPosRoute
@@ -479,7 +486,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/__kit': typeof _kitRoute
   '/about': typeof AboutRoute
-  '/api': typeof ApiRoute
   '/blocks': typeof BlocksRoute
   '/changes': typeof ChangesRoute
   '/charts': typeof ChartsRoute
@@ -512,6 +518,7 @@ export interface FileRoutesByTo {
   '/validators': typeof ValidatorsRoute
   '/votes': typeof VotesRoute
   '/address/$address': typeof AddressAddressRoute
+  '/api/platform': typeof ApiPlatformRoute
   '/block-index/$height': typeof BlockIndexHeightRoute
   '/block/$id': typeof BlockIdRoute
   '/contest/$label': typeof ContestLabelRoute
@@ -532,6 +539,7 @@ export interface FileRoutesByTo {
   '/tools/transition': typeof ToolsTransitionRoute
   '/tools/verify-message': typeof ToolsVerifyMessageRoute
   '/tx/$txid': typeof TxTxidRoute
+  '/api': typeof ApiIndexRoute
   '/governance': typeof GovernanceIndexRoute
   '/platform': typeof PlatformIndexRoute
   '/group/$contract/$pos': typeof GroupContractPosRoute
@@ -548,7 +556,6 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/__kit': typeof _kitRoute
   '/about': typeof AboutRoute
-  '/api': typeof ApiRoute
   '/blocks': typeof BlocksRoute
   '/changes': typeof ChangesRoute
   '/charts': typeof ChartsRoute
@@ -581,6 +588,7 @@ export interface FileRoutesById {
   '/validators': typeof ValidatorsRoute
   '/votes': typeof VotesRoute
   '/address/$address': typeof AddressAddressRoute
+  '/api/platform': typeof ApiPlatformRoute
   '/block-index/$height': typeof BlockIndexHeightRoute
   '/block/$id': typeof BlockIdRoute
   '/contest/$label': typeof ContestLabelRoute
@@ -601,6 +609,7 @@ export interface FileRoutesById {
   '/tools/transition': typeof ToolsTransitionRoute
   '/tools/verify-message': typeof ToolsVerifyMessageRoute
   '/tx/$txid': typeof TxTxidRoute
+  '/api/': typeof ApiIndexRoute
   '/governance/': typeof GovernanceIndexRoute
   '/platform/': typeof PlatformIndexRoute
   '/group/$contract/$pos': typeof GroupContractPosRoute
@@ -618,7 +627,6 @@ export interface FileRouteTypes {
     | '/'
     | '/__kit'
     | '/about'
-    | '/api'
     | '/blocks'
     | '/changes'
     | '/charts'
@@ -651,6 +659,7 @@ export interface FileRouteTypes {
     | '/validators'
     | '/votes'
     | '/address/$address'
+    | '/api/platform'
     | '/block-index/$height'
     | '/block/$id'
     | '/contest/$label'
@@ -671,6 +680,7 @@ export interface FileRouteTypes {
     | '/tools/transition'
     | '/tools/verify-message'
     | '/tx/$txid'
+    | '/api/'
     | '/governance/'
     | '/platform/'
     | '/group/$contract/$pos'
@@ -686,7 +696,6 @@ export interface FileRouteTypes {
     | '/'
     | '/__kit'
     | '/about'
-    | '/api'
     | '/blocks'
     | '/changes'
     | '/charts'
@@ -719,6 +728,7 @@ export interface FileRouteTypes {
     | '/validators'
     | '/votes'
     | '/address/$address'
+    | '/api/platform'
     | '/block-index/$height'
     | '/block/$id'
     | '/contest/$label'
@@ -739,6 +749,7 @@ export interface FileRouteTypes {
     | '/tools/transition'
     | '/tools/verify-message'
     | '/tx/$txid'
+    | '/api'
     | '/governance'
     | '/platform'
     | '/group/$contract/$pos'
@@ -754,7 +765,6 @@ export interface FileRouteTypes {
     | '/'
     | '/__kit'
     | '/about'
-    | '/api'
     | '/blocks'
     | '/changes'
     | '/charts'
@@ -787,6 +797,7 @@ export interface FileRouteTypes {
     | '/validators'
     | '/votes'
     | '/address/$address'
+    | '/api/platform'
     | '/block-index/$height'
     | '/block/$id'
     | '/contest/$label'
@@ -807,6 +818,7 @@ export interface FileRouteTypes {
     | '/tools/transition'
     | '/tools/verify-message'
     | '/tx/$txid'
+    | '/api/'
     | '/governance/'
     | '/platform/'
     | '/group/$contract/$pos'
@@ -823,7 +835,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   _kitRoute: typeof _kitRoute
   AboutRoute: typeof AboutRoute
-  ApiRoute: typeof ApiRoute
   BlocksRoute: typeof BlocksRoute
   ChangesRoute: typeof ChangesRoute
   ChartsRoute: typeof ChartsRoute
@@ -856,6 +867,7 @@ export interface RootRouteChildren {
   ValidatorsRoute: typeof ValidatorsRoute
   VotesRoute: typeof VotesRoute
   AddressAddressRoute: typeof AddressAddressRoute
+  ApiPlatformRoute: typeof ApiPlatformRoute
   BlockIndexHeightRoute: typeof BlockIndexHeightRoute
   BlockIdRoute: typeof BlockIdRoute
   ContestLabelRoute: typeof ContestLabelRoute
@@ -876,6 +888,7 @@ export interface RootRouteChildren {
   ToolsTransitionRoute: typeof ToolsTransitionRoute
   ToolsVerifyMessageRoute: typeof ToolsVerifyMessageRoute
   TxTxidRoute: typeof TxTxidRoute
+  ApiIndexRoute: typeof ApiIndexRoute
   GovernanceIndexRoute: typeof GovernanceIndexRoute
   PlatformIndexRoute: typeof PlatformIndexRoute
   GroupContractPosRoute: typeof GroupContractPosRoute
@@ -909,13 +922,6 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api': {
-      id: '/api'
-      path: '/api'
-      fullPath: '/api'
-      preLoaderRoute: typeof ApiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blocks': {
@@ -1142,6 +1148,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AddressAddressRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/': {
+      id: '/api/'
+      path: '/api'
+      fullPath: '/api/'
+      preLoaderRoute: typeof ApiIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/platform': {
+      id: '/api/platform'
+      path: '/api/platform'
+      fullPath: '/api/platform'
+      preLoaderRoute: typeof ApiPlatformRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/block-index/$height': {
       id: '/block-index/$height'
       path: '/block-index/$height'
@@ -1359,7 +1379,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   _kitRoute: _kitRoute,
   AboutRoute: AboutRoute,
-  ApiRoute: ApiRoute,
   BlocksRoute: BlocksRoute,
   ChangesRoute: ChangesRoute,
   ChartsRoute: ChartsRoute,
@@ -1392,6 +1411,7 @@ const rootRouteChildren: RootRouteChildren = {
   ValidatorsRoute: ValidatorsRoute,
   VotesRoute: VotesRoute,
   AddressAddressRoute: AddressAddressRoute,
+  ApiPlatformRoute: ApiPlatformRoute,
   BlockIndexHeightRoute: BlockIndexHeightRoute,
   BlockIdRoute: BlockIdRoute,
   ContestLabelRoute: ContestLabelRoute,
@@ -1412,6 +1432,7 @@ const rootRouteChildren: RootRouteChildren = {
   ToolsTransitionRoute: ToolsTransitionRoute,
   ToolsVerifyMessageRoute: ToolsVerifyMessageRoute,
   TxTxidRoute: TxTxidRoute,
+  ApiIndexRoute: ApiIndexRoute,
   GovernanceIndexRoute: GovernanceIndexRoute,
   PlatformIndexRoute: PlatformIndexRoute,
   GroupContractPosRoute: GroupContractPosRoute,
