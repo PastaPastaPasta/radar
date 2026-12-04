@@ -430,6 +430,16 @@ export const SITE_MAP: SitePage[] = [
     record: msg`document`,
   }),
   page({
+    path: '/document/$id',
+    under: '/contracts',
+    title: msg`Document`,
+    section: 'platform',
+    layer: 'platform',
+    summary: msg`Opens a document from its ID alone, as Platform Explorer links it, by finding its contract and type.`,
+    sources: ['pe'],
+    record: msg`document`,
+  }),
+  page({
     path: '/tokens',
     title: msg`Tokens`,
     section: 'platform',

@@ -27,6 +27,7 @@ const SEARCH_FOR: Record<string, string> = {
   '/platform/tx/$hash': 'hash',
   '/platform-address/$addr': 'addr',
   '/document/$contract/$type/$id': 'id',
+  '/document/$id': 'id',
   '/group/$contract/$pos': 'contract',
   '/governance/$hash': 'hash',
 }

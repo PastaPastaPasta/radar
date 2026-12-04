@@ -57,7 +57,7 @@ export function PlatformAddressPage({ addr, page = 1 }: { addr: string; page?: n
           <Empty
             kind="not-found"
             title={t`That isn’t a Platform address.`}
-            body={t`A Platform address is written in bech32m and starts with dash1 on mainnet or tdash1 on testnet. It is not a Core address, which starts with X, 7 or y.`}
+            body={t`A Platform address starts with dash1 on mainnet or tdash1 on testnet. Its base58 form, which starts with X or 7 on mainnet and y, 8 or 9 on testnet, works too.`}
           />
         </Card>
       ) : wrongNetwork ? (

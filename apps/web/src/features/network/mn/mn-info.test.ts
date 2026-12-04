@@ -7,6 +7,7 @@ import {
   dkgRuleUrl,
   operatorRewardText,
   protxToBase58,
+  voterIdentity,
 } from './mn-info'
 import type { RadarMasternodeDetail } from '@/data/radar/schemas'
 
@@ -15,6 +16,32 @@ const PROTX = 'd353cdcae53071401345c38ab482935cb62442be2174a1d3210ca356c9017eff'
 describe('ProTx base58', () => {
   it('writes the 32 bytes as the Platform identity id', () => {
     expect(protxToBase58(PROTX)).toHaveLength(44)
+  })
+})
+
+describe('voterIdentity', () => {
+  const TESTNET_EVO = '05b687978344fa2433b2aa99d41f643e2d8581a789cdc23084889ceca5244ea8'
+
+  it('is the identity Platform Explorer names as the evonode’s voting identity', () => {
+    expect(voterIdentity(TESTNET_EVO, 'yht22Z6kN4y7nQzJr6PZX2ct5aGVHrAPFY')).toBe(
+      'JDngWnEA3LumwXUKVw9V7P3x3xyv85XsUqWbkpeHhTy9',
+    )
+    expect(voterIdentity(TESTNET_EVO.toUpperCase(), 'yht22Z6kN4y7nQzJr6PZX2ct5aGVHrAPFY')).toBe(
+      'JDngWnEA3LumwXUKVw9V7P3x3xyv85XsUqWbkpeHhTy9',
+    )
+  })
+
+  it('matches Platform Explorer’s voting identity on mainnet', () => {
+    expect(
+      voterIdentity(
+        'b5c4d7bba1b11f98497c419c4d81b72a525fe30ae788028c570dd4eb77255e77',
+        'Xt1QAgTHunL7tFNU6KjiC8xBKdX5sm6DoL',
+      ),
+    ).toBe('e73ZaW2airbBZ7saALtPDJEjpWHGn3Fx4FjzDf5Fwvz')
+  })
+
+  it('is null for a voting address that is not a key hash', () => {
+    expect(voterIdentity(TESTNET_EVO, 'not-an-address')).toBeNull()
   })
 })
 

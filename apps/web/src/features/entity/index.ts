@@ -53,5 +53,7 @@ export type { TransitionColumn, TransitionTableProps } from './platform/transiti
 export { PlatformBlockTable } from './platform/block-table'
 export type { PlatformBlockColumn, PlatformBlockTableProps } from './platform/block-table'
 export { transitionBadgeType } from './platform/transition-type'
+export { VoteTable, voteRowId } from './platform/vote-table'
+export type { VoteColumn, VoteTableProps } from './platform/vote-table'
 export { chainStamps, cursorPosition, pagePosition, ScrollList, usePageChain } from './page-chain'
 export type { PageChain } from './page-chain'

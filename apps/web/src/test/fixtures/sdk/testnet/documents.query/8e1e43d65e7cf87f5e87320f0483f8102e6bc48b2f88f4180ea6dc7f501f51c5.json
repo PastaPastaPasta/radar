@@ -1,0 +1,50 @@
+{
+  "method": "documents.query",
+  "args": {
+    "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+    "type": "domain",
+    "where": [
+      [
+        "records.identity",
+        "in",
+        [
+          "7Dg4dyMVohWSHvwHfXQdTQqJkP1Qiy5Fi7w1uMfoRzkM",
+          "9RCSJbC3kAVZeVQJReWYKu5Kv7HNHbQyRLo1MbKNcvWt"
+        ]
+      ]
+    ],
+    "orderBy": [["records.identity", "asc"]],
+    "limit": 100
+  },
+  "recordedAt": "2026-12-04T15:54:29.494Z",
+  "result": {
+    "ok": true,
+    "data": [],
+    "proved": true,
+    "meta": {
+      "height": 773164,
+      "coreChainLockedHeight": 1603869,
+      "epoch": 20846,
+      "timeMs": 1796399594173,
+      "protocolVersion": 15,
+      "chainId": "dash-testnet-51"
+    },
+    "proof": {
+      "grovedbProof": {
+        "$u8": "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"
+      },
+      "quorumHash": {
+        "$u8": "AAAAIKo+bFYVkzb3X4sctZvbIFs1rcGdL5PaiZetMGY="
+      },
+      "signature": {
+        "$u8": "imX2u7ISZSFWk6nEWl6oI1mob9YQg0+M3JqGdIRVC7IhJuwmo0i3Rg0rEM6eYdocD98ea3txlIiBPFIk1qisUHQ1c4MrDp+KtO1K7SZAE02a7Tf6Z87uI/OADiGdeFJ8"
+      },
+      "round": 0,
+      "blockIdHash": {
+        "$u8": "iaHOYdh4O0bz4BUPTwRa5PLhdw4ZzkuRdPh3eUP4+XU="
+      },
+      "quorumType": 6
+    },
+    "tookMs": 1485.535011
+  }
+}

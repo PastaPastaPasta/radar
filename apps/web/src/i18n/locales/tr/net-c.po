@@ -159,6 +159,9 @@ msgstr "Hiçbir tek anahtarın tutmadığı ortak bir teminat"
 msgid "About every two weeks, from each test location"
 msgstr "Her test konumundan yaklaşık iki haftada bir"
 
+msgid "Activity"
+msgstr "Etkinlik"
+
 msgid "Address type"
 msgstr "Adres türü"
 
@@ -329,6 +332,9 @@ msgstr "Bağlan"
 msgid "Connect and handshake"
 msgstr "Bağlantı ve el sıkışma"
 
+msgid "Contested-resource votes cast as its voting identity <0/>. That identity comes from the current voting key, so votes cast with an earlier key aren’t listed."
+msgstr "Oylama kimliği <0/> olarak verilen anlaşmazlıklı kaynak oyları. Bu kimlik geçerli oylama anahtarından türetilir; bu yüzden önceki bir anahtarla verilen oylar listelenmez."
+
 msgid "Core P2P"
 msgstr "Core P2P"
 
@@ -345,6 +351,9 @@ msgstr "kontrol edilemedi: {0}"
 #. placeholder {0}: message(withdrawals.error)
 msgid "Couldn’t list withdrawals: {0}"
 msgstr "Çekimler listelenemedi: {0}"
+
+msgid "count unavailable"
+msgstr "sayı alınamadı"
 
 msgid "Daily health"
 msgstr "Günlük sağlık durumu"
@@ -470,6 +479,9 @@ msgstr "{0} konumundan"
 #. placeholder {0}: returns?.window_days ?? 90
 msgid "from its payments over {0} days"
 msgstr "{0} günlük ödemelerinden"
+
+msgid "From Platform Explorer’s index of Platform."
+msgstr "Platform Explorer’ın Platform dizininden."
 
 msgid "from Radar’s count"
 msgstr "Radar’ın sayımından"
@@ -704,6 +716,9 @@ msgstr "Bu aralıkta önerilen blok yok."
 
 msgid "No changes since Radar started recording them."
 msgstr "Radar kaydetmeye başladığından beri değişiklik yok."
+
+msgid "No contested-resource votes were cast as this voting identity."
+msgstr "Bu oylama kimliğiyle hiçbir anlaşmazlıklı kaynak oyu verilmedi."
 
 msgid "no epochs to compare yet"
 msgstr "karşılaştırılacak epoch henüz yok"
@@ -1048,6 +1063,9 @@ msgstr "Quorum hazırlık kontrolleri"
 msgid "Radar doesn’t crawl devnets."
 msgstr "Radar devnet’leri taramaz."
 
+msgid "Radar doesn’t know this evonode’s voting key, so it can’t name the identity it votes as."
+msgstr "Radar bu evonode’un oylama anahtarını bilmiyor, bu yüzden oy verdiği kimliği gösteremiyor."
+
 msgid "Radar has no checks for this node yet"
 msgstr "Radar’ın bu düğüm için henüz kontrolü yok"
 
@@ -1170,8 +1188,8 @@ msgstr "şuradan yeniden kullanıldı:"
 msgid "Revived at block {0}"
 msgstr "{0}. blokta yeniden etkinleşti"
 
-msgid "Reward estimates, endpoint health and Platform Explorer’s record need indexers"
-msgstr "Ödül tahminleri, uç nokta sağlığı ve Platform Explorer’ın kaydı dizinleyiciler gerektirir"
+msgid "Reward estimates, endpoint health, and Platform Explorer’s record and activity lists need indexers"
+msgstr "Ödül tahminleri, uç nokta sağlığı ve Platform Explorer’ın kaydı ile etkinlik listeleri dizinleyiciler gerektirir"
 
 msgid "Rewards"
 msgstr "Ödüller"
@@ -1294,6 +1312,9 @@ msgstr "Düğüm yanıt verdi."
 msgid "The node did not answer."
 msgstr "Düğüm yanıt vermedi."
 
+msgid "The Platform blocks this evonode proposed, newest first."
+msgstr "Bu evonode’un önerdiği Platform blokları, en yenisi önce."
+
 msgid "The port check, location, speed test and endpoint health need Radar’s crawl"
 msgstr "Port kontrolü, konum, hız testi ve uç nokta sağlığı için Radar’ın taraması gerekir"
 
@@ -1315,6 +1336,12 @@ msgstr "Bu epoch, bloklar"
 
 msgid "This evonode"
 msgstr "Bu evonode"
+
+msgid "This evonode hasn’t proposed a block yet."
+msgstr "Bu evonode henüz blok önermedi."
+
+msgid "This evonode’s identity has no transitions yet."
+msgstr "Bu evonode’un kimliğinin henüz geçişi yok."
 
 msgid "This masternode is no longer on the masternode list, so it isn’t paid and can’t vote."
 msgstr "Bu masternode artık masternode listesinde değil, bu yüzden ödeme almaz ve oy veremez."
@@ -1345,6 +1372,12 @@ msgstr "İşlem"
 
 msgid "Transaction relay"
 msgstr "İşlem iletimi"
+
+msgid "Transitions"
+msgstr "Geçişler"
+
+msgid "Transitions its Platform identity <0/> sent or received. Platform credits its rewards without a transition, so they aren’t listed here."
+msgstr "Platform kimliği <0/> tarafından gönderilen veya alınan geçişler. Platform ödülleri geçiş olmadan yatırır, bu yüzden burada listelenmezler."
 
 msgid "Type"
 msgstr "Tür"
@@ -1403,6 +1436,9 @@ msgstr "Bu masternode’un duyurduğu sürümler"
 
 msgid "Vote in Governance"
 msgstr "Governance’ta oy ver"
+
+msgid "Votes"
+msgstr "Oylar"
 
 msgid "votes are not kept per epoch"
 msgstr "oylar epoch başına tutulmaz"

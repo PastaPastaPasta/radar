@@ -71,6 +71,15 @@ const samples: Sample[] = [
     result: { name: new RegExp(MAINNET_ADDRESS), href: `/address/${MAINNET_ADDRESS}` },
   },
   {
+    label: 'a mainnet address as the base58 form of a Platform address',
+    q: MAINNET_ADDRESS,
+    looksLike: /a Core address/,
+    result: {
+      name: /dash1kz2wxvmx846lr5vnjgz5lrvnh3glzxly8cjskfjm/,
+      href: '/platform-address/dash1kz2wxvmx846lr5vnjgz5lrvnh3glzxly8cjskfjm',
+    },
+  },
+  {
     label: 'a mainnet script address',
     q: MAINNET_P2SH,
     looksLike: /a Core address/,
@@ -84,6 +93,16 @@ const samples: Sample[] = [
     result: {
       name: new RegExp(TESTNET_ADDRESS),
       href: `/address/${TESTNET_ADDRESS}?network=testnet`,
+    },
+  },
+  {
+    label: 'a testnet address as the base58 form of a Platform address',
+    q: TESTNET_ADDRESS,
+    network: 'testnet',
+    looksLike: /a Core address/,
+    result: {
+      name: /tdash1kr4lwfkql0hg8m50he34q3p0qt4xmrp8xc84fq98/,
+      href: '/platform-address/tdash1kr4lwfkql0hg8m50he34q3p0qt4xmrp8xc84fq98?network=testnet',
     },
   },
   {

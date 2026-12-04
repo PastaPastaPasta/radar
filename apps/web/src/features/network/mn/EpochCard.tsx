@@ -5,11 +5,19 @@ import { formatInt } from '@/lib/format'
 import { Amount, Badge, Card, Hash, KeyValue, Time, stampsOf } from '@/ui'
 import type { MnContext } from './mn-context'
 import { usePlatformLive } from './mn-data'
-import { protxToBase58 } from './mn-info'
+import { protxToBase58, type MnActivity } from './mn-info'
 import { blocksIn, payoutIn, rankIn, shareOfBlocks } from './platform-math'
 
 /** One evonode's Platform record for an epoch picked from the recent ones, and its id in both spellings. */
-export function EpochCard({ ctx, epoch }: { ctx: MnContext; epoch: number | undefined }) {
+export function EpochCard({
+  ctx,
+  epoch,
+  activity,
+}: {
+  ctx: MnContext
+  epoch: number | undefined
+  activity?: MnActivity | undefined
+}) {
   const { t } = useLingui()
   const { current, thisEpoch, finalized, vote } = usePlatformLive(ctx.net, ctx.protx)
   const now = current.data?.data
@@ -58,7 +66,11 @@ export function EpochCard({ ctx, epoch }: { ctx: MnContext; epoch: number | unde
                 <li key={e}>
                   <PageLink
                     to={`/mn/${ctx.protx}`}
-                    search={{ tab: 'platform', epoch: e === now.index ? undefined : String(e) }}
+                    search={{
+                      tab: 'platform',
+                      epoch: e === now.index ? undefined : String(e),
+                      activity,
+                    }}
                     aria-current={e === selected ? 'true' : undefined}
                     replace
                     className={

@@ -1,41 +1,33 @@
 import { useLingui } from '@lingui/react/macro'
-import type { ColumnDef } from '@tanstack/react-table'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useDecentralizedOnly } from '@/data/health'
 import { peQueries } from '@/data/pe/queries'
-import type { PeVote } from '@/data/pe/schemas'
-import { DPNS, peVotesQuery, VOTE_CHOICE, type VotesFilters } from '@/data/query/prefetch/p-vote'
+import { peVotesQuery, type VotesFilters } from '@/data/query/prefetch/p-vote'
 import {
-  Entity,
-  IdentityRef,
   PageFrame,
   PageGroupTabs,
   PageLink,
   ScrollList,
   useNetwork,
   pagePosition,
+  VoteTable,
+  voteRowId,
 } from '@/features/entity'
-import { formatInt } from '@/lib/format'
 import { isDevnet } from '@/lib/network'
 import {
   ActiveFilters,
-  Badge,
   Card,
-  DataTable,
   DateRangeFilter,
   Empty,
   SearchField,
   SegFilter,
   TableTools,
-  Time,
   Unavailable,
 } from '@/ui'
 import { usePeList, useSetSearch } from '../contest/shared'
 import { classifyIdentityInput, type IdentityInput } from './filter-input'
 
 export type VotesPageSearch = VotesFilters
-
-const voteId = (v: PeVote) => `${v.proTxHash}:${v.timestamp}:${(v.indexValues ?? []).join('/')}`
 
 export function VotesPage({ search }: { search: VotesPageSearch }) {
   const { t } = useLingui()
@@ -96,102 +88,7 @@ function VoteList({ search }: { search: VotesPageSearch }) {
     JSON.stringify(peVotesQuery({ ...asked, page: 1 })),
     asked,
     (page, limit) => peQueries.masternodeVotes(net, peVotesQuery({ ...asked, limit, page })),
-    voteId,
-  )
-  const columns = useMemo<ColumnDef<PeVote>[]>(
-    () => [
-      {
-        id: 'voter',
-        header: t`Voter`,
-        cell: ({ row }) => <Entity kind="masternode" id={row.original.proTxHash.toLowerCase()} />,
-        enableSorting: false,
-        meta: { phone: 'title' },
-      },
-      {
-        id: 'voting-identity',
-        header: t`Voting identity`,
-        cell: ({ row }) => <IdentityRef id={row.original.voterIdentifier} />,
-        enableSorting: false,
-        meta: { phone: 'hidden' },
-      },
-      {
-        id: 'choice',
-        header: t`Choice`,
-        cell: ({ row }) =>
-          row.original.choice === VOTE_CHOICE.lock ? (
-            <Badge tone="danger">{t`Lock`}</Badge>
-          ) : row.original.choice === VOTE_CHOICE.abstain ? (
-            <Badge tone="warning">{t`Abstain`}</Badge>
-          ) : (
-            <Badge>{t`Towards`}</Badge>
-          ),
-        enableSorting: false,
-        meta: { phone: 'primary' },
-      },
-      {
-        id: 'towards',
-        header: t`Towards`,
-        cell: ({ row }) =>
-          row.original.towardsIdentity ? <IdentityRef id={row.original.towardsIdentity} /> : '—',
-        enableSorting: false,
-        meta: { phone: 'secondary' },
-      },
-      {
-        id: 'resource',
-        header: t`Resource`,
-        cell: ({ row }) => {
-          const v = row.original
-          const id = v.indexValues?.[v.indexValues.length - 1]
-          if (!id) return '—'
-          const dpns =
-            v.dataContractIdentifier === DPNS.contractId() && v.documentTypeName === DPNS.type
-          return (
-            <Entity
-              kind="contest"
-              id={id}
-              search={
-                dpns
-                  ? undefined
-                  : {
-                      contract: v.dataContractIdentifier ?? undefined,
-                      type: v.documentTypeName ?? undefined,
-                      index: v.indexName ?? undefined,
-                    }
-              }
-            />
-          )
-        },
-        enableSorting: false,
-        meta: { phone: 'secondary' },
-      },
-      {
-        id: 'power',
-        header: t`Power`,
-        cell: ({ row }) => formatInt(row.original.power ?? 0),
-        enableSorting: false,
-        meta: { align: 'end', numeric: true, phone: 'secondary' },
-      },
-      {
-        id: 'contract',
-        header: t`Contract`,
-        cell: ({ row }) =>
-          row.original.dataContractIdentifier ? (
-            <Entity kind="contract" id={row.original.dataContractIdentifier} />
-          ) : (
-            '—'
-          ),
-        enableSorting: false,
-        meta: { phone: 'hidden' },
-      },
-      {
-        id: 'time',
-        header: t`Time`,
-        cell: ({ row }) => <Time ms={row.original.timestamp} mode="absolute" />,
-        enableSorting: false,
-        meta: { phone: 'secondary' },
-      },
-    ],
-    [t],
+    voteRowId,
   )
   const tokens = [
     ...(search.voter ? [{ id: 'voter', label: t`Voter: ${search.voter}` }] : []),
@@ -295,11 +192,8 @@ function VoteList({ search }: { search: VotesPageSearch }) {
       ) : null}
       <Card layer="platform" id="votes-list" source={list.stamps}>
         <ScrollList chain={list} position={pagePosition}>
-          <DataTable
-            caption={t`Masternode votes`}
-            columns={columns}
+          <VoteTable
             rows={list.rows}
-            getRowId={voteId}
             state={list.state}
             error={list.error}
             onRetry={list.onRetry}

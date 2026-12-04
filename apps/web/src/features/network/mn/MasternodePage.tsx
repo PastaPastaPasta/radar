@@ -34,6 +34,7 @@ import {
   poseState,
   PROTX,
   splitService,
+  type MnActivity,
   type MnTab,
 } from './mn-info'
 import { NetworkTab } from './NetworkTab'
@@ -46,9 +47,10 @@ export interface MasternodePageProps {
   tab?: MnTab | undefined
   epoch?: number | undefined
   before?: number | undefined
+  activity?: MnActivity | undefined
 }
 
-export function MasternodePage({ protx, tab, epoch, before }: MasternodePageProps) {
+export function MasternodePage({ protx, tab, epoch, before, activity }: MasternodePageProps) {
   const { t } = useLingui()
   const net = useNetwork()
   const id = protx.toLowerCase()
@@ -72,7 +74,15 @@ export function MasternodePage({ protx, tab, epoch, before }: MasternodePageProp
           />
         </PlainTitle>
       ) : (
-        <Record net={net} protx={id} off={off} tab={tab} epoch={epoch} before={before} />
+        <Record
+          net={net}
+          protx={id}
+          off={off}
+          tab={tab}
+          epoch={epoch}
+          before={before}
+          activity={activity}
+        />
       )}
     </article>
   )
@@ -120,9 +130,10 @@ interface RecordProps {
   tab: MnTab | undefined
   epoch: number | undefined
   before: number | undefined
+  activity: MnActivity | undefined
 }
 
-function Record({ net, protx, off, tab, epoch, before }: RecordProps) {
+function Record({ net, protx, off, tab, epoch, before, activity }: RecordProps) {
   const { t } = useLingui()
   const radar = useRadarRecord(net, protx)
   const dapi = useDapiFacts(net, protx)
@@ -171,6 +182,7 @@ function Record({ net, protx, off, tab, epoch, before }: RecordProps) {
     radar: radar.data ? stampOf(radar.data) : null,
     f,
     dapi: dapi.data ? stampOf(dapi.data) : null,
+    dapiSettled: !dapi.isPending,
     evo,
     left: departureOf(d, f, dapi.isSuccess),
     off,
@@ -194,7 +206,7 @@ function Record({ net, protx, off, tab, epoch, before }: RecordProps) {
       ) : null}
       {current === 'overview' ? <OverviewTab ctx={ctx} /> : null}
       {current === 'network' ? <NetworkTab ctx={ctx} /> : null}
-      {current === 'platform' ? <PlatformTab ctx={ctx} epoch={epoch} /> : null}
+      {current === 'platform' ? <PlatformTab ctx={ctx} epoch={epoch} activity={activity} /> : null}
       {current === 'history' ? <HistoryTab ctx={ctx} /> : null}
       {current === 'payments' ? <PaymentsTab ctx={ctx} before={before} /> : null}
     </SourceSection>
@@ -224,6 +236,7 @@ function PageTabs({ protx, evo, value }: { protx: string; evo: boolean; value: M
             tab: id === 'overview' ? undefined : id,
             epoch: undefined,
             before: undefined,
+            activity: undefined,
           }),
         }) as LinkProps
       }

@@ -453,6 +453,119 @@ describe('Masternode page', () => {
     })
   })
 
+  describe('activity lists on the Platform tab', () => {
+    const EVO = 'b5c4d7bba1b11f98497c419c4d81b72a525fe30ae788028c570dd4eb77255e77'
+    const card = async () =>
+      waitFor(() => {
+        const el = document.querySelector<HTMLElement>('#validator-activity')
+        expect(el).not.toBeNull()
+        return el!
+      })
+    const segment = (el: HTMLElement, name: RegExp) =>
+      within(within(el).getByRole('group', { name: 'Activity' })).getByRole('button', { name })
+
+    it('lists the blocks the evonode proposed, each linking to its block, with every list’s size', async () => {
+      renderAt(`/mn/${EVO}?tab=platform`)
+      const el = await card()
+      const link = await within(el).findByRole('link', { name: '486,079' })
+      expect(link).toHaveAttribute('href', expect.stringContaining('/platform/block/486079'))
+      expect(segment(el, /Blocks proposed/)).toHaveAttribute('aria-pressed', 'true')
+      await waitFor(() => expect(segment(el, /Blocks proposed/)).toHaveTextContent('1,625'))
+      await waitFor(() => expect(segment(el, /Votes/)).toHaveTextContent('507'))
+      await waitFor(() => expect(segment(el, /Transitions/)).toHaveTextContent('85'))
+      expect(within(el).queryByRole('columnheader', { name: 'Gas' })).toBeNull()
+    })
+
+    it('lists the votes cast as its voting identity, linking the contest and the transition', async () => {
+      renderAt(`/mn/${EVO}?tab=platform&activity=votes`)
+      const el = await card()
+      expect(segment(el, /Votes/)).toHaveAttribute('aria-pressed', 'true')
+      const contests = await within(el).findAllByRole('link', { name: 'market' })
+      expect(contests[0]).toHaveAttribute('href', expect.stringContaining('/contest/market'))
+      expect(
+        el.querySelector(
+          'a[href*="/platform/tx/83a94cb5e4729f46e1b6fcde95a8432ae4be1b2c751f1d3abe028edbd44ebc34"]',
+        ),
+      ).not.toBeNull()
+      expect(
+        el.querySelector(
+          '[data-activity-note] a[href*="/identity/e73ZaW2airbBZ7saALtPDJEjpWHGn3Fx4FjzDf5Fwvz"]',
+        ),
+      ).not.toBeNull()
+      expect(el).toHaveTextContent(/votes cast with an earlier key aren’t listed/)
+    })
+
+    it('lists its identity’s transitions, each linking to the transition', async () => {
+      renderAt(`/mn/${EVO}?tab=platform&activity=transitions`)
+      const el = await card()
+      await waitFor(() =>
+        expect(
+          el.querySelector(
+            'a[href*="/platform/tx/3b91c8c30a81d1f5da302933563882f085e00924a400fbc750c81c324b7c8362"]',
+          ),
+        ).not.toBeNull(),
+      )
+      expect(
+        el.querySelector(
+          '[data-activity-note] a[href*="/identity/DEYt9zNpCuA1GPrRNbSKqWFdBzE4t4sSkMd36cQxKk7p"]',
+        ),
+      ).not.toBeNull()
+    })
+
+    it('marks a count Platform Explorer didn’t give, keeping its place in the switch', async () => {
+      server.use(
+        http.get('*/identity/*/transactions', () => new HttpResponse(null, { status: 500 })),
+      )
+      renderAt(`/mn/${EVO}?tab=platform`)
+      const el = await card()
+      await waitFor(
+        () => expect(segment(el, /Transitions/)).toHaveTextContent('count unavailable'),
+        { timeout: 15_000 },
+      )
+      expect(segment(el, /Transitions/).querySelector('[data-count="failed"]')).not.toBeNull()
+      await waitFor(() => expect(segment(el, /Blocks proposed/)).toHaveTextContent('1,625'))
+    })
+
+    it('switches lists from the address', async () => {
+      renderAt(`/mn/${EVO}?tab=platform`)
+      const el = await card()
+      segment(el, /Transitions/).click()
+      await waitFor(() =>
+        expect(document.querySelector('[data-activity="transitions"]')).not.toBeNull(),
+      )
+    })
+
+    it('says the lists need Platform Explorer in Decentralized only mode', async () => {
+      vi.spyOn(core, 'masternodeList').mockResolvedValue({
+        data: new Map([
+          [
+            EVO,
+            {
+              type: 1,
+              isValid: true,
+              service: '1.2.3.4:9999',
+              votingAddress: 'XqAJRzmwb8nUzpT5zWhbjESQdkd3eKFWTc',
+              pubKeyOperator: '05'.repeat(48),
+            },
+          ],
+        ]),
+        source: 'dapi',
+        asOf: Date.now(),
+        fetchedAt: Date.now(),
+        proved: false,
+      } as unknown as Awaited<ReturnType<typeof core.masternodeList>>)
+      renderAt(`/mn/${EVO}?tab=platform&sources=decentralized`)
+      expect(
+        await screen.findByText(
+          'Reward estimates, endpoint health, and Platform Explorer’s record and activity lists need indexers',
+          {},
+          { timeout: 10_000 },
+        ),
+      ).toBeInTheDocument()
+      expect(document.querySelector('#validator-activity')).toBeNull()
+    })
+  })
+
   it('has no Platform card or tab for a regular masternode', async () => {
     renderAt(`/mn/${MAINNET.regular}?tab=network`)
     await waitFor(() => expect(document.querySelector('#port-check')).not.toBeNull())

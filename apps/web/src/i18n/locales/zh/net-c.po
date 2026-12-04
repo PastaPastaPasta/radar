@@ -159,6 +159,9 @@ msgstr "共享抵押品，不由任何单一密钥持有"
 msgid "About every two weeks, from each test location"
 msgstr "约每两周一次，来自每个测试位置"
 
+msgid "Activity"
+msgstr "活动"
+
 msgid "Address type"
 msgstr "地址类型"
 
@@ -329,6 +332,9 @@ msgstr "连接"
 msgid "Connect and handshake"
 msgstr "连接与握手"
 
+msgid "Contested-resource votes cast as its voting identity <0/>. That identity comes from the current voting key, so votes cast with an earlier key aren’t listed."
+msgstr "以其投票身份 <0/> 投出的争议资源投票。该身份由当前投票密钥得出，因此不列出用旧密钥投出的票。"
+
 msgid "Core P2P"
 msgstr "Core P2P"
 
@@ -345,6 +351,9 @@ msgstr "无法检查：{0}"
 #. placeholder {0}: message(withdrawals.error)
 msgid "Couldn’t list withdrawals: {0}"
 msgstr "无法列出提现：{0}"
+
+msgid "count unavailable"
+msgstr "数量不可用"
 
 msgid "Daily health"
 msgstr "每日健康状况"
@@ -470,6 +479,9 @@ msgstr "来自 {0}"
 #. placeholder {0}: returns?.window_days ?? 90
 msgid "from its payments over {0} days"
 msgstr "根据其 {0} 天内的付款"
+
+msgid "From Platform Explorer’s index of Platform."
+msgstr "来自 Platform Explorer 对 Platform 的索引。"
 
 msgid "from Radar’s count"
 msgstr "来自 Radar 的统计"
@@ -704,6 +716,9 @@ msgstr "此范围内没有提议的区块。"
 
 msgid "No changes since Radar started recording them."
 msgstr "自 Radar 开始记录以来没有变更。"
+
+msgid "No contested-resource votes were cast as this voting identity."
+msgstr "没有以此投票身份投出的争议资源投票。"
 
 msgid "no epochs to compare yet"
 msgstr "暂无可比较的纪元"
@@ -1048,6 +1063,9 @@ msgstr "Quorum 就绪检查"
 msgid "Radar doesn’t crawl devnets."
 msgstr "Radar 不抓取开发网。"
 
+msgid "Radar doesn’t know this evonode’s voting key, so it can’t name the identity it votes as."
+msgstr "Radar 不知道此 Evonode 的投票密钥，因此无法给出它投票所用的身份。"
+
 msgid "Radar has no checks for this node yet"
 msgstr "Radar 尚无此节点的检查记录"
 
@@ -1170,8 +1188,8 @@ msgstr "沿用自"
 msgid "Revived at block {0}"
 msgstr "于区块 {0} 恢复"
 
-msgid "Reward estimates, endpoint health and Platform Explorer’s record need indexers"
-msgstr "奖励估算、端点健康状况和 Platform Explorer 的记录需要索引器"
+msgid "Reward estimates, endpoint health, and Platform Explorer’s record and activity lists need indexers"
+msgstr "奖励估算、端点健康状况以及 Platform Explorer 的记录和活动列表需要索引器"
 
 msgid "Rewards"
 msgstr "奖励"
@@ -1294,6 +1312,9 @@ msgstr "节点已应答。"
 msgid "The node did not answer."
 msgstr "节点没有应答。"
 
+msgid "The Platform blocks this evonode proposed, newest first."
+msgstr "此 Evonode 提议的 Platform 区块，最新的在前。"
+
 msgid "The port check, location, speed test and endpoint health need Radar’s crawl"
 msgstr "端口检查、位置、速度测试和端点健康状况需要 Radar 的抓取"
 
@@ -1315,6 +1336,12 @@ msgstr "本纪元，区块"
 
 msgid "This evonode"
 msgstr "此 evonode"
+
+msgid "This evonode hasn’t proposed a block yet."
+msgstr "此 Evonode 尚未提议任何区块。"
+
+msgid "This evonode’s identity has no transitions yet."
+msgstr "此 Evonode 的身份尚无状态转换。"
 
 msgid "This masternode is no longer on the masternode list, so it isn’t paid and can’t vote."
 msgstr "此主节点已不在主节点列表中，因此不会获得付款，也不能投票。"
@@ -1345,6 +1372,12 @@ msgstr "交易"
 
 msgid "Transaction relay"
 msgstr "交易转发"
+
+msgid "Transitions"
+msgstr "状态转换"
+
+msgid "Transitions its Platform identity <0/> sent or received. Platform credits its rewards without a transition, so they aren’t listed here."
+msgstr "其 Platform 身份 <0/> 发送或接收的状态转换。Platform 发放奖励不经过状态转换，因此这里不列出奖励。"
 
 msgid "Type"
 msgstr "类型"
@@ -1403,6 +1436,9 @@ msgstr "此主节点公布过的版本"
 
 msgid "Vote in Governance"
 msgstr "前往 Governance 投票"
+
+msgid "Votes"
+msgstr "票数"
 
 msgid "votes are not kept per epoch"
 msgstr "投票不按纪元保留"

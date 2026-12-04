@@ -1,0 +1,1410 @@
+{
+  "method": "documents.query",
+  "args": {
+    "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+    "type": "domain",
+    "where": [
+      [
+        "records.identity",
+        "in",
+        [
+          "3E94yFcVUvecuS9eHQrwdzxVScmD1RBZvZRLS2GiaiH8",
+          "4DsEoZ1fiAW9z2QAsKUjH1JjDEsgy663WJmjxS3HQzKW",
+          "4f9QpnmAGZwVDQ2QxREkBjoLenyaSSntpYfQTRmSJcjJ",
+          "6pGLmDd84F5HPAtWkz1iTfpgFGVhdV4W1DqEwrbKX29D",
+          "7FfS68UTzjAiTNdRQhHEEZMNX2NThoj28chdPLecbMLU",
+          "7iFK7mhMRAfoM5NaCag6J7i4UsXQ4gysDdgomAzi5rRw",
+          "7shZvit25iytew9VqJEbGwj6GdcJHUKipLXiYwn2VFXT",
+          "8PwGHVKgd9BdF6vFMde3UCr3Up2PEzUH7yAe9f1E8WxP",
+          "8gv2T2EmsKYiFt6AG3CmDUXiJSyX6rpvk7u3oe5qcsB2",
+          "8yyvTxrDCdWNoUChPeuJUYWv6w32cu9rTgVCtVHy2SWv",
+          "99bjnZqHHzA1kgUd9B3pSTadsK3MXba9TBYcQfmDcVTz",
+          "9cSTZG9ahW3uVryussA9H1nfrDk6oSM2z7MVsawKe711",
+          "ADN7gA5MagTabqfek7U4BQECtSUFxQ1j19REPofsFZaS",
+          "BdmJNxShzmR3cY49sCeqqBqdMHNAB8Jp5jrE2zSeXM56",
+          "CTJQbvaNccee5bSea53Ub9XphBgwsGHesDeFFZWFS4vV",
+          "DEYt9zNpCuA1GPrRNbSKqWFdBzE4t4sSkMd36cQxKk7p",
+          "DQL7p6M8AnzBBYahv9mMYnjeoDbRcFjfzfSpYf76m1e6",
+          "DwBW6UNTDwtQJTtZAmo2a9uJDZMP1QS11juk5biTHVS8",
+          "EETWqAFiGxRriJZM7zjups9nQSAEsVifcJA4dj8GnbJF",
+          "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN",
+          "H8RvjxqyPq6EgYWYQsyQvRCtVRyRxbt2P4iZNBrqis1G",
+          "e73ZaW2airbBZ7saALtPDJEjpWHGn3Fx4FjzDf5Fwvz",
+          "nZRss6b2sL7d2gSdHq84fYkA4kfSXQeWiqMWnCzaC3h"
+        ]
+      ]
+    ],
+    "orderBy": [["records.identity", "asc"]],
+    "limit": 100
+  },
+  "recordedAt": "2026-12-04T15:23:32.022Z",
+  "result": {
+    "ok": true,
+    "data": [
+      {
+        "id": "54bf5k3uUMx1MS7B1AjkppfhSHh4oKT94zTEK35kUg9T",
+        "ownerId": "3E94yFcVUvecuS9eHQrwdzxVScmD1RBZvZRLS2GiaiH8",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1793194927076,
+        "updatedAt": 1793194927076,
+        "transferredAt": 1793194927076,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "DavonClarx",
+          "normalizedLabel": "dav0nc1arx",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "3E94yFcVUvecuS9eHQrwdzxVScmD1RBZvZRLS2GiaiH8"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "7i7fu5e8vfmJ1YVg9By4uCAFmdt3EbVoxYHUrtFcweyy",
+        "ownerId": "3E94yFcVUvecuS9eHQrwdzxVScmD1RBZvZRLS2GiaiH8",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1793195008756,
+        "updatedAt": 1793195008756,
+        "transferredAt": 1793195008756,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "servicescoronado",
+          "normalizedLabel": "serv1cesc0r0nad0",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "3E94yFcVUvecuS9eHQrwdzxVScmD1RBZvZRLS2GiaiH8"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "87vYhrMnsiZSw5ooxtAhJEJoV3ehfRng2HmSEvX1Cgva",
+        "ownerId": "3E94yFcVUvecuS9eHQrwdzxVScmD1RBZvZRLS2GiaiH8",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1787421703644,
+        "updatedAt": 1787421703644,
+        "transferredAt": 1787421703644,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "TheFrog",
+          "normalizedLabel": "thefr0g",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "3E94yFcVUvecuS9eHQrwdzxVScmD1RBZvZRLS2GiaiH8"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "Bo3WoMBA8s8yoCUezDtx7GtHbE6vWdDQ2Pm5XHoEXEKj",
+        "ownerId": "3E94yFcVUvecuS9eHQrwdzxVScmD1RBZvZRLS2GiaiH8",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1793195049215,
+        "updatedAt": 1793195049215,
+        "transferredAt": 1793195049215,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "servicescoronado-com",
+          "normalizedLabel": "serv1cesc0r0nad0-c0m",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "3E94yFcVUvecuS9eHQrwdzxVScmD1RBZvZRLS2GiaiH8"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "E7GknEqmwCxXe17Q5XEa7VGbUnxFZUznUB4oKBhKjDYx",
+        "ownerId": "3E94yFcVUvecuS9eHQrwdzxVScmD1RBZvZRLS2GiaiH8",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1787421741614,
+        "updatedAt": 1787421741614,
+        "transferredAt": 1787421741614,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "TheFrog2",
+          "normalizedLabel": "thefr0g2",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "3E94yFcVUvecuS9eHQrwdzxVScmD1RBZvZRLS2GiaiH8"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "TXJVju6MoK4aq9nRHzQFCs5QNwWZmzExYp4HZFpEvpX",
+        "ownerId": "6pGLmDd84F5HPAtWkz1iTfpgFGVhdV4W1DqEwrbKX29D",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1794960723180,
+        "updatedAt": 1794960723180,
+        "transferredAt": 1794960723180,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "lulzcart",
+          "normalizedLabel": "1u1zcart",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "6pGLmDd84F5HPAtWkz1iTfpgFGVhdV4W1DqEwrbKX29D"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "7u6DrtNBN5bUxTordD7YrWRVzVGc4FWd9oVi5Cv5eRCQ",
+        "ownerId": "7FfS68UTzjAiTNdRQhHEEZMNX2NThoj28chdPLecbMLU",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1795559419267,
+        "updatedAt": 1795559419267,
+        "transferredAt": 1795559419267,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "pa5ta",
+          "normalizedLabel": "pa5ta",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "7FfS68UTzjAiTNdRQhHEEZMNX2NThoj28chdPLecbMLU"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "9T2QyuRWZhUfajT7tV1W8qjMAZfvAyTQGjzEoDCX8N26",
+        "ownerId": "7FfS68UTzjAiTNdRQhHEEZMNX2NThoj28chdPLecbMLU",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1795638342563,
+        "updatedAt": 1795638342563,
+        "transferredAt": 1795638342563,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "p4sta",
+          "normalizedLabel": "p4sta",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "7FfS68UTzjAiTNdRQhHEEZMNX2NThoj28chdPLecbMLU"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "DVM9BTku5miVYF7ipTdeEHejnXTQuqXX9jSihPiW4Dg9",
+        "ownerId": "7iFK7mhMRAfoM5NaCag6J7i4UsXQ4gysDdgomAzi5rRw",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1793706140387,
+        "updatedAt": 1793706140387,
+        "transferredAt": 1793706140387,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "tommy",
+          "normalizedLabel": "t0mmy",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "7iFK7mhMRAfoM5NaCag6J7i4UsXQ4gysDdgomAzi5rRw"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "2y72mJhyqQJrDeSbkmggxM4a2o5JdRDaaZ6VDfW532zC",
+        "ownerId": "7shZvit25iytew9VqJEbGwj6GdcJHUKipLXiYwn2VFXT",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1793701176721,
+        "updatedAt": 1793701176721,
+        "transferredAt": 1793701176721,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "will2",
+          "normalizedLabel": "w1112",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "7shZvit25iytew9VqJEbGwj6GdcJHUKipLXiYwn2VFXT"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "B7segtKFBGHmUqAchohNc4zjJeZDPyUJ7ZhsmgKWX3Sj",
+        "ownerId": "7shZvit25iytew9VqJEbGwj6GdcJHUKipLXiYwn2VFXT",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1793701168894,
+        "updatedAt": 1793701168894,
+        "transferredAt": 1793701168894,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "will",
+          "normalizedLabel": "w111",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "7shZvit25iytew9VqJEbGwj6GdcJHUKipLXiYwn2VFXT"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "3m4rVcjbX7KAy2wWYM7szVbwYpdBjFBVEXEzCViH31XV",
+        "ownerId": "8PwGHVKgd9BdF6vFMde3UCr3Up2PEzUH7yAe9f1E8WxP",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1795034439108,
+        "updatedAt": 1795034439108,
+        "transferredAt": 1795034439108,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "theanarchist",
+          "normalizedLabel": "theanarch1st",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "8PwGHVKgd9BdF6vFMde3UCr3Up2PEzUH7yAe9f1E8WxP"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "6XS3C5yeEcSAyecP3Xacx6fMMJUysGfvbpr3v5jzy4JM",
+        "ownerId": "8PwGHVKgd9BdF6vFMde3UCr3Up2PEzUH7yAe9f1E8WxP",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1795044214076,
+        "updatedAt": 1795044214076,
+        "transferredAt": 1795044214076,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "bubba",
+          "normalizedLabel": "bubba",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "8PwGHVKgd9BdF6vFMde3UCr3Up2PEzUH7yAe9f1E8WxP"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "7rgSKpzDmXYFHgHEzKvNScv8wP9JtU7G5DcbVc1wvgrF",
+        "ownerId": "8yyvTxrDCdWNoUChPeuJUYWv6w32cu9rTgVCtVHy2SWv",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1793723776795,
+        "updatedAt": 1793723776795,
+        "transferredAt": 1793723776795,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "bebra",
+          "normalizedLabel": "bebra",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "8yyvTxrDCdWNoUChPeuJUYWv6w32cu9rTgVCtVHy2SWv"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "A6a7D1PrhVatr19fkWeSFQHZGeiwEYeBaJvYS1wBQ4En",
+        "ownerId": "8yyvTxrDCdWNoUChPeuJUYWv6w32cu9rTgVCtVHy2SWv",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1793977942109,
+        "updatedAt": 1793977942109,
+        "transferredAt": 1793977942109,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "pussy-hunter",
+          "normalizedLabel": "pussy-hunter",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "8yyvTxrDCdWNoUChPeuJUYWv6w32cu9rTgVCtVHy2SWv"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "Dr3GvXhfBjCJofuGfHpz1qqhXjzLuL3CuXPhDaEFK5kR",
+        "ownerId": "8yyvTxrDCdWNoUChPeuJUYWv6w32cu9rTgVCtVHy2SWv",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1793731359053,
+        "updatedAt": 1793731359053,
+        "transferredAt": 1793731359053,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "pussy-destroyer",
+          "normalizedLabel": "pussy-destr0yer",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "8yyvTxrDCdWNoUChPeuJUYWv6w32cu9rTgVCtVHy2SWv"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "EFJ1StoymvruvEFtJqnWjGYJF93FQFXwzNGF9V6L82jr",
+        "ownerId": "8yyvTxrDCdWNoUChPeuJUYWv6w32cu9rTgVCtVHy2SWv",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1793634969714,
+        "updatedAt": 1793634969714,
+        "transferredAt": 1793634969714,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "dick-destroyer",
+          "normalizedLabel": "d1ck-destr0yer",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "8yyvTxrDCdWNoUChPeuJUYWv6w32cu9rTgVCtVHy2SWv"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "9jyAj4fSASmwABycKwG6rfyHGfz8Ndym3h86DEczfBdT",
+        "ownerId": "99bjnZqHHzA1kgUd9B3pSTadsK3MXba9TBYcQfmDcVTz",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1732328528888,
+        "updatedAt": 1732328528888,
+        "transferredAt": 1732328528888,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "Nerdmoney",
+          "normalizedLabel": "nerdm0ney",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "99bjnZqHHzA1kgUd9B3pSTadsK3MXba9TBYcQfmDcVTz"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "56p1VJvbrtEZWoxYETkudAVotCqmvuAhJ1Y6iHU9GKkV",
+        "ownerId": "9cSTZG9ahW3uVryussA9H1nfrDk6oSM2z7MVsawKe711",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1729566629476,
+        "updatedAt": 1729566629476,
+        "transferredAt": 1729566629476,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "thedessertlinux",
+          "normalizedLabel": "thedessert11nux",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "9cSTZG9ahW3uVryussA9H1nfrDk6oSM2z7MVsawKe711"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "6bYrE4B5edh6vgKZWCTRTYerqMThEcjkPnXFmFSpwdLd",
+        "ownerId": "9cSTZG9ahW3uVryussA9H1nfrDk6oSM2z7MVsawKe711",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1795024087068,
+        "updatedAt": 1795024087068,
+        "transferredAt": 1795024087068,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "drkproject",
+          "normalizedLabel": "drkpr0ject",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "9cSTZG9ahW3uVryussA9H1nfrDk6oSM2z7MVsawKe711"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "6otMvkJYSxndqkJugmda3gCrxDnidyMDmfPrQEassL5m",
+        "ownerId": "9cSTZG9ahW3uVryussA9H1nfrDk6oSM2z7MVsawKe711",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1795024051835,
+        "updatedAt": 1795024051835,
+        "transferredAt": 1795024051835,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "drkeystone",
+          "normalizedLabel": "drkeyst0ne",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "9cSTZG9ahW3uVryussA9H1nfrDk6oSM2z7MVsawKe711"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "A4xLAXhiPfSiAJGeN8zS2LNgd4D6LcsPFVLYiJ43n28J",
+        "ownerId": "ADN7gA5MagTabqfek7U4BQECtSUFxQ1j19REPofsFZaS",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1795399502533,
+        "updatedAt": 1795399502533,
+        "transferredAt": 1795399502533,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "stickyrice2",
+          "normalizedLabel": "st1ckyr1ce2",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "ADN7gA5MagTabqfek7U4BQECtSUFxQ1j19REPofsFZaS"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "iYj52X2ESZU5jD1cj87EU5ha7r8Rps26FyvDEXxdHXn",
+        "ownerId": "BdmJNxShzmR3cY49sCeqqBqdMHNAB8Jp5jrE2zSeXM56",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1793227023931,
+        "updatedAt": 1793227023931,
+        "transferredAt": 1793227023931,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "Druonysus2",
+          "normalizedLabel": "dru0nysus2",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "BdmJNxShzmR3cY49sCeqqBqdMHNAB8Jp5jrE2zSeXM56"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "6x3R13bfHFXYj4uHQToU4NwGbr2qUia1wGKES1EC4oQw",
+        "ownerId": "BdmJNxShzmR3cY49sCeqqBqdMHNAB8Jp5jrE2zSeXM56",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1793227014667,
+        "updatedAt": 1793227014667,
+        "transferredAt": 1793227014667,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "druonysus",
+          "normalizedLabel": "dru0nysus",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "BdmJNxShzmR3cY49sCeqqBqdMHNAB8Jp5jrE2zSeXM56"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "96TyscGsxkxjwTa7hcQofkqRtHnG6KaJ2dUpo9RzYfB2",
+        "ownerId": "CTJQbvaNccee5bSea53Ub9XphBgwsGHesDeFFZWFS4vV",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1795144966320,
+        "updatedAt": 1795144966320,
+        "transferredAt": 1795144966320,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "maminugodnik",
+          "normalizedLabel": "mam1nug0dn1k",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "CTJQbvaNccee5bSea53Ub9XphBgwsGHesDeFFZWFS4vV"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "7YnhDrfmSvcRgjHoqynvstMrHP9BBV36Pqrrf8ugs9Dn",
+        "ownerId": "DQL7p6M8AnzBBYahv9mMYnjeoDbRcFjfzfSpYf76m1e6",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1795982892577,
+        "updatedAt": 1795982892577,
+        "transferredAt": 1795982892577,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "ecosystemexplorer3",
+          "normalizedLabel": "ec0systemexp10rer3",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "DQL7p6M8AnzBBYahv9mMYnjeoDbRcFjfzfSpYf76m1e6"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "J9oZkpfXQj6gxYxirv4rAEg6zr46jnWSk8Gb8EACWosr",
+        "ownerId": "DQL7p6M8AnzBBYahv9mMYnjeoDbRcFjfzfSpYf76m1e6",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1795900189609,
+        "updatedAt": 1795900189609,
+        "transferredAt": 1795900189609,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "dashstats2",
+          "normalizedLabel": "dashstats2",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "DQL7p6M8AnzBBYahv9mMYnjeoDbRcFjfzfSpYf76m1e6"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "DRWqn99QbWU23N85GLjRVpAnDpG3kZPT6yt7c7aSrTSb",
+        "ownerId": "EETWqAFiGxRriJZM7zjups9nQSAEsVifcJA4dj8GnbJF",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1794625993800,
+        "updatedAt": 1794625993800,
+        "transferredAt": 1794625993800,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "MOHAMED-NABCHI",
+          "normalizedLabel": "m0hamed-nabch1",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "EETWqAFiGxRriJZM7zjups9nQSAEsVifcJA4dj8GnbJF"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "vFjuT4orP6ms6kBScFXEd8pLU6zwaYGZ7iXMtJeeUqz",
+        "ownerId": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "2"
+        },
+        "createdAt": 1792513336882,
+        "updatedAt": 1793803927076,
+        "transferredAt": 1792513336882,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "$price": {
+            "$bigint": "5000000000000"
+          },
+          "label": "Boston",
+          "normalizedLabel": "b0st0n",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "242j9U7inyYpRjMYrWSvfiVbTr7nS7zgHw4Kiyv6Uvz8",
+        "ownerId": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "2"
+        },
+        "createdAt": 1794060637486,
+        "updatedAt": 1795322308205,
+        "transferredAt": 1794060637486,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "$price": {
+            "$bigint": "50000000000000"
+          },
+          "label": "Girls",
+          "normalizedLabel": "g1r1s",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "2oMCE9UyZLhZc4Zr7U2thS56ZsJ3H8BDi2tbuqdt8hNu",
+        "ownerId": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "2"
+        },
+        "createdAt": 1793632484620,
+        "updatedAt": 1794843848251,
+        "transferredAt": 1793632484620,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "$price": {
+            "$bigint": "25000000000000"
+          },
+          "label": "Pussy",
+          "normalizedLabel": "pussy",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "2oQaETuoMpFJJgApSh1NqHLGcxNTaGTcSL4S6gpZUxGC",
+        "ownerId": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "3"
+        },
+        "createdAt": 1792512987235,
+        "updatedAt": 1793804027334,
+        "transferredAt": 1794038222380,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "padres",
+          "normalizedLabel": "padres",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "48uGRHqGp1kLJQ5z1vUJ1XsAKfK7XneUyYCK79vBKhCu",
+        "ownerId": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "3"
+        },
+        "createdAt": 1791299733144,
+        "updatedAt": 1793803968458,
+        "transferredAt": 1794038179075,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "Lakers",
+          "normalizedLabel": "1akers",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "5EhJT47o51XGgDCKCTvgLngJMutyWhsSKQ8tShU1wuSC",
+        "ownerId": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "3"
+        },
+        "createdAt": 1794059698623,
+        "updatedAt": 1795357281008,
+        "transferredAt": 1794059698623,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "$price": {
+            "$bigint": "10000000000000"
+          },
+          "label": "sexy",
+          "normalizedLabel": "sexy",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "5cuWNzBb9mTJZojbdRFq9j3R3R8fFPAFWbJXKPUYE1jX",
+        "ownerId": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1789957962670,
+        "updatedAt": 1789957962670,
+        "transferredAt": 1789957962670,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "shaggy3",
+          "normalizedLabel": "shaggy3",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "94XsfLSNipmephzLiooncDxng4mxHBLjCJtmbChi2PiM",
+        "ownerId": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1794057175803,
+        "updatedAt": 1794057175803,
+        "transferredAt": 1794057175803,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "Beer",
+          "normalizedLabel": "beer",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "9t2teaz3F169peWv14tUy5KUzuo57dfRh3MNNPj7zYXp",
+        "ownerId": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1794035978205,
+        "updatedAt": 1794035978205,
+        "transferredAt": 1794035978205,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "Silver",
+          "normalizedLabel": "s11ver",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "ACuMJTXJk3gNHKS6J3ubWD9GhJpnCA3kXqxNEZnSVFti",
+        "ownerId": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "2"
+        },
+        "createdAt": 1794037682001,
+        "updatedAt": 1795332848757,
+        "transferredAt": 1794037682001,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "$price": {
+            "$bigint": "25000000000000"
+          },
+          "label": "Dick",
+          "normalizedLabel": "d1ck",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "BX9AEPe9rP1WrZNNLxzJTWwphRESHQsWBGyQz1fN5eJY",
+        "ownerId": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "3"
+        },
+        "createdAt": 1789957947250,
+        "updatedAt": 1791299367056,
+        "transferredAt": 1794233087944,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "Shaggy",
+          "normalizedLabel": "shaggy",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "DzfthPPvp5VUwzF6MDr3PuQTfvgZ8HYyCbipMK84nYZL",
+        "ownerId": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1794055041827,
+        "updatedAt": 1794055041827,
+        "transferredAt": 1794055041827,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "Football",
+          "normalizedLabel": "f00tba11",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "F9NkUa97exFY46J7dNBoSfPR3tq3iCe6ZRq4J9uykDYm",
+        "ownerId": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "3"
+        },
+        "createdAt": 1792512932012,
+        "updatedAt": 1793804055933,
+        "transferredAt": 1794038162959,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "Rams",
+          "normalizedLabel": "rams",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "GKHhBCnYcoaHjDDhDzET5R8HnRxacr7bQSatga96Si1h",
+        "ownerId": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "2"
+        },
+        "createdAt": 1794036909361,
+        "updatedAt": 1795322482585,
+        "transferredAt": 1794036909361,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "$price": {
+            "$bigint": "20000000000000"
+          },
+          "label": "Warriors",
+          "normalizedLabel": "warr10rs",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "HaMGsj52Ax8DXLScTn1kRLeVtnpoK4NNxnSwZkgXqtUR",
+        "ownerId": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1792597066745,
+        "updatedAt": 1792597066745,
+        "transferredAt": 1792597066745,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "Christian",
+          "normalizedLabel": "chr1st1an",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "GRMHDRfmf6cv3xksmheL4gzCnYA3kWsAhvw9BF7XpBpN"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      },
+      {
+        "id": "bHGqNxodETaTK6BBZpNQvwQ2saxvRRVbLzgEcbiwdis",
+        "ownerId": "H8RvjxqyPq6EgYWYQsyQvRCtVRyRxbt2P4iZNBrqis1G",
+        "contractId": "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec",
+        "type": "domain",
+        "revision": {
+          "$bigint": "1"
+        },
+        "createdAt": 1794491826387,
+        "updatedAt": 1794491826387,
+        "transferredAt": 1794491826387,
+        "createdAtBlockHeight": null,
+        "updatedAtBlockHeight": null,
+        "transferredAtBlockHeight": null,
+        "createdAtCoreBlockHeight": null,
+        "updatedAtCoreBlockHeight": null,
+        "transferredAtCoreBlockHeight": null,
+        "data": {
+          "label": "DashFreedomMoney",
+          "normalizedLabel": "dashfreed0mm0ney",
+          "normalizedParentDomainName": "dash",
+          "parentDomainName": "dash",
+          "records": {
+            "identity": "H8RvjxqyPq6EgYWYQsyQvRCtVRyRxbt2P4iZNBrqis1G"
+          },
+          "subdomainRules": {
+            "allowSubdomains": false
+          }
+        }
+      }
+    ],
+    "proved": true,
+    "meta": {
+      "height": 486119,
+      "coreChainLockedHeight": 2583169,
+      "epoch": 90,
+      "timeMs": 1796397763582,
+      "protocolVersion": 14,
+      "chainId": "evo1"
+    },
+    "proof": {
+      "grovedbProof": {
+        "$u8": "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"
+      },
+      "quorumHash": {
+        "$u8": "AAAAAAAAABxEARNFwNg4Vh/Ko/1hWr64pbfycPEIMrw="
+      },
+      "signature": {
+        "$u8": "q/LtpekgVwg/0iK7mdJUcvk4GqpjBS5sEHRfc8Qwhd5sVD2R4W81sG7c8ncMzUUpBIoOJbSlYhqPdjfuOarZKtKW4pBXSmDHtgxpQ05LfCENIPjkkiieHT9L7hBsU4gz"
+      },
+      "round": 0,
+      "blockIdHash": {
+        "$u8": "VfKnQtASBlv6wksJvsHtZVv9+m469nEiVXua/bxsdC4="
+      },
+      "quorumType": 4
+    },
+    "tookMs": 1719.5950510000002
+  }
+}

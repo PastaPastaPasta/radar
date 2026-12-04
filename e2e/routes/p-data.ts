@@ -82,6 +82,7 @@ export const pData: RouteCase[] = [
         h1: doc.type,
         decentralized: 'data',
       },
+      { path: `/document/${docId}`, h1: recordH1('Document'), decentralized: 'unavailable' },
       { path: `/groups/${group.contract}`, h1: 'Groups', decentralized: 'data' },
       {
         path: `/group/${group.contract}/${group.position}`,

@@ -416,6 +416,80 @@ test.describe('masternode page', () => {
     await expect(record.getByRole('group', { name: 'Chart range' })).toBeVisible()
   })
 
+  test('lists the blocks an evonode proposed, its votes and its identity’s transitions, reading on as the reader scrolls @PE-23', async ({
+    page,
+  }) => {
+    await openTab(page, MAINNET.listedEvo, 'platform')
+    const card = page.locator('#validator-activity')
+    await card.scrollIntoViewIfNeeded()
+    const lists = card.getByRole('group', { name: 'Activity' })
+    await expect(lists.getByRole('button', { name: /Blocks proposed/ })).toContainText('1,625')
+    await expect(lists.getByRole('button', { name: /Votes/ })).toContainText('507')
+    await expect(lists.getByRole('button', { name: /Transitions/ })).toContainText('85')
+    await expect(sourceLineOf(card).locator('[data-source="pe"]').first()).toBeVisible()
+
+    const blocks = card.getByRole('table', { name: 'Blocks proposed' })
+    const rows = blocks.locator('tbody tr[data-row-id]')
+    await expect(rows).toHaveCount(25)
+    await expect(blocks.getByRole('link', { name: '486,079' })).toHaveAttribute(
+      'href',
+      /\/platform\/block\/486079/,
+    )
+    await scrollToEnd(page)
+    await expect(rows).toHaveCount(50)
+
+    await lists.getByRole('button', { name: /Votes/ }).click()
+    await expect(page).toHaveURL(/activity=votes/)
+    const votes = card.getByRole('table', { name: 'Votes' })
+    await expect(votes.locator('tbody tr[data-row-id]')).toHaveCount(25)
+    await expect(votes.getByRole('link', { name: 'market' }).first()).toHaveAttribute(
+      'href',
+      /\/contest\/market/,
+    )
+    await expect(card.locator('[data-activity-note] a')).toHaveAttribute(
+      'href',
+      /\/identity\/e73ZaW2airbBZ7saALtPDJEjpWHGn3Fx4FjzDf5Fwvz/,
+    )
+    await expect(lists.getByRole('button', { name: /Votes/ })).toContainText('507')
+    expect(await horizontalOverflow(page), 'sideways overflow in px').toBeLessThanOrEqual(0)
+    const right = await card
+      .locator('tbody tr[data-row-id]')
+      .first()
+      .evaluate((el) => el.getBoundingClientRect().right)
+    expect(right).toBeLessThanOrEqual(page.viewportSize()!.width)
+
+    await lists.getByRole('button', { name: /Transitions/ }).click()
+    await expect(page).toHaveURL(/activity=transitions/)
+    const transitions = card.getByRole('table', { name: 'Transitions' })
+    await expect(transitions.locator('tbody tr[data-row-id]')).toHaveCount(25)
+    await expect(
+      transitions
+        .locator(
+          'a[href*="/platform/tx/3b91c8c30a81d1f5da302933563882f085e00924a400fbc750c81c324b7c8362"]',
+        )
+        .first(),
+    ).toBeVisible()
+    await expect(page.locator('[role="alert"], .rx-empty--error')).toHaveCount(0)
+  })
+
+  test('lists a testnet evonode’s blocks, and says it has cast no votes @PE-23 @HY-19', async ({
+    page,
+  }) => {
+    await openTab(page, TESTNET.listedEvo, 'platform', '&network=testnet')
+    const card = page.locator('#validator-activity')
+    await card.scrollIntoViewIfNeeded()
+    await expect(
+      card.getByRole('table', { name: 'Blocks proposed' }).locator('tbody tr[data-row-id]'),
+    ).toHaveCount(25)
+    await card
+      .getByRole('group', { name: 'Activity' })
+      .getByRole('button', { name: /Votes/ })
+      .click()
+    await expect(card).toContainText(
+      'No contested-resource votes were cast as this voting identity.',
+    )
+  })
+
   test('works on testnet, with testnet Governance @HY-19', async ({ page }) => {
     await page.goto(`/mn/${TESTNET.regular}?network=testnet`)
     await expect(page.locator('[data-masternode-header]')).toContainText('Regular masternode')

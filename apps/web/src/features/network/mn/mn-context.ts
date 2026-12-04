@@ -13,6 +13,8 @@ export interface MnContext {
   /** DAPI's list entry, null when the list has none or has not answered. */
   f: DapiFacts | null
   dapi: SourceStamp | null
+  /** DAPI's list has answered, with or without this masternode, or failed. */
+  dapiSettled: boolean
   evo: boolean
   /** Set when the masternode has left the list: Radar still has its last record. */
   left: Departure | null

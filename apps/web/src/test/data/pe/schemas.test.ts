@@ -21,6 +21,7 @@ const rules: [RegExp, z.ZodType][] = [
   [/^identity__.*__withdrawals/, S.peList(z.unknown())],
   [/^validators--/, S.peList(S.PeValidatorSchema)],
   [/^validator__[^_]+$/, S.PeValidatorSchema],
+  [/^validator__.*__blocks--/, S.peList(S.PeBlockSummarySchema)],
   [/^validator__.*earnings/, S.PeValidatorEarningsSchema],
   [/^validator__.*rewards__stats/, S.peSeries(S.PeRewardPointSchema)],
   [/^validator__.*__stats/, S.peSeries(S.PeBlocksCountPointSchema)],
