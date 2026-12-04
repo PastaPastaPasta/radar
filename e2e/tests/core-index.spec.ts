@@ -474,7 +474,10 @@ test.describe('rich list', () => {
     await loadMore(page)
     await expect(list.getByRole('listitem')).toHaveCount(50)
     const before = await page.evaluate(() => window.scrollY)
-    await page.getByRole('link', { name: 'Back to summary' }).click()
+    const back = page.getByRole('link', { name: 'Back to summary' })
+    await expect(back).toBeVisible()
+    // A real click scrolls the link, and the sentinel beside it, into view, which asks for an unrecorded third page.
+    await back.dispatchEvent('click')
     await expect(page.getByText('Supply concentration')).toBeInViewport()
     expect(await page.evaluate(() => window.scrollY)).toBeLessThan(before)
     await expectNoSideScroll(page)
