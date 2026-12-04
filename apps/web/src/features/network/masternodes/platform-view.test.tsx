@@ -202,6 +202,7 @@ describe('Platform Explorer’s validator filters on the Platform view @PE-22', 
         HttpResponse.json({ proTxHash: String(params.hash), isActive: false }),
       ),
     )
+    return active.resultSet[0]!.proTxHash.toLowerCase()
   }
 
   it('takes a short active list with no total as the whole set', async () => {
@@ -213,8 +214,9 @@ describe('Platform Explorer’s validator filters on the Platform view @PE-22', 
   })
 
   it('holds the set filter when the active list comes back empty with no total', async () => {
-    await activeWithoutTotal(true)
-    renderAt(`${path}&set=active`)
+    // One evonode, so the SDK's proposed-blocks read stays within the recorded ones.
+    const one = await activeWithoutTotal(true)
+    renderAt(`${path}&set=active&q=${one}`)
     await waitFor(() =>
       expect(document.querySelector('[data-filters-held="partial"]')).not.toBeNull(),
     )
