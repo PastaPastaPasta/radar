@@ -172,7 +172,9 @@ test.describe('Epochs', () => {
     page,
   }) => {
     await open(page, mode('/epochs'), H1.epochs)
-    await expect(page.locator('[data-unavailable="mode"]')).toHaveCount(1)
+    await expect(card(page, 'radar-zone').locator('[data-unavailable="mode"]')).toHaveCount(1)
+    await expect(card(page, 'epoch-activity').locator('[data-unavailable="mode"]')).toHaveCount(1)
+    await expect(page.locator('[data-unavailable="mode"]')).toHaveCount(2)
     await expect(card(page, 'radar-zone')).toContainText('need Radar’s crawl')
     await expect(card(page, 'current-epoch').getByRole('meter')).toBeVisible()
     await expect(bodyRows(page, 'proposers')).toHaveCount(20)
@@ -384,10 +386,50 @@ test.describe('One epoch', () => {
     await expect(page.locator('[data-error]')).toHaveCount(0)
   })
 
-  test('shows its data in Decentralized only mode without a notice @NX-51', async ({ page }) => {
+  test('shows PE’s activity figures for a past epoch, marked as the index’s @G11', async ({
+    page,
+  }) => {
+    await open(page, '/epoch/86', 'Epoch 86')
+    const activity = card(page, 'epoch-activity')
+    await activity.scrollIntoViewIfNeeded()
+    const figure = (label: string) =>
+      activity.locator('dl', { has: page.getByText(label, { exact: true }) }).locator('dd')
+    await expect(figure('Transitions')).toHaveText(/^963Every/)
+    await expect(figure('Transitions')).toContainText('failed ones included')
+    await expect(figure('Transitions per second')).toContainText('0.00122')
+    await expect(figure('Average block time')).toContainText('141.5 s')
+    await expect(figure('Documents created')).toHaveText(/^208Document creates/)
+    await expect(figure('Documents deleted')).toHaveText(/^6Document deletes/)
+    await expect(figure('Names registered')).toHaveText(/^30DPNS/)
+    await expect(figure('Contested creates')).toHaveText(/^6Document creates that entered/)
+    await expect(figure('Masternode votes')).toHaveText(/^152Vote/)
+    await expect(figure('Top voter').locator('a[href^="/identity/"]')).toBeVisible()
+    await expect(figure('Most-voted resource')).toHaveText(
+      'dash / chr1st1anIts votes in every epoch: 14 towards, 0 abstain, 0 lock',
+    )
+    await expectReports(activity, 'pe')
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0)
+    await audit(page)
+  })
+
+  test('shows the current epoch’s activity so far on the epochs page, with no rate yet @G11', async ({
+    page,
+  }) => {
+    await open(page, '/epochs', H1.epochs, pinClockToEpoch)
+    const activity = card(page, 'epoch-activity')
+    await expect(activity.getByRole('heading', { name: 'Activity so far' })).toBeVisible()
+    await expect(activity.getByText('Transitions', { exact: true })).toBeVisible()
+    await expect(activity.getByText('Transitions per second', { exact: true })).toHaveCount(0)
+    await expectReports(activity, 'pe')
+  })
+
+  test('keeps its proof-checked data in Decentralized only mode and says the activity needs Platform Explorer @NX-51 @G11', async ({
+    page,
+  }) => {
     await open(page, mode('/epoch/86'), 'Epoch 86')
     await expect(card(page, 'epoch-totals').getByText('Blocks', { exact: true })).toBeVisible()
-    await expect(page.locator('[data-unavailable="mode"]')).toHaveCount(0)
+    await expect(page.locator('[data-unavailable="mode"]')).toHaveCount(1)
+    await expect(card(page, 'epoch-activity').locator('[data-unavailable="mode"]')).toBeVisible()
   })
 })
 

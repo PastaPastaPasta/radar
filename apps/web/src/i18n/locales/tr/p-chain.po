@@ -17,6 +17,9 @@ msgstr ""
 msgid "(estimated)"
 msgstr "(tahmini)"
 
+msgid "(so far)"
+msgstr "(şimdiye kadar)"
+
 #. placeholder {0}: upgrade.next_epoch_reported_by
 msgid "{0, plural, one {Reported by # evonode} other {Reported by # evonodes}}"
 msgstr "{0, plural, one {# evonode bildirdi} other {# evonode bildirdi}}"
@@ -59,6 +62,16 @@ msgstr "{1} evonode’dan {0} tanesi gerekli"
 msgid "{0} quorums at Platform height {1}. Not proof-checked: the SDK has no proof for this list."
 msgstr "Platform yüksekliği {1}’de {0} quorum. Kanıtla doğrulanmadı: SDK’nın bu liste için kanıtı yok."
 
+#. placeholder {0}: formatNumber(detail.avgBlockTime / 1000, { maximumFractionDigits: 1 })
+msgid "{0} s"
+msgstr "{0} sn"
+
+#. placeholder {0}: formatInt(v.totalCountTowardsIdentity)
+#. placeholder {1}: formatInt(v.totalCountAbstain)
+#. placeholder {2}: formatInt(v.totalCountLock)
+msgid "{0} towards, {1} abstain, {2} lock"
+msgstr "{0} lehine, {1} çekimser, {2} kilitle"
+
 msgid "{m} min {s} s"
 msgstr "{m} dk {s} sn"
 
@@ -86,6 +99,12 @@ msgstr "Bir yıl, teminata göre"
 msgid "Activation threshold"
 msgstr "Etkinleştirme eşiği"
 
+msgid "Activity"
+msgstr "Etkinlik"
+
+msgid "Activity so far"
+msgstr "Şimdiye kadarki etkinlik"
+
 msgid "All epochs"
 msgstr "Tüm epoch’lar"
 
@@ -103,6 +122,12 @@ msgstr "Çıpalar"
 
 msgid "any moment"
 msgstr "her an"
+
+msgid "Average block time"
+msgstr "Ortalama blok süresi"
+
+msgid "Averaged over the whole epoch"
+msgstr "Epoch’un tamamı üzerinden ortalama"
 
 msgid "Balance"
 msgstr "Bakiye"
@@ -140,6 +165,9 @@ msgstr "Taahhüt"
 msgid "Connecting to Platform…"
 msgstr "Platform’a bağlanılıyor…"
 
+msgid "Contested creates"
+msgstr "İtirazlı oluşturmalar"
+
 msgid "Copy encrypted note"
 msgstr "Şifreli notu kopyala"
 
@@ -170,6 +198,24 @@ msgstr "Güncel quorum’lar"
 
 msgid "Current version"
 msgstr "Geçerli sürüm"
+
+msgid "Document creates that entered a contest, in any contract"
+msgstr "Bir itiraza giren belge oluşturmaları, tüm sözleşmelerde"
+
+msgid "Document creates that succeeded, deleted documents included"
+msgstr "Başarılı belge oluşturmaları, silinen belgeler dahil"
+
+msgid "Document deletes that succeeded"
+msgstr "Başarılı belge silmeleri"
+
+msgid "Documents created"
+msgstr "Oluşturulan belgeler"
+
+msgid "Documents deleted"
+msgstr "Silinen belgeler"
+
+msgid "DPNS name creates that succeeded, names put to a vote included"
+msgstr "Başarılı DPNS ad oluşturmaları, oylamaya sunulan adlar dahil"
 
 msgid "Each evonode’s vote"
 msgstr "Her evonode’un oyu"
@@ -245,14 +291,17 @@ msgstr "Epoch {0} – {1}; son epoch {2} olduğundan aralık orada biter."
 msgid "Epochs {0} to {1}."
 msgstr "Epoch {0}–{1}."
 
-msgid "Epochs with their start, end, fee multiplier and fees"
-msgstr "Başlangıcı, bitişi, ücret çarpanı ve ücretleriyle epoch’lar"
+msgid "Epochs with their start, end, fee multiplier, transitions and fees"
+msgstr "Başlangıcı, bitişi, ücret çarpanı, geçişleri ve ücretleriyle epoch’lar"
 
 msgid "Estimated end"
 msgstr "Tahmini bitiş"
 
 msgid "Every credit in Platform: identity balances, prefunded balances and fees yet to be paid out."
 msgstr "Platform’daki tüm krediler: kimlik bakiyeleri, ön finanse edilmiş bakiyeler ve henüz ödenmemiş ücretler."
+
+msgid "Every state transition, failed ones included"
+msgstr "Tüm durum geçişleri, başarısız olanlar dahil"
 
 msgid "Evonode"
 msgstr "Evonode"
@@ -312,6 +361,12 @@ msgstr "Her protokol sürümü için kaç evonode oy veriyor. Kayıtlı {0} oy v
 msgid "In Platform"
 msgstr "Platform’da"
 
+#. placeholder {0}: formatInt(v.totalCountTowardsIdentity)
+#. placeholder {1}: formatInt(v.totalCountAbstain)
+#. placeholder {2}: formatInt(v.totalCountLock)
+msgid "Its votes in every epoch: {0} towards, {1} abstain, {2} lock"
+msgstr "Tüm epoch’lardaki oyları: {0} lehine, {1} çekimser, {2} kilitle"
+
 msgid "Last pool"
 msgstr "Önceki havuz"
 
@@ -331,6 +386,9 @@ msgstr "Canlı"
 msgid "Look up"
 msgstr "Ara"
 
+msgid "Masternode votes"
+msgstr "Masternode oyları"
+
 msgid "Median (DASH)"
 msgstr "Medyan (DASH)"
 
@@ -345,6 +403,12 @@ msgstr "Üyeler"
 
 msgid "Most recent anchor"
 msgstr "En son çıpa"
+
+msgid "Most-voted resource"
+msgstr "En çok oy alan kaynak"
+
+msgid "Names registered"
+msgstr "Kaydedilen adlar"
 
 msgid "Neighbouring epochs"
 msgstr "Komşu epoch’lar"
@@ -426,8 +490,8 @@ msgstr "Nullifier"
 msgid "Nullifier lookup"
 msgstr "Nullifier sorgusu"
 
-msgid "One finalized Platform epoch: its totals, who proposed its blocks, and the epochs on either side."
-msgstr "Tamamlanmış tek bir Platform epoch’u: toplamları, bloklarını kimin önerdiği ve iki yanındaki epoch’lar."
+msgid "One finalized Platform epoch: its totals, its activity, who proposed its blocks, and the epochs on either side."
+msgstr "Tamamlanmış tek bir Platform epoch’u: toplamları, etkinliği, bloklarını kimin önerdiği ve iki yanındaki epoch’lar."
 
 msgid "p10 (DASH)"
 msgstr "p10 (DASH)"
@@ -453,6 +517,12 @@ msgstr "Platform"
 
 msgid "Platform Explorer doesn’t index devnets"
 msgstr "Platform Explorer devnet’leri dizinlemez"
+
+msgid "Platform Explorer’s counts from its index, not proof-checked."
+msgstr "Platform Explorer’ın dizininden sayımlar, kanıtla doğrulanmamış."
+
+msgid "Platform Explorer’s counts from its index, not proof-checked. The rate per second comes once the epoch ends."
+msgstr "Platform Explorer’ın dizininden sayımlar, kanıtla doğrulanmamış. Saniye başına oran epoch bitince gelir."
 
 msgid "Platform holds no prefunded specialised balance under this ID."
 msgstr "Platform’da bu ID altında ön finanse edilmiş özel bakiye yok."
@@ -701,11 +771,20 @@ msgstr "En iyi önericiler"
 msgid "Top proposers this epoch"
 msgstr "Bu epoch’un en iyi önericileri"
 
+msgid "Top voter"
+msgstr "En çok oy veren"
+
 msgid "Total credits"
 msgstr "Toplam kredi"
 
 msgid "Totals"
 msgstr "Toplamlar"
+
+msgid "Transitions"
+msgstr "Geçişler"
+
+msgid "Transitions per second"
+msgstr "Saniye başına geçiş"
 
 msgid "Try again"
 msgstr "Tekrar dene"
@@ -731,6 +810,9 @@ msgstr "Doğrulandı"
 
 msgid "Version"
 msgstr "Sürüm"
+
+msgid "Vote transitions that succeeded"
+msgstr "Başarılı oy geçişleri"
 
 msgid "Votes by version"
 msgstr "Sürüme göre oylar"

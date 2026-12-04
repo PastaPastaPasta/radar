@@ -17,6 +17,9 @@ msgstr ""
 msgid "(estimated)"
 msgstr "(estimée)"
 
+msgid "(so far)"
+msgstr "(jusqu’ici)"
+
 #. placeholder {0}: upgrade.next_epoch_reported_by
 msgid "{0, plural, one {Reported by # evonode} other {Reported by # evonodes}}"
 msgstr "{0, plural, one {Signalé par # evonode} other {Signalé par # evonodes}}"
@@ -59,6 +62,16 @@ msgstr "{0} evonodes sur {1} sont nécessaires"
 msgid "{0} quorums at Platform height {1}. Not proof-checked: the SDK has no proof for this list."
 msgstr "{0} quorums à la hauteur Platform {1}. Non vérifié par preuve : le SDK n’a pas de preuve pour cette liste."
 
+#. placeholder {0}: formatNumber(detail.avgBlockTime / 1000, { maximumFractionDigits: 1 })
+msgid "{0} s"
+msgstr "{0} s"
+
+#. placeholder {0}: formatInt(v.totalCountTowardsIdentity)
+#. placeholder {1}: formatInt(v.totalCountAbstain)
+#. placeholder {2}: formatInt(v.totalCountLock)
+msgid "{0} towards, {1} abstain, {2} lock"
+msgstr "{0} pour, {1} abstention, {2} verrouiller"
+
 msgid "{m} min {s} s"
 msgstr "{m} min {s} s"
 
@@ -86,6 +99,12 @@ msgstr "Un an, sur le collatéral"
 msgid "Activation threshold"
 msgstr "Seuil d’activation"
 
+msgid "Activity"
+msgstr "Activité"
+
+msgid "Activity so far"
+msgstr "Activité jusqu’ici"
+
 msgid "All epochs"
 msgstr "Toutes les époques"
 
@@ -103,6 +122,12 @@ msgstr "Ancres"
 
 msgid "any moment"
 msgstr "d’un instant à l’autre"
+
+msgid "Average block time"
+msgstr "Temps de bloc moyen"
+
+msgid "Averaged over the whole epoch"
+msgstr "Moyenne sur toute l’époque"
 
 msgid "Balance"
 msgstr "Solde"
@@ -140,6 +165,9 @@ msgstr "Engagement"
 msgid "Connecting to Platform…"
 msgstr "Connexion à Platform…"
 
+msgid "Contested creates"
+msgstr "Créations contestées"
+
 msgid "Copy encrypted note"
 msgstr "Copier la note chiffrée"
 
@@ -170,6 +198,24 @@ msgstr "Quorums actuels"
 
 msgid "Current version"
 msgstr "Version actuelle"
+
+msgid "Document creates that entered a contest, in any contract"
+msgstr "Créations de documents entrées dans une contestation, dans n’importe quel contrat"
+
+msgid "Document creates that succeeded, deleted documents included"
+msgstr "Créations de documents réussies, documents supprimés compris"
+
+msgid "Document deletes that succeeded"
+msgstr "Suppressions de documents réussies"
+
+msgid "Documents created"
+msgstr "Documents créés"
+
+msgid "Documents deleted"
+msgstr "Documents supprimés"
+
+msgid "DPNS name creates that succeeded, names put to a vote included"
+msgstr "Créations de noms DPNS réussies, noms soumis au vote compris"
 
 msgid "Each evonode’s vote"
 msgstr "Le vote de chaque evonode"
@@ -245,14 +291,17 @@ msgstr "Époques {0} à {1} ; la dernière époque est la {2}, la plage s’arr�
 msgid "Epochs {0} to {1}."
 msgstr "Époques {0} à {1}."
 
-msgid "Epochs with their start, end, fee multiplier and fees"
-msgstr "Époques avec leur début, leur fin, leur multiplicateur de frais et leurs frais"
+msgid "Epochs with their start, end, fee multiplier, transitions and fees"
+msgstr "Époques avec leur début, leur fin, leur multiplicateur de frais, leurs transitions et leurs frais"
 
 msgid "Estimated end"
 msgstr "Fin estimée"
 
 msgid "Every credit in Platform: identity balances, prefunded balances and fees yet to be paid out."
 msgstr "Chaque crédit dans Platform : soldes d’identités, soldes préfinancés et frais restant à verser."
+
+msgid "Every state transition, failed ones included"
+msgstr "Chaque transition d’état, échecs compris"
 
 msgid "Evonode"
 msgstr "Evonode"
@@ -312,6 +361,12 @@ msgstr "Combien d’evonodes votent pour chaque version du protocole. {0} votes 
 msgid "In Platform"
 msgstr "Dans Platform"
 
+#. placeholder {0}: formatInt(v.totalCountTowardsIdentity)
+#. placeholder {1}: formatInt(v.totalCountAbstain)
+#. placeholder {2}: formatInt(v.totalCountLock)
+msgid "Its votes in every epoch: {0} towards, {1} abstain, {2} lock"
+msgstr "Ses votes sur toutes les époques : {0} pour, {1} abstention, {2} verrouiller"
+
 msgid "Last pool"
 msgstr "Dernier pool"
 
@@ -331,6 +386,9 @@ msgstr "En direct"
 msgid "Look up"
 msgstr "Rechercher"
 
+msgid "Masternode votes"
+msgstr "Votes de masternodes"
+
 msgid "Median (DASH)"
 msgstr "Médiane (DASH)"
 
@@ -345,6 +403,12 @@ msgstr "Membres"
 
 msgid "Most recent anchor"
 msgstr "Ancre la plus récente"
+
+msgid "Most-voted resource"
+msgstr "Ressource la plus votée"
+
+msgid "Names registered"
+msgstr "Noms enregistrés"
 
 msgid "Neighbouring epochs"
 msgstr "Époques voisines"
@@ -426,8 +490,8 @@ msgstr "Nullifier"
 msgid "Nullifier lookup"
 msgstr "Recherche de nullifier"
 
-msgid "One finalized Platform epoch: its totals, who proposed its blocks, and the epochs on either side."
-msgstr "Une époque Platform finalisée : ses totaux, qui a proposé ses blocs, et les époques de part et d’autre."
+msgid "One finalized Platform epoch: its totals, its activity, who proposed its blocks, and the epochs on either side."
+msgstr "Une époque Platform finalisée : ses totaux, son activité, qui a proposé ses blocs, et les époques de part et d’autre."
 
 msgid "p10 (DASH)"
 msgstr "p10 (DASH)"
@@ -453,6 +517,12 @@ msgstr "Platform"
 
 msgid "Platform Explorer doesn’t index devnets"
 msgstr "Platform Explorer n’indexe pas les devnets"
+
+msgid "Platform Explorer’s counts from its index, not proof-checked."
+msgstr "Comptages de Platform Explorer à partir de son index, non vérifiés par preuve."
+
+msgid "Platform Explorer’s counts from its index, not proof-checked. The rate per second comes once the epoch ends."
+msgstr "Comptages de Platform Explorer à partir de son index, non vérifiés par preuve. Le débit par seconde viendra à la fin de l’époque."
 
 msgid "Platform holds no prefunded specialised balance under this ID."
 msgstr "Platform ne détient aucun solde spécialisé préfinancé sous cet ID."
@@ -701,11 +771,20 @@ msgstr "Meilleurs proposeurs"
 msgid "Top proposers this epoch"
 msgstr "Meilleurs proposeurs de cette époque"
 
+msgid "Top voter"
+msgstr "Votant principal"
+
 msgid "Total credits"
 msgstr "Total des crédits"
 
 msgid "Totals"
 msgstr "Totaux"
+
+msgid "Transitions"
+msgstr "Transitions"
+
+msgid "Transitions per second"
+msgstr "Transitions par seconde"
 
 msgid "Try again"
 msgstr "Réessayer"
@@ -731,6 +810,9 @@ msgstr "Vérifié"
 
 msgid "Version"
 msgstr "Version"
+
+msgid "Vote transitions that succeeded"
+msgstr "Transitions de vote réussies"
 
 msgid "Votes by version"
 msgstr "Votes par version"
