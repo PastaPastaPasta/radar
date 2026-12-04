@@ -234,9 +234,8 @@ function Draft({
               <Icon name="ext" size="sm" />
               <span className="dh-sr"> {t`(opens in a new tab)`}</span>
             </a>
-          ) : (
-            <CopyJson text={draftJson(draft, 2)} />
-          )}
+          ) : null}
+          <CopyJson text={draftJson(draft, 2)} primary={!fits} />
           <a
             className="dh-btn"
             href={blank}
@@ -274,7 +273,7 @@ function Draft({
           collapsedDepth={4}
           label={t`Contract JSON`}
           maxHeight={480}
-          copy={fits}
+          copy={false}
         />
       </div>
     </Card>
@@ -283,7 +282,7 @@ function Draft({
 
 const COPIED_MS = 1400
 
-function CopyJson({ text }: { text: string }) {
+function CopyJson({ text, primary }: { text: string; primary: boolean }) {
   const { t } = useLingui()
   const [state, setState] = useState<'idle' | 'done' | 'failed'>('idle')
   const timer = useRef<number | undefined>(undefined)
@@ -292,13 +291,15 @@ function CopyJson({ text }: { text: string }) {
     <>
       <button
         type="button"
-        className="dh-btn dh-btn--primary"
+        className={primary ? 'dh-btn dh-btn--primary' : 'dh-btn'}
         data-copy-contract
         onClick={() => {
           void copyText(text).then((ok) => {
             window.clearTimeout(timer.current)
             setState(ok ? 'done' : 'failed')
-            announce(ok ? t`Copied` : t`Couldn’t copy. Select the JSON below and copy it yourself.`)
+            announce(
+              ok ? t`Copied` : t`Couldn’t copy. Select the JSON in the box and copy it yourself.`,
+            )
             if (ok) timer.current = window.setTimeout(() => setState('idle'), COPIED_MS)
           })
         }}
@@ -307,9 +308,16 @@ function CopyJson({ text }: { text: string }) {
         {t`Copy contract JSON`}
       </button>
       {state === 'failed' ? (
-        <span className="basis-full text-sm text-[var(--dh-warn)]" role="status" data-copy-failed>
-          {t`Couldn’t copy. Select the JSON below and copy it yourself.`}
-        </span>
+        <label className="grid basis-full gap-1 text-sm text-[var(--dh-warn)]" data-copy-failed>
+          {t`Couldn’t copy. Select the JSON in the box and copy it yourself.`}
+          <textarea
+            readOnly
+            value={text}
+            rows={8}
+            className="w-full rounded-[var(--dh-r2)] border border-[var(--dh-line)] bg-[var(--dh-sunken,transparent)] p-2 font-mono text-xs text-[var(--dh-ink)]"
+            onFocus={(e) => e.currentTarget.select()}
+          />
+        </label>
       ) : null}
     </>
   )
@@ -364,7 +372,7 @@ function Claimed({ claimed }: { claimed: ClaimedDraft }) {
           <p className="m-0 font-semibold">{t`Changed so that your identity controls the copy`}</p>
           <ul className="m-0 grid list-disc gap-1 pl-5">
             {changes.map((c) => (
-              <li key={c} data-claim={c}>
+              <li key={c} data-claim-change={c}>
                 {text[c]}
               </li>
             ))}

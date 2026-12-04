@@ -1,6 +1,6 @@
 import { createMemoryHistory } from '@tanstack/react-router'
 import { fireEvent, render, waitFor } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import type * as ClientModule from '@/data/core/client'
 import { App } from '@/app'
 import type { ContractFullDto } from '@/data/sdk/methods'
@@ -97,8 +97,8 @@ describe('the create-a-contract page', () => {
     await waitFor(() => {
       expect(anchor('[data-open-bridge]')).not.toBeNull()
     })
-    const said = [...document.querySelectorAll('[data-claim]')].map((e) =>
-      e.getAttribute('data-claim'),
+    const said = [...document.querySelectorAll('[data-claim-change]')].map((e) =>
+      e.getAttribute('data-claim-change'),
     )
     expect(said).toEqual(['groups', 'mainControlGroup', 'takers', 'destination'])
     expect(document.querySelector('[data-foreign-identities]')).toBeNull()
@@ -153,11 +153,15 @@ describe('the create-a-contract page', () => {
     expect(anchor('[data-open-bridge]')).toBeNull()
     expect(document.querySelector('[data-copy-contract]')).toHaveTextContent('Copy contract JSON')
     Object.defineProperty(document, 'execCommand', { configurable: true, value: () => false })
+    onTestFinished(() => {
+      Reflect.deleteProperty(document, 'execCommand')
+    })
     fireEvent.click(document.querySelector('[data-copy-contract]')!)
     await waitFor(() => {
       expect(document.querySelector('[data-copy-failed]')).toHaveTextContent('Couldn’t copy')
     })
-    Reflect.deleteProperty(document, 'execCommand')
+    const box = document.querySelector<HTMLTextAreaElement>('[data-copy-failed] textarea')!
+    expect(JSON.parse(box.value)).toHaveProperty('documentSchemas')
     expect(handOff('[data-blank-bridge]')).toEqual({
       mode: 'contract',
       network: 'testnet',

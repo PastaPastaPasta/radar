@@ -10,7 +10,7 @@ export interface ClaimedDraft {
   changes: ClaimChange[]
   /** Identities of the original contract that the changes took out. */
   removed: string[]
-  /** Identities still named somewhere no rule above covers: the copy is not safe to hand over as it is. */
+  /** Identities still named in the tokens or the config where no rule covers them: the copy is not safe to hand over as it is. */
   foreign: string[]
 }
 
@@ -79,8 +79,9 @@ function claimToken(source: unknown, note: (change: ClaimChange) => void): unkno
 /**
  * A copy of another contract made safe for a new owner: groups are left out, every permission held by an identity or a
  * group goes to the contract owner, a fixed destination for new tokens is dropped (the minter chooses), a perpetual
- * distribution to an identity pays the owner, and pre-programmed distributions are left out. Any identity still
- * named after that is listed in `foreign`.
+ * distribution to an identity pays the owner, and pre-programmed distributions are left out. Any identity the tokens or
+ * the config still name after that is listed in `foreign`; document schemas give identities no powers and are not
+ * scanned.
  */
 export function claimForOwner(draft: ContractDraft): ClaimedDraft {
   const before = new Set<string>()

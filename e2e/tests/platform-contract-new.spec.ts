@@ -65,7 +65,7 @@ test.describe('create a data contract', () => {
   test('a copied token contract answers to its new owner @X-11', async ({ page }) => {
     await page.goto(`/contracts/new?from=${GROUP_TOKEN}&network=testnet`)
     await expect(page.locator('[data-claimed]')).toBeVisible()
-    await expect(page.locator('[data-claim="groups"]')).toBeVisible()
+    await expect(page.locator('[data-claim-change="groups"]')).toBeVisible()
     await expect(page.locator('[data-section-nav="platform"] [aria-current="page"]')).toHaveText(
       'Contracts',
     )

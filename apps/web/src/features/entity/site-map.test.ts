@@ -95,6 +95,7 @@ describe('where a page sits in its rail', () => {
     expect(normalizeRoutePath('/contracts_/new')).toBe('/contracts/new')
     expect(normalizeRoutePath('/contract/$id/')).toBe('/contract/$id')
     expect(normalizeRoutePath('/__kit')).toBe('/__kit')
+    expect(normalizeRoutePath('__root__')).toBe('__root__')
     expect(findPage('/contracts_/new')?.path).toBe('/contracts/new')
     expect(entryOf('/contracts/new')[0]?.to).toBe('/contracts')
   })

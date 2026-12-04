@@ -757,7 +757,7 @@ const BY_PATH = new Map(SITE_MAP.map((p) => [p.path, p]))
  * route file that sits beside `/contracts` instead of inside it, is `/contracts/new`).
  */
 export function normalizeRoutePath(path: string): string {
-  const plain = path.replace(/([^/])_(?=\/|$)/g, '$1')
+  const plain = path.replace(/(\/[^/_][^/]*)_(?=\/|$)/g, '$1')
   return plain.length > 1 && plain.endsWith('/') ? plain.slice(0, -1) : plain
 }
 
