@@ -2786,7 +2786,7 @@ html[data-scroll-gutter] {
   color: var(--rx-l-text);
   font-weight: var(--dh-w-strong);
 }
-.rx-page__band .rx-rec__kicker {
+.rx-page__band .rx-rec__kicker[data-record-kind] {
   display: block;
 }
 /* an identity's own face, where another record has its kind glyph */
