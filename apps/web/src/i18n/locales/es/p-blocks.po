@@ -174,6 +174,9 @@ msgstr "Fecha"
 msgid "Date: {0} – {1}"
 msgstr "Fecha: {0} – {1}"
 
+msgid "Decoding transition bytes…"
+msgstr "Decodificando los bytes de la transición…"
+
 msgid "Decryption"
 msgstr "Descifrado"
 
@@ -419,6 +422,9 @@ msgstr "Dirección de salida"
 msgid "Outputs"
 msgstr "Salidas"
 
+msgid "Overview"
+msgstr "Resumen"
+
 msgid "Owner"
 msgstr "Propietario"
 
@@ -488,8 +494,9 @@ msgctxt "withdrawal pooling"
 msgid "Pooling"
 msgstr "Agrupación"
 
-msgid "Position in block"
-msgstr "Posición en el bloque"
+#. placeholder {0}: formatInt(tx.index + 1)
+msgid "Position in block: {0}"
+msgstr "Posición en el bloque: {0}"
 
 msgid "Previous block"
 msgstr "Bloque anterior"

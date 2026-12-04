@@ -26,7 +26,9 @@ export interface Fact {
 }
 
 export function Facts({ items }: { items: Fact[] }) {
-  return <KeyValue columns={2} items={items.filter((i) => i.value !== undefined)} />
+  const shown = items.filter((i) => i.value !== undefined)
+  if (shown.length === 0) return null
+  return <KeyValue columns={2} items={shown} />
 }
 
 export const Credits = ({ value }: { value: unknown }) => {
@@ -259,9 +261,24 @@ export const FeeStrategy = ({ value }: { value: unknown }) => {
   )
 }
 
-/** The decoded fields as a collapsed tree, for whatever the readable facts leave out. */
-export function Fields({ value, label }: { value: unknown; label: string }) {
-  return isRecord(value) || Array.isArray(value) ? (
-    <JsonView value={value} collapsedDepth={1} label={label} />
-  ) : null
+/** The decoded fields as a collapsed disclosure (or direct tree when `collapsible` is false). */
+export function Fields({
+  value,
+  label,
+  collapsible = true,
+}: {
+  value: unknown
+  label: string
+  collapsible?: boolean
+}) {
+  if (!isRecord(value) && !Array.isArray(value)) return null
+  if (!collapsible) return <JsonView value={value} collapsedDepth={1} label={label} />
+  return (
+    <details className="rx-disclosure mt-4">
+      <summary className="rx-disclosure__summary">{label}</summary>
+      <div className="mt-2">
+        <JsonView value={value} collapsedDepth={1} label={label} />
+      </div>
+    </details>
+  )
 }

@@ -1085,6 +1085,13 @@
   align-items: center;
   line-height: 0;
 }
+.rx-lockmark .rx-lock {
+  color: var(--dh-good);
+}
 .rx-lockmark[data-claim='one-node'] {
+  padding: 1px 4px;
+  border: 1px dashed var(--dh-warn);
+  border-radius: 999px;
+  background: var(--dh-warn-soft);
   color: var(--dh-warn);
 }
