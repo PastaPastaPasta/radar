@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react/macro'
 import { useQueries, useQuery } from '@tanstack/react-query'
-import { useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 import type { ColumnDef } from '@tanstack/react-table'
 import { useCallback, useMemo, useState } from 'react'
 import { stampOf, type SourceStamp } from '@/data/envelope'
@@ -27,6 +27,7 @@ import {
   DataTable,
   Empty,
   ErrorState,
+  Icon,
   SegFilter,
   TableTools,
   Unavailable,
@@ -52,6 +53,12 @@ export function TokensPage() {
       eyebrow={t`Platform`}
       layer="platform"
       lede={t`Every token Platform Explorer has indexed, with its supply, price and contract.`}
+      actions={
+        <Link to="/tokens/new" className="dh-btn dh-btn--primary" data-create-token>
+          <Icon name="plus" size="sm" />
+          {t`Create a token`}
+        </Link>
+      }
     >
       <OpenToken />
       {decentralized ? (

@@ -73,6 +73,12 @@ msgstr "{signerCount}，所需权重 {requiredPower}，已达 {signedPower}"
 msgid "{token} token contract"
 msgstr "{token} 代币合约"
 
+msgid "1,000,000 tokens to the owner at registration. Nobody can mint, burn or change a rule afterwards."
+msgstr "注册时向所有者发放 1,000,000 个代币。此后任何人都不能铸造、销毁或更改规则。"
+
+msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token."
+msgstr "向所有者发放 1,000,000 个代币。在所有者恢复该代币之前，任何人都不能转移它们。"
+
 msgid "A contract can hold only tokens or groups."
 msgstr "合约只能包含代币或群组之一。"
 
@@ -96,6 +102,9 @@ msgstr "“{field}”上的范围条件（<、≤、>、≥、开头为）必须
 
 msgid "A registry where each name can exist once, pointing at an identity."
 msgstr "每个名称只能存在一次并指向一个身份的注册表。"
+
+msgid "A token on Platform belongs to a data contract: registering the contract creates the token. Pick a starting point here, then edit, sign and register it in Bridge."
+msgstr "Platform 上的代币属于一个数据合约：注册合约即创建代币。在这里选择一个起点，然后在 Bridge 中编辑、签名并注册。"
 
 msgid "a, b, c"
 msgstr "a, b, c"
@@ -130,6 +139,9 @@ msgstr "所有合约"
 
 msgid "All types"
 msgstr "所有类型"
+
+msgid "Amounts in the JSON are base units: with 8 decimals, 100000000 is one token."
+msgstr "JSON 中的数额以基本单位计：小数位数为 8 时，100000000 即一个代币。"
 
 msgid "An identity with a Platform balance pays for the registration. Bridge can create and fund one if you have none."
 msgstr "注册费用由有 Platform 余额的身份支付。如果你还没有，Bridge 可以创建一个并充值。"
@@ -256,6 +268,9 @@ msgstr "创建合约"
 msgid "Create a data contract"
 msgstr "创建数据合约"
 
+msgid "Create a token"
+msgstr "创建代币"
+
 msgid "Created"
 msgstr "创建时间"
 
@@ -328,8 +343,14 @@ msgstr "筛选文档"
 msgid "Filters"
 msgstr "筛选"
 
+msgid "Fixed supply"
+msgstr "固定供应"
+
 msgid "From an existing contract"
 msgstr "基于现有合约"
+
+msgid "From an existing token"
+msgstr "基于现有代币"
 
 msgid "Group"
 msgstr "群组"
@@ -367,6 +388,9 @@ msgstr "索引 {index} 没有可用于排序的属性“{field}”。"
 msgid "Indices of {type}"
 msgstr "{type} 的索引"
 
+msgid "It keeps that token’s names, decimals and description: change them in Bridge’s contract step before you register."
+msgstr "它保留该代币的名称、小数位数和描述：请在注册前于 Bridge 的合约步骤中修改。"
+
 msgid "Keeps history"
 msgstr "保留历史"
 
@@ -396,6 +420,9 @@ msgstr "按权重排序的成员"
 
 msgid "Metadata"
 msgstr "元数据"
+
+msgid "Minted by the owner"
+msgstr "由所有者铸造"
 
 msgid "Name"
 msgstr "名称"
@@ -444,6 +471,9 @@ msgstr "没有记录的修订。"
 
 msgid "No single index holds both “{field}” and “{other}”. Platform answers a query from one index."
 msgstr "没有任何一个索引同时包含“{field}”和“{other}”。Platform 只用一个索引来回答查询。"
+
+msgid "No token has this ID on this network."
+msgstr "此网络上没有使用该 ID 的代币。"
 
 msgid "No transitions match."
 msgstr "没有匹配的状态转换。"
@@ -499,6 +529,9 @@ msgstr "用此合约在 Bridge 中打开"
 msgid "Open in Bridge with this template"
 msgstr "用此模板在 Bridge 中打开"
 
+msgid "Open in Bridge with this token"
+msgstr "用此代币在 Bridge 中打开"
+
 msgid "Open in Platform Explorer"
 msgstr "在 Platform Explorer 中打开"
 
@@ -528,6 +561,9 @@ msgstr "所有者和日期会在行加载时逐步筛选；Platform Explorer 按
 
 msgid "Owner names are unavailable: the Platform SDK didn’t answer."
 msgstr "无法获取所有者名称：Platform SDK 没有响应。"
+
+msgid "Paid out daily"
+msgstr "每日发放"
 
 msgid "Permissions held by an identity or a group of the original contract now belong to the contract owner."
 msgstr "原合约的身份或群组持有的权限现归合约所有者。"
@@ -664,8 +700,19 @@ msgstr "起点"
 msgid "Start from scratch in Bridge"
 msgstr "在 Bridge 中从头开始"
 
+msgid "Starts at zero. The owner mints and burns, up to 21,000,000 tokens in all."
+msgstr "从零开始。所有者铸造和销毁，总量最多 21,000,000 个代币。"
+
+#. placeholder {0}: formatInt(origin.position)
+#. placeholder {1}: origin.contractId
+msgid "Starts from the configuration of <0>{id}</0>, token {0} of <1>{1}</1>, as the only token of a new contract."
+msgstr "以 <0>{id}</0>（<1>{1}</1> 的代币 {0}）的配置为起点，作为新合约的唯一代币。"
+
 msgid "Starts from the document types, settings and tokens of <0>{id}</0>."
 msgstr "以 <0>{id}</0> 的文档类型、设置和代币为起点。"
+
+msgid "Starts paused"
+msgstr "初始为暂停"
 
 msgid "starts with"
 msgstr "开头为"
@@ -697,11 +744,17 @@ msgstr "这不是文档地址。"
 msgid "That isn’t a group address."
 msgstr "这不是群组地址。"
 
+msgid "That isn’t a token ID."
+msgstr "这不是代币 ID。"
+
 msgid "That path isn’t in this schema."
 msgstr "此模式中没有该路径。"
 
 msgid "The “in” clause on “{field}” takes at most 100 values."
 msgstr "“{field}”上的“in”条件最多可含 100 个值。"
+
+msgid "The base supply goes to your identity when the contract is registered. The token’s ID follows from the new contract’s ID and the token’s position, 0."
+msgstr "合约注册时，基础供应量归你的身份所有。代币的 ID 由新合约的 ID 和代币的位置 0 决定。"
 
 msgid "The contract couldn’t be read, so whether its history is kept isn’t known."
 msgstr "无法读取该合约，因此不知道它是否保留历史。"
@@ -715,8 +768,14 @@ msgstr "上方文档的数据和元数据直接来自 Platform。"
 msgid "The list of every contract needs Platform Explorer"
 msgstr "所有合约的列表需要 Platform Explorer"
 
+msgid "The names and the decimals are permanent: the templates let no one change them after registration. Rename the token (MyToken, MyTokens) in Bridge’s contract step, under conventions.localizations, before you sign."
+msgstr "名称和小数位数是永久的：这些模板不允许任何人在注册后更改它们。请在签名前于 Bridge 合约步骤的 conventions.localizations 中重命名代币（MyToken、MyTokens）。"
+
 msgid "The order must include “{field}”, which has an in or range clause."
 msgstr "排序必须包含带有 in 或范围条件的“{field}”。"
+
+msgid "The owner can claim 100 new tokens a day, up to 1,000,000 tokens in all."
+msgstr "所有者每天可领取 100 个新代币，总量最多 1,000,000 个代币。"
 
 msgid "The perpetual distribution now pays the contract owner instead of an identity of the original contract."
 msgstr "持续分发现在发给合约所有者，而不是原合约的某个身份。"
@@ -850,6 +909,9 @@ msgstr "此合约的版本"
 msgid "What registering needs"
 msgstr "注册需要什么"
 
+msgid "What you control"
+msgstr "你能控制什么"
+
 msgid "Which transition wrote a document needs Platform Explorer"
 msgstr "查看是哪个状态转换写入了文档需要 Platform Explorer"
 
@@ -861,3 +923,6 @@ msgstr "不会运行"
 
 msgid "Yes"
 msgstr "是"
+
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it."
+msgstr "新合约归你的身份所有。每个模板只赋予合约所有者其摘要中列出的权限；其他规则一律设为无人，任何人都永远无法使用或更改。"

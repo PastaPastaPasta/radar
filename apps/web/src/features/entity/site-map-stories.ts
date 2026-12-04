@@ -106,6 +106,7 @@ export const PAGE_STORIES: Record<string, readonly string[]> = {
   '/contract/$id/documents/$type': ['NX-21', 'NX-22'],
   '/document/$contract/$type/$id': ['NX-23', 'PE-18'],
   '/tokens': ['PE-24'],
+  '/tokens/new': ['PE-24', 'X-11'],
   '/token/$id': ['NX-30', 'NX-32', 'PE-25'],
   '/token/$id/holders': ['NX-31'],
   '/names': ['NX-41'],

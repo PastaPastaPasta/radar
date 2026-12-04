@@ -73,6 +73,12 @@ msgstr "{signerCount}, вес {signedPower} из требуемых {requiredPow
 msgid "{token} token contract"
 msgstr "Контракт токена {token}"
 
+msgid "1,000,000 tokens to the owner at registration. Nobody can mint, burn or change a rule afterwards."
+msgstr "При регистрации владелец получает 1 000 000 токенов. После этого никто не может выпускать, сжигать или менять правила."
+
+msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token."
+msgstr "Владелец получает 1 000 000 токенов. Никто не может их перемещать, пока владелец не возобновит токен."
+
 msgid "A contract can hold only tokens or groups."
 msgstr "Контракт может содержать только токены или только группы."
 
@@ -96,6 +102,9 @@ msgstr "Диапазон (<, ≤, >, ≥, начинается с) по «{field
 
 msgid "A registry where each name can exist once, pointing at an identity."
 msgstr "Реестр, в котором каждое имя существует один раз и указывает на идентичность."
+
+msgid "A token on Platform belongs to a data contract: registering the contract creates the token. Pick a starting point here, then edit, sign and register it in Bridge."
+msgstr "Токен на Platform принадлежит контракту данных: регистрация контракта создаёт токен. Выберите отправную точку, затем отредактируйте, подпишите и зарегистрируйте его в Bridge."
 
 msgid "a, b, c"
 msgstr "a, b, c"
@@ -130,6 +139,9 @@ msgstr "Все контракты"
 
 msgid "All types"
 msgstr "Все типы"
+
+msgid "Amounts in the JSON are base units: with 8 decimals, 100000000 is one token."
+msgstr "Суммы в JSON указаны в базовых единицах: при 8 десятичных знаках 100000000 — это один токен."
 
 msgid "An identity with a Platform balance pays for the registration. Bridge can create and fund one if you have none."
 msgstr "Регистрацию оплачивает идентичность с балансом в Platform. Если её нет, Bridge может создать и пополнить её."
@@ -256,6 +268,9 @@ msgstr "Создать контракт"
 msgid "Create a data contract"
 msgstr "Создать контракт данных"
 
+msgid "Create a token"
+msgstr "Создать токен"
+
 msgid "Created"
 msgstr "Создано"
 
@@ -328,8 +343,14 @@ msgstr "Фильтр документов"
 msgid "Filters"
 msgstr "Фильтры"
 
+msgid "Fixed supply"
+msgstr "Фиксированное предложение"
+
 msgid "From an existing contract"
 msgstr "На основе существующего контракта"
+
+msgid "From an existing token"
+msgstr "На основе существующего токена"
 
 msgid "Group"
 msgstr "Группа"
@@ -367,6 +388,9 @@ msgstr "В индексе {index} нет свойства «{field}» для с�
 msgid "Indices of {type}"
 msgstr "Индексы {type}"
 
+msgid "It keeps that token’s names, decimals and description: change them in Bridge’s contract step before you register."
+msgstr "Сохраняются названия, десятичные знаки и описание этого токена: измените их на шаге контракта в Bridge перед регистрацией."
+
 msgid "Keeps history"
 msgstr "Хранит историю"
 
@@ -396,6 +420,9 @@ msgstr "Участники по весу"
 
 msgid "Metadata"
 msgstr "Метаданные"
+
+msgid "Minted by the owner"
+msgstr "Выпускает владелец"
 
 msgid "Name"
 msgstr "Имя"
@@ -444,6 +471,9 @@ msgstr "Ревизий не записано."
 
 msgid "No single index holds both “{field}” and “{other}”. Platform answers a query from one index."
 msgstr "Ни один индекс не содержит одновременно «{field}» и «{other}». Platform отвечает на запрос по одному индексу."
+
+msgid "No token has this ID on this network."
+msgstr "В этой сети нет токена с таким ID."
 
 msgid "No transitions match."
 msgstr "Подходящих переходов нет."
@@ -499,6 +529,9 @@ msgstr "Открыть в Bridge с этим контрактом"
 msgid "Open in Bridge with this template"
 msgstr "Открыть в Bridge с этим шаблоном"
 
+msgid "Open in Bridge with this token"
+msgstr "Открыть в Bridge с этим токеном"
+
 msgid "Open in Platform Explorer"
 msgstr "Открыть в Platform Explorer"
 
@@ -528,6 +561,9 @@ msgstr "Владелец и дата сужают строки по мере з�
 
 msgid "Owner names are unavailable: the Platform SDK didn’t answer."
 msgstr "Имена владельцев недоступны: Platform SDK не ответил."
+
+msgid "Paid out daily"
+msgstr "Ежедневные выплаты"
 
 msgid "Permissions held by an identity or a group of the original contract now belong to the contract owner."
 msgstr "Права, которыми владели идентичность или группа исходного контракта, теперь принадлежат владельцу контракта."
@@ -664,8 +700,19 @@ msgstr "Отправная точка"
 msgid "Start from scratch in Bridge"
 msgstr "Начать с нуля в Bridge"
 
+msgid "Starts at zero. The owner mints and burns, up to 21,000,000 tokens in all."
+msgstr "Начинается с нуля. Владелец выпускает и сжигает, всего до 21 000 000 токенов."
+
+#. placeholder {0}: formatInt(origin.position)
+#. placeholder {1}: origin.contractId
+msgid "Starts from the configuration of <0>{id}</0>, token {0} of <1>{1}</1>, as the only token of a new contract."
+msgstr "Основан на конфигурации <0>{id}</0> (токен {0} контракта <1>{1}</1>) — как единственный токен нового контракта."
+
 msgid "Starts from the document types, settings and tokens of <0>{id}</0>."
 msgstr "Основано на типах документов, настройках и токенах контракта <0>{id}</0>."
+
+msgid "Starts paused"
+msgstr "Начинается на паузе"
 
 msgid "starts with"
 msgstr "начинается с"
@@ -697,11 +744,17 @@ msgstr "Это не адрес документа."
 msgid "That isn’t a group address."
 msgstr "Это не адрес группы."
 
+msgid "That isn’t a token ID."
+msgstr "Это не ID токена."
+
 msgid "That path isn’t in this schema."
 msgstr "Этого пути нет в схеме."
 
 msgid "The “in” clause on “{field}” takes at most 100 values."
 msgstr "Условие «in» по «{field}» принимает не более 100 значений."
+
+msgid "The base supply goes to your identity when the contract is registered. The token’s ID follows from the new contract’s ID and the token’s position, 0."
+msgstr "Базовое предложение получает ваша идентичность при регистрации контракта. ID токена определяется ID нового контракта и позицией токена, 0."
 
 msgid "The contract couldn’t be read, so whether its history is kept isn’t known."
 msgstr "Контракт не удалось прочитать, поэтому неизвестно, хранится ли его история."
@@ -715,8 +768,14 @@ msgstr "Данные и метаданные документа выше пол�
 msgid "The list of every contract needs Platform Explorer"
 msgstr "Список всех контрактов требует Platform Explorer"
 
+msgid "The names and the decimals are permanent: the templates let no one change them after registration. Rename the token (MyToken, MyTokens) in Bridge’s contract step, under conventions.localizations, before you sign."
+msgstr "Названия и десятичные знаки постоянны: шаблоны не позволяют никому менять их после регистрации. Переименуйте токен (MyToken, MyTokens) на шаге контракта в Bridge, в conventions.localizations, до подписи."
+
 msgid "The order must include “{field}”, which has an in or range clause."
 msgstr "В сортировку нужно включить «{field}», у которого есть условие in или диапазон."
+
+msgid "The owner can claim 100 new tokens a day, up to 1,000,000 tokens in all."
+msgstr "Владелец может ежедневно получать 100 новых токенов, всего до 1 000 000 токенов."
 
 msgid "The perpetual distribution now pays the contract owner instead of an identity of the original contract."
 msgstr "Бессрочное распределение теперь платит владельцу контракта, а не идентичности исходного контракта."
@@ -850,6 +909,9 @@ msgstr "Версии этого контракта"
 msgid "What registering needs"
 msgstr "Что нужно для регистрации"
 
+msgid "What you control"
+msgstr "Что вы контролируете"
+
 msgid "Which transition wrote a document needs Platform Explorer"
 msgstr "Чтобы узнать, какой переход записал документ, нужен Platform Explorer"
 
@@ -861,3 +923,6 @@ msgstr "Не будет выполнен"
 
 msgid "Yes"
 msgstr "Да"
+
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it."
+msgstr "Новый контракт принадлежит вашей идентичности. Каждый шаблон даёт владельцу контракта только те полномочия, которые названы в его описании; все остальные правила установлены на «никто», и никто никогда не сможет ими воспользоваться или изменить их."

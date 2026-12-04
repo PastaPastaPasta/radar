@@ -73,6 +73,12 @@ msgstr "{signerCount}, gereken {requiredPower} ağırlığın {signedPower} kada
 msgid "{token} token contract"
 msgstr "{token} token sözleşmesi"
 
+msgid "1,000,000 tokens to the owner at registration. Nobody can mint, burn or change a rule afterwards."
+msgstr "Kayıtta sahibe 1.000.000 token. Sonrasında kimse basamaz, yakamaz veya bir kuralı değiştiremez."
+
+msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token."
+msgstr "Sahibe 1.000.000 token. Sahip token’ı devam ettirene kadar kimse onları taşıyamaz."
+
 msgid "A contract can hold only tokens or groups."
 msgstr "Bir sözleşme yalnızca token’lar ya da yalnızca gruplar içerebilir."
 
@@ -96,6 +102,9 @@ msgstr "“{field}” üzerindeki bir aralık (<, ≤, >, ≥, ile başlar), {in
 
 msgid "A registry where each name can exist once, pointing at an identity."
 msgstr "Her adın yalnızca bir kez bulunabildiği ve bir kimliği gösterdiği bir kayıt."
+
+msgid "A token on Platform belongs to a data contract: registering the contract creates the token. Pick a starting point here, then edit, sign and register it in Bridge."
+msgstr "Platform’daki bir token bir veri sözleşmesine aittir: sözleşmeyi kaydetmek token’ı oluşturur. Burada bir başlangıç noktası seçin, sonra Bridge’de düzenleyin, imzalayın ve kaydedin."
 
 msgid "a, b, c"
 msgstr "a, b, c"
@@ -130,6 +139,9 @@ msgstr "Tüm sözleşmeler"
 
 msgid "All types"
 msgstr "Tüm türler"
+
+msgid "Amounts in the JSON are base units: with 8 decimals, 100000000 is one token."
+msgstr "JSON’daki tutarlar temel birimdir: 8 ondalık basamakla 100000000 bir token’dır."
 
 msgid "An identity with a Platform balance pays for the registration. Bridge can create and fund one if you have none."
 msgstr "Kaydın ücretini Platform bakiyesi olan bir kimlik öder. Hiç kimliğiniz yoksa Bridge bir tane oluşturup bakiye yükleyebilir."
@@ -256,6 +268,9 @@ msgstr "Sözleşme oluştur"
 msgid "Create a data contract"
 msgstr "Veri sözleşmesi oluştur"
 
+msgid "Create a token"
+msgstr "Token oluştur"
+
 msgid "Created"
 msgstr "Oluşturuldu"
 
@@ -328,8 +343,14 @@ msgstr "Belgeleri süz"
 msgid "Filters"
 msgstr "Filtreler"
 
+msgid "Fixed supply"
+msgstr "Sabit arz"
+
 msgid "From an existing contract"
 msgstr "Mevcut bir sözleşmeden"
+
+msgid "From an existing token"
+msgstr "Mevcut bir token’dan"
 
 msgid "Group"
 msgstr "Grup"
@@ -367,6 +388,9 @@ msgstr "{index} dizininde sıralanacak “{field}” özelliği yok."
 msgid "Indices of {type}"
 msgstr "{type} dizinleri"
 
+msgid "It keeps that token’s names, decimals and description: change them in Bridge’s contract step before you register."
+msgstr "O token’ın adlarını, ondalık basamaklarını ve açıklamasını korur: kaydetmeden önce Bridge’in sözleşme adımında değiştirin."
+
 msgid "Keeps history"
 msgstr "Geçmişi tutar"
 
@@ -396,6 +420,9 @@ msgstr "Ağırlığa göre üyeler"
 
 msgid "Metadata"
 msgstr "Üst veri"
+
+msgid "Minted by the owner"
+msgstr "Sahip tarafından basılır"
 
 msgid "Name"
 msgstr "Ad"
@@ -444,6 +471,9 @@ msgstr "Kayıtlı revizyon yok."
 
 msgid "No single index holds both “{field}” and “{other}”. Platform answers a query from one index."
 msgstr "Hiçbir dizin hem “{field}” hem “{other}” içermiyor. Platform bir sorguyu tek bir dizinden yanıtlar."
+
+msgid "No token has this ID on this network."
+msgstr "Bu ağda bu kimliğe sahip bir token yok."
 
 msgid "No transitions match."
 msgstr "Eşleşen geçiş yok."
@@ -499,6 +529,9 @@ msgstr "Bu sözleşmeyle Bridge’de aç"
 msgid "Open in Bridge with this template"
 msgstr "Bu şablonla Bridge’de aç"
 
+msgid "Open in Bridge with this token"
+msgstr "Bu token’la Bridge’de aç"
+
 msgid "Open in Platform Explorer"
 msgstr "Platform Explorer’da aç"
 
@@ -528,6 +561,9 @@ msgstr "Sahip ve tarih satırları yüklendikçe daraltır; Platform Explorer s�
 
 msgid "Owner names are unavailable: the Platform SDK didn’t answer."
 msgstr "Sahip adları kullanılamıyor: Platform SDK yanıt vermedi."
+
+msgid "Paid out daily"
+msgstr "Günlük ödenir"
 
 msgid "Permissions held by an identity or a group of the original contract now belong to the contract owner."
 msgstr "Orijinal sözleşmenin bir kimliğinin veya grubunun sahip olduğu yetkiler artık sözleşme sahibinin."
@@ -664,8 +700,19 @@ msgstr "Başlangıç noktası"
 msgid "Start from scratch in Bridge"
 msgstr "Bridge’de sıfırdan başla"
 
+msgid "Starts at zero. The owner mints and burns, up to 21,000,000 tokens in all."
+msgstr "Sıfırdan başlar. Sahip basar ve yakar, toplamda en fazla 21.000.000 token."
+
+#. placeholder {0}: formatInt(origin.position)
+#. placeholder {1}: origin.contractId
+msgid "Starts from the configuration of <0>{id}</0>, token {0} of <1>{1}</1>, as the only token of a new contract."
+msgstr "<0>{id}</0> yapılandırmasından başlar (<1>{1}</1> sözleşmesinin {0} numaralı token’ı), yeni bir sözleşmenin tek token’ı olarak."
+
 msgid "Starts from the document types, settings and tokens of <0>{id}</0>."
 msgstr "<0>{id}</0> sözleşmesinin belge türleri, ayarları ve token’larından başlar."
+
+msgid "Starts paused"
+msgstr "Duraklatılmış başlar"
 
 msgid "starts with"
 msgstr "ile başlar"
@@ -697,11 +744,17 @@ msgstr "Bu bir belge adresi değil."
 msgid "That isn’t a group address."
 msgstr "Bu bir grup adresi değil."
 
+msgid "That isn’t a token ID."
+msgstr "Bu bir token ID’si değil."
+
 msgid "That path isn’t in this schema."
 msgstr "Bu yol bu şemada yok."
 
 msgid "The “in” clause on “{field}” takes at most 100 values."
 msgstr "“{field}” üzerindeki “in” koşulu en fazla 100 değer alır."
+
+msgid "The base supply goes to your identity when the contract is registered. The token’s ID follows from the new contract’s ID and the token’s position, 0."
+msgstr "Temel arz, sözleşme kaydedildiğinde kimliğinize gider. Token’ın kimliği yeni sözleşmenin kimliğinden ve token’ın konumundan (0) türetilir."
 
 msgid "The contract couldn’t be read, so whether its history is kept isn’t known."
 msgstr "Sözleşme okunamadığı için geçmişinin tutulup tutulmadığı bilinmiyor."
@@ -715,8 +768,14 @@ msgstr "Yukarıdaki belgenin verisi ve üst verisi doğrudan Platform’dan geli
 msgid "The list of every contract needs Platform Explorer"
 msgstr "Tüm sözleşmelerin listesi için Platform Explorer gerekir"
 
+msgid "The names and the decimals are permanent: the templates let no one change them after registration. Rename the token (MyToken, MyTokens) in Bridge’s contract step, under conventions.localizations, before you sign."
+msgstr "Adlar ve ondalık basamaklar kalıcıdır: şablonlar kayıttan sonra kimsenin bunları değiştirmesine izin vermez. İmzalamadan önce token’ı (MyToken, MyTokens) Bridge’in sözleşme adımında, conventions.localizations altında yeniden adlandırın."
+
 msgid "The order must include “{field}”, which has an in or range clause."
 msgstr "Sıralamada in veya aralık koşulu olan “{field}” bulunmalıdır."
+
+msgid "The owner can claim 100 new tokens a day, up to 1,000,000 tokens in all."
+msgstr "Sahip günde 100 yeni token talep edebilir, toplamda en fazla 1.000.000 token."
 
 msgid "The perpetual distribution now pays the contract owner instead of an identity of the original contract."
 msgstr "Sürekli dağıtım artık orijinal sözleşmenin bir kimliği yerine sözleşme sahibine ödeme yapıyor."
@@ -850,6 +909,9 @@ msgstr "Bu sözleşmenin sürümleri"
 msgid "What registering needs"
 msgstr "Kayıt için gerekenler"
 
+msgid "What you control"
+msgstr "Neyi kontrol edersiniz"
+
 msgid "Which transition wrote a document needs Platform Explorer"
 msgstr "Bir belgeyi hangi geçişin yazdığını görmek için Platform Explorer gerekir"
 
@@ -861,3 +923,6 @@ msgstr "Çalışmayacak"
 
 msgid "Yes"
 msgstr "Evet"
+
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it."
+msgstr "Yeni sözleşmenin sahibi kimliğinizdir. Her şablon sözleşme sahibine yalnızca özetinde adı geçen yetkileri verir; diğer her kural hiç kimseye ayarlıdır ve kimse onu asla kullanamaz veya değiştiremez."

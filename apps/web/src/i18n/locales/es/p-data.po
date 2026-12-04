@@ -73,6 +73,12 @@ msgstr "{signerCount}, peso {signedPower} de {requiredPower} requerido"
 msgid "{token} token contract"
 msgstr "Contrato del token {token}"
 
+msgid "1,000,000 tokens to the owner at registration. Nobody can mint, burn or change a rule afterwards."
+msgstr "1.000.000 de tokens para el propietario al registrarse. Después nadie puede acuñar, quemar ni cambiar una regla."
+
+msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token."
+msgstr "1.000.000 de tokens para el propietario. Nadie puede moverlos hasta que el propietario reanude el token."
+
 msgid "A contract can hold only tokens or groups."
 msgstr "Un contrato solo puede contener tokens o grupos."
 
@@ -96,6 +102,9 @@ msgstr "Un rango (<, ≤, >, ≥, empieza por) sobre “{field}” debe ir en la
 
 msgid "A registry where each name can exist once, pointing at an identity."
 msgstr "Un registro en el que cada nombre existe una sola vez y apunta a una identidad."
+
+msgid "A token on Platform belongs to a data contract: registering the contract creates the token. Pick a starting point here, then edit, sign and register it in Bridge."
+msgstr "Un token en Platform pertenece a un contrato de datos: al registrar el contrato se crea el token. Elige aquí un punto de partida y luego edítalo, fírmalo y regístralo en Bridge."
 
 msgid "a, b, c"
 msgstr "a, b, c"
@@ -130,6 +139,9 @@ msgstr "Todos los contratos"
 
 msgid "All types"
 msgstr "Todos los tipos"
+
+msgid "Amounts in the JSON are base units: with 8 decimals, 100000000 is one token."
+msgstr "Las cantidades del JSON están en unidades base: con 8 decimales, 100000000 es un token."
 
 msgid "An identity with a Platform balance pays for the registration. Bridge can create and fund one if you have none."
 msgstr "Una identidad con saldo en Platform paga el registro. Si no tiene ninguna, Bridge puede crear una y recargarla."
@@ -256,6 +268,9 @@ msgstr "Crear un contrato"
 msgid "Create a data contract"
 msgstr "Crear un contrato de datos"
 
+msgid "Create a token"
+msgstr "Crear un token"
+
 msgid "Created"
 msgstr "Creado"
 
@@ -328,8 +343,14 @@ msgstr "Filtrar documentos"
 msgid "Filters"
 msgstr "Filtros"
 
+msgid "Fixed supply"
+msgstr "Suministro fijo"
+
 msgid "From an existing contract"
 msgstr "A partir de un contrato existente"
+
+msgid "From an existing token"
+msgstr "A partir de un token existente"
 
 msgid "Group"
 msgstr "Grupo"
@@ -367,6 +388,9 @@ msgstr "El índice {index} no tiene la propiedad “{field}” para ordenar."
 msgid "Indices of {type}"
 msgstr "Índices de {type}"
 
+msgid "It keeps that token’s names, decimals and description: change them in Bridge’s contract step before you register."
+msgstr "Conserva los nombres, los decimales y la descripción de ese token: cámbialos en el paso de contrato de Bridge antes de registrarlo."
+
 msgid "Keeps history"
 msgstr "Guarda historial"
 
@@ -396,6 +420,9 @@ msgstr "Miembros por peso"
 
 msgid "Metadata"
 msgstr "Metadatos"
+
+msgid "Minted by the owner"
+msgstr "Acuñado por el propietario"
 
 msgid "Name"
 msgstr "Nombre"
@@ -444,6 +471,9 @@ msgstr "No hay revisiones registradas."
 
 msgid "No single index holds both “{field}” and “{other}”. Platform answers a query from one index."
 msgstr "Ningún índice contiene a la vez “{field}” y “{other}”. Platform responde una consulta desde un solo índice."
+
+msgid "No token has this ID on this network."
+msgstr "Ningún token tiene este ID en esta red."
 
 msgid "No transitions match."
 msgstr "Ninguna transición coincide."
@@ -499,6 +529,9 @@ msgstr "Abrir en Bridge con este contrato"
 msgid "Open in Bridge with this template"
 msgstr "Abrir en Bridge con esta plantilla"
 
+msgid "Open in Bridge with this token"
+msgstr "Abrir en Bridge con este token"
+
 msgid "Open in Platform Explorer"
 msgstr "Abrir en Platform Explorer"
 
@@ -528,6 +561,9 @@ msgstr "El propietario y la fecha acotan las filas a medida que se cargan; Platf
 
 msgid "Owner names are unavailable: the Platform SDK didn’t answer."
 msgstr "Los nombres de los propietarios no están disponibles: el SDK de Platform no respondió."
+
+msgid "Paid out daily"
+msgstr "Pago diario"
 
 msgid "Permissions held by an identity or a group of the original contract now belong to the contract owner."
 msgstr "Los permisos que tenía una identidad o un grupo del contrato original pasan al propietario del contrato."
@@ -664,8 +700,19 @@ msgstr "Punto de partida"
 msgid "Start from scratch in Bridge"
 msgstr "Empezar desde cero en Bridge"
 
+msgid "Starts at zero. The owner mints and burns, up to 21,000,000 tokens in all."
+msgstr "Empieza en cero. El propietario acuña y quema, hasta 21.000.000 de tokens en total."
+
+#. placeholder {0}: formatInt(origin.position)
+#. placeholder {1}: origin.contractId
+msgid "Starts from the configuration of <0>{id}</0>, token {0} of <1>{1}</1>, as the only token of a new contract."
+msgstr "Parte de la configuración de <0>{id}</0>, el token {0} de <1>{1}</1>, como único token de un contrato nuevo."
+
 msgid "Starts from the document types, settings and tokens of <0>{id}</0>."
 msgstr "Parte de los tipos de documento, la configuración y los tokens de <0>{id}</0>."
+
+msgid "Starts paused"
+msgstr "Empieza en pausa"
 
 msgid "starts with"
 msgstr "empieza por"
@@ -697,11 +744,17 @@ msgstr "Eso no es una dirección de documento."
 msgid "That isn’t a group address."
 msgstr "Eso no es una dirección de grupo."
 
+msgid "That isn’t a token ID."
+msgstr "Eso no es un ID de token."
+
 msgid "That path isn’t in this schema."
 msgstr "Esa ruta no está en este esquema."
 
 msgid "The “in” clause on “{field}” takes at most 100 values."
 msgstr "La cláusula “in” sobre “{field}” admite como máximo 100 valores."
+
+msgid "The base supply goes to your identity when the contract is registered. The token’s ID follows from the new contract’s ID and the token’s position, 0."
+msgstr "El suministro base va a tu identidad cuando se registra el contrato. El ID del token se deriva del ID del contrato nuevo y de la posición del token, 0."
 
 msgid "The contract couldn’t be read, so whether its history is kept isn’t known."
 msgstr "No se pudo leer el contrato, así que no se sabe si guarda su historial."
@@ -715,8 +768,14 @@ msgstr "Los datos y metadatos del documento de arriba vienen directamente de Pla
 msgid "The list of every contract needs Platform Explorer"
 msgstr "La lista de todos los contratos necesita Platform Explorer"
 
+msgid "The names and the decimals are permanent: the templates let no one change them after registration. Rename the token (MyToken, MyTokens) in Bridge’s contract step, under conventions.localizations, before you sign."
+msgstr "Los nombres y los decimales son permanentes: las plantillas no permiten que nadie los cambie tras el registro. Renombra el token (MyToken, MyTokens) en el paso de contrato de Bridge, en conventions.localizations, antes de firmar."
+
 msgid "The order must include “{field}”, which has an in or range clause."
 msgstr "El orden debe incluir “{field}”, que tiene una cláusula in o de rango."
+
+msgid "The owner can claim 100 new tokens a day, up to 1,000,000 tokens in all."
+msgstr "El propietario puede reclamar 100 tokens nuevos al día, hasta 1.000.000 de tokens en total."
 
 msgid "The perpetual distribution now pays the contract owner instead of an identity of the original contract."
 msgstr "La distribución perpetua ahora paga al propietario del contrato en lugar de a una identidad del contrato original."
@@ -850,6 +909,9 @@ msgstr "Versiones de este contrato"
 msgid "What registering needs"
 msgstr "Qué necesita el registro"
 
+msgid "What you control"
+msgstr "Qué controlas"
+
 msgid "Which transition wrote a document needs Platform Explorer"
 msgstr "Saber qué transición escribió un documento necesita Platform Explorer"
 
@@ -861,3 +923,6 @@ msgstr "No se ejecutará"
 
 msgid "Yes"
 msgstr "Sí"
+
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it."
+msgstr "Tu identidad es propietaria del contrato nuevo. Cada plantilla da al propietario del contrato solo los poderes que nombra su resumen; las demás reglas quedan en nadie, y nadie podrá usarlas ni cambiarlas."
