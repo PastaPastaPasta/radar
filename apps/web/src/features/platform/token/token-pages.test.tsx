@@ -14,6 +14,7 @@ const ABSENT = '7fTiLgNCANR7Wf4D7ZuHBje9nrbrgnZpTDXuRdVdv5Ds'
 const HOLDER = '3NQNyo6DAtXxdWjG4pKxyi51yis9k19UgbtYxZSmFrAh'
 const OTHER = 'BjixEUbqeUZK7BRdqtLgjzwFBovx4BRwS2iwhMriiYqp'
 const TESTNET_PADDR = 'tdash1kpgz9hk6tkn5zj3653s8qkjmk9439qkf0gt229dv'
+const TESTNET_PADDR_BASE58 = 'yTdAgPuFgiByksqV1Hhwgxbw3EdJRKQBwb'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -305,6 +306,28 @@ describe('Platform address page @PE-26', () => {
     await waitFor(() => {
       expect(document.querySelector('#paddr-summary')).not.toBeNull()
     })
+  })
+
+  it('opens the base58 form of an address as its bech32m form @PE-26', async () => {
+    renderAt(`/platform-address/${TESTNET_PADDR_BASE58}?network=testnet`)
+    await waitFor(() => {
+      expect(document.querySelector('#paddr-summary')).not.toBeNull()
+    })
+    expect(screen.getByRole('link', { name: /Manage in Bridge/ })).toHaveAttribute(
+      'href',
+      expect.stringContaining(TESTNET_PADDR),
+    )
+  })
+
+  it('sends the base58 form of a testnet address opened on mainnet to testnet @PE-26', async () => {
+    const call = vi.spyOn(sdk, 'call')
+    renderAt(`/platform-address/${TESTNET_PADDR_BASE58}`)
+    expect(await screen.findByText(/This is a Testnet address/i)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Open it on/ })).toHaveAttribute(
+      'href',
+      expect.stringMatching(new RegExp(`${TESTNET_PADDR}.*network=testnet`)),
+    )
+    expect(asked(call)).toEqual([])
   })
 
   it('explains an address that is not a Platform address, and asks nothing @PE-26', async () => {
