@@ -27,13 +27,17 @@ export async function scrollNearEnd(page: Page, scope: string): Promise<void> {
 
 /**
  * Scrolls down a little and back up, the way a reader reaches for the rows above a list opened part-way down: the list
- * reads the page above only after a scroll up.
+ * reads the page above only after a scroll up. The way down is seen by the page (its scroll event and the frame after
+ * it) before the way up starts; two scrolls in one frame are one scroll event, which reads as no move up at all.
  */
 export async function scrollUpAtTop(page: Page): Promise<void> {
-  await page.evaluate(() => {
-    window.scrollBy(0, 300)
-  })
-  await page.waitForFunction(() => window.scrollY > 0)
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        addEventListener('scroll', () => requestAnimationFrame(() => resolve()), { once: true })
+        window.scrollBy(0, 300)
+      }),
+  )
   await page.evaluate(() => {
     window.scrollBy(0, -200)
   })
