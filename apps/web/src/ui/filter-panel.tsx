@@ -6,6 +6,7 @@ import { FilterButton } from './table-tools'
 export function FilterPanel({ count, children }: { count: number; children: ReactNode }) {
   const { t } = useLingui()
   const [open, setOpen] = useState(false)
+  const id = useId()
   return (
     <>
       <div className="flex flex-wrap items-center gap-2 py-1 rx-only-sm">
@@ -14,12 +15,15 @@ export function FilterPanel({ count, children }: { count: number; children: Reac
           value={String(count)}
           on={open || count > 0}
           phoneOnly
+          expanded={open}
+          controls={id}
           onClick={() => {
             setOpen(!open)
           }}
         />
       </div>
       <div
+        id={id}
         className={`flex flex-wrap items-center gap-2 border-b border-line py-2.5 max-[640px]:mb-2 max-[640px]:rounded-2 max-[640px]:border max-[640px]:bg-sunken max-[640px]:p-3 ${open ? '' : 'rx-hide-sm'}`}
         data-filter-panel
       >

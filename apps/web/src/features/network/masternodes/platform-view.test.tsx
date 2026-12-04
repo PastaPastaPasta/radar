@@ -76,6 +76,7 @@ interface Validator {
 }
 
 /** Platform Explorer's whole list: the active set as recorded, and the queued evonode with totals of its own. */
+/** Platform Explorer's inactive validators: one queued evonode with its own totals, over two pages unless `total` says otherwise. */
 async function wholeList(total = 101) {
   const [radar, active] = await Promise.all([
     fixtureBody<Listed>('radar', 'mainnet', 'masternodes'),
@@ -96,12 +97,15 @@ async function wholeList(total = 101) {
       timestamp: '2025-01-02T03:04:05.000Z',
     },
   }
-  const pages = [active.resultSet, [record]]
+  const pages = [
+    Array.from({ length: 100 }, () => ({ ...record, proTxHash: 'F'.repeat(64) })),
+    [record],
+  ]
   const asked: string[] = []
   server.use(
     http.get('https://api.pe.dashhq.org/validators', ({ request }) => {
       const url = new URL(request.url)
-      if (url.searchParams.has('isActive')) return undefined
+      if (url.searchParams.get('isActive') !== 'false') return undefined
       asked.push(url.search)
       const page = Number(url.searchParams.get('page'))
       return HttpResponse.json({
@@ -191,7 +195,7 @@ describe('Platform Explorer’s validator filters on the Platform view @PE-22', 
         HttpResponse.json({ proTxHash: queued, isActive: false }),
       ),
       http.get('https://api.pe.dashhq.org/validators', ({ request }) =>
-        new URL(request.url).searchParams.has('isActive')
+        new URL(request.url).searchParams.get('isActive') !== 'false'
           ? undefined
           : HttpResponse.json({ error: 'backend is not available' }, { status: 503 }),
       ),
@@ -229,7 +233,6 @@ describe('Platform Explorer’s validator filters on the Platform view @PE-22', 
             { id: 'blocks', reason: 'mode' },
             { id: 'date', reason: 'mode' },
           ]}
-          now={Date.now()}
         />
       </I18nProvider>,
     )
@@ -282,7 +285,6 @@ describe('Platform Explorer’s validator filters on the Platform view @PE-22', 
             { id: 'hash', reason: 'pending' },
           ]}
           onRetry={() => undefined}
-          now={Date.now()}
         />
       </I18nProvider>,
     )

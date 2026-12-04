@@ -69,6 +69,9 @@ export interface FilterButtonProps {
   on?: boolean
   phoneOnly?: boolean
   hideOnPhone?: boolean
+  /** The button opens a panel: whether it is open, and the panel's id. */
+  expanded?: boolean
+  controls?: string
   onClick?: () => void
 }
 
@@ -78,6 +81,8 @@ export function FilterButton({
   on,
   phoneOnly,
   hideOnPhone,
+  expanded,
+  controls,
   onClick,
 }: FilterButtonProps) {
   return (
@@ -90,6 +95,8 @@ export function FilterButton({
         hideOnPhone && 'rx-hide-sm',
       )}
       aria-pressed={on}
+      aria-expanded={expanded}
+      aria-controls={controls}
       onClick={onClick}
     >
       {phoneOnly ? <Icon name="filter" /> : null}

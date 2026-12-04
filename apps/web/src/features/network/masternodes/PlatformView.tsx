@@ -31,7 +31,6 @@ import {
   TableTools,
   Unavailable,
   useListPosition,
-  useNow,
   useReveal,
 } from '@/ui'
 import { useDebouncedQuery } from '../debounced-query'
@@ -45,13 +44,11 @@ import {
   type HeldReason,
 } from './EvoFilters'
 import { SortPicker, sortOptionsOf } from './FilterBar'
-import { useAllValidators, type ReadState } from './use-all-validators'
+import { bothStates, failedOutright, useAllValidators, type ReadState } from './use-all-validators'
 import type { MnSearchControls } from './use-mn-search'
 
 /** Evonodes revealed at a time, each step with its own SDK call for their blocks proposed (at most 100 a call). */
 const EVO_PAGE_SIZE = 50
-/** Platform blocks come every few seconds, so a newest last block older than this means Explorer's record is behind. */
-const PE_STALE_MS = 60 * 60 * 1000
 
 export interface PlatformViewProps {
   data: MnRows
@@ -75,7 +72,7 @@ const proposedOf = (results: readonly UseQueryResult<Sourced<Map<string, bigint>
 function activeSetState(
   q: UseQueryResult<Sourced<{ items: readonly PeValidator[]; total?: number | undefined }>>,
 ): ReadState {
-  if (q.isError) return 'error'
+  if (failedOutright(q)) return 'error'
   if (!q.data) return 'pending'
   const { items, total } = q.data.data
   return total !== undefined && total <= items.length ? 'done' : 'partial'
@@ -104,9 +101,11 @@ export function PlatformView({ data, net, controls, indexers }: PlatformViewProp
       sortsOnTotals)
   const all = useAllValidators(net, totalsWanted)
   const setState = activeSetState(validators)
+  // The totals are the active list's and the rest's together.
+  const totalsState = bothStates(setState, all.state)
   const { applied, held } = useMemo(
-    () => splitEvoFilters(values, { set: setState === 'done', totals: all.state === 'done' }),
-    [values, setState, all.state],
+    () => splitEvoFilters(values, { set: setState === 'done', totals: totalsState === 'done' }),
+    [values, setState, totalsState],
   )
   const [text, setText] = useDebouncedQuery(search.q, (q) => {
     controls.filter({ q })
@@ -123,17 +122,21 @@ export function PlatformView({ data, net, controls, indexers }: PlatformViewProp
   )
   const candidate = platform.data?.data.upgrade.candidate
   const counts = useMemo(() => evoFilterCounts(base, candidate), [base, candidate])
-  const sortHeld = indexers && sortsOnTotals && all.state !== 'done'
+  const sortHeld =
+    indexers && sortsOnTotals && (totalsState === 'error' || totalsState === 'partial')
   const heldWhy = held.map((id) => {
     if (!indexers) return { id, reason: 'mode' as const }
-    return { id, reason: (id === 'set' ? setState : all.state) as HeldReason }
+    return { id, reason: (id === 'set' ? setState : totalsState) as HeldReason }
   })
-  const failed = [
-    ...(heldWhy.some((h) => h.id === 'set' && h.reason === 'error') ? [validators] : []),
-    ...(heldWhy.some((h) => h.id !== 'set' && h.reason === 'error') || sortHeld ? all.failed : []),
-  ]
-  // Until Platform Explorer answers, the rows a filter will keep are unknown: none is revealed, nor asked about.
-  const waiting = heldWhy.some((h) => h.reason === 'pending')
+  const needsRetry = heldWhy.some((h) => h.reason === 'error') || sortHeld
+  const failed = needsRetry
+    ? [...(failedOutright(validators) ? [validators] : []), ...all.failed]
+    : []
+  // Until Platform Explorer answers, the rows a filter keeps, or the order a sort on its totals gives, are unknown: none
+  // is revealed, nor asked about.
+  const waiting =
+    heldWhy.some((h) => h.reason === 'pending') ||
+    (indexers && sortsOnTotals && totalsState === 'pending')
   const matching = useMemo(
     () =>
       waiting
@@ -215,11 +218,8 @@ export function PlatformView({ data, net, controls, indexers }: PlatformViewProp
   )
   const loading = proposed.pending || records.pending
   const valueTokens = useEvoFilterTokens(search, controls)
-  const now = useNow()
   const newest = useMemo(() => newestLastBlock(base), [base])
-  const readsTotals = totalsWanted && all.state === 'done'
-  const staleSince =
-    readsTotals && newest !== undefined && now - newest > PE_STALE_MS ? newest : undefined
+  const readsTotals = totalsWanted && totalsState === 'done'
   if (loading !== busy) setBusy(loading)
 
   const columns = useEvoColumns({ indexers })
@@ -294,8 +294,7 @@ export function PlatformView({ data, net, controls, indexers }: PlatformViewProp
               }
             : undefined
         }
-        staleSince={staleSince}
-        now={now}
+        newest={readsTotals ? newest : undefined}
       />
       {indexers ? null : (
         <Unavailable

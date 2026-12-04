@@ -4,7 +4,7 @@ import { HASH, rangeText } from '@/data/pe/blocks-query'
 import type { EvoFilterSearch } from '@/data/masternodes/filter'
 import type { EvoValueFilterId, ValidatorState } from '@/data/masternodes/platform'
 import { formatRelative } from '@/lib/format'
-import { DateRangeFilter, FilterPanel, RangeFilter, TextFilter } from '@/ui'
+import { DateRangeFilter, FilterPanel, RangeFilter, TextFilter, useNow } from '@/ui'
 import type { MnPageSearch, MnSearchControls } from './use-mn-search'
 
 const STATES: ValidatorState[] = ['active', 'queued', 'banned']
@@ -55,7 +55,7 @@ function useLabels() {
 /** The tokens of the value filters in force, for the active-filters row, and how to take one away. */
 export function useEvoFilterTokens(search: MnPageSearch, controls: MnSearchControls) {
   const { filters, states } = useLabels()
-  const { set, blocks, height, from, to, hash } = search
+  const { set, blocks, height, from, to, hash } = evoFilterSearchOf(search)
   const value: Record<EvoValueFilterId, string | undefined> = {
     set: set && set.length > 0 ? set.map((s) => states[s]).join(', ') : undefined,
     blocks: rangeText(blocks),
@@ -87,6 +87,7 @@ export function EvoFilters({ controls, indexers, count }: EvoFiltersProps) {
   const { filters, states } = useLabels()
   const { search } = controls
   const chosen = search.set ?? []
+  const days = evoFilterSearchOf(search)
   const offered = indexers ? STATES : (['banned'] as const)
   return (
     <FilterPanel count={count}>
@@ -128,8 +129,8 @@ export function EvoFilters({ controls, indexers, count }: EvoFiltersProps) {
           <div className="[&_input[type=date]]:w-[9.5rem]">
             <DateRangeFilter
               label={filters.date}
-              from={search.from}
-              to={search.to}
+              from={days.from}
+              to={days.to}
               onChange={({ from, to }) => {
                 controls.filter({ from, to })
               }}
@@ -161,15 +162,18 @@ export interface EvoFilterNotesProps {
   /** The sort reads totals Platform Explorer did not give in full. */
   sortHeld?: boolean
   onRetry?: (() => void) | undefined
-  /** The time of the newest last block Platform Explorer holds, when that is old enough to say so. */
-  staleSince?: number | undefined
-  now: number
+  /** The time of the newest last block Platform Explorer holds, while a filter or sort reads its totals. */
+  newest?: number | undefined
 }
+
+/** Platform blocks come every few seconds, so a newest last block older than this means Explorer's record is behind. */
+const PE_STALE_MS = 60 * 60 * 1000
 
 const REASONS: HeldReason[] = ['mode', 'error', 'partial', 'pending']
 
 /** Says which filters wait for, or go without, Platform Explorer, and when its record has fallen behind. */
-export function EvoFilterNotes({ held, sortHeld, onRetry, staleSince, now }: EvoFilterNotesProps) {
+export function EvoFilterNotes({ held, sortHeld, onRetry, newest }: EvoFilterNotesProps) {
+  const now = useNow(newest !== undefined)
   const { t } = useLingui()
   const { filters } = useLabels()
   const list = new Intl.ListFormat(i18n.locale, { type: 'conjunction' })
@@ -193,7 +197,8 @@ export function EvoFilterNotes({ held, sortHeld, onRetry, staleSince, now }: Evo
       </button>
     </>
   ) : null
-  const since = staleSince === undefined ? undefined : formatRelative(staleSince, now)
+  const since =
+    newest !== undefined && now - newest > PE_STALE_MS ? formatRelative(newest, now) : undefined
   return (
     <>
       {REASONS.map((reason) => {
