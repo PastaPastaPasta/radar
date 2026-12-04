@@ -24,9 +24,11 @@ export function HeaderTip() {
   const isConnecting = view.state === 'connecting'
   const [slowConnect, setSlowConnect] = useState(false)
   const [wasConnecting, setWasConnecting] = useState(isConnecting)
-  if (isConnecting !== wasConnecting) {
+  const [wasNet, setWasNet] = useState(net)
+  if (isConnecting !== wasConnecting || net !== wasNet) {
     setWasConnecting(isConnecting)
-    if (!isConnecting) setSlowConnect(false)
+    setWasNet(net)
+    if (!isConnecting || net !== wasNet) setSlowConnect(false)
   }
   useEffect(() => {
     if (!isConnecting) return
@@ -36,7 +38,7 @@ export function HeaderTip() {
     return () => {
       clearTimeout(id)
     }
-  }, [isConnecting])
+  }, [isConnecting, net])
   const tip = useQuery(coreQueries.tip(net))
   // Passive cache read: when a page already fetched status, show its block height immediately without an extra request.
   const status = useQuery({ ...coreQueries.status(net), enabled: false })

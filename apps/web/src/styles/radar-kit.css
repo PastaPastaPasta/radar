@@ -174,9 +174,6 @@
 }
 
 /* the header's live Core height: dot, "Core", number, ChainLock, and the connection word only when degraded */
-dashhq-bar > [slot='actions'] {
-  gap: 10px;
-}
 .rx-hdrtip {
   display: inline-flex;
   align-items: center;
@@ -239,6 +236,9 @@ dashhq-bar > [slot='actions'] {
   color: var(--dh-bad);
 }
 @media (min-width: 641px) {
+  dashhq-bar > [slot='actions'] {
+    gap: 10px;
+  }
   dashhq-bar .rx-hdr-search {
     box-sizing: border-box;
     display: inline-flex;
@@ -369,6 +369,11 @@ dashhq-bar > [slot='actions'] {
   }
   .rx-hdrtip[data-connection='stopped'] .rx-hdrtip__short::before {
     background: currentColor;
+  }
+}
+@media (max-width: 379px) {
+  .rx-hdrtip__link {
+    gap: 5px;
   }
 }
 
