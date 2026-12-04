@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import { expectAccessible } from '../helpers/a11y'
-import { pinClockToFixtures, pinClockToPolls } from '../helpers/clock'
+import { pinClockToCharts, pinClockToFixtures, pinClockToPolls } from '../helpers/clock'
 import { horizontalOverflow, settled } from '../helpers/settled'
 import { expectReports, expectShown, expectTucked, ownMarkOf } from '../helpers/sources'
 import { expect, test } from '../helpers/test'
@@ -278,7 +278,7 @@ test.describe('Platform overview', () => {
   test('reaches back a year, to the first block and over chosen days, with the range in the address @PE-04', async ({
     page,
   }) => {
-    await open(page)
+    await open(page, '/platform', pinClockToCharts)
     const charts = page.locator('[data-charts]')
     await charts.scrollIntoViewIfNeeded()
     const range = page.getByRole('group', { name: 'Range' })
