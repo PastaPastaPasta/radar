@@ -63,6 +63,7 @@ import { Route as PlatformAddressAddrRouteImport } from './routes/platform-addre
 import { Route as PlatformIndexRouteImport } from './routes/platform.index'
 import { Route as PlatformBlocksRouteImport } from './routes/platform.blocks'
 import { Route as PlatformTxsRouteImport } from './routes/platform.txs'
+import { Route as TokensNewRouteImport } from './routes/tokens_.new'
 import { Route as ToolsDecoderRouteImport } from './routes/tools.$decoder'
 import { Route as ToolsQrRouteImport } from './routes/tools.qr'
 import { Route as ToolsTransitionRouteImport } from './routes/tools.transition'
@@ -347,6 +348,11 @@ const PlatformTxsRoute = PlatformTxsRouteImport.update({
   path: '/platform/txs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TokensNewRoute = TokensNewRouteImport.update({
+  id: '/tokens_/new',
+  path: '/tokens/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsDecoderRoute = ToolsDecoderRouteImport.update({
   id: '/tools/$decoder',
   path: '/tools/$decoder',
@@ -465,6 +471,7 @@ export interface FileRoutesByFullPath {
   '/platform-address/$addr': typeof PlatformAddressAddrRoute
   '/platform/blocks': typeof PlatformBlocksRoute
   '/platform/txs': typeof PlatformTxsRoute
+  '/tokens/new': typeof TokensNewRoute
   '/tools/$decoder': typeof ToolsDecoderRoute
   '/tools/qr': typeof ToolsQrRoute
   '/tools/transition': typeof ToolsTransitionRoute
@@ -534,6 +541,7 @@ export interface FileRoutesByTo {
   '/platform-address/$addr': typeof PlatformAddressAddrRoute
   '/platform/blocks': typeof PlatformBlocksRoute
   '/platform/txs': typeof PlatformTxsRoute
+  '/tokens/new': typeof TokensNewRoute
   '/tools/$decoder': typeof ToolsDecoderRoute
   '/tools/qr': typeof ToolsQrRoute
   '/tools/transition': typeof ToolsTransitionRoute
@@ -604,6 +612,7 @@ export interface FileRoutesById {
   '/platform-address/$addr': typeof PlatformAddressAddrRoute
   '/platform/blocks': typeof PlatformBlocksRoute
   '/platform/txs': typeof PlatformTxsRoute
+  '/tokens_/new': typeof TokensNewRoute
   '/tools/$decoder': typeof ToolsDecoderRoute
   '/tools/qr': typeof ToolsQrRoute
   '/tools/transition': typeof ToolsTransitionRoute
@@ -675,6 +684,7 @@ export interface FileRouteTypes {
     | '/platform-address/$addr'
     | '/platform/blocks'
     | '/platform/txs'
+    | '/tokens/new'
     | '/tools/$decoder'
     | '/tools/qr'
     | '/tools/transition'
@@ -744,6 +754,7 @@ export interface FileRouteTypes {
     | '/platform-address/$addr'
     | '/platform/blocks'
     | '/platform/txs'
+    | '/tokens/new'
     | '/tools/$decoder'
     | '/tools/qr'
     | '/tools/transition'
@@ -813,6 +824,7 @@ export interface FileRouteTypes {
     | '/platform-address/$addr'
     | '/platform/blocks'
     | '/platform/txs'
+    | '/tokens_/new'
     | '/tools/$decoder'
     | '/tools/qr'
     | '/tools/transition'
@@ -883,6 +895,7 @@ export interface RootRouteChildren {
   PlatformAddressAddrRoute: typeof PlatformAddressAddrRoute
   PlatformBlocksRoute: typeof PlatformBlocksRoute
   PlatformTxsRoute: typeof PlatformTxsRoute
+  TokensNewRoute: typeof TokensNewRoute
   ToolsDecoderRoute: typeof ToolsDecoderRoute
   ToolsQrRoute: typeof ToolsQrRoute
   ToolsTransitionRoute: typeof ToolsTransitionRoute
@@ -1281,6 +1294,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlatformTxsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tokens_/new': {
+      id: '/tokens_/new'
+      path: '/tokens/new'
+      fullPath: '/tokens/new'
+      preLoaderRoute: typeof TokensNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/$decoder': {
       id: '/tools/$decoder'
       path: '/tools/$decoder'
@@ -1427,6 +1447,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlatformAddressAddrRoute: PlatformAddressAddrRoute,
   PlatformBlocksRoute: PlatformBlocksRoute,
   PlatformTxsRoute: PlatformTxsRoute,
+  TokensNewRoute: TokensNewRoute,
   ToolsDecoderRoute: ToolsDecoderRoute,
   ToolsQrRoute: ToolsQrRoute,
   ToolsTransitionRoute: ToolsTransitionRoute,

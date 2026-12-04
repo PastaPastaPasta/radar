@@ -22,6 +22,7 @@ msgid "{0, plural, one {From its one transition of a type that acts on a contrac
 msgstr "{0, plural, one {Aus ihrer einzigen Transition eines Typs, der einen Vertrag betrifft.} other {Aus allen # Transitionen der Typen, die einen Vertrag betreffen.}}"
 
 #. placeholder {0}: formatInt(found.balance)
+#. placeholder {0}: formatInt(n)
 msgid "{0} credits"
 msgstr "{0} Credits"
 
@@ -43,6 +44,9 @@ msgstr "Enthaltung"
 msgctxt "identity key status"
 msgid "Active"
 msgstr "Aktiv"
+
+msgid "Activity totals"
+msgstr "Aktivitätssummen"
 
 msgid "Add"
 msgstr "Hinzufügen"
@@ -67,6 +71,9 @@ msgstr "Eine Identitäts-ID besteht aus 43 oder 44 Base58-Zeichen oder aus 64 He
 
 msgid "Apply"
 msgstr "Anwenden"
+
+msgid "Average gas spent"
+msgstr "Durchschnittlich verbrauchtes Gas"
 
 msgid "Balance"
 msgstr "Guthaben"
@@ -238,14 +245,23 @@ msgstr "Identitäts-ID oder Name"
 msgid "Identity type"
 msgstr "Identitätstyp"
 
+msgid "Includes its funding and incoming transfers"
+msgstr "Einschließlich Finanzierung und eingehender Überweisungen"
+
 msgid "Indexed tokens"
 msgstr "Indizierte Tokens"
+
+msgid "Its time isn’t available right now"
+msgstr "Ihr Zeitpunkt ist gerade nicht verfügbar"
 
 msgid "Keys"
 msgstr "Schlüssel"
 
 msgid "Keys bound to the contract"
 msgstr "An den Vertrag gebundene Schlüssel"
+
+msgid "Last withdrawal"
+msgstr "Letzte Auszahlung"
 
 msgid "Loading…"
 msgstr "Wird geladen …"
@@ -270,6 +286,12 @@ msgstr "Namen"
 
 msgid "Names aren’t available right now"
 msgstr "Namen sind derzeit nicht verfügbar"
+
+msgid "Never received credits"
+msgstr "Nie Credits erhalten"
+
+msgid "Never withdrew"
+msgstr "Nie ausgezahlt"
 
 msgid "No {type} documents from this identity."
 msgstr "Keine {type}-Dokumente von dieser Identität."
@@ -301,9 +323,16 @@ msgstr "Keine Tokens zu prüfen."
 msgid "No transition from this identity matches these filters"
 msgstr "Keine Transition dieser Identität passt zu diesen Filtern"
 
+msgid "No transitions yet"
+msgstr "Noch keine Transitionen"
+
 msgid "Nonce"
 msgstr "Nonce"
 
+msgid "None"
+msgstr "Keine"
+
+msgctxt "no amount"
 msgid "None"
 msgstr "Keine"
 
@@ -318,6 +347,9 @@ msgstr "Nicht verfügbar"
 
 msgid "Not frozen"
 msgstr "Nicht eingefroren"
+
+msgid "Not indexed"
+msgstr "Nicht indiziert"
 
 msgid "Not on this network"
 msgstr "Nicht in diesem Netzwerk"
@@ -349,6 +381,9 @@ msgstr "Überblick"
 msgid "Paste the HASH160 of a public key to find the identity that holds it."
 msgstr "Fügen Sie den HASH160 eines öffentlichen Schlüssels ein, um die Identität zu finden, die ihn hält."
 
+msgid "Per transition"
+msgstr "Pro Transition"
+
 msgid "Platform"
 msgstr "Platform"
 
@@ -361,11 +396,17 @@ msgstr "Platform Explorer kann nicht nach Vertrag filtern, daher liest Radar jew
 msgid "Platform Explorer did not answer."
 msgstr "Platform Explorer hat nicht geantwortet."
 
+msgid "Platform Explorer doesn't index devnets"
+msgstr "Platform Explorer indiziert keine Devnets"
+
 msgid "Platform Explorer has no identity with this ID on {net}."
 msgstr "Platform Explorer kennt keine Identität mit dieser ID im {net}."
 
 msgid "Platform Explorer has no record of it"
 msgstr "Platform Explorer hat dazu keinen Eintrag"
+
+msgid "Platform Explorer has no record of this identity yet."
+msgstr "Platform Explorer hat noch keinen Eintrag zu dieser Identität."
 
 msgid "Platform Explorer has no tokens for this identity."
 msgstr "Platform Explorer kennt keine Tokens für diese Identität."
@@ -465,6 +506,9 @@ msgstr "Der Name konnte gerade nicht abgefragt werden."
 msgid "The tokens Platform Explorer has indexed for this identity need an indexer"
 msgstr "Die von Platform Explorer für diese Identität indizierten Tokens benötigen einen Indexer"
 
+msgid "These totals need Platform Explorer’s index"
+msgstr "Diese Summen benötigen den Index von Platform Explorer"
+
 msgid "This identity has created no contracts."
 msgstr "Diese Identität hat keine Verträge erstellt."
 
@@ -504,6 +548,9 @@ msgstr "Die Transitionen dieser Identität benötigen einen Indexer"
 msgid "Time"
 msgstr "Zeit"
 
+msgid "Time not indexed"
+msgstr "Zeitpunkt nicht indiziert"
+
 msgid "To"
 msgstr "An"
 
@@ -518,6 +565,15 @@ msgstr "Tokens"
 
 msgid "Tokens Platform Explorer has seen this identity hold."
 msgstr "Tokens, die Platform Explorer bei dieser Identität gesehen hat."
+
+msgid "Total credits received"
+msgstr "Insgesamt erhaltene Credits"
+
+msgid "Total gas spent"
+msgstr "Insgesamt verbrauchtes Gas"
+
+msgid "Total withdrawals"
+msgstr "Auszahlungen insgesamt"
 
 msgid "Towards"
 msgstr "Für"

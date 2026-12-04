@@ -22,6 +22,7 @@ msgid "{0, plural, one {From its one transition of a type that acts on a contrac
 msgstr "{0, plural, other {来自其全部 # 次涉及合约类型的状态转换。}}"
 
 #. placeholder {0}: formatInt(found.balance)
+#. placeholder {0}: formatInt(n)
 msgid "{0} credits"
 msgstr "{0} 积分"
 
@@ -43,6 +44,9 @@ msgstr "弃权"
 msgctxt "identity key status"
 msgid "Active"
 msgstr "活跃"
+
+msgid "Activity totals"
+msgstr "活动总计"
 
 msgid "Add"
 msgstr "添加"
@@ -67,6 +71,9 @@ msgstr "身份 ID 为 43 或 44 个 base58 字符，或 64 个十六进制字符
 
 msgid "Apply"
 msgstr "应用"
+
+msgid "Average gas spent"
+msgstr "平均 Gas 消耗"
 
 msgid "Balance"
 msgstr "余额"
@@ -238,14 +245,23 @@ msgstr "身份 ID 或名称"
 msgid "Identity type"
 msgstr "身份类型"
 
+msgid "Includes its funding and incoming transfers"
+msgstr "包括其注资和转入的转账"
+
 msgid "Indexed tokens"
 msgstr "已索引代币"
+
+msgid "Its time isn’t available right now"
+msgstr "暂时无法获取其时间"
 
 msgid "Keys"
 msgstr "密钥"
 
 msgid "Keys bound to the contract"
 msgstr "绑定到合约的密钥"
+
+msgid "Last withdrawal"
+msgstr "最近一次提现"
 
 msgid "Loading…"
 msgstr "正在加载…"
@@ -270,6 +286,12 @@ msgstr "名称"
 
 msgid "Names aren’t available right now"
 msgstr "名称目前不可用"
+
+msgid "Never received credits"
+msgstr "从未收到积分"
+
+msgid "Never withdrew"
+msgstr "从未提现"
 
 msgid "No {type} documents from this identity."
 msgstr "此身份没有 {type} 文档。"
@@ -301,9 +323,16 @@ msgstr "没有可检查的代币。"
 msgid "No transition from this identity matches these filters"
 msgstr "此身份没有符合这些筛选条件的状态转换"
 
+msgid "No transitions yet"
+msgstr "暂无状态转换"
+
 msgid "Nonce"
 msgstr "Nonce"
 
+msgid "None"
+msgstr "无"
+
+msgctxt "no amount"
 msgid "None"
 msgstr "无"
 
@@ -318,6 +347,9 @@ msgstr "不可用"
 
 msgid "Not frozen"
 msgstr "未冻结"
+
+msgid "Not indexed"
+msgstr "未索引"
 
 msgid "Not on this network"
 msgstr "不在此网络上"
@@ -349,6 +381,9 @@ msgstr "概览"
 msgid "Paste the HASH160 of a public key to find the identity that holds it."
 msgstr "粘贴公钥的 HASH160，即可找到持有它的身份。"
 
+msgid "Per transition"
+msgstr "每个状态转换"
+
 msgid "Platform"
 msgstr "Platform"
 
@@ -361,11 +396,17 @@ msgstr "Platform Explorer 无法按合约筛选，因此 Radar 每次读取 100 
 msgid "Platform Explorer did not answer."
 msgstr "Platform Explorer 没有响应。"
 
+msgid "Platform Explorer doesn't index devnets"
+msgstr "Platform Explorer 不索引开发网"
+
 msgid "Platform Explorer has no identity with this ID on {net}."
 msgstr "Platform Explorer 在 {net} 上没有此 ID 的身份。"
 
 msgid "Platform Explorer has no record of it"
 msgstr "Platform Explorer 没有它的记录"
+
+msgid "Platform Explorer has no record of this identity yet."
+msgstr "Platform Explorer 尚无此身份的记录。"
 
 msgid "Platform Explorer has no tokens for this identity."
 msgstr "Platform Explorer 中没有此身份的代币。"
@@ -465,6 +506,9 @@ msgstr "目前无法查询该名称。"
 msgid "The tokens Platform Explorer has indexed for this identity need an indexer"
 msgstr "Platform Explorer 为此身份索引的代币需要索引器"
 
+msgid "These totals need Platform Explorer’s index"
+msgstr "这些总计需要 Platform Explorer 的索引"
+
 msgid "This identity has created no contracts."
 msgstr "此身份尚未创建任何合约。"
 
@@ -504,6 +548,9 @@ msgstr "此身份的状态转换需要索引器"
 msgid "Time"
 msgstr "时间"
 
+msgid "Time not indexed"
+msgstr "时间未索引"
+
 msgid "To"
 msgstr "发往"
 
@@ -518,6 +565,15 @@ msgstr "代币"
 
 msgid "Tokens Platform Explorer has seen this identity hold."
 msgstr "Platform Explorer 观察到此身份持有的代币。"
+
+msgid "Total credits received"
+msgstr "收到的积分总额"
+
+msgid "Total gas spent"
+msgstr "Gas 总消耗"
+
+msgid "Total withdrawals"
+msgstr "提现总额"
 
 msgid "Towards"
 msgstr "投给"

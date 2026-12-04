@@ -73,6 +73,12 @@ msgstr "{signerCount}, power {signedPower} of {requiredPower} required"
 msgid "{token} token contract"
 msgstr "{token} token contract"
 
+msgid "1,000,000 tokens to the owner at registration. Nobody can mint, burn or change a rule afterwards."
+msgstr "1,000,000 tokens to the owner at registration. Nobody can mint, burn or change a rule afterwards."
+
+msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token, and the owner can pause it again at any time."
+msgstr "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token, and the owner can pause it again at any time."
+
 msgid "A contract can hold only tokens or groups."
 msgstr "A contract can hold only tokens or groups."
 
@@ -96,6 +102,9 @@ msgstr "A range (<, ≤, >, ≥, starts with) on “{field}” must be on the la
 
 msgid "A registry where each name can exist once, pointing at an identity."
 msgstr "A registry where each name can exist once, pointing at an identity."
+
+msgid "A token on Platform belongs to a data contract: registering the contract creates the token. Pick a starting point here, then edit, sign and register it in Bridge."
+msgstr "A token on Platform belongs to a data contract: registering the contract creates the token. Pick a starting point here, then edit, sign and register it in Bridge."
 
 msgid "a, b, c"
 msgstr "a, b, c"
@@ -130,6 +139,9 @@ msgstr "All contracts"
 
 msgid "All types"
 msgstr "All types"
+
+msgid "Amounts in the JSON are base units: with 8 decimals, 100000000 is one token."
+msgstr "Amounts in the JSON are base units: with 8 decimals, 100000000 is one token."
 
 msgid "An identity with a Platform balance pays for the registration. Bridge can create and fund one if you have none."
 msgstr "An identity with a Platform balance pays for the registration. Bridge can create and fund one if you have none."
@@ -202,6 +214,9 @@ msgstr "Changes"
 msgid "Choose a version to see what it changed."
 msgstr "Choose a version to see what it changed."
 
+msgid "Claimed daily"
+msgstr "Claimed daily"
+
 msgid "Clear"
 msgstr "Clear"
 
@@ -258,6 +273,9 @@ msgstr "Create a contract"
 
 msgid "Create a data contract"
 msgstr "Create a data contract"
+
+msgid "Create a token"
+msgstr "Create a token"
 
 msgid "Created"
 msgstr "Created"
@@ -334,8 +352,14 @@ msgstr "Filter documents"
 msgid "Filters"
 msgstr "Filters"
 
+msgid "Fixed supply"
+msgstr "Fixed supply"
+
 msgid "From an existing contract"
 msgstr "From an existing contract"
+
+msgid "From an existing token"
+msgstr "From an existing token"
 
 msgid "Gas on documents and contract changes"
 msgstr "Gas on documents and contract changes"
@@ -376,6 +400,9 @@ msgstr "Index {index} has no property “{field}” to order by."
 msgid "Indices of {type}"
 msgstr "Indices of {type}"
 
+msgid "It keeps that token’s names, decimals, description, rules, base supply and maximum supply, with any changes listed below. The base supply is minted to you when you register. Check them in Bridge’s contract step first."
+msgstr "It keeps that token’s names, decimals, description, rules, base supply and maximum supply, with any changes listed below. The base supply is minted to you when you register. Check them in Bridge’s contract step first."
+
 msgid "Keeps history"
 msgstr "Keeps history"
 
@@ -405,6 +432,9 @@ msgstr "Members by power"
 
 msgid "Metadata"
 msgstr "Metadata"
+
+msgid "Minted by the owner"
+msgstr "Minted by the owner"
 
 msgid "Name"
 msgstr "Name"
@@ -453,6 +483,9 @@ msgstr "No revisions recorded."
 
 msgid "No single index holds both “{field}” and “{other}”. Platform answers a query from one index."
 msgstr "No single index holds both “{field}” and “{other}”. Platform answers a query from one index."
+
+msgid "No token has this ID on this network."
+msgstr "No token has this ID on this network."
 
 msgid "No transitions match."
 msgstr "No transitions match."
@@ -514,6 +547,9 @@ msgstr "Open in Bridge with this contract"
 
 msgid "Open in Bridge with this template"
 msgstr "Open in Bridge with this template"
+
+msgid "Open in Bridge with this token"
+msgstr "Open in Bridge with this token"
 
 msgid "Open in Platform Explorer"
 msgstr "Open in Platform Explorer"
@@ -686,8 +722,19 @@ msgstr "Start from"
 msgid "Start from scratch in Bridge"
 msgstr "Start from scratch in Bridge"
 
+msgid "Starts at zero. The owner mints and burns, up to 21,000,000 tokens in all."
+msgstr "Starts at zero. The owner mints and burns, up to 21,000,000 tokens in all."
+
+#. placeholder {0}: formatInt(origin.position)
+#. placeholder {1}: origin.contractId
+msgid "Starts from the configuration of <0>{id}</0>, token {0} of <1>{1}</1>, as the only token of a new contract."
+msgstr "Starts from the configuration of <0>{id}</0>, token {0} of <1>{1}</1>, as the only token of a new contract."
+
 msgid "Starts from the document types, settings and tokens of <0>{id}</0>."
 msgstr "Starts from the document types, settings and tokens of <0>{id}</0>."
+
+msgid "Starts paused"
+msgstr "Starts paused"
 
 msgid "starts with"
 msgstr "starts with"
@@ -719,11 +766,17 @@ msgstr "That isn’t a document address."
 msgid "That isn’t a group address."
 msgstr "That isn’t a group address."
 
+msgid "That isn’t a token ID."
+msgstr "That isn’t a token ID."
+
 msgid "That path isn’t in this schema."
 msgstr "That path isn’t in this schema."
 
 msgid "The “in” clause on “{field}” takes at most 100 values."
 msgstr "The “in” clause on “{field}” takes at most 100 values."
+
+msgid "The base supply goes to your identity when the contract is registered. The token’s ID follows from the new contract’s ID and the token’s position, 0."
+msgstr "The base supply goes to your identity when the contract is registered. The token’s ID follows from the new contract’s ID and the token’s position, 0."
 
 msgid "The contract couldn’t be read, so whether its history is kept isn’t known."
 msgstr "The contract couldn’t be read, so whether its history is kept isn’t known."
@@ -737,8 +790,14 @@ msgstr "The document’s data and metadata above come straight from Platform."
 msgid "The list of every contract needs Platform Explorer"
 msgstr "The list of every contract needs Platform Explorer"
 
+msgid "The names and the decimals are permanent: the templates let no one change them after registration. Rename the token (MyToken, MyTokens) in Bridge’s contract step, under conventions.localizations, before you sign."
+msgstr "The names and the decimals are permanent: the templates let no one change them after registration. Rename the token (MyToken, MyTokens) in Bridge’s contract step, under conventions.localizations, before you sign."
+
 msgid "The order must include “{field}”, which has an in or range clause."
 msgstr "The order must include “{field}”, which has an in or range clause."
+
+msgid "The owner can claim 100 new tokens a day, up to 1,000,000 tokens in all."
+msgstr "The owner can claim 100 new tokens a day, up to 1,000,000 tokens in all."
 
 msgid "The perpetual distribution now pays the contract owner instead of an identity of the original contract."
 msgstr "The perpetual distribution now pays the contract owner instead of an identity of the original contract."
@@ -881,6 +940,9 @@ msgstr "Versions of this contract"
 msgid "What registering needs"
 msgstr "What registering needs"
 
+msgid "What you control"
+msgstr "What you control"
+
 msgid "Which transition wrote a document needs Platform Explorer"
 msgstr "Which transition wrote a document needs Platform Explorer"
 
@@ -892,3 +954,6 @@ msgstr "Won’t run"
 
 msgid "Yes"
 msgstr "Yes"
+
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand any of those powers it holds (minting, burning, pausing) to another identity, or give them up; a daily claim always goes to the owner."
+msgstr "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand any of those powers it holds (minting, burning, pausing) to another identity, or give them up; a daily claim always goes to the owner."

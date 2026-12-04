@@ -124,6 +124,12 @@ describe('the network switch @X-03 @RA-91', () => {
     ).toBe('?network=testnet&template=profile')
   })
 
+  it('drops the token a new token starts from, and keeps the template', () => {
+    expect(
+      at(`/tokens/new?network=testnet&from=${ID}&template=paused`, '/tokens_/new').url.search,
+    ).toBe('?network=testnet&template=paused')
+  })
+
   it('keeps a page with no record, such as a tool, with everything it was asked', () => {
     const t = at('/query?network=testnet&q=SELECT%201&contract=' + ID, '/query')
     expect(Object.fromEntries(t.url.searchParams)).toEqual({
