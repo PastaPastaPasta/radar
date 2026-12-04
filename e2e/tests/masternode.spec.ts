@@ -450,6 +450,13 @@ test.describe('masternode page', () => {
       'href',
       /\/identity\/e73ZaW2airbBZ7saALtPDJEjpWHGn3Fx4FjzDf5Fwvz/,
     )
+    await expect(lists.getByRole('button', { name: /Votes/ })).toContainText('507')
+    expect(await horizontalOverflow(page), 'sideways overflow in px').toBeLessThanOrEqual(0)
+    const right = await card
+      .locator('tbody tr[data-row-id]')
+      .first()
+      .evaluate((el) => el.getBoundingClientRect().right)
+    expect(right).toBeLessThanOrEqual(page.viewportSize()!.width)
 
     await lists.getByRole('button', { name: /Transitions/ }).click()
     await expect(page).toHaveURL(/activity=transitions/)

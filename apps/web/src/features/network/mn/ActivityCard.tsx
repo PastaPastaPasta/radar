@@ -184,7 +184,7 @@ export function ActivityCard({ ctx, list }: { ctx: MnContext; list: MnActivity |
       id="validator-activity"
       subtitle={t`From Platform Explorer’s index of Platform.`}
     >
-      <div ref={ref} className="grid gap-3" data-activity={current}>
+      <div ref={ref} className="grid grid-cols-1 gap-3" data-activity={current}>
         <TableTools>
           <div className="max-w-full min-w-0 overflow-x-auto [&_.rx-seg]:flex-nowrap [&_.rx-seg_button]:shrink-0 [&_.rx-seg_button]:whitespace-nowrap">
             <SegFilter
