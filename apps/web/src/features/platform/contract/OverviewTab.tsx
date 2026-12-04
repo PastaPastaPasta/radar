@@ -81,7 +81,7 @@ export function OverviewTab({
           layer="platform"
           source={record ? pe.data : undefined}
           id="activity"
-          state={pe.isError && !pe.data ? 'error' : 'ready'}
+          state={pe.isError && !record ? 'error' : 'ready'}
           error={pe.error}
           onRetry={() => void pe.refetch()}
         >
