@@ -52,34 +52,40 @@ export function spanStep(ms: number): number {
 const GRID = 5 * 60_000
 
 /**
- * Where a range starts and ends in ms and how many buckets it holds; undefined for a name it does not know. A span is
- * cut into whole buckets from its start, a day's or longer starting at midnight UTC; the last bucket runs on past
- * now (or past the span's end), so today has a bucket of its own and every bucket is the same whole length.
+ * Where a range's buckets start and end in ms and how many there are; undefined for a name it does not know. A span
+ * is cut into whole steps counted back from its end: from `to` when that has passed, else from the first step past
+ * now (in steps from `to`, or from the next midnight UTC for a span that runs to now), so today has a bucket of its
+ * own. Any part of a bucket outside the span falls before `from` or after now, never inside days the span leaves out.
  */
 export function rangeBounds(
   range: PeRange,
   now: number = Date.now(),
 ): { start: number; end: number; buckets: number } | undefined {
-  const grid = Math.floor(now / GRID) * GRID
   if (typeof range !== 'string') {
-    const step = spanStep(Math.max((range.to ?? grid) - range.from, GRID))
-    const start = step >= DAY ? Math.floor(range.from / DAY) * DAY : range.from
-    const end = Math.min(range.to ?? grid, grid)
-    const buckets = Math.max(1, Math.ceil((end - start) / step))
-    return { start, end: start + buckets * step, buckets }
+    const to = range.to ?? Math.ceil(now / DAY) * DAY
+    const step = spanStep(Math.max(to - range.from, GRID))
+    const end = to <= now ? to : to - Math.floor((to - now) / step) * step
+    const buckets = Math.max(1, Math.ceil((end - range.from) / step))
+    return { start: end - buckets * step, end, buckets }
   }
+  const grid = Math.floor(now / GRID) * GRID
   const spec = RANGE_SPECS[range]
   return spec ? { start: grid - spec.span, end: grid, buckets: spec.buckets } : undefined
 }
 
-/** A range's window alone, for the reads that total it instead of cutting it into buckets. */
+const iso = (ms: number): string => new Date(ms).toISOString()
+
+/** A range's window alone, for the reads that total it: a span exactly from `from` to `to` or now, whichever is first. */
 export function rangeWindow(range: PeRange, now: number = Date.now()): PeQuery {
-  const b = rangeBounds(range, now)
-  if (!b) return { timeframe: range as PeTimeframe }
-  return {
-    timestamp_start: new Date(b.start).toISOString(),
-    timestamp_end: new Date(b.end).toISOString(),
+  if (typeof range !== 'string') {
+    return {
+      timestamp_start: iso(range.from),
+      timestamp_end: iso(Math.min(range.to ?? now, Math.floor(now / GRID) * GRID)),
+    }
   }
+  const b = rangeBounds(range, now)
+  if (!b) return { timeframe: range }
+  return { timestamp_start: iso(b.start), timestamp_end: iso(b.end) }
 }
 
 /**
@@ -91,7 +97,11 @@ export function rangeWindow(range: PeRange, now: number = Date.now()): PeQuery {
 export function rangeQuery(range: PeRange, now: number = Date.now(), intervals?: number): PeQuery {
   const b = rangeBounds(range, now)
   if (!b) return { timeframe: range as PeTimeframe }
-  return { ...rangeWindow(range, now), intervalsCount: intervals ?? b.buckets }
+  return {
+    timestamp_start: iso(b.start),
+    timestamp_end: iso(b.end),
+    intervalsCount: intervals ?? b.buckets,
+  }
 }
 
 /** Key for `/contestedResource/:value`: the resource's index values as base64 JSON. */

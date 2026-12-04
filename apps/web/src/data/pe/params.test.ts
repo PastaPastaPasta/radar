@@ -46,12 +46,14 @@ describe('rangeQuery @PE-04', () => {
     })
   })
 
-  it('starts all time at the midnight before the first block and cuts it into whole 30-day buckets', () => {
-    const b = rangeBounds({ from: Date.UTC(2024, 7, 27, 21, 52, 12) }, NOW)!
-    expect(new Date(b.start).toISOString()).toBe('2024-08-27T00:00:00.000Z')
+  it('ends all time at the next midnight and reaches back in whole 30-day buckets to before the first block', () => {
+    const first = Date.UTC(2024, 7, 27, 21, 52, 12)
+    const b = rangeBounds({ from: first }, NOW)!
+    expect(new Date(b.end).toISOString()).toBe('2026-11-15T00:00:00.000Z')
     expect((b.end - b.start) / b.buckets).toBe(30 * 24 * HOUR)
-    expect(b.end).toBeGreaterThanOrEqual(Date.parse('2026-11-14T22:30:00.000Z'))
-    expect(b.end - 30 * 24 * HOUR).toBeLessThan(Date.parse('2026-11-14T22:30:00.000Z'))
+    expect(b.start).toBeLessThanOrEqual(first)
+    expect(b.start + 30 * 24 * HOUR).toBeGreaterThan(first)
+    expect(b.buckets).toBeLessThanOrEqual(60)
   })
 
   it('gives a custom range ending today a bar per whole day, today included, at a mid-day clock', () => {
@@ -61,6 +63,33 @@ describe('rangeQuery @PE-04', () => {
       timestamp_start: '2026-11-05T00:00:00.000Z',
       timestamp_end: '2026-12-05T00:00:00.000Z',
       intervalsCount: 30,
+    })
+  })
+
+  it('keeps today’s bar in the first minutes after midnight', () => {
+    const justAfter = Date.UTC(2026, 11, 4, 0, 2)
+    const b = rangeBounds({ from: Date.UTC(2026, 10, 5), to: Date.UTC(2026, 11, 5) }, justAfter)!
+    expect(new Date(b.end).toISOString()).toBe('2026-12-05T00:00:00.000Z')
+    expect(b.buckets).toBe(30)
+  })
+
+  it('puts the spare part of a past 92-day range’s weekly buckets before its first day, never after its last', () => {
+    const range = { from: Date.UTC(2026, 8, 3), to: Date.UTC(2026, 11, 4) }
+    const later = Date.UTC(2026, 11, 20)
+    const b = rangeBounds(range, later)!
+    expect(b.buckets).toBe(14)
+    expect(new Date(b.end).toISOString()).toBe('2026-12-04T00:00:00.000Z')
+    expect(new Date(b.start).toISOString()).toBe('2026-08-28T00:00:00.000Z')
+    expect(rangeWindow(range, later)).toEqual({
+      timestamp_start: '2026-09-03T00:00:00.000Z',
+      timestamp_end: '2026-12-04T00:00:00.000Z',
+    })
+  })
+
+  it('totals a span that runs to now up to now, not to the end of its last bucket', () => {
+    expect(rangeWindow({ from: Date.UTC(2026, 10, 1), to: Date.UTC(2026, 11, 1) }, NOW)).toEqual({
+      timestamp_start: '2026-11-01T00:00:00.000Z',
+      timestamp_end: '2026-11-14T22:30:00.000Z',
     })
   })
 

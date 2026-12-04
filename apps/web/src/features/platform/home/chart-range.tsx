@@ -62,7 +62,7 @@ export function useChartWindow(
     return first === undefined ? undefined : { from: first }
   }, [fixed, days, range, from, to, first])
   const style = labelStyle(span ?? '1y', now)
-  const label = useMemo(() => bucketLabeller(style, days), [style, days])
+  const label = useMemo(() => bucketLabeller(style, !fixed), [style, fixed])
   const wording = useChartWords(
     fixed ? { kind: 'last', range } : days ? { kind: 'days', from, to } : { kind: 'all' },
   )
@@ -209,6 +209,7 @@ export function RangePicker({
         value={value.range}
         options={CHART_RANGES.map((r) => ({ id: r, label: names[r] }))}
         onChange={(id) => {
+          window.clearTimeout(typing.current)
           const range = id as ChartRange
           if (range === value.range) return
           if (range !== 'custom') {
