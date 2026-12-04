@@ -44,6 +44,7 @@ const LIST_DROPS: Record<string, readonly string[]> = {
   '/votes': ['voter'],
   '/blocks': ['from'],
   '/contracts_/new': ['from'],
+  '/tokens_/new': ['from'],
 }
 
 /** Cursors and entity-scoped fields no page keeps across networks. */

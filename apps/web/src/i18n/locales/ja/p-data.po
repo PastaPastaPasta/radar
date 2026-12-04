@@ -73,6 +73,12 @@ msgstr "{signerCount}、必要な重み {requiredPower} のうち {signedPower}"
 msgid "{token} token contract"
 msgstr "{token} トークンコントラクト"
 
+msgid "1,000,000 tokens to the owner at registration. Nobody can mint, burn or change a rule afterwards."
+msgstr "登録時に 1,000,000 トークンをオーナーへ。以後は誰もミント、バーン、ルール変更ができません。"
+
+msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token, and the owner can pause it again at any time."
+msgstr "1,000,000 トークンをオーナーへ。オーナーがトークンを再開するまで誰も移動できず、オーナーはいつでも再び一時停止できます。"
+
 msgid "A contract can hold only tokens or groups."
 msgstr "コントラクトに含められるのはトークンかグループのどちらか一方だけです。"
 
@@ -96,6 +102,9 @@ msgstr "「{field}」の範囲条件（<、≤、>、≥、で始まる）は、
 
 msgid "A registry where each name can exist once, pointing at an identity."
 msgstr "各名前が一度だけ存在し、アイデンティティを指すレジストリ。"
+
+msgid "A token on Platform belongs to a data contract: registering the contract creates the token. Pick a starting point here, then edit, sign and register it in Bridge."
+msgstr "Platform のトークンはデータコントラクトに属します。コントラクトを登録するとトークンが作られます。ここで出発点を選び、Bridge で編集・署名・登録します。"
 
 msgid "a, b, c"
 msgstr "a, b, c"
@@ -130,6 +139,9 @@ msgstr "すべてのコントラクト"
 
 msgid "All types"
 msgstr "すべての種類"
+
+msgid "Amounts in the JSON are base units: with 8 decimals, 100000000 is one token."
+msgstr "JSON の金額は基本単位です。小数桁数が 8 なら、100000000 が 1 トークンです。"
 
 msgid "An identity with a Platform balance pays for the registration. Bridge can create and fund one if you have none."
 msgstr "登録費用は Platform 残高のあるアイデンティティが支払います。お持ちでない場合は Bridge で作成して入金できます。"
@@ -202,6 +214,9 @@ msgstr "変更"
 msgid "Choose a version to see what it changed."
 msgstr "バージョンを選ぶと、その変更内容が表示されます。"
 
+msgid "Claimed daily"
+msgstr "毎日請求"
+
 msgid "Clear"
 msgstr "クリア"
 
@@ -258,6 +273,9 @@ msgstr "コントラクトを作成"
 
 msgid "Create a data contract"
 msgstr "データコントラクトを作成"
+
+msgid "Create a token"
+msgstr "トークンを作成"
 
 msgid "Created"
 msgstr "作成"
@@ -334,8 +352,14 @@ msgstr "ドキュメントを絞り込む"
 msgid "Filters"
 msgstr "フィルター"
 
+msgid "Fixed supply"
+msgstr "固定供給"
+
 msgid "From an existing contract"
 msgstr "既存のコントラクトから"
+
+msgid "From an existing token"
+msgstr "既存のトークンから"
 
 msgid "Gas on documents and contract changes"
 msgstr "ドキュメントとコントラクト変更のガス"
@@ -376,6 +400,9 @@ msgstr "インデックス {index} には並べ替えに使えるプロパティ
 msgid "Indices of {type}"
 msgstr "{type} のインデックス"
 
+msgid "It keeps that token’s names, decimals, description, rules, base supply and maximum supply, with any changes listed below. The base supply is minted to you when you register. Check them in Bridge’s contract step first."
+msgstr "そのトークンの名前、小数桁数、説明、ルール、基本供給量、最大供給量は、下に変更が挙げられていればそれを除いて、そのまま残ります。基本供給量は登録時にあなたへミントされます。先に Bridge のコントラクト手順で確認してください。"
+
 msgid "Keeps history"
 msgstr "履歴を保持"
 
@@ -405,6 +432,9 @@ msgstr "重み順のメンバー"
 
 msgid "Metadata"
 msgstr "メタデータ"
+
+msgid "Minted by the owner"
+msgstr "オーナーがミント"
 
 msgid "Name"
 msgstr "名前"
@@ -453,6 +483,9 @@ msgstr "記録されたリビジョンはありません。"
 
 msgid "No single index holds both “{field}” and “{other}”. Platform answers a query from one index."
 msgstr "「{field}」と「{other}」の両方を含むインデックスはありません。Platform は 1 つのインデックスだけでクエリに答えます。"
+
+msgid "No token has this ID on this network."
+msgstr "このネットワークにこの ID のトークンはありません。"
 
 msgid "No transitions match."
 msgstr "一致するトランジションはありません。"
@@ -514,6 +547,9 @@ msgstr "このコントラクトで Bridge を開く"
 
 msgid "Open in Bridge with this template"
 msgstr "このテンプレートで Bridge を開く"
+
+msgid "Open in Bridge with this token"
+msgstr "このトークンで Bridge を開く"
 
 msgid "Open in Platform Explorer"
 msgstr "Platform Explorer で開く"
@@ -686,8 +722,19 @@ msgstr "出発点"
 msgid "Start from scratch in Bridge"
 msgstr "Bridge でゼロから始める"
 
+msgid "Starts at zero. The owner mints and burns, up to 21,000,000 tokens in all."
+msgstr "ゼロから開始。オーナーがミントとバーンを行い、合計 21,000,000 トークンまで。"
+
+#. placeholder {0}: formatInt(origin.position)
+#. placeholder {1}: origin.contractId
+msgid "Starts from the configuration of <0>{id}</0>, token {0} of <1>{1}</1>, as the only token of a new contract."
+msgstr "<0>{id}</0>（<1>{1}</1> のトークン {0}）の設定から、新しいコントラクトの唯一のトークンとして始めます。"
+
 msgid "Starts from the document types, settings and tokens of <0>{id}</0>."
 msgstr "<0>{id}</0> のドキュメントの種類、設定、トークンから始めます。"
+
+msgid "Starts paused"
+msgstr "一時停止で開始"
 
 msgid "starts with"
 msgstr "で始まる"
@@ -719,11 +766,17 @@ msgstr "ドキュメントのアドレスではありません。"
 msgid "That isn’t a group address."
 msgstr "グループのアドレスではありません。"
 
+msgid "That isn’t a token ID."
+msgstr "トークン ID ではありません。"
+
 msgid "That path isn’t in this schema."
 msgstr "このパスはこのスキーマにありません。"
 
 msgid "The “in” clause on “{field}” takes at most 100 values."
 msgstr "「{field}」の「in」条件には最大 100 個の値を指定できます。"
+
+msgid "The base supply goes to your identity when the contract is registered. The token’s ID follows from the new contract’s ID and the token’s position, 0."
+msgstr "基本供給量はコントラクトの登録時にあなたの ID に渡ります。トークンの ID は新しいコントラクトの ID とトークンの位置 0 から決まります。"
 
 msgid "The contract couldn’t be read, so whether its history is kept isn’t known."
 msgstr "コントラクトを読み取れなかったため、履歴が保持されるかどうかは不明です。"
@@ -737,8 +790,14 @@ msgstr "上のドキュメントのデータとメタデータは Platform か�
 msgid "The list of every contract needs Platform Explorer"
 msgstr "すべてのコントラクトの一覧には Platform Explorer が必要です"
 
+msgid "The names and the decimals are permanent: the templates let no one change them after registration. Rename the token (MyToken, MyTokens) in Bridge’s contract step, under conventions.localizations, before you sign."
+msgstr "名前と小数桁数は変更できません。テンプレートは登録後に誰も変更できないようにしています。署名する前に Bridge のコントラクト手順の conventions.localizations でトークン名（MyToken、MyTokens）を変更してください。"
+
 msgid "The order must include “{field}”, which has an in or range clause."
 msgstr "並べ替えには、in 条件または範囲条件を持つ「{field}」を含める必要があります。"
+
+msgid "The owner can claim 100 new tokens a day, up to 1,000,000 tokens in all."
+msgstr "オーナーは毎日 100 トークンを新たに請求でき、合計 1,000,000 トークンまで。"
 
 msgid "The perpetual distribution now pays the contract owner instead of an identity of the original contract."
 msgstr "継続的な配布の受取人は、元のコントラクトのアイデンティティではなくコントラクトのオーナーになりました。"
@@ -881,6 +940,9 @@ msgstr "このコントラクトのバージョン"
 msgid "What registering needs"
 msgstr "登録に必要なもの"
 
+msgid "What you control"
+msgstr "あなたが管理できること"
+
 msgid "Which transition wrote a document needs Platform Explorer"
 msgstr "どのトランジションがドキュメントを書き込んだかを知るには Platform Explorer が必要です"
 
@@ -892,3 +954,6 @@ msgstr "実行されません"
 
 msgid "Yes"
 msgstr "はい"
+
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand any of those powers it holds (minting, burning, pausing) to another identity, or give them up; a daily claim always goes to the owner."
+msgstr "新しいコントラクトはあなたの ID が所有します。各テンプレートはコントラクトのオーナーに概要に書かれた権限だけを与え、ほかのルールはすべて「誰もいない」に設定されるため、誰も使うことも変更することもできません。オーナーは、持っているこれらの権限（ミント、バーン、一時停止）を別の ID に譲るか放棄できます。毎日の請求がある場合、それは常にオーナーに支払われます。"

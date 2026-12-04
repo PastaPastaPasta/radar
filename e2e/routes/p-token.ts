@@ -16,6 +16,12 @@ export const pToken: RouteCase[] = [
     decentralized: 'unavailable',
     data: '[data-by-contract]',
   },
+  {
+    path: '/tokens/new?template=mintable',
+    h1: 'Create a token',
+    decentralized: 'data',
+    data: '[data-open-bridge]',
+  },
   ...perNet((ids) => {
     const token = ids.id('token', '0')
     const identity = ids.id('identity', '0')
@@ -38,6 +44,12 @@ export const pToken: RouteCase[] = [
         h1: TOKEN,
         decentralized: 'data',
         data: '#token-distribution',
+      },
+      {
+        path: `/tokens/new?from=${token}`,
+        h1: 'Create a token',
+        decentralized: 'data',
+        data: '[data-handoff]',
       },
       {
         path: `/token/${token}?tab=balance&who=${holder}`,

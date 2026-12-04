@@ -1,4 +1,5 @@
 import { useLingui } from '@lingui/react/macro'
+import { Link } from '@tanstack/react-router'
 import type { ColumnDef } from '@tanstack/react-table'
 import { useMemo } from 'react'
 import { stampOf } from '@/data/envelope'
@@ -111,6 +112,16 @@ export function DefinitionTab({ token }: { token: TokenView }) {
         id="token-definition"
         source={source}
         state={loadState(contract)}
+        actions={
+          <Link
+            to="/tokens/new"
+            search={{ from: token.id }}
+            className="dh-btn dh-btn--sm"
+            data-use-template
+          >
+            {t`Use as a template`}
+          </Link>
+        }
       >
         <KeyValue
           columns={2}

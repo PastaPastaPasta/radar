@@ -73,6 +73,12 @@ msgstr "{signerCount}, вага {signedPower} із потрібних {requiredP
 msgid "{token} token contract"
 msgstr "Контракт токена {token}"
 
+msgid "1,000,000 tokens to the owner at registration. Nobody can mint, burn or change a rule afterwards."
+msgstr "Під час реєстрації власник отримує 1 000 000 токенів. Після цього ніхто не може випускати, спалювати чи змінювати правила."
+
+msgid "1,000,000 tokens to the owner. Nobody can move them until the owner resumes the token, and the owner can pause it again at any time."
+msgstr "Власник отримує 1 000 000 токенів. Ніхто не може їх переміщати, доки власник не відновить токен, і власник може знову призупинити його будь-коли."
+
 msgid "A contract can hold only tokens or groups."
 msgstr "Контракт може містити лише токени або лише групи."
 
@@ -96,6 +102,9 @@ msgstr "Діапазон (<, ≤, >, ≥, починається з) за «{fie
 
 msgid "A registry where each name can exist once, pointing at an identity."
 msgstr "Реєстр, у якому кожне ім’я існує один раз і вказує на ідентичність."
+
+msgid "A token on Platform belongs to a data contract: registering the contract creates the token. Pick a starting point here, then edit, sign and register it in Bridge."
+msgstr "Токен на Platform належить контракту даних: реєстрація контракту створює токен. Оберіть відправну точку, потім відредагуйте, підпишіть і зареєструйте його в Bridge."
 
 msgid "a, b, c"
 msgstr "a, b, c"
@@ -130,6 +139,9 @@ msgstr "Усі контракти"
 
 msgid "All types"
 msgstr "Усі типи"
+
+msgid "Amounts in the JSON are base units: with 8 decimals, 100000000 is one token."
+msgstr "Суми в JSON вказано в базових одиницях: за 8 десяткових знаків 100000000 — це один токен."
 
 msgid "An identity with a Platform balance pays for the registration. Bridge can create and fund one if you have none."
 msgstr "Реєстрацію оплачує ідентичність із балансом у Platform. Якщо її немає, Bridge може створити й поповнити її."
@@ -202,6 +214,9 @@ msgstr "Зміни"
 msgid "Choose a version to see what it changed."
 msgstr "Виберіть версію, щоб побачити, що вона змінила."
 
+msgid "Claimed daily"
+msgstr "Отримання щодня"
+
 msgid "Clear"
 msgstr "Очистити"
 
@@ -258,6 +273,9 @@ msgstr "Створити контракт"
 
 msgid "Create a data contract"
 msgstr "Створити контракт даних"
+
+msgid "Create a token"
+msgstr "Створити токен"
 
 msgid "Created"
 msgstr "Створено"
@@ -334,8 +352,14 @@ msgstr "Фільтр документів"
 msgid "Filters"
 msgstr "Фільтри"
 
+msgid "Fixed supply"
+msgstr "Фіксована пропозиція"
+
 msgid "From an existing contract"
 msgstr "На основі наявного контракту"
+
+msgid "From an existing token"
+msgstr "На основі наявного токена"
 
 msgid "Gas on documents and contract changes"
 msgstr "Газ на документи та зміни контракту"
@@ -376,6 +400,9 @@ msgstr "В індексі {index} немає властивості «{field}» 
 msgid "Indices of {type}"
 msgstr "Індекси {type}"
 
+msgid "It keeps that token’s names, decimals, description, rules, base supply and maximum supply, with any changes listed below. The base supply is minted to you when you register. Check them in Bridge’s contract step first."
+msgstr "Зберігаються назви, десяткові знаки, опис, правила, базова й максимальна пропозиція цього токена зі змінами, переліченими нижче, якщо вони є. Базова пропозиція випускається вам під час реєстрації. Спершу перевірте їх на кроці контракту в Bridge."
+
 msgid "Keeps history"
 msgstr "Зберігає історію"
 
@@ -405,6 +432,9 @@ msgstr "Учасники за вагою"
 
 msgid "Metadata"
 msgstr "Метадані"
+
+msgid "Minted by the owner"
+msgstr "Випускає власник"
 
 msgid "Name"
 msgstr "Ім’я"
@@ -453,6 +483,9 @@ msgstr "Ревізій не записано."
 
 msgid "No single index holds both “{field}” and “{other}”. Platform answers a query from one index."
 msgstr "Жоден індекс не містить одночасно «{field}» і «{other}». Platform відповідає на запит за одним індексом."
+
+msgid "No token has this ID on this network."
+msgstr "У цій мережі немає токена з таким ID."
 
 msgid "No transitions match."
 msgstr "Відповідних переходів немає."
@@ -514,6 +547,9 @@ msgstr "Відкрити в Bridge із цим контрактом"
 
 msgid "Open in Bridge with this template"
 msgstr "Відкрити в Bridge із цим шаблоном"
+
+msgid "Open in Bridge with this token"
+msgstr "Відкрити в Bridge із цим токеном"
 
 msgid "Open in Platform Explorer"
 msgstr "Відкрити в Platform Explorer"
@@ -686,8 +722,19 @@ msgstr "Відправна точка"
 msgid "Start from scratch in Bridge"
 msgstr "Почати з нуля в Bridge"
 
+msgid "Starts at zero. The owner mints and burns, up to 21,000,000 tokens in all."
+msgstr "Починається з нуля. Власник випускає і спалює, загалом до 21 000 000 токенів."
+
+#. placeholder {0}: formatInt(origin.position)
+#. placeholder {1}: origin.contractId
+msgid "Starts from the configuration of <0>{id}</0>, token {0} of <1>{1}</1>, as the only token of a new contract."
+msgstr "Заснований на конфігурації <0>{id}</0> (токен {0} контракту <1>{1}</1>) — як єдиний токен нового контракту."
+
 msgid "Starts from the document types, settings and tokens of <0>{id}</0>."
 msgstr "Засновано на типах документів, налаштуваннях і токенах контракту <0>{id}</0>."
+
+msgid "Starts paused"
+msgstr "Починається на паузі"
 
 msgid "starts with"
 msgstr "починається з"
@@ -719,11 +766,17 @@ msgstr "Це не адреса документа."
 msgid "That isn’t a group address."
 msgstr "Це не адреса групи."
 
+msgid "That isn’t a token ID."
+msgstr "Це не ID токена."
+
 msgid "That path isn’t in this schema."
 msgstr "Цього шляху немає в схемі."
 
 msgid "The “in” clause on “{field}” takes at most 100 values."
 msgstr "Умова «in» за «{field}» приймає не більше 100 значень."
+
+msgid "The base supply goes to your identity when the contract is registered. The token’s ID follows from the new contract’s ID and the token’s position, 0."
+msgstr "Базову пропозицію отримує ваша ідентичність під час реєстрації контракту. ID токена визначається ID нового контракту й позицією токена, 0."
 
 msgid "The contract couldn’t be read, so whether its history is kept isn’t known."
 msgstr "Контракт не вдалося прочитати, тож невідомо, чи зберігається його історія."
@@ -737,8 +790,14 @@ msgstr "Дані та метадані документа вище отрима�
 msgid "The list of every contract needs Platform Explorer"
 msgstr "Список усіх контрактів потребує Platform Explorer"
 
+msgid "The names and the decimals are permanent: the templates let no one change them after registration. Rename the token (MyToken, MyTokens) in Bridge’s contract step, under conventions.localizations, before you sign."
+msgstr "Назви й десяткові знаки постійні: шаблони не дозволяють нікому змінювати їх після реєстрації. Перейменуйте токен (MyToken, MyTokens) на кроці контракту в Bridge, у conventions.localizations, до підпису."
+
 msgid "The order must include “{field}”, which has an in or range clause."
 msgstr "У сортування потрібно включити «{field}», який має умову in або діапазон."
+
+msgid "The owner can claim 100 new tokens a day, up to 1,000,000 tokens in all."
+msgstr "Власник може щодня отримувати 100 нових токенів, загалом до 1 000 000 токенів."
 
 msgid "The perpetual distribution now pays the contract owner instead of an identity of the original contract."
 msgstr "Безстрокова дистрибуція тепер виплачує власнику контракту, а не ідентичності вихідного контракту."
@@ -881,6 +940,9 @@ msgstr "Версії цього контракту"
 msgid "What registering needs"
 msgstr "Що потрібно для реєстрації"
 
+msgid "What you control"
+msgstr "Що ви контролюєте"
+
 msgid "Which transition wrote a document needs Platform Explorer"
 msgstr "Щоб дізнатися, який перехід записав документ, потрібен Platform Explorer"
 
@@ -892,3 +954,6 @@ msgstr "Не буде виконано"
 
 msgid "Yes"
 msgstr "Так"
+
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand any of those powers it holds (minting, burning, pausing) to another identity, or give them up; a daily claim always goes to the owner."
+msgstr "Новий контракт належить вашій ідентичності. Кожен шаблон дає власникові контракту лише ті повноваження, що названі в його описі; усі інші правила встановлено на «ніхто», і ніхто ніколи не зможе ними скористатися чи змінити їх. Власник може передати іншій ідентичності будь-яке з цих повноважень, які в нього є (випуск, спалювання, призупинення), або відмовитися від нього; щоденне отримання, якщо воно є, завжди дістається власникові."
