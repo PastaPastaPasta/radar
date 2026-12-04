@@ -536,6 +536,23 @@ describe('Platform overview', () => {
     )
   })
 
+  it('shows the current set’s failure on the most-blocks board, which waits for it @PE-05', async () => {
+    const PE = 'https://api.pe.dashhq.org'
+    server.use(
+      http.get(`${PE}/validators`, ({ request }) =>
+        new URL(request.url).searchParams.get('isActive') === 'true' &&
+        new URL(request.url).searchParams.get('limit') === '100'
+          ? HttpResponse.json({ message: 'down' }, { status: 500 })
+          : undefined,
+      ),
+    )
+    renderAt('/platform')
+    const set = await card('board-validator-set')
+    const most = await card('board-validator-blocks')
+    await waitFor(() => expect(set).toHaveAttribute('data-state', 'error'), { timeout: 15_000 })
+    expect(most).toHaveAttribute('data-state', 'error')
+  })
+
   it('counts validators, linking to the platform masternode view @PE-06', async () => {
     renderAt('/platform')
     const validators = await card('validators')

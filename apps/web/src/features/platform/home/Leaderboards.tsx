@@ -143,6 +143,7 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
   const mostBlocks = useQuery({
     ...peQueries.validatorsWithBlocks(net, floor ?? 1),
     enabled: active && floor !== undefined,
+    placeholderData: keepWithinNetwork(net),
   })
   const newest = useQuery({ ...peQueries.blocks(net, NEWEST_BLOCKS), enabled: active })
   const quiet = t`No activity in the last 30 days.`

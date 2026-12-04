@@ -12,7 +12,7 @@ import type { PeStatus, PeValidator } from './schemas'
 /** PE answers at most this many validators per call. */
 const VALIDATORS_PAGE = 100
 /** More pages than any network has validators for; a runaway answer stops here. */
-const MAX_VALIDATOR_PAGES = 8
+const MAX_VALIDATOR_PAGES = 10
 
 /** Several pages read as one answer: the newest of their times, and a height only when there is one page. */
 function joinPages<T>(answers: readonly Sourced<Page<T>>[]): Sourced<T[]> {
@@ -164,10 +164,21 @@ export const peQueries = {
           )
           answers.push(answer)
           read += answer.data.items.length
-          if (answer.data.items.length < VALIDATORS_PAGE || read >= (answer.data.total ?? read))
+          if (
+            answer.data.items.length < VALIDATORS_PAGE ||
+            (answer.data.total !== undefined && read >= answer.data.total)
+          )
             break
         }
-        return joinPages(answers)
+        const joined = joinPages(answers)
+        // Offset pages can repeat a validator that moved while they were read; it counts once, at its larger figure.
+        const byHash = new Map<string, PeValidator>()
+        for (const v of joined.data) {
+          const seen = byHash.get(v.proTxHash)
+          if (!seen || (v.proposedBlocksAmount ?? 0) > (seen.proposedBlocksAmount ?? 0))
+            byHash.set(v.proTxHash, v)
+        }
+        return { ...joined, data: [...byHash.values()] }
       },
       ...dataClass('index'),
     }),
