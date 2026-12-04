@@ -134,6 +134,27 @@ describe('legacy and alias paths', () => {
     await waitFor(() => expect(byHash.location.pathname).toBe(`/block/${hash}`))
   })
 
+  it('opens a Platform Explorer address on testnet', async () => {
+    const history = renderAt('/developers/broadcast?network=testnet&op=x')
+    await waitFor(() => expect(history.location.pathname).toBe('/tools/transition'))
+    expect(history.location.search).toBe('?network=testnet')
+  })
+
+  it('leaves a Platform Explorer document with only its id where it is', async () => {
+    const path = '/document/GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec'
+    const history = renderAt(path)
+    expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument()
+    expect(history.location.pathname).toBe(path)
+  })
+
+  it.each(['datacontracts', 'dataContracts', 'DATACONTRACTS'])(
+    'opens the contracts tab for a Platform Explorer identity ?tab=%s',
+    async (tab) => {
+      const history = renderAt(`/identity/2569992?tab=${tab}`)
+      await waitFor(() => expect(history.location.search).toBe('?tab=contracts'))
+    },
+  )
+
   it('keeps the day when it opens an Insight blocks list', async () => {
     const history = renderAt('/insight/blocks?blockDate=2026-10-01')
     await waitFor(() => expect(history.location.pathname).toBe('/blocks'))
