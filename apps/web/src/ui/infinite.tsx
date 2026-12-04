@@ -128,9 +128,10 @@ export function firstVisibleRow(
 
 /**
  * Keeps the rows the reader is looking at where they are when rows are added or dropped above them: the first row in
- * view is noted on every scroll, and after a change the page scrolls by however far it moved. `pinTop` leaves the view
- * alone while the reader sits at the very top of a list that follows its newest rows, so those are seen arriving. The
- * returned `reset` forgets the noted row, for a jump that moves the view on purpose. The list sets
+ * view is noted on every scroll, and after a change the page scrolls by however far it moved. It is noted where it sits
+ * in the page, not in the view, so a scroll the reader made since it was noted is kept, not undone. `pinTop` leaves the
+ * view alone while the reader sits at the very top of a list that follows its newest rows, so those are seen arriving.
+ * The returned `reset` forgets the noted row, for a jump that moves the view on purpose. The list sets
  * `overflow-anchor: none` so the browser's own anchoring does not move it twice.
  */
 export function useScrollAnchor(
@@ -151,7 +152,8 @@ export function useScrollAnchor(
         const el = container.current
         if (!el) return
         const atTop = el.getBoundingClientRect().top >= 0
-        anchor.current = pinned.current && atTop ? null : firstVisibleRow(el)
+        const row = pinned.current && atTop ? null : firstVisibleRow(el)
+        anchor.current = row && { id: row.id, top: row.top + window.scrollY }
       })
     }
     record()
@@ -167,9 +169,9 @@ export function useScrollAnchor(
     if (!el || !was) return
     const row = el.querySelector<HTMLElement>(`[data-row-id="${CSS.escape(was.id)}"]`)
     if (!row) return
-    const moved = row.getBoundingClientRect().top - was.top
-    scrollQuietly(moved)
-    anchor.current = { id: was.id, top: row.getBoundingClientRect().top }
+    const top = row.getBoundingClientRect().top + window.scrollY
+    scrollQuietly(top - was.top)
+    anchor.current = { id: was.id, top }
   }, [container, version])
   return () => {
     anchor.current = null
