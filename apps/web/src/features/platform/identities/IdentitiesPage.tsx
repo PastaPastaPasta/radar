@@ -4,7 +4,7 @@ import { useLingui } from '@lingui/react/macro'
 import { useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import type { ColumnDef } from '@tanstack/react-table'
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useDecentralizedOnly } from '@/data/health'
 import { peQueries } from '@/data/pe/queries'
 import type { PeIdentity } from '@/data/pe/schemas'
@@ -34,6 +34,7 @@ import {
   inDateRange,
   peIdentitiesQuery,
   rangeText,
+  sortIdentityRows,
   type IdentitiesFilters,
 } from './params'
 
@@ -95,6 +96,7 @@ function IdentityList({ search }: { search: IdentitiesFilters }) {
     keep: (r) => inDateRange(r, search.from, search.to),
   })
   const { rows, total, stamps } = list
+  const sortedRows = useMemo(() => sortIdentityRows(rows, search.sort), [rows, search.sort])
 
   const columns = useMemo<ColumnDef<PeIdentity>[]>(
     () => [
@@ -130,7 +132,12 @@ function IdentityList({ search }: { search: IdentitiesFilters }) {
         header: t`Transitions`,
         accessorFn: (r) => r.totalTxs ?? 0,
         cell: ({ row }) => formatInt(row.original.totalTxs ?? 0),
-        meta: { align: 'end', numeric: true, phone: 'secondary' },
+        meta: {
+          align: 'end',
+          numeric: true,
+          phone: 'secondary',
+          phoneUnit: (r) => ((r.totalTxs ?? 0) === 1 ? t`transition` : t`transitions`),
+        },
       },
       {
         id: 'docs',
@@ -177,12 +184,9 @@ function IdentityList({ search }: { search: IdentitiesFilters }) {
     if (id === 'dates') setFilters({ from: undefined, to: undefined })
     else setFilters({ [id]: undefined })
   }
+  const moreCount = (search.docs ? 1 : 0) + (search.contracts ? 1 : 0)
   const panelCount =
-    (search.bal ? 1 : 0) +
-    (search.txs ? 1 : 0) +
-    (search.docs ? 1 : 0) +
-    (search.contracts ? 1 : 0) +
-    (search.from || search.to ? 1 : 0)
+    (search.bal ? 1 : 0) + (search.txs ? 1 : 0) + moreCount + (search.from || search.to ? 1 : 0)
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3">
       <div>
@@ -214,20 +218,6 @@ function IdentityList({ search }: { search: IdentitiesFilters }) {
               setFilters({ txs: v })
             }}
           />
-          <RangeFilter
-            label={t`Documents`}
-            value={rangeText(search.docs)}
-            onChange={(v) => {
-              setFilters({ docs: v })
-            }}
-          />
-          <RangeFilter
-            label={t`Contracts`}
-            value={rangeText(search.contracts)}
-            onChange={(v) => {
-              setFilters({ contracts: v })
-            }}
-          />
           <DateRangeFilter
             label={t`Created`}
             from={search.from}
@@ -236,11 +226,27 @@ function IdentityList({ search }: { search: IdentitiesFilters }) {
               setFilters({ from: r.from, to: r.to })
             }}
           />
+          <MoreFilters count={moreCount}>
+            <RangeFilter
+              label={t`Documents`}
+              value={rangeText(search.docs)}
+              onChange={(v) => {
+                setFilters({ docs: v })
+              }}
+            />
+            <RangeFilter
+              label={t`Contracts`}
+              value={rangeText(search.contracts)}
+              onChange={(v) => {
+                setFilters({ contracts: v })
+              }}
+            />
+          </MoreFilters>
         </FilterPanel>
       </div>
       {tokens.length > 0 ? (
         <ActiveFilters
-          matches={total ?? rows.length}
+          matches={total ?? sortedRows.length}
           tokens={tokens}
           onRemove={clear}
           onClear={() => {
@@ -263,7 +269,7 @@ function IdentityList({ search }: { search: IdentitiesFilters }) {
           <DataTable
             caption={t`Identities`}
             columns={columns}
-            rows={rows}
+            rows={sortedRows}
             getRowId={list.getRowId}
             rowLink={(r) => ({ to: '/identity/$id', params: { id: r.identifier } }) as never}
             state={list.state}
@@ -280,6 +286,56 @@ function IdentityList({ search }: { search: IdentitiesFilters }) {
           />
         </ScrollList>
       </Card>
+    </div>
+  )
+}
+
+function MoreFilters({ count, children }: { count: number; children: ReactNode }) {
+  const { t } = useLingui()
+  const [open, setOpen] = useState(false)
+  const panelId = useId()
+  const rootRef = useRef<HTMLDivElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onClick = (e: MouseEvent) => {
+      const target = e.target
+      if (!(target instanceof Node) || !target.isConnected) return
+      if (rootRef.current?.contains(target)) return
+      setOpen(false)
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      buttonRef.current?.focus()
+    }
+    document.addEventListener('click', onClick)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('click', onClick)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [open])
+
+  return (
+    <div ref={rootRef} className="rx-moref">
+      <button
+        ref={buttonRef}
+        type="button"
+        className={`rx-filter rx-hide-sm${open || count > 0 ? ' is-on' : ''}`}
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => {
+          setOpen((v) => !v)
+        }}
+      >
+        {t`More filters`}
+        {count > 0 ? <span className="rx-count"> {count}</span> : null}
+      </button>
+      <div id={panelId} className="rx-moref__panel" data-open={open ? '' : undefined}>
+        {children}
+      </div>
     </div>
   )
 }

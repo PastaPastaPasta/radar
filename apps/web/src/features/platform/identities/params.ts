@@ -1,4 +1,5 @@
 import type { PeIdentity } from '@/data/pe/schemas'
+import { parseIdentitySort, type NumericRange } from '@/data/query/prefetch/p-id'
 export {
   dashToCredits,
   IDENTITY_TYPES,
@@ -7,7 +8,26 @@ export {
   type IdentitiesFilters,
   type NumericRange,
 } from '@/data/query/prefetch/p-id'
-import type { NumericRange } from '@/data/query/prefetch/p-id'
+
+const hasTimestamp = (row: PeIdentity): row is PeIdentity & { timestamp: number } =>
+  typeof row.timestamp === 'number' && Number.isFinite(row.timestamp) && row.timestamp > 0
+
+/**
+ * PE's default identities sort interleaves undated masternode, voting and operator rows (which have
+ * `timestamp: null`) between dated regular identities. For `created` sorts, keep dated rows in
+ * chronological order and place undated rows last in both directions.
+ */
+export function sortIdentityRows(rows: readonly PeIdentity[], sort: string): PeIdentity[] {
+  const { id, desc } = parseIdentitySort(sort)
+  if (id !== 'created') return rows as PeIdentity[]
+  return [...rows].sort((a, b) => {
+    const aHas = hasTimestamp(a)
+    const bHas = hasTimestamp(b)
+    if (aHas !== bHas) return aHas ? -1 : 1
+    if (!aHas || !bHas) return 0
+    return desc ? b.timestamp - a.timestamp : a.timestamp - b.timestamp
+  })
+}
 
 export function rangeText(range: NumericRange | undefined): string | undefined {
   if (!range || (range.min === undefined && range.max === undefined)) return undefined

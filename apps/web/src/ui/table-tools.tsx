@@ -228,8 +228,7 @@ export function RangeFilter({ label, value, onChange }: RangeFilterProps) {
       type="text"
       inputMode="decimal"
       autoComplete="off"
-      className="dh-input dh-input--sm"
-      style={{ width: 84 }}
+      className="dh-input dh-input--sm w-[4.75rem]"
       value={side === 'min' ? lo : hi}
       placeholder={side === 'min' ? t`Min` : t`Max`}
       aria-label={text}

@@ -1280,6 +1280,39 @@ button.rx-src--proof:hover {
   background: var(--dh-select-soft);
   box-shadow: inset 0 0 0 1px var(--dh-select);
 }
+.rx-moref {
+  position: relative;
+}
+.rx-moref__panel {
+  display: none;
+}
+.rx-moref__panel[data-open] {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  z-index: 20;
+  margin-top: 6px;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--dh-line-2);
+  border-radius: var(--dh-r2);
+  background: var(--dh-surface);
+  box-shadow: 0 10px 25px rgb(0 0 0 / 0.14);
+}
+@media (min-width: 1024px) {
+  .rx-moref__panel[data-open] {
+    left: auto;
+    right: 0;
+  }
+}
+@media (max-width: 640px) {
+  .rx-moref,
+  .rx-moref__panel,
+  .rx-moref__panel[data-open] {
+    display: contents;
+  }
+}
 .rx-activef {
   display: flex;
   flex-wrap: wrap;

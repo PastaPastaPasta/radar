@@ -33,6 +33,46 @@ describe('Identity list @PE-14', () => {
     expect(rows()[0]?.querySelector('a[href^="/identity/"]')).not.toBeNull()
   })
 
+  it('places undated identities last under Created descending and labels phone transitions @PE-14', async () => {
+    renderAt('/identities')
+    await waitFor(() => {
+      expect(rows().length).toBe(25)
+    })
+    const createdCells = Array.from(
+      document.querySelectorAll('#identities-list tbody tr td:nth-child(7)'),
+    ).map((c) => c.textContent?.trim() ?? '')
+    const firstUndated = createdCells.indexOf('—')
+    expect(firstUndated).toBeGreaterThan(0)
+    // Every row before the first undated row has a timestamp; every row from firstUndated onward is undated.
+    expect(createdCells.slice(0, firstUndated).every((text) => text !== '—')).toBe(true)
+    expect(createdCells.slice(firstUndated).every((text) => text === '—')).toBe(true)
+
+    const txCells = Array.from(
+      document.querySelectorAll('#identities-list tbody tr td:nth-child(4)'),
+    )
+    expect(txCells.length).toBe(25)
+    for (const cell of txCells) {
+      const count = Number((cell.textContent ?? '').replace(/,/g, ''))
+      expect(cell.getAttribute('data-u')).toBe(count === 1 ? 'transition' : 'transitions')
+    }
+  })
+
+  it('opens More filters popover for Documents and Contracts @PE-14', async () => {
+    const user = userEvent.setup()
+    renderAt('/identities')
+    await waitFor(() => {
+      expect(rows().length).toBe(25)
+    })
+    const toggle = screen.getByRole('button', { name: /More filters/ })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await user.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('textbox', { name: 'Documents minimum' })).toBeInTheDocument()
+    expect(screen.getByRole('textbox', { name: 'Contracts minimum' })).toBeInTheDocument()
+    await user.keyboard('{Escape}')
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  })
+
   it('shows a USD estimate on every balance @PE-37', async () => {
     renderAt('/identities')
     await waitFor(() => {
