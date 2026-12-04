@@ -391,8 +391,8 @@ msgstr "索引 {index} 没有可用于排序的属性“{field}”。"
 msgid "Indices of {type}"
 msgstr "{type} 的索引"
 
-msgid "It keeps that token’s names, decimals, description, rules, base supply and maximum supply, with the changes listed below. The base supply is minted to you when you register. Check them in Bridge’s contract step first."
-msgstr "它保留该代币的名称、小数位数、描述、规则、基础供应量和最大供应量，并做了下方列出的更改。注册时，基础供应量会铸造给你。请先在 Bridge 的合约步骤中检查。"
+msgid "It keeps that token’s names, decimals, description, rules, base supply and maximum supply, with any changes listed below. The base supply is minted to you when you register. Check them in Bridge’s contract step first."
+msgstr "它保留该代币的名称、小数位数、描述、规则、基础供应量和最大供应量，并做了下方列出的更改（如有）。注册时，基础供应量会铸造给你。请先在 Bridge 的合约步骤中检查。"
 
 msgid "Keeps history"
 msgstr "保留历史"
@@ -924,5 +924,5 @@ msgstr "不会运行"
 msgid "Yes"
 msgstr "是"
 
-msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand minting, burning or pausing to another identity, or give it up; the daily claim always goes to the owner."
-msgstr "新合约归你的身份所有。每个模板只赋予合约所有者其摘要中列出的权限；其他规则一律设为无人，任何人都永远无法使用或更改。所有者可以把铸造、销毁或暂停的权限交给另一个身份，或放弃它；每日领取始终归所有者。"
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand any of those powers it holds (minting, burning, pausing) to another identity, or give them up; a daily claim always goes to the owner."
+msgstr "新合约归你的身份所有。每个模板只赋予合约所有者其摘要中列出的权限；其他规则一律设为无人，任何人都永远无法使用或更改。所有者可以把自己持有的这些权限（铸造、销毁、暂停）交给另一个身份，或放弃它们；若有每日领取，始终归所有者。"

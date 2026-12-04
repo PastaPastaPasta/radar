@@ -60,7 +60,7 @@ export function NewTokenPage({ search }: { search: NewTokenSearch }) {
 function Controls() {
   const { t } = useLingui()
   const items = [
-    t`Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand minting, burning or pausing to another identity, or give it up; the daily claim always goes to the owner.`,
+    t`Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand any of those powers it holds (minting, burning, pausing) to another identity, or give them up; a daily claim always goes to the owner.`,
     t`The names and the decimals are permanent: the templates let no one change them after registration. Rename the token (MyToken, MyTokens) in Bridge’s contract step, under conventions.localizations, before you sign.`,
     t`The base supply goes to your identity when the contract is registered. The token’s ID follows from the new contract’s ID and the token’s position, 0.`,
     t`Amounts in the JSON are base units: with 8 decimals, 100000000 is one token.`,
@@ -146,7 +146,7 @@ function TokenDraftFrom({ id }: { id: string }) {
                       </Link>
                       , as the only token of a new contract.
                     </Trans>{' '}
-                    {t`It keeps that token’s names, decimals, description, rules, base supply and maximum supply, with the changes listed below. The base supply is minted to you when you register. Check them in Bridge’s contract step first.`}
+                    {t`It keeps that token’s names, decimals, description, rules, base supply and maximum supply, with any changes listed below. The base supply is minted to you when you register. Check them in Bridge’s contract step first.`}
                   </p>
                   <Claimed claimed={claimed} />
                 </>

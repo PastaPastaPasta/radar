@@ -391,8 +391,8 @@ msgstr "インデックス {index} には並べ替えに使えるプロパティ
 msgid "Indices of {type}"
 msgstr "{type} のインデックス"
 
-msgid "It keeps that token’s names, decimals, description, rules, base supply and maximum supply, with the changes listed below. The base supply is minted to you when you register. Check them in Bridge’s contract step first."
-msgstr "そのトークンの名前、小数桁数、説明、ルール、基本供給量、最大供給量は、下に挙げた変更を除いてそのまま残ります。基本供給量は登録時にあなたへミントされます。先に Bridge のコントラクト手順で確認してください。"
+msgid "It keeps that token’s names, decimals, description, rules, base supply and maximum supply, with any changes listed below. The base supply is minted to you when you register. Check them in Bridge’s contract step first."
+msgstr "そのトークンの名前、小数桁数、説明、ルール、基本供給量、最大供給量は、下に変更が挙げられていればそれを除いて、そのまま残ります。基本供給量は登録時にあなたへミントされます。先に Bridge のコントラクト手順で確認してください。"
 
 msgid "Keeps history"
 msgstr "履歴を保持"
@@ -924,5 +924,5 @@ msgstr "実行されません"
 msgid "Yes"
 msgstr "はい"
 
-msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand minting, burning or pausing to another identity, or give it up; the daily claim always goes to the owner."
-msgstr "新しいコントラクトはあなたの ID が所有します。各テンプレートはコントラクトのオーナーに概要に書かれた権限だけを与え、ほかのルールはすべて「誰もいない」に設定されるため、誰も使うことも変更することもできません。オーナーはミント、バーン、一時停止の権限を別の ID に譲るか放棄できます。毎日の請求は常にオーナーに支払われます。"
+msgid "Your identity owns the new contract. Each template gives the contract owner only the powers its summary names; every other rule is set to no one, and nobody can ever use or change it. The owner can hand any of those powers it holds (minting, burning, pausing) to another identity, or give them up; a daily claim always goes to the owner."
+msgstr "新しいコントラクトはあなたの ID が所有します。各テンプレートはコントラクトのオーナーに概要に書かれた権限だけを与え、ほかのルールはすべて「誰もいない」に設定されるため、誰も使うことも変更することもできません。オーナーは、持っているこれらの権限（ミント、バーン、一時停止）を別の ID に譲るか放棄できます。毎日の請求がある場合、それは常にオーナーに支払われます。"
