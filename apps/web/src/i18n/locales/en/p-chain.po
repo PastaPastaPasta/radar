@@ -70,18 +70,6 @@ msgstr "{pages, plural, one {Combined from # proof-checked answer.} other {Combi
 msgid "{s} s"
 msgstr "{s} s"
 
-msgid "1 m"
-msgstr "1 m"
-
-msgid "1 w"
-msgstr "1 w"
-
-msgid "24 h"
-msgstr "24 h"
-
-msgid "3 d"
-msgstr "3 d"
-
 msgid "64 hex characters"
 msgstr "64 hex characters"
 
@@ -320,9 +308,8 @@ msgstr "How many evonodes vote for each protocol version. {0} of the {1} enabled
 msgid "How many evonodes vote for each protocol version. {0} votes are on record: {1} from enabled evonodes and {2} from evonodes that are no longer enabled. The shares are of the votes on record; the activation threshold counts all {3} enabled evonodes."
 msgstr "How many evonodes vote for each protocol version. {0} votes are on record: {1} from enabled evonodes and {2} from evonodes that are no longer enabled. The shares are of the votes on record; the activation threshold counts all {3} enabled evonodes."
 
-#. placeholder {0}: names[range]
-msgid "In DASH, over the last {0}."
-msgstr "In DASH, over the last {0}."
+msgid "In DASH, {phrase}."
+msgstr "In DASH, {phrase}."
 
 msgid "In Platform"
 msgstr "In Platform"
@@ -551,9 +538,6 @@ msgstr "Radar has no epoch history yet."
 msgid "Radar’s exact threshold, phase and per-candidate counts need Radar’s crawl"
 msgstr "Radar’s exact threshold, phase and per-candidate counts need Radar’s crawl"
 
-msgid "Range"
-msgstr "Range"
-
 #. placeholder {0}: formatInt(upgrade.next_epoch_reported_by)
 #. placeholder {1}: formatInt(total)
 msgid "Reported by {0} evonodes, more than the {1} enabled now"
@@ -579,9 +563,8 @@ msgstr "Shielded"
 msgid "Shielded and unshielded"
 msgstr "Shielded and unshielded"
 
-#. placeholder {0}: names[range]
-msgid "Shielded and unshielded amounts, last {0}"
-msgstr "Shielded and unshielded amounts, last {0}"
+msgid "Shielded and unshielded amounts, {phrase}"
+msgstr "Shielded and unshielded amounts, {phrase}"
 
 msgid "Shielded pool"
 msgstr "Shielded pool"
@@ -700,6 +683,9 @@ msgstr "The quorums Platform’s nodes currently know, with their size and signi
 
 msgid "The roots of the note tree that a spend may be proved against."
 msgstr "The roots of the note tree that a spend may be proved against."
+
+msgid "These days are still to come, so there is nothing to draw yet."
+msgstr "These days are still to come, so there is nothing to draw yet."
 
 msgid "Threshold"
 msgstr "Threshold"

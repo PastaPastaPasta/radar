@@ -71,18 +71,6 @@ msgstr "{pages, plural, other {証明で検証済みの回答 # 件を統合し�
 msgid "{s} s"
 msgstr "{s}秒"
 
-msgid "1 m"
-msgstr "1か月"
-
-msgid "1 w"
-msgstr "1週間"
-
-msgid "24 h"
-msgstr "24時間"
-
-msgid "3 d"
-msgstr "3日"
-
 msgid "64 hex characters"
 msgstr "16 進数 64 文字"
 
@@ -321,9 +309,8 @@ msgstr "各プロトコルバージョンに投票している Evonode の数。
 msgid "How many evonodes vote for each protocol version. {0} votes are on record: {1} from enabled evonodes and {2} from evonodes that are no longer enabled. The shares are of the votes on record; the activation threshold counts all {3} enabled evonodes."
 msgstr "各プロトコルバージョンに投票している Evonode の数。投票記録は {0} 件：有効な Evonode が {1} 件、すでに有効でない Evonode が {2} 件です。割合は記録された投票に対するものです。有効化のしきい値は全 {3} 件で数えます。"
 
-#. placeholder {0}: names[range]
-msgid "In DASH, over the last {0}."
-msgstr "DASH 建て、直近 {0}。"
+msgid "In DASH, {phrase}."
+msgstr "DASH 建て、{phrase}。"
 
 msgid "In Platform"
 msgstr "Platform 内"
@@ -552,9 +539,6 @@ msgstr "Radar にはまだエポックの履歴がありません。"
 msgid "Radar’s exact threshold, phase and per-candidate counts need Radar’s crawl"
 msgstr "Radar の正確なしきい値、フェーズ、候補ごとの件数には Radar のクロールが必要です"
 
-msgid "Range"
-msgstr "範囲"
-
 #. placeholder {0}: formatInt(upgrade.next_epoch_reported_by)
 #. placeholder {1}: formatInt(total)
 msgid "Reported by {0} evonodes, more than the {1} enabled now"
@@ -580,9 +564,8 @@ msgstr "シールド"
 msgid "Shielded and unshielded"
 msgstr "シールドとアンシールド"
 
-#. placeholder {0}: names[range]
-msgid "Shielded and unshielded amounts, last {0}"
-msgstr "シールド・アンシールドの金額（直近 {0}）"
+msgid "Shielded and unshielded amounts, {phrase}"
+msgstr "シールド・アンシールドの金額（{phrase}）"
 
 msgid "Shielded pool"
 msgstr "シールドプール"
@@ -701,6 +684,9 @@ msgstr "Platform のノードが現在把握しているクォーラム（サイ
 
 msgid "The roots of the note tree that a spend may be proved against."
 msgstr "支払いの証明に使える、ノートツリーのルート。"
+
+msgid "These days are still to come, so there is nothing to draw yet."
+msgstr "これらの日はまだ来ていないため、表示できるものはまだありません。"
 
 msgid "Threshold"
 msgstr "しきい値"

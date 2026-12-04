@@ -8,35 +8,38 @@ import { peQueries } from '@/data/pe/queries'
 import { useNetwork } from '@/features/entity'
 import { formatNumber } from '@/lib/format'
 import { isDevnet } from '@/lib/network'
-import { Card, Chart, Empty, SegFilter, Unavailable, queryView, stampsOf } from '@/ui'
-import { bucketLabel, HOME_RANGES, type HomeRange } from '../home/chart-options'
+import type { ChartRangeSearch } from '@/lib/chart-range'
+import { Card, Chart, Empty, Unavailable, queryView, stampsOf } from '@/ui'
+import { RangePicker, useChartWindow } from '../home/chart-range'
+import { keepWithinNetwork } from '../home/queries'
 import { poolSeries } from './pool-series'
 
 /** The index's shield and unshield history: the complement to the proved state above, behind Platform Explorer. */
-export function ShieldedChart({ range }: { range: HomeRange }) {
+export function ShieldedChart({ range }: { range: ChartRangeSearch }) {
   const { t } = useLingui()
   const net = useNetwork()
   const off = useDecentralizedOnly()
   const navigate = useNavigate()
-  const enabled = !off && !isDevnet(net)
-  const shield = useQuery({ ...peQueries.shieldHistory(net, range), enabled })
-  const unshield = useQuery({ ...peQueries.unshieldHistory(net, range), enabled })
+  const indexed = !off && !isDevnet(net)
+  const win = useChartWindow(range, indexed)
+  const span = win.span ?? range.range
+  const keep = {
+    placeholderData: keepWithinNetwork(net),
+    enabled: indexed && win.span !== undefined,
+  }
+  const shield = useQuery({ ...peQueries.shieldHistory(net, span), ...keep })
+  const unshield = useQuery({ ...peQueries.unshieldHistory(net, span), ...keep })
+  const { label, phrase } = win
   const pool = useMemo(
     () => poolSeries(shield.data?.data ?? [], unshield.data?.data ?? []),
     [shield.data, unshield.data],
   )
-  const names: Record<HomeRange, string> = {
-    '24h': t`24 h`,
-    '3d': t`3 d`,
-    '1w': t`1 w`,
-    '1m': t`1 m`,
-  }
   const dashText = (v: number) => t`${formatNumber(v, { maximumFractionDigits: 2 })} DASH`
   const option = useMemo<EChartsOption>(
     () => ({
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
       grid: { left: 8, right: 12, top: 16, bottom: 28, containLabel: true },
-      xAxis: { type: 'category', data: pool.times.map((ms) => bucketLabel(ms, range)) },
+      xAxis: { type: 'category', data: pool.times.map(label) },
       yAxis: {
         type: 'value',
         axisLabel: { formatter: (v: number) => formatNumber(v, { notation: 'compact' }) },
@@ -46,7 +49,7 @@ export function ShieldedChart({ range }: { range: HomeRange }) {
         { type: 'bar', name: t`Unshielded`, stack: 'total', data: pool.unshielded },
       ],
     }),
-    [pool, range, t],
+    [pool, label, t],
   )
   return (
     <section id="shield-history" className="rx-sec" aria-labelledby="shield-history-title">
@@ -67,43 +70,60 @@ export function ShieldedChart({ range }: { range: HomeRange }) {
           id="chart-shielded"
           layer="platform"
           title={t`Shielded and unshielded`}
-          subtitle={t`In DASH, over the last ${names[range]}.`}
+          subtitle={t`In DASH, ${phrase}.`}
           source={stampsOf(shield.data, unshield.data)}
           actions={
-            <SegFilter
-              label={t`Range`}
+            <RangePicker
               value={range}
-              options={HOME_RANGES.map((r) => ({ id: r, label: names[r] }))}
-              onChange={(r) => {
+              window={win}
+              fallback="1w"
+              onChange={(next) => {
                 void navigate({
                   to: '/shielded',
                   replace: true,
-                  search: ((s: Record<string, unknown>) => ({ ...s, range: r })) as never,
+                  search: ((s: Record<string, unknown>) => ({
+                    ...s,
+                    from: undefined,
+                    to: undefined,
+                    ...next,
+                  })) as never,
                 })
               }}
             />
           }
-          {...{
-            ...queryView(shield),
-            error: shield.error ?? unshield.error,
-            onRetry: () => {
-              void shield.refetch()
-              void unshield.refetch()
-            },
-          }}
+          {...(win.failed
+            ? { state: 'error' as const, error: win.failed.error, onRetry: win.failed.retry }
+            : {
+                ...queryView(shield),
+                error: shield.error ?? unshield.error,
+                onRetry: () => {
+                  void shield.refetch()
+                  void unshield.refetch()
+                },
+              })}
         >
-          {pool.times.length === 0 && shield.data && unshield.data ? (
+          {win.ahead ? (
+            <Empty
+              kind="none-yet"
+              title={t`These days are still to come, so there is nothing to draw yet.`}
+            />
+          ) : pool.times.length === 0 && shield.data && unshield.data ? (
             <Empty kind="none-yet" title={t`Nothing was shielded or unshielded in this range.`} />
           ) : (
             <Chart
               option={option}
               height={260}
-              label={t`Shielded and unshielded amounts, last ${names[range]}`}
+              label={t`Shielded and unshielded amounts, ${phrase}`}
               loading={!shield.data || !unshield.data}
+              updating={
+                shield.isPlaceholderData ||
+                unshield.isPlaceholderData ||
+                (win.span === undefined && !win.ahead)
+              }
               table={{
                 columns: [t`Time`, t`Shielded`, t`Unshielded`],
                 rows: pool.times.map((ms, i) => [
-                  bucketLabel(ms, range),
+                  label(ms),
                   dashText(pool.shielded[i] ?? 0),
                   dashText(pool.unshielded[i] ?? 0),
                 ]),

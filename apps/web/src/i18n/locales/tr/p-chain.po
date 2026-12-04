@@ -71,18 +71,6 @@ msgstr "{pages, plural, one {Kanıtla doğrulanan # yanıttan birleştirildi.} o
 msgid "{s} s"
 msgstr "{s} sn"
 
-msgid "1 m"
-msgstr "1 ay"
-
-msgid "1 w"
-msgstr "1 hf"
-
-msgid "24 h"
-msgstr "24 sa"
-
-msgid "3 d"
-msgstr "3 g"
-
 msgid "64 hex characters"
 msgstr "64 onaltılık karakter"
 
@@ -321,9 +309,8 @@ msgstr "Her protokol sürümü için kaç evonode oy veriyor. Etkin {1} evonode�
 msgid "How many evonodes vote for each protocol version. {0} votes are on record: {1} from enabled evonodes and {2} from evonodes that are no longer enabled. The shares are of the votes on record; the activation threshold counts all {3} enabled evonodes."
 msgstr "Her protokol sürümü için kaç evonode oy veriyor. Kayıtlı {0} oy var: {1} tanesi etkin evonode’lardan, {2} tanesi artık etkin olmayan evonode’lardan. Paylar kayıtlı oylara göredir; etkinleştirme eşiği tüm {3} etkin evonode’u sayar."
 
-#. placeholder {0}: names[range]
-msgid "In DASH, over the last {0}."
-msgstr "DASH cinsinden, son {0}."
+msgid "In DASH, {phrase}."
+msgstr "DASH cinsinden, {phrase}."
 
 msgid "In Platform"
 msgstr "Platform’da"
@@ -552,9 +539,6 @@ msgstr "Radar’ın henüz epoch geçmişi yok."
 msgid "Radar’s exact threshold, phase and per-candidate counts need Radar’s crawl"
 msgstr "Radar’ın kesin eşiği, aşaması ve aday başına sayıları için Radar’ın taraması gerekir"
 
-msgid "Range"
-msgstr "Aralık"
-
 #. placeholder {0}: formatInt(upgrade.next_epoch_reported_by)
 #. placeholder {1}: formatInt(total)
 msgid "Reported by {0} evonodes, more than the {1} enabled now"
@@ -580,9 +564,8 @@ msgstr "Gizlenmiş"
 msgid "Shielded and unshielded"
 msgstr "Gizlenmiş ve gizlenmemiş"
 
-#. placeholder {0}: names[range]
-msgid "Shielded and unshielded amounts, last {0}"
-msgstr "Gizlenmiş ve gizlenmemiş tutarlar, son {0}"
+msgid "Shielded and unshielded amounts, {phrase}"
+msgstr "Gizlenmiş ve gizlenmemiş tutarlar, {phrase}"
 
 msgid "Shielded pool"
 msgstr "Gizli havuz"
@@ -701,6 +684,9 @@ msgstr "Platform düğümlerinin şu anda bildiği quorum’lar; boyutları ve i
 
 msgid "The roots of the note tree that a spend may be proved against."
 msgstr "Bir harcamanın karşısında kanıtlanabileceği not ağacının kökleri."
+
+msgid "These days are still to come, so there is nothing to draw yet."
+msgstr "Bu günler henüz gelmedi, bu yüzden henüz çizilecek bir şey yok."
 
 msgid "Threshold"
 msgstr "Eşik"

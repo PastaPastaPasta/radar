@@ -71,18 +71,6 @@ msgstr "{pages, plural, one {Combinado a partir de # respuesta verificada con pr
 msgid "{s} s"
 msgstr "{s} s"
 
-msgid "1 m"
-msgstr "1 m"
-
-msgid "1 w"
-msgstr "1 sem"
-
-msgid "24 h"
-msgstr "24 h"
-
-msgid "3 d"
-msgstr "3 d"
-
 msgid "64 hex characters"
 msgstr "64 caracteres hexadecimales"
 
@@ -321,9 +309,8 @@ msgstr "Cuántos evonodes votan por cada versión del protocolo. {0} de los {1} 
 msgid "How many evonodes vote for each protocol version. {0} votes are on record: {1} from enabled evonodes and {2} from evonodes that are no longer enabled. The shares are of the votes on record; the activation threshold counts all {3} enabled evonodes."
 msgstr "Cuántos evonodes votan por cada versión del protocolo. Hay {0} votos registrados: {1} de evonodes habilitados y {2} de evonodes que ya no están habilitados. Los porcentajes son sobre los votos registrados; el umbral de activación cuenta los {3}."
 
-#. placeholder {0}: names[range]
-msgid "In DASH, over the last {0}."
-msgstr "En DASH, durante los últimos {0}."
+msgid "In DASH, {phrase}."
+msgstr "En DASH, {phrase}."
 
 msgid "In Platform"
 msgstr "En Platform"
@@ -552,9 +539,6 @@ msgstr "Radar aún no tiene historial de épocas."
 msgid "Radar’s exact threshold, phase and per-candidate counts need Radar’s crawl"
 msgstr "El umbral exacto, la fase y los recuentos por candidato de Radar necesitan el rastreo de Radar"
 
-msgid "Range"
-msgstr "Rango"
-
 #. placeholder {0}: formatInt(upgrade.next_epoch_reported_by)
 #. placeholder {1}: formatInt(total)
 msgid "Reported by {0} evonodes, more than the {1} enabled now"
@@ -580,9 +564,8 @@ msgstr "Blindado"
 msgid "Shielded and unshielded"
 msgstr "Blindado y no blindado"
 
-#. placeholder {0}: names[range]
-msgid "Shielded and unshielded amounts, last {0}"
-msgstr "Importes blindados y no blindados, últimos {0}"
+msgid "Shielded and unshielded amounts, {phrase}"
+msgstr "Importes blindados y no blindados, {phrase}"
 
 msgid "Shielded pool"
 msgstr "Pool blindado"
@@ -701,6 +684,9 @@ msgstr "Los quórums que conocen ahora los nodos de Platform, con su tamaño y u
 
 msgid "The roots of the note tree that a spend may be proved against."
 msgstr "Las raíces del árbol de notas contra las que se puede probar un gasto."
+
+msgid "These days are still to come, so there is nothing to draw yet."
+msgstr "Estos días aún no han llegado, así que todavía no hay nada que mostrar."
 
 msgid "Threshold"
 msgstr "Umbral"

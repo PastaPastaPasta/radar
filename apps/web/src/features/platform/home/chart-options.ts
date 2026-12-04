@@ -1,19 +1,35 @@
 import type { EChartsOption } from 'echarts'
+import { rangeBounds, type PeRange } from '@/data/pe/params'
 import { formatDate, formatInt, formatNumber } from '@/lib/format'
-
-export const HOME_RANGES = ['24h', '3d', '1w', '1m'] as const
-export type HomeRange = (typeof HOME_RANGES)[number]
 
 export interface Series {
   name: string
   values: number[]
 }
 
-/** The label of a bucket start: the hour for a day, the day for longer spans. */
-export function bucketLabel(ms: number, range: HomeRange): string {
-  return range === '24h'
-    ? formatDate(ms, { date: false, zone: false })
-    : formatDate(ms, { time: range === '3d', year: false, zone: false })
+const DAY = 86_400_000
+
+/**
+ * How a range names its buckets: the hour within a day, date and hour over a few days, the date for buckets of a day or
+ * more, with the year once the range is longer than two months. `utc` names them in UTC whatever the reader prefers,
+ * for a range drawn from UTC days.
+ */
+export function bucketLabeller(
+  range: PeRange,
+  now: number = Date.now(),
+  utc?: boolean,
+): (ms: number) => string {
+  const b = rangeBounds(range, now)
+  const span = b ? b.end - b.start : DAY
+  const step = b ? span / b.buckets : DAY
+  const zone = utc ? { utc: true, zone: false } : { zone: false }
+  if (step < DAY) {
+    return span <= DAY
+      ? (ms) => formatDate(ms, { ...zone, date: false })
+      : (ms) => formatDate(ms, { ...zone, year: false })
+  }
+  const year = span > 62 * DAY
+  return (ms) => formatDate(ms, { ...zone, time: false, year })
 }
 
 const compact = (v: number): string =>
@@ -22,7 +38,7 @@ const compact = (v: number): string =>
 /** Buckets over time: a line for a running total, bars for a count per bucket. */
 export function timeOption(
   times: readonly number[],
-  range: HomeRange,
+  label: (ms: number) => string,
   series: readonly Series[],
   shape: 'line' | 'bar',
   format: (v: number) => string = (v) => formatInt(Math.round(v)),
@@ -37,7 +53,7 @@ export function timeOption(
     xAxis: {
       type: 'category',
       boundaryGap: shape === 'bar',
-      data: times.map((ms) => bucketLabel(ms, range)),
+      data: times.map(label),
     },
     yAxis: {
       type: 'value',

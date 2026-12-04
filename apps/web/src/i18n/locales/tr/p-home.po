@@ -59,11 +59,20 @@ msgstr "1 ay"
 msgid "1 w"
 msgstr "1 hf"
 
+msgid "1 y"
+msgstr "1 yıl"
+
 msgid "24 h"
 msgstr "24 sa"
 
 msgid "3 d"
 msgstr "3 g"
+
+msgid "3 m"
+msgstr "3 ay"
+
+msgid "6 m"
+msgstr "6 ay"
 
 msgid "A second index for addresses, spent outputs, chainwork and governance"
 msgstr "Adresler, harcanmış çıktılar, chainwork ve yönetişim için ikinci bir dizin"
@@ -77,6 +86,9 @@ msgstr "Etkin"
 
 msgid "Active quorums"
 msgstr "Etkin quorum’lar"
+
+msgid "All"
+msgstr "Tümü"
 
 msgid "All blocks"
 msgstr "Tüm bloklar"
@@ -98,9 +110,6 @@ msgstr "Tüm oylamalar"
 
 msgid "All quorums"
 msgstr "Tüm quorum’lar"
-
-msgid "All time"
-msgstr "Tüm zamanlar"
 
 msgid "All tokens"
 msgstr "Tüm token’lar"
@@ -203,6 +212,9 @@ msgstr "Core ucu, bloklar ve işlemler, doğrudan evonode’lardan"
 msgid "Credits"
 msgstr "Krediler"
 
+msgid "Custom"
+msgstr "Özel"
+
 msgid "DAPI"
 msgstr "DAPI"
 
@@ -227,6 +239,9 @@ msgstr "Dash Core"
 
 msgid "Dash Platform"
 msgstr "Dash Platform"
+
+msgid "Dates (UTC)"
+msgstr "Tarihler (UTC)"
 
 msgid "Decentralized only mode doesn’t contact this source."
 msgstr "“Yalnızca merkeziyetsiz” modu bu kaynağa bağlanmaz."
@@ -288,6 +303,11 @@ msgstr "Cihazınızda hesaplanan rakamlar"
 
 msgid "Find on Platform"
 msgstr "Platform’da bul"
+
+#. placeholder {0}: day(days.from)
+#. placeholder {1}: day(days.to - 1)
+msgid "from {0} to {1} (UTC)"
+msgstr "{0} – {1} (UTC)"
 
 msgid "Getting tight"
 msgstr "Daralıyor"
@@ -473,9 +493,6 @@ msgstr "{0} boyunca yeni Platform bloğu yok."
 msgid "No transitions in this range"
 msgstr "Bu aralıkta geçiş yok"
 
-msgid "No transitions yet"
-msgstr "Henüz geçiş yok"
-
 msgid "No upgrade pending"
 msgstr "Bekleyen yükseltme yok"
 
@@ -517,6 +534,10 @@ msgstr "Bu modda kapalı"
 
 msgid "On the chain"
 msgstr "Zincirde"
+
+#. placeholder {0}: names[range]
+msgid "over the last {0}"
+msgstr "son {0}"
 
 msgid "Paused"
 msgstr "Duraklatıldı"
@@ -620,9 +641,8 @@ msgstr "Son epoch’lar"
 msgid "Registered identities"
 msgstr "Kayıtlı kimlikler"
 
-#. placeholder {0}: labels[range]
-msgid "Registered identities, last {0}"
-msgstr "Kayıtlı kimlikler, son {0}"
+msgid "Registered identities, {phrase}"
+msgstr "Kayıtlı kimlikler, {phrase}"
 
 msgid "Requests in the last minute"
 msgstr "Son dakikadaki istekler"
@@ -639,9 +659,8 @@ msgstr "Pay"
 msgid "Shielded"
 msgstr "Gizlenmiş"
 
-#. placeholder {0}: labels[range]
-msgid "Shielded and unshielded amounts, last {0}"
-msgstr "Gizlenmiş ve gizlenmemiş tutarlar, son {0}"
+msgid "Shielded and unshielded amounts, {phrase}"
+msgstr "Gizlenmiş ve gizlenmemiş tutarlar, {phrase}"
 
 msgid "Shielded and unshielded, in DASH"
 msgstr "Gizlenmiş ve gizlenmemiş, DASH cinsinden"
@@ -651,6 +670,9 @@ msgstr "Gizli havuz"
 
 msgid "Signed by quorum"
 msgstr "İmzalayan kuorum"
+
+msgid "since the first block"
+msgstr "ilk bloktan bu yana"
 
 msgid "Software"
 msgstr "Yazılım"
@@ -734,6 +756,9 @@ msgstr "Her ağın birlikte geldiği sistem sözleşmeleri."
 msgid "The USD rate, through Platform Explorer"
 msgstr "Platform Explorer üzerinden USD kuru"
 
+msgid "These days are still to come, so there is nothing to draw yet."
+msgstr "Bu günler henüz gelmedi, bu yüzden henüz çizilecek bir şey yok."
+
 msgid "This browser"
 msgstr "Bu tarayıcı"
 
@@ -770,12 +795,11 @@ msgstr "geçiş"
 msgid "Transitions"
 msgstr "Geçişler"
 
-msgid "Transitions by type, all time"
-msgstr "Türe göre geçişler, tüm zamanlar"
+msgid "Transitions by type, {phrase}"
+msgstr "Türe göre geçişler, {phrase}"
 
-#. placeholder {0}: labels[range]
-msgid "Transitions per interval, last {0}"
-msgstr "Aralık başına geçişler, son {0}"
+msgid "Transitions per interval, {phrase}"
+msgstr "Aralık başına geçişler, {phrase}"
 
 msgid "Trending tokens"
 msgstr "Yükselen token’lar"

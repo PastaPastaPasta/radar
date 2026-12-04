@@ -59,11 +59,20 @@ msgstr "1 мес"
 msgid "1 w"
 msgstr "1 нед"
 
+msgid "1 y"
+msgstr "1 г"
+
 msgid "24 h"
 msgstr "24 ч"
 
 msgid "3 d"
 msgstr "3 д"
+
+msgid "3 m"
+msgstr "3 мес"
+
+msgid "6 m"
+msgstr "6 мес"
 
 msgid "A second index for addresses, spent outputs, chainwork and governance"
 msgstr "Второй индекс для адресов, потраченных выходов, chainwork и управления"
@@ -77,6 +86,9 @@ msgstr "Активные"
 
 msgid "Active quorums"
 msgstr "Активные кворумы"
+
+msgid "All"
+msgstr "Все"
 
 msgid "All blocks"
 msgstr "Все блоки"
@@ -98,9 +110,6 @@ msgstr "Все голосования"
 
 msgid "All quorums"
 msgstr "Все кворумы"
-
-msgid "All time"
-msgstr "За всё время"
 
 msgid "All tokens"
 msgstr "Все токены"
@@ -203,6 +212,9 @@ msgstr "Вершина Core, блоки и транзакции — напрям
 msgid "Credits"
 msgstr "Кредиты"
 
+msgid "Custom"
+msgstr "Произвольный"
+
 msgid "DAPI"
 msgstr "DAPI"
 
@@ -227,6 +239,9 @@ msgstr "Dash Core"
 
 msgid "Dash Platform"
 msgstr "Dash Platform"
+
+msgid "Dates (UTC)"
+msgstr "Даты (UTC)"
 
 msgid "Decentralized only mode doesn’t contact this source."
 msgstr "Режим «Только децентрализованно» не обращается к этому источнику."
@@ -288,6 +303,11 @@ msgstr "Значения, вычисленные на вашем устройс�
 
 msgid "Find on Platform"
 msgstr "Найти на Platform"
+
+#. placeholder {0}: day(days.from)
+#. placeholder {1}: day(days.to - 1)
+msgid "from {0} to {1} (UTC)"
+msgstr "с {0} по {1} (UTC)"
 
 msgid "Getting tight"
 msgstr "Запас сокращается"
@@ -473,9 +493,6 @@ msgstr "Нового блока Platform нет уже {0}."
 msgid "No transitions in this range"
 msgstr "В этом диапазоне нет переходов"
 
-msgid "No transitions yet"
-msgstr "Переходов пока нет"
-
 msgid "No upgrade pending"
 msgstr "Нет ожидающих обновлений"
 
@@ -517,6 +534,10 @@ msgstr "В этом режиме отключено"
 
 msgid "On the chain"
 msgstr "В цепочке"
+
+#. placeholder {0}: names[range]
+msgid "over the last {0}"
+msgstr "за последние {0}"
 
 msgid "Paused"
 msgstr "Приостановлено"
@@ -620,9 +641,8 @@ msgstr "Недавние эпохи"
 msgid "Registered identities"
 msgstr "Зарегистрированные идентичности"
 
-#. placeholder {0}: labels[range]
-msgid "Registered identities, last {0}"
-msgstr "Зарегистрированные идентичности за последние {0}"
+msgid "Registered identities, {phrase}"
+msgstr "Зарегистрированные идентичности {phrase}"
 
 msgid "Requests in the last minute"
 msgstr "Запросов за последнюю минуту"
@@ -639,9 +659,8 @@ msgstr "Доля"
 msgid "Shielded"
 msgstr "Защищённая"
 
-#. placeholder {0}: labels[range]
-msgid "Shielded and unshielded amounts, last {0}"
-msgstr "Защищённые и незащищённые суммы за последние {0}"
+msgid "Shielded and unshielded amounts, {phrase}"
+msgstr "Защищённые и незащищённые суммы {phrase}"
 
 msgid "Shielded and unshielded, in DASH"
 msgstr "Защищённые и незащищённые, в DASH"
@@ -651,6 +670,9 @@ msgstr "Защищённый пул"
 
 msgid "Signed by quorum"
 msgstr "Подписан кворумом"
+
+msgid "since the first block"
+msgstr "с первого блока"
 
 msgid "Software"
 msgstr "Программное обеспечение"
@@ -734,6 +756,9 @@ msgstr "Системные контракты, которые есть в каж
 msgid "The USD rate, through Platform Explorer"
 msgstr "Курс USD через Platform Explorer"
 
+msgid "These days are still to come, so there is nothing to draw yet."
+msgstr "Эти дни ещё не наступили, поэтому показывать пока нечего."
+
 msgid "This browser"
 msgstr "Этот браузер"
 
@@ -770,12 +795,11 @@ msgstr "переходов"
 msgid "Transitions"
 msgstr "Переходы"
 
-msgid "Transitions by type, all time"
-msgstr "Переходы по типам за всё время"
+msgid "Transitions by type, {phrase}"
+msgstr "Переходы по типам {phrase}"
 
-#. placeholder {0}: labels[range]
-msgid "Transitions per interval, last {0}"
-msgstr "Переходы по интервалам за последние {0}"
+msgid "Transitions per interval, {phrase}"
+msgstr "Переходы по интервалам {phrase}"
 
 msgid "Trending tokens"
 msgstr "Популярные токены"

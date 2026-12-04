@@ -176,6 +176,22 @@ describe('Shielded pool', () => {
     expect(await within(lookup).findByText('That is not a nullifier')).toBeInTheDocument()
   })
 
+  it('draws the shield history over a longer or a custom range from the address @PE-04', async () => {
+    renderAt('/shielded?range=6m')
+    const chart = await card('chart-shielded')
+    await waitFor(() => expect(chart.querySelectorAll('tbody tr').length).toBeGreaterThan(20))
+    expect(screen.getByRole('button', { name: '6 m' })).toHaveAttribute('aria-pressed', 'true')
+    expect(chart).toHaveTextContent('In DASH, over the last 6 m.')
+  })
+
+  it('reads a custom range of days for the shield history @PE-04', async () => {
+    renderAt('/shielded?range=custom&from=2026-10-01&to=2026-10-31')
+    const chart = await card('chart-shielded')
+    await waitFor(() => expect(chart.querySelectorAll('tbody tr')).toHaveLength(31))
+    expect(chart).toHaveTextContent('In DASH, from 1 Oct 2026 to 31 Oct 2026 (UTC).')
+    expect(within(chart).getByLabelText('Dates (UTC) from')).toHaveValue('2026-10-01')
+  })
+
   it('keeps the proved state and says the history needs the index in Decentralized only mode @NX-58', async () => {
     writeSourceMode('decentralized')
     renderAt('/shielded')

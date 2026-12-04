@@ -271,6 +271,49 @@ test.describe('Platform overview', () => {
     await expect(page).not.toHaveURL(/range=1w/)
   })
 
+  test('reaches back a year, to the first block and over chosen days, with the range in the address @PE-04', async ({
+    page,
+  }) => {
+    await open(page)
+    const charts = page.locator('[data-charts]')
+    await charts.scrollIntoViewIfNeeded()
+    const range = page.getByRole('group', { name: 'Range' })
+    const rows = (id: string) => card(page, id).locator('tbody tr')
+
+    await range.getByRole('button', { name: '1 y' }).click()
+    await expect(page).toHaveURL(/range=1y/)
+    await expect(rows('chart-transitions')).toHaveCount(52)
+    await expect(card(page, 'chart-types').getByRole('img')).toHaveAttribute(
+      'aria-label',
+      'Transitions by type, over the last 1 y',
+    )
+
+    await range.getByRole('button', { name: 'All' }).click()
+    await expect(page).toHaveURL(/range=all/)
+    await expect(rows('chart-identities').first()).toContainText('2024')
+
+    await range.getByRole('button', { name: 'Custom' }).click()
+    await expect(page).toHaveURL(/range=custom&.*from=2024-08-27/)
+    const dates = page.getByRole('group', { name: 'Dates (UTC)' })
+    await dates.getByLabel('Dates (UTC) from').fill('2026-10-01')
+    await dates.getByLabel('Dates (UTC) to').fill('2026-10-31')
+    await expect(page).toHaveURL(/from=2026-10-01/)
+    await expect(page).toHaveURL(/to=2026-10-31/)
+    await expect(rows('chart-transitions')).toHaveCount(31)
+    await expect(card(page, 'chart-transitions').locator('figure')).not.toHaveAttribute(
+      'aria-busy',
+      'true',
+    )
+    await expectAccessible(page, { include: '[data-range-picker]' })
+
+    await page.reload()
+    await expect(range.getByRole('button', { name: 'Custom' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    await expect(dates.getByLabel('Dates (UTC) from')).toHaveValue('2026-10-01')
+  })
+
   test('ranks identities by balance or by transitions @PE-05', async ({ page }) => {
     await open(page)
     const boards = page.locator('[data-leaderboards]')

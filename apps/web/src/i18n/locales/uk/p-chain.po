@@ -71,18 +71,6 @@ msgstr "{pages, plural, one {Зібрано з # відповіді, перев�
 msgid "{s} s"
 msgstr "{s} с"
 
-msgid "1 m"
-msgstr "1 міс"
-
-msgid "1 w"
-msgstr "1 тиж"
-
-msgid "24 h"
-msgstr "24 год"
-
-msgid "3 d"
-msgstr "3 д"
-
 msgid "64 hex characters"
 msgstr "64 шістнадцяткові символи"
 
@@ -321,9 +309,8 @@ msgstr "Скільки евонод голосує за кожну версію 
 msgid "How many evonodes vote for each protocol version. {0} votes are on record: {1} from enabled evonodes and {2} from evonodes that are no longer enabled. The shares are of the votes on record; the activation threshold counts all {3} enabled evonodes."
 msgstr "Скільки евонод голосує за кожну версію протоколу. Записано {0} голосів: {1} від увімкнених евонод і {2} від евонод, які більше не увімкнені. Частки рахуються від записаних голосів; поріг активації враховує всі {3} увімкнених евонод."
 
-#. placeholder {0}: names[range]
-msgid "In DASH, over the last {0}."
-msgstr "У DASH, за останні {0}."
+msgid "In DASH, {phrase}."
+msgstr "У DASH, {phrase}."
 
 msgid "In Platform"
 msgstr "У Platform"
@@ -552,9 +539,6 @@ msgstr "У Radar поки немає історії епох."
 msgid "Radar’s exact threshold, phase and per-candidate counts need Radar’s crawl"
 msgstr "Точний поріг, фаза й підрахунок за кандидатами від Radar потребують обходу Radar"
 
-msgid "Range"
-msgstr "Діапазон"
-
 #. placeholder {0}: formatInt(upgrade.next_epoch_reported_by)
 #. placeholder {1}: formatInt(total)
 msgid "Reported by {0} evonodes, more than the {1} enabled now"
@@ -580,9 +564,8 @@ msgstr "Захищена"
 msgid "Shielded and unshielded"
 msgstr "Захищено і незахищено"
 
-#. placeholder {0}: names[range]
-msgid "Shielded and unshielded amounts, last {0}"
-msgstr "Захищені та незахищені суми за останні {0}"
+msgid "Shielded and unshielded amounts, {phrase}"
+msgstr "Захищені та незахищені суми {phrase}"
 
 msgid "Shielded pool"
 msgstr "Захищений пул"
@@ -701,6 +684,9 @@ msgstr "Кворуми, які зараз знають вузли Platform, з �
 
 msgid "The roots of the note tree that a spend may be proved against."
 msgstr "Корені дерева нотаток, відносно яких можна довести витрату."
+
+msgid "These days are still to come, so there is nothing to draw yet."
+msgstr "Ці дні ще не настали, тож показувати поки нічого."
 
 msgid "Threshold"
 msgstr "Поріг"

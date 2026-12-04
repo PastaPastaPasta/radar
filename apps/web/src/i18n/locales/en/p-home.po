@@ -58,11 +58,20 @@ msgstr "1 m"
 msgid "1 w"
 msgstr "1 w"
 
+msgid "1 y"
+msgstr "1 y"
+
 msgid "24 h"
 msgstr "24 h"
 
 msgid "3 d"
 msgstr "3 d"
+
+msgid "3 m"
+msgstr "3 m"
+
+msgid "6 m"
+msgstr "6 m"
 
 msgid "A second index for addresses, spent outputs, chainwork and governance"
 msgstr "A second index for addresses, spent outputs, chainwork and governance"
@@ -76,6 +85,9 @@ msgstr "Active"
 
 msgid "Active quorums"
 msgstr "Active quorums"
+
+msgid "All"
+msgstr "All"
 
 msgid "All blocks"
 msgstr "All blocks"
@@ -97,9 +109,6 @@ msgstr "All polls"
 
 msgid "All quorums"
 msgstr "All quorums"
-
-msgid "All time"
-msgstr "All time"
 
 msgid "All tokens"
 msgstr "All tokens"
@@ -202,6 +211,9 @@ msgstr "Core tip, blocks and transactions, straight from evonodes"
 msgid "Credits"
 msgstr "Credits"
 
+msgid "Custom"
+msgstr "Custom"
+
 msgid "DAPI"
 msgstr "DAPI"
 
@@ -226,6 +238,9 @@ msgstr "Dash Core"
 
 msgid "Dash Platform"
 msgstr "Dash Platform"
+
+msgid "Dates (UTC)"
+msgstr "Dates (UTC)"
 
 msgid "Decentralized only mode doesn’t contact this source."
 msgstr "Decentralized only mode doesn’t contact this source."
@@ -287,6 +302,11 @@ msgstr "Figures computed on your device"
 
 msgid "Find on Platform"
 msgstr "Find on Platform"
+
+#. placeholder {0}: day(days.from)
+#. placeholder {1}: day(days.to - 1)
+msgid "from {0} to {1} (UTC)"
+msgstr "from {0} to {1} (UTC)"
 
 msgid "Getting tight"
 msgstr "Getting tight"
@@ -472,9 +492,6 @@ msgstr "No new Platform block for {0}."
 msgid "No transitions in this range"
 msgstr "No transitions in this range"
 
-msgid "No transitions yet"
-msgstr "No transitions yet"
-
 msgid "No upgrade pending"
 msgstr "No upgrade pending"
 
@@ -516,6 +533,10 @@ msgstr "Off in this mode"
 
 msgid "On the chain"
 msgstr "On the chain"
+
+#. placeholder {0}: names[range]
+msgid "over the last {0}"
+msgstr "over the last {0}"
 
 msgid "Paused"
 msgstr "Paused"
@@ -619,9 +640,8 @@ msgstr "Recent epochs"
 msgid "Registered identities"
 msgstr "Registered identities"
 
-#. placeholder {0}: labels[range]
-msgid "Registered identities, last {0}"
-msgstr "Registered identities, last {0}"
+msgid "Registered identities, {phrase}"
+msgstr "Registered identities, {phrase}"
 
 msgid "Requests in the last minute"
 msgstr "Requests in the last minute"
@@ -638,9 +658,8 @@ msgstr "Share"
 msgid "Shielded"
 msgstr "Shielded"
 
-#. placeholder {0}: labels[range]
-msgid "Shielded and unshielded amounts, last {0}"
-msgstr "Shielded and unshielded amounts, last {0}"
+msgid "Shielded and unshielded amounts, {phrase}"
+msgstr "Shielded and unshielded amounts, {phrase}"
 
 msgid "Shielded and unshielded, in DASH"
 msgstr "Shielded and unshielded, in DASH"
@@ -650,6 +669,9 @@ msgstr "Shielded pool"
 
 msgid "Signed by quorum"
 msgstr "Signed by quorum"
+
+msgid "since the first block"
+msgstr "since the first block"
 
 msgid "Software"
 msgstr "Software"
@@ -733,6 +755,9 @@ msgstr "The system contracts every network ships with."
 msgid "The USD rate, through Platform Explorer"
 msgstr "The USD rate, through Platform Explorer"
 
+msgid "These days are still to come, so there is nothing to draw yet."
+msgstr "These days are still to come, so there is nothing to draw yet."
+
 msgid "This browser"
 msgstr "This browser"
 
@@ -769,12 +794,11 @@ msgstr "transitions"
 msgid "Transitions"
 msgstr "Transitions"
 
-msgid "Transitions by type, all time"
-msgstr "Transitions by type, all time"
+msgid "Transitions by type, {phrase}"
+msgstr "Transitions by type, {phrase}"
 
-#. placeholder {0}: labels[range]
-msgid "Transitions per interval, last {0}"
-msgstr "Transitions per interval, last {0}"
+msgid "Transitions per interval, {phrase}"
+msgstr "Transitions per interval, {phrase}"
 
 msgid "Trending tokens"
 msgstr "Trending tokens"

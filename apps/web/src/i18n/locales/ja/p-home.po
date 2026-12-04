@@ -59,11 +59,20 @@ msgstr "1か月"
 msgid "1 w"
 msgstr "1週間"
 
+msgid "1 y"
+msgstr "1年"
+
 msgid "24 h"
 msgstr "24時間"
 
 msgid "3 d"
 msgstr "3日"
+
+msgid "3 m"
+msgstr "3か月"
+
+msgid "6 m"
+msgstr "6か月"
 
 msgid "A second index for addresses, spent outputs, chainwork and governance"
 msgstr "アドレス、使用済み出力、チェーンワーク、ガバナンスのための第2のインデックス"
@@ -77,6 +86,9 @@ msgstr "アクティブ"
 
 msgid "Active quorums"
 msgstr "アクティブなクォーラム"
+
+msgid "All"
+msgstr "すべて"
 
 msgid "All blocks"
 msgstr "すべてのブロック"
@@ -98,9 +110,6 @@ msgstr "すべての投票"
 
 msgid "All quorums"
 msgstr "すべてのクォーラム"
-
-msgid "All time"
-msgstr "全期間"
 
 msgid "All tokens"
 msgstr "すべてのトークン"
@@ -203,6 +212,9 @@ msgstr "Core の先頭、ブロック、トランザクションを evonode か�
 msgid "Credits"
 msgstr "クレジット"
 
+msgid "Custom"
+msgstr "カスタム"
+
 msgid "DAPI"
 msgstr "DAPI"
 
@@ -227,6 +239,9 @@ msgstr "Dash Core"
 
 msgid "Dash Platform"
 msgstr "Dash Platform"
+
+msgid "Dates (UTC)"
+msgstr "日付（UTC）"
 
 msgid "Decentralized only mode doesn’t contact this source."
 msgstr "「分散型のみ」モードではこのソースに接続しません。"
@@ -288,6 +303,11 @@ msgstr "お使いの端末で計算した数値"
 
 msgid "Find on Platform"
 msgstr "Platform で検索"
+
+#. placeholder {0}: day(days.from)
+#. placeholder {1}: day(days.to - 1)
+msgid "from {0} to {1} (UTC)"
+msgstr "{0}〜{1}（UTC）"
 
 msgid "Getting tight"
 msgstr "余裕が少なくなっています"
@@ -473,9 +493,6 @@ msgstr "{0} の間、新しい Platform ブロックはありません。"
 msgid "No transitions in this range"
 msgstr "この範囲にトランジションはありません"
 
-msgid "No transitions yet"
-msgstr "トランジションはまだありません"
-
 msgid "No upgrade pending"
 msgstr "保留中のアップグレードはありません"
 
@@ -517,6 +534,10 @@ msgstr "このモードではオフ"
 
 msgid "On the chain"
 msgstr "チェーン上"
+
+#. placeholder {0}: names[range]
+msgid "over the last {0}"
+msgstr "直近 {0}"
 
 msgid "Paused"
 msgstr "一時停止中"
@@ -620,9 +641,8 @@ msgstr "最近のエポック"
 msgid "Registered identities"
 msgstr "登録済みアイデンティティ"
 
-#. placeholder {0}: labels[range]
-msgid "Registered identities, last {0}"
-msgstr "登録済みアイデンティティ（直近 {0}）"
+msgid "Registered identities, {phrase}"
+msgstr "登録済みアイデンティティ（{phrase}）"
 
 msgid "Requests in the last minute"
 msgstr "直近1分間のリクエスト"
@@ -639,9 +659,8 @@ msgstr "割合"
 msgid "Shielded"
 msgstr "シールド"
 
-#. placeholder {0}: labels[range]
-msgid "Shielded and unshielded amounts, last {0}"
-msgstr "シールド・アンシールドの金額（直近 {0}）"
+msgid "Shielded and unshielded amounts, {phrase}"
+msgstr "シールド・アンシールドの金額（{phrase}）"
 
 msgid "Shielded and unshielded, in DASH"
 msgstr "シールドとアンシールド（DASH 建て）"
@@ -651,6 +670,9 @@ msgstr "シールドプール"
 
 msgid "Signed by quorum"
 msgstr "署名したクォーラム"
+
+msgid "since the first block"
+msgstr "最初のブロック以降"
 
 msgid "Software"
 msgstr "ソフトウェア"
@@ -734,6 +756,9 @@ msgstr "すべてのネットワークに標準で含まれるシステムコン
 msgid "The USD rate, through Platform Explorer"
 msgstr "Platform Explorer 経由の USD レート"
 
+msgid "These days are still to come, so there is nothing to draw yet."
+msgstr "これらの日はまだ来ていないため、表示できるものはまだありません。"
+
 msgid "This browser"
 msgstr "このブラウザ"
 
@@ -770,12 +795,11 @@ msgstr "トランジション"
 msgid "Transitions"
 msgstr "トランジション"
 
-msgid "Transitions by type, all time"
-msgstr "種類別トランジション（全期間）"
+msgid "Transitions by type, {phrase}"
+msgstr "種類別トランジション（{phrase}）"
 
-#. placeholder {0}: labels[range]
-msgid "Transitions per interval, last {0}"
-msgstr "期間ごとのトランジション（直近 {0}）"
+msgid "Transitions per interval, {phrase}"
+msgstr "期間ごとのトランジション（{phrase}）"
 
 msgid "Trending tokens"
 msgstr "注目のトークン"

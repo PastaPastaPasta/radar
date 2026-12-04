@@ -12,6 +12,8 @@ export interface ChartProps {
   table: { columns: string[]; rows: (string | number)[][] }
   group?: string
   loading?: boolean
+  /** The chart still shows the last answer while the next is on its way: it stays in place, dimmed and marked busy. */
+  updating?: boolean
   /** False for a chart whose series are already named beside it, with their colours. */
   legend?: boolean
 }
@@ -21,12 +23,26 @@ const ChartView = deferred<{ option: EChartsOption; group?: string; height: numb
   ({ height }) => <Skeleton shape="chart" height={height} />,
 )
 
-export function Chart({ option, height, label, table, group, loading, legend = true }: ChartProps) {
+export function Chart({
+  option,
+  height,
+  label,
+  table,
+  group,
+  loading,
+  updating,
+  legend = true,
+}: ChartProps) {
   const [shown, setShown] = useState(false)
   const tableId = useId()
   const swatches = legend && !loading ? seriesSwatches(option) : []
   return (
-    <figure className="rx-chart" data-chart-group={group}>
+    <figure
+      className="rx-chart"
+      data-chart-group={group}
+      data-updating={updating ? '' : undefined}
+      aria-busy={updating ? true : undefined}
+    >
       <div className="rx-chart__canvas" role="img" aria-label={label} style={{ height }}>
         {loading ? (
           <Skeleton shape="chart" height={height} />

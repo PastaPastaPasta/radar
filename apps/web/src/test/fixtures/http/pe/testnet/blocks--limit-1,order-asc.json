@@ -1,0 +1,29 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.testnet.pe.dashhq.org/blocks?limit=1&order=asc"
+  },
+  "recordedAt": "2026-11-24T20:50:00.000Z",
+  "status": 200,
+  "headers": { "content-type": "application/json; charset=utf-8" },
+  "body": {
+    "resultSet": [
+      {
+        "header": {
+          "hash": "08FA02C27EC0390BA301E4FC7E3D7EADB350C8193E3E62A093689706E3A20BFA",
+          "height": 1,
+          "timestamp": "2024-07-19T01:40:09.000Z",
+          "blockVersion": 14,
+          "appVersion": 1,
+          "l1LockedHeight": 1090319,
+          "validator": "05B687978344FA2433B2AA99D41F643E2D8581A789CDC23084889CECA5244EA8",
+          "totalGasUsed": 0,
+          "appHash": "BF0CCB9CA071BA01AE6E67A0C090F97803D26D56D675DCD5131781CBCAC8EC8F",
+          "quorumHash": "000000AF586C55391A5AACCF0C638EF064D34791E31BF39A9EADA0C770CB0878"
+        },
+        "txs": []
+      }
+    ],
+    "pagination": { "page": 1, "limit": 1, "total": 771930 }
+  }
+}
