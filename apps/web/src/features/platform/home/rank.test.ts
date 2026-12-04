@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { boardRows, mergeByKey, rankDesc } from './rank'
+import { boardRows, mergeByKey, newestFirst, rankDesc, topFloor } from './rank'
 
 describe('rankDesc @NX-01 @PE-05', () => {
   it('puts the highest figure first whatever order it arrived in', () => {
@@ -80,5 +80,29 @@ describe('boardRows @NX-01 @PE-05', () => {
       ['z', 2, true],
       ['v', 4, false],
     ])
+  })
+})
+
+describe('topFloor @PE-05', () => {
+  it('is the figure the top-th highest positive value reaches', () => {
+    expect(topFloor([3, 9, 0, 7, 7, 1], 3)).toBe(7)
+    expect(topFloor([5, 5, 5], 2)).toBe(5)
+  })
+
+  it('is 1 when fewer than top values are above zero', () => {
+    expect(topFloor([4, 0, 0, 2], 3)).toBe(1)
+    expect(topFloor([], 10)).toBe(1)
+  })
+})
+
+describe('newestFirst @PE-05', () => {
+  it('keeps each validator once, at the newest block it proposed', () => {
+    const blocks = [
+      { validator: 'AA', height: 9 },
+      { validator: 'bb', height: 8 },
+      { validator: 'aa', height: 7 },
+      { validator: 'CC', height: 6 },
+    ]
+    expect(newestFirst(blocks).map((b) => b.height)).toEqual([9, 8, 6])
   })
 })
