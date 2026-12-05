@@ -79,9 +79,13 @@
   align-items: baseline;
   max-width: 100%;
 }
-/* A short amount keeps its unit on the same line. A full figure may still break, so a long balance does not widen the page. */
+/* A short amount keeps its unit on the same line, while its fiat equivalent drops cleanly onto its own line below. */
 .rx-stat__value .rx-amt--compact {
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
+}
+.rx-stat__value .rx-amt--compact .rx-amt__main {
+  display: inline-flex;
+  align-items: baseline;
   white-space: nowrap;
 }
 .rx-stat__value .rx-amt--compact .rx-u {
@@ -92,7 +96,7 @@
   margin: 2px 0 0;
   font-weight: var(--dh-w-body);
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 /* hover card */
@@ -1174,6 +1178,7 @@ button.rx-srcline:hover {
   flex: 1 1 auto;
   min-width: 0;
   overflow-x: auto;
+  scroll-snap-type: x proximity;
   scrollbar-width: none;
   /* Where the rail has more beyond an edge, the first --cut px are fully hidden: the chevron sits there on the page
      ground, beside the links, and a link is never drawn under it. The fade follows the cut. */
@@ -1186,6 +1191,18 @@ button.rx-srcline:hover {
     #000 calc(100% - var(--cut-end) - var(--fade-end, 0px)),
     transparent calc(100% - var(--cut-end))
   );
+}
+.rx-secrail li {
+  scroll-snap-align: start;
+  transition: opacity 120ms ease;
+}
+.rx-secrail li[data-clipped='true'] {
+  opacity: 0;
+  pointer-events: none;
+}
+.rx-secrail li[data-clipped='true']:focus-within {
+  opacity: 1;
+  pointer-events: auto;
 }
 .rx-secrail > nav::-webkit-scrollbar {
   display: none;

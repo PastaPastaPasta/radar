@@ -1,5 +1,11 @@
 import type { QueryClient } from '@tanstack/query-core'
-import { prefetchForRoute, routeNetwork, type PrefetchItem } from '@/data/query'
+import {
+  defaultGates,
+  prefetchForRoute,
+  routeNetwork,
+  warmSdkForRoute,
+  type PrefetchItem,
+} from '@/data/query'
 import type { NetworkId } from '@/lib/network'
 import { loadBehindFirstPaint } from './first-load'
 import type * as netAModule from '@/data/query/prefetch/net-a'
@@ -90,6 +96,16 @@ export function routePrefetch<K extends PrefetchPackage, N extends keyof Prefetc
           items = prefetch(net, params, deps)
         } catch {
           return
+        }
+        // Start warming the WASM SDK as soon as the user navigates to an SDK-backed route (never on hover preload)
+        // so worker boot and quorum connect overlap with route chunk loading and mount.
+        if (
+          !preload &&
+          cause !== 'stay' &&
+          items.some((item) => item.cost === 'sdk') &&
+          !defaultGates.sdkReady(net)
+        ) {
+          warmSdkForRoute(net)
         }
         return prefetchForRoute(context.queryClient, net, items, opts)
       },

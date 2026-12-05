@@ -44,10 +44,21 @@ export interface PrefetchGates {
 }
 
 let sdkProbe: (net: NetworkId) => boolean = () => false
+let sdkWarmer: (net: NetworkId) => void = () => undefined
 
 /** The SDK client registers how to tell whether a network's SDK is connected; until then nothing counts as ready. */
 export function registerSdkReadyProbe(probe: (net: NetworkId) => boolean): void {
   sdkProbe = probe
+}
+
+/** The SDK client registers how a route loader can warm the WASM SDK immediately on navigation without bundling it in the entry chunk. */
+export function registerSdkWarmer(warmer: (net: NetworkId) => void): void {
+  sdkWarmer = warmer
+}
+
+/** Starts warming the Platform SDK for `net` if a warmer has been registered. */
+export function warmSdkForRoute(net: NetworkId): void {
+  sdkWarmer(net)
 }
 
 export const defaultGates: PrefetchGates = {

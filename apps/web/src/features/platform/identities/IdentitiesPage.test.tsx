@@ -39,7 +39,7 @@ describe('Identity list @PE-14', () => {
     expect(rows()[0]?.querySelector('a[href^="/identity/"]')).not.toBeNull()
   })
 
-  it('places undated identities last within each loaded page under Created descending and labels phone transitions @PE-14', async () => {
+  it('places undated identities last across all loaded pages under Created descending and labels phone transitions @PE-14', async () => {
     const user = userEvent.setup()
     renderAt('/identities')
     await waitFor(() => {
@@ -53,7 +53,6 @@ describe('Identity list @PE-14', () => {
       expect(texts.slice(firstUndated).every((text) => text === '—')).toBe(true)
     }
 
-    const page1Ids = Array.from(rows()).map((r) => r.getAttribute('data-row-id'))
     assertDatedBeforeUndated(colCells('Created'))
 
     const txCells = colCells('Transitions')
@@ -63,14 +62,12 @@ describe('Identity list @PE-14', () => {
       expect(cell.getAttribute('data-u')).toBe(count === 1 ? 'transition' : 'transitions')
     }
 
-    // Loading page 2 preserves page 1's row order (scroll anchoring / ?page= ownership) and sorts page 2 cleanly too.
+    // Loading page 2 keeps every dated row across both pages strictly ahead of every undated (`—`) row.
     await user.click(await screen.findByRole('button', { name: 'Show more' }))
     await waitFor(() => {
       expect(rows().length).toBe(50)
     })
-    const allIds = Array.from(rows()).map((r) => r.getAttribute('data-row-id'))
-    expect(allIds.slice(0, 25)).toEqual(page1Ids)
-    assertDatedBeforeUndated(colCells('Created').slice(25, 50))
+    assertDatedBeforeUndated(colCells('Created'))
   })
 
   it('opens More filters popover for Documents and Contracts and closes on Escape @PE-14', async () => {

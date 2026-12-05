@@ -61,7 +61,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
               key={locale}
               id="main"
               tabIndex={-1}
-              className="dh-container min-h-[60vh] pt-3 pb-6 sm:py-6"
+              className="dh-container min-h-[60vh] pt-3 sm:pt-6"
             >
               <SectionNav />
               <ErrorBoundary>

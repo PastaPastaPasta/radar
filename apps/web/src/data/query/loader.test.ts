@@ -4,6 +4,8 @@ import {
   allowedItems,
   prefetchForRoute,
   registerSdkReadyProbe,
+  registerSdkWarmer,
+  warmSdkForRoute,
   defaultGates,
   routeNetwork,
   prefetchItem,
@@ -63,6 +65,14 @@ describe('defaultGates', () => {
     expect(defaultGates.sdkReady('mainnet')).toBe(true)
     expect(defaultGates.sdkReady('testnet')).toBe(false)
     registerSdkReadyProbe(() => false)
+  })
+
+  it('delegates route SDK warm-up to the registered warmer', () => {
+    const warmer = vi.fn()
+    registerSdkWarmer(warmer)
+    warmSdkForRoute('mainnet')
+    expect(warmer).toHaveBeenCalledWith('mainnet')
+    registerSdkWarmer(() => undefined)
   })
 })
 

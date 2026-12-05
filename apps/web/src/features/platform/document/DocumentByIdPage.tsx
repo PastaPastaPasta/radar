@@ -5,10 +5,12 @@ import { useEffect } from 'react'
 import { useDecentralizedOnly } from '@/data/health'
 import { stampOf } from '@/data/envelope'
 import { peQueries } from '@/data/pe/queries'
+import { sdk } from '@/data/sdk'
 import { PageFrame, useNetwork } from '@/features/entity'
 import { isPlatformId } from '@/lib/base58'
 import { isDevnet } from '@/lib/network'
-import { Empty, ErrorState, Hash, LinkOut, Skeleton, Unavailable } from '@/ui'
+import { Empty, ErrorState, Hash, LinkOut, Unavailable } from '@/ui'
+import { RecordLoading } from '../contract/SdkGate'
 
 /**
  * A document named by its ID alone, as Platform Explorer links it. Platform reads a document by its contract and type,
@@ -59,6 +61,10 @@ function Lookup({ id }: { id: string }) {
   const net = useNetwork()
   const navigate = useNavigate()
   const query = useQuery(peQueries.search(net, id))
+  useEffect(() => {
+    // Once PE returns the contract and type, the page redirects to the SDK-backed document view; warm now so they overlap.
+    sdk.warm(net, true)
+  }, [net])
   const found = query.data?.data?.documents?.find(
     (d) => d.identifier === id && d.dataContractIdentifier && d.documentTypeName,
   )
@@ -79,7 +85,7 @@ function Lookup({ id }: { id: string }) {
   if (query.isPending || found) {
     return (
       <div data-document-lookup aria-busy="true">
-        <Skeleton shape="block" height={220} />
+        <RecordLoading title={t`Looking up document…`} />
       </div>
     )
   }

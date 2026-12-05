@@ -5,6 +5,7 @@ import type { EvoFilterSearch } from '@/data/masternodes/filter'
 import type { EvoValueFilterId, ValidatorState } from '@/data/masternodes/platform'
 import { formatRelative } from '@/lib/format'
 import { DateRangeFilter, FilterPanel, RangeFilter, TextFilter, useNow } from '@/ui'
+import { MoreFilters } from '@/ui/more-filters'
 import type { MnPageSearch, MnSearchControls } from './use-mn-search'
 
 const STATES: ValidatorState[] = ['active', 'queued', 'banned']
@@ -89,6 +90,7 @@ export function EvoFilters({ controls, indexers, count }: EvoFiltersProps) {
   const chosen = search.set ?? []
   const days = evoFilterSearchOf(search)
   const offered = indexers ? STATES : (['banned'] as const)
+  const moreCount = (search.height ? 1 : 0) + (days.from || days.to ? 1 : 0)
   return (
     <FilterPanel count={count}>
       <fieldset
@@ -119,23 +121,6 @@ export function EvoFilters({ controls, indexers, count }: EvoFiltersProps) {
               controls.filter({ blocks })
             }}
           />
-          <RangeFilter
-            label={filters.height}
-            value={rangeText(search.height)}
-            onChange={(height) => {
-              controls.filter({ height })
-            }}
-          />
-          <div className="[&_input[type=date]]:w-[9.5rem]">
-            <DateRangeFilter
-              label={filters.date}
-              from={days.from}
-              to={days.to}
-              onChange={({ from, to }) => {
-                controls.filter({ from, to })
-              }}
-            />
-          </div>
           <TextFilter
             label={filters.hash}
             placeholder={t`Hash of a Platform block`}
@@ -148,6 +133,23 @@ export function EvoFilters({ controls, indexers, count }: EvoFiltersProps) {
               controls.filter({ hash })
             }}
           />
+          <MoreFilters count={moreCount}>
+            <RangeFilter
+              label={filters.height}
+              value={rangeText(search.height)}
+              onChange={(height) => {
+                controls.filter({ height })
+              }}
+            />
+            <DateRangeFilter
+              label={filters.date}
+              from={days.from}
+              to={days.to}
+              onChange={({ from, to }) => {
+                controls.filter({ from, to })
+              }}
+            />
+          </MoreFilters>
         </>
       ) : null}
     </FilterPanel>

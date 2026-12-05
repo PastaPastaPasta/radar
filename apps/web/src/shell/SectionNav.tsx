@@ -6,11 +6,28 @@ import { PageLink, sectionLabel, findPage, railEntries, sectionOfPath } from '@/
 import { Icon } from '@/ui'
 import { UnitSwitch } from './UnitSwitch'
 
-/** Marks which edges of the rail have more links beyond them, so the stylesheet can fade exactly those. */
+/** Marks which edges of the rail have more links beyond them and hides edge-clipped partial labels. */
 function markOverflow(el: HTMLElement) {
   const max = el.scrollWidth - el.clientWidth
-  el.dataset.moreStart = String(el.scrollLeft > 1)
-  el.dataset.moreEnd = String(max > 1 && el.scrollLeft < max - 1)
+  const moreStart = el.scrollLeft > 1
+  const moreEnd = max > 1 && el.scrollLeft < max - 1
+  el.dataset.moreStart = String(moreStart)
+  el.dataset.moreEnd = String(moreEnd)
+  const items = el.querySelectorAll<HTMLElement>('li')
+  if (max <= 1) {
+    for (const li of items) delete li.dataset.clipped
+    return
+  }
+  const railRect = el.getBoundingClientRect()
+  const visStart = railRect.left + (moreStart ? 24 : 0)
+  const visEnd = railRect.right - (moreEnd ? 24 : 0)
+  for (const li of items) {
+    const r = li.getBoundingClientRect()
+    const isCurrent = li.querySelector('[aria-current="page"]') !== null
+    const clipped = !isCurrent && (r.left < visStart - 1 || r.right > visEnd + 1)
+    if (clipped) li.dataset.clipped = 'true'
+    else delete li.dataset.clipped
+  }
 }
 
 /** The page layer of navigation: the other pages in this section. */
@@ -28,9 +45,19 @@ export function SectionNav() {
   useLayoutEffect(() => {
     const rail = railRef.current
     const active = rail?.querySelector<HTMLElement>('[aria-current="page"]')
-    if (rail && active) {
-      const left = active.offsetLeft - rail.offsetLeft
-      rail.scrollLeft = Math.max(0, left - (rail.clientWidth - active.offsetWidth) / 2)
+    if (rail && active && rail.scrollWidth > rail.clientWidth + 1) {
+      const items = [...rail.querySelectorAll<HTMLElement>('li')]
+      const activeLeft = active.offsetLeft - rail.offsetLeft
+      const ideal = Math.max(0, activeLeft - (rail.clientWidth - active.offsetWidth) / 2)
+      // Snap to a whole-item left edge (offset past the start chevron when scrolled) so labels never start mid-word.
+      let chosen = 0
+      for (const li of items) {
+        const edge = Math.max(0, li.offsetLeft - rail.offsetLeft - 24)
+        if (edge <= ideal && activeLeft + active.offsetWidth <= edge + rail.clientWidth - 24) {
+          chosen = edge
+        }
+      }
+      rail.scrollLeft = chosen
     }
     update()
   }, [current?.path, section, update])

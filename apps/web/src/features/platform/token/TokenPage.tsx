@@ -8,7 +8,8 @@ import { sdkQueries } from '@/data/sdk/queries'
 import { PageFrame, PageLink, SaveButton } from '@/features/entity'
 import { formatInt } from '@/lib/format'
 import { isDevnet } from '@/lib/network'
-import { Amount, Card, Empty, ErrorState, LinkOut, Skeleton, Stat, Tabs } from '@/ui'
+import { Amount, Card, Empty, ErrorState, LinkOut, Stat, Tabs } from '@/ui'
+import { RecordLoading } from '../contract/SdkGate'
 import { BalanceTab } from './BalanceTab'
 import { ByContractForm } from './ByContractForm'
 import { DefinitionTab } from './DefinitionTab'
@@ -95,6 +96,12 @@ export function TokenPage({ id, search }: { id: string; search: TokenPageSearch 
                       <Stat label={t`Decimals`} value={formatInt(token.decimals)} />
                     )}
                   </>
+                ) : token.info.isPending ||
+                  (ready && (supply.isPending || token.contract.isPending)) ? (
+                  <>
+                    <Stat label={t`Total supply`} value="" loading />
+                    <Stat label={t`Decimals`} value="" loading />
+                  </>
                 ) : undefined,
             },
           }
@@ -174,7 +181,7 @@ export function TokenPage({ id, search }: { id: string; search: TokenPageSearch 
           onRetry={() => void token.info.refetch()}
         />
       ) : token.info.isPending ? (
-        <Skeleton shape="block" />
+        <RecordLoading />
       ) : (
         <TabBody token={token} search={search} />
       )}

@@ -4,7 +4,7 @@ import { stampOf } from '@/data/envelope'
 import { IdentityRef, PageFrame, SaveButton, useNetwork } from '@/features/entity'
 import { isPlatformId } from '@/lib/base58'
 import { formatInt } from '@/lib/format'
-import { Badge, Card, Empty, Hash, KeyValue, LinkOut, Skeleton, Stat, Tabs } from '@/ui'
+import { Badge, Card, Empty, Hash, KeyValue, LinkOut, Stat, Tabs } from '@/ui'
 import { ActivityTab } from './ActivityTab'
 import { ConfigTab } from './ConfigTab'
 import type { ContractContext, ContractPageSearch, ContractTab } from './contract-context'
@@ -14,7 +14,7 @@ import { GroupsTab } from './GroupsTab'
 import { HistoryTab } from './HistoryTab'
 import { OverviewTab } from './OverviewTab'
 import { SchemaTab } from './SchemaTab'
-import { SdkGate } from './SdkGate'
+import { RecordLoading, SdkGate } from './SdkGate'
 import { TokensTab } from './TokensTab'
 import { TypesList } from './TypesList'
 
@@ -57,6 +57,13 @@ export function ContractPage({ id, search }: ContractPageProps) {
                   <Stat label={t`Tokens`} value={formatInt(data.tokens.length)} />
                   <Stat label={t`Groups`} value={formatInt(data.groups.length)} />
                 </>
+              ) : contract.isPending ? (
+                <>
+                  <Stat label={t`Version`} value="" loading />
+                  <Stat label={t`Document types`} value="" loading />
+                  <Stat label={t`Tokens`} value="" loading />
+                  <Stat label={t`Groups`} value="" loading />
+                </>
               ) : undefined,
             },
           }
@@ -84,7 +91,7 @@ export function ContractPage({ id, search }: ContractPageProps) {
           }
         />
       ) : (
-        <SdkGate query={contract} skeleton={<Skeleton shape="block" height={220} />}>
+        <SdkGate query={contract} skeleton={<RecordLoading />}>
           {!data || !contract.data ? (
             <Empty
               kind="not-found"
