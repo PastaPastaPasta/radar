@@ -4,16 +4,7 @@ import { useLingui } from '@lingui/react/macro'
 import { useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import type { ColumnDef } from '@tanstack/react-table'
-import {
-  useCallback,
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useDecentralizedOnly } from '@/data/health'
 import { peQueries } from '@/data/pe/queries'
 import type { PeIdentity } from '@/data/pe/schemas'
@@ -38,9 +29,13 @@ import {
   Time,
   Unavailable,
 } from '@/ui'
+import { MoreFilters } from '@/ui/more-filters'
+import { useOwnScrollAnchoring } from '@/ui/infinite'
 import {
+  hasTimestamp,
   IDENTITY_TYPES,
   inDateRange,
+  parseIdentitySort,
   peIdentitiesQuery,
   rangeText,
   sortIdentityRows,
@@ -96,16 +91,48 @@ function IdentityList({ search }: { search: IdentitiesFilters }) {
   )
   const net = useNetwork()
   const setFilters = useSetFilters()
+  useOwnScrollAnchoring()
+  const listKey = [JSON.stringify(peIdentitiesQuery(search, 1)), search.from, search.to].join(
+    '\u0000',
+  )
   const list = usePeScroll({
-    listKey: [JSON.stringify(peIdentitiesQuery(search, 1)), search.from, search.to].join('\u0000'),
+    listKey,
     start: search.page,
     limit: search.limit,
     page: (page) => peQueries.identities(net, peIdentitiesQuery(search, page)),
     getRowId: (r: PeIdentity) => r.identifier,
     keep: (r) => inDateRange(r, search.from, search.to),
-    order: (items) => sortIdentityRows(items, search.sort),
   })
   const { rows, total, stamps } = list
+  const isCreatedSort = parseIdentitySort(search.sort).id === 'created'
+  const sortedRows = useMemo<PeIdentity[]>(
+    () => (isCreatedSort ? [...sortIdentityRows(rows, search.sort)] : rows),
+    [isCreatedSort, rows, search.sort],
+  )
+  const scrollChain = useMemo(() => {
+    if (!isCreatedSort) return list
+    const undated = new Set(sortedRows.filter((r) => !hasTimestamp(r)).map((r) => r.identifier))
+    const loadedParams = list.pages.filter((p) => p.data !== undefined).map((p) => p.param)
+    const lastParam = loadedParams.at(-1)
+    // Track filter/sort identity, top page index/availability, and every non-tail page's settled row
+    // count so prepends (e.g. ?page=3 scrolling up) and top evictions re-anchor the moment rows arrive,
+    // while bottom appends don't yank the viewport past newly-loaded dated rows.
+    const nonTailSig = list.pages
+      .slice(0, -1)
+      .map((p) => `${String(p.param)}:${p.data ? String(p.data.data.items.length) : 'p'}`)
+      .join(',')
+    return {
+      before: list.before,
+      restart: list.restart,
+      version: `${listKey}:${search.sort}:${String(list.pages[0]?.param ?? 1)}:${String(list.before.has)}:${nonTailSig}`,
+      paramOf: (id: string) => {
+        if (undated.has(id) && lastParam !== undefined) {
+          return { param: lastParam, earlier: loadedParams.slice(0, -1) }
+        }
+        return list.paramOf(id)
+      },
+    }
+  }, [isCreatedSort, list, listKey, search.sort, sortedRows])
 
   const columns = useMemo<ColumnDef<PeIdentity>[]>(
     () => [
@@ -274,11 +301,11 @@ function IdentityList({ search }: { search: IdentitiesFilters }) {
         </ActiveFilters>
       ) : null}
       <Card layer="platform" id="identities-list" source={stamps.length > 0 ? stamps : undefined}>
-        <ScrollList chain={list} position={pagePosition}>
+        <ScrollList chain={scrollChain} position={pagePosition}>
           <DataTable
             caption={t`Identities`}
             columns={columns}
-            rows={rows}
+            rows={sortedRows}
             getRowId={list.getRowId}
             rowLink={(r) => ({ to: '/identity/$id', params: { id: r.identifier } }) as never}
             state={list.state}
@@ -295,94 +322,6 @@ function IdentityList({ search }: { search: IdentitiesFilters }) {
           />
         </ScrollList>
       </Card>
-    </div>
-  )
-}
-
-function MoreFilters({ count, children }: { count: number; children: ReactNode }) {
-  const { t } = useLingui()
-  const [open, setOpen] = useState(false)
-  const panelId = useId()
-  const rootRef = useRef<HTMLDivElement>(null)
-  const buttonRef = useRef<HTMLButtonElement>(null)
-  const panelRef = useRef<HTMLDivElement>(null)
-
-  useLayoutEffect(() => {
-    const panel = panelRef.current
-    if (!open || !panel) return
-    const update = () => {
-      const btn = buttonRef.current?.getBoundingClientRect()
-      if (!btn) return
-      const width = panel.getBoundingClientRect().width
-      const margin = 16
-      const overflowsRight = btn.left + width > window.innerWidth - margin
-      const fitsLeft = btn.right - width >= margin
-      if (overflowsRight && fitsLeft) panel.dataset.align = 'end'
-      else delete panel.dataset.align
-    }
-    update()
-    window.addEventListener('resize', update)
-    return () => {
-      window.removeEventListener('resize', update)
-      delete panel.dataset.align
-    }
-  }, [open])
-
-  useEffect(() => {
-    const root = rootRef.current
-    if (!open || !root) return
-    const onClick = (e: MouseEvent) => {
-      const target = e.target
-      if (!(target instanceof Node) || !target.isConnected) return
-      if (root.contains(target)) return
-      setOpen(false)
-    }
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return
-      e.stopPropagation()
-      setOpen(false)
-      buttonRef.current?.focus()
-    }
-    document.addEventListener('click', onClick)
-    root.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.removeEventListener('click', onClick)
-      root.removeEventListener('keydown', onKeyDown)
-    }
-  }, [open])
-
-  return (
-    <div
-      ref={rootRef}
-      className="rx-moref"
-      onBlur={(e) => {
-        const next = e.relatedTarget
-        if (open && next instanceof Node && !rootRef.current?.contains(next)) {
-          setOpen(false)
-        }
-      }}
-    >
-      <button
-        ref={buttonRef}
-        type="button"
-        className={`rx-filter rx-hide-sm${open || count > 0 ? ' is-on' : ''}`}
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => {
-          setOpen((v) => !v)
-        }}
-      >
-        {t`More filters`}
-        {count > 0 ? <span className="rx-count"> {count}</span> : null}
-      </button>
-      <div
-        ref={panelRef}
-        id={panelId}
-        className="rx-moref__panel"
-        data-open={open ? '' : undefined}
-      >
-        {children}
-      </div>
     </div>
   )
 }

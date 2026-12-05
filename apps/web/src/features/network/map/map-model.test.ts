@@ -323,4 +323,30 @@ describe('the map model', () => {
       }
     }
   })
+
+  it('keeps phone world labels strictly clear of every disc when strictDiscs is enabled', () => {
+    const bounds = { x: 0, y: -67, w: 1000, h: 560 }
+    const boxes = [
+      { id: 'falkenstein', x: 534, y: 98, r: 16, w: 220, h: 36 },
+      { id: 'frankfurt', x: 524, y: 100, r: 13, w: 320, h: 36 },
+      { id: 'speck-e', x: 565, y: 98, r: 2, w: 80, h: 36 },
+      { id: 'speck-w', x: 470, y: 98, r: 2, w: 80, h: 36 },
+    ]
+    const labels = placeLabels(boxes, bounds, 3, { strictDiscs: true })
+    expect(labels.length).toBeGreaterThan(0)
+    const boxOf = new Map(boxes.map((b) => [b.id, b]))
+    for (const l of labels) {
+      const own = boxOf.get(l.id)!
+      for (const other of boxes) {
+        if (other.id === l.id) continue
+        const h = Math.max(other.r * 0.85, 1.5)
+        const hits =
+          l.x < other.x + h &&
+          other.x - h < l.x + own.w &&
+          l.y < other.y + h &&
+          other.y - h < l.y + own.h
+        expect(hits, `${l.id} label overlaps ${other.id} disc`).toBe(false)
+      }
+    }
+  })
 })

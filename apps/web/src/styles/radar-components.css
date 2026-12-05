@@ -1,10 +1,28 @@
 /* Radar components. Class names are the rx- classes used by src/ui; values follow docs/RADAR-DESIGN.md §5–§6. */
 html {
   scroll-padding-top: calc(var(--dh-bar-h) + 16px);
+  scroll-padding-bottom: calc(var(--dh-tabs-h, 0px) + 16px);
+}
+/* Main clears the phone bottom tab bar + safe area so charts, last rows and tabs stay uncovered. */
+#main {
+  padding-bottom: calc(24px + var(--dh-tabs-h, 0px));
 }
 /* Preflight's `* { padding: 0 }` outranks the footer's own :host padding, which is what clears the phone tab bar. */
 dashhq-footer {
   padding-bottom: var(--dh-tabs-h, 0px);
+}
+@media (max-width: 640px) {
+  html {
+    scroll-padding-bottom: calc(
+      var(--dh-tabs-h, calc(57px + env(safe-area-inset-bottom, 0px))) + 16px
+    );
+  }
+  #main {
+    padding-bottom: calc(24px + var(--dh-tabs-h, calc(57px + env(safe-area-inset-bottom, 0px))));
+  }
+  dashhq-footer {
+    padding-bottom: var(--dh-tabs-h, calc(57px + env(safe-area-inset-bottom, 0px)));
+  }
 }
 body {
   margin: 0;
@@ -1312,6 +1330,18 @@ button.rx-src--proof:hover {
   .rx-moref__panel[data-open],
   .rx-moref__panel[data-open][data-align='end'] {
     display: contents;
+  }
+  .rx-daterange > span:first-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .rx-daterange > button {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .rx-daterange [role='alert'] {
+    grid-column: 1 / -1;
   }
 }
 .rx-activef {

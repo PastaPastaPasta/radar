@@ -3,8 +3,8 @@ import { useDecentralizedOnly } from '@/data/health'
 import { PageFrame, useNetwork } from '@/features/entity'
 import { isDevnet } from '@/lib/network'
 import { Empty, Section, Unavailable, useAfterIdle } from '@/ui'
+import { deferred } from '@/ui/deferred'
 import type { ChartRangeSearch } from '@/lib/chart-range'
-import { PlatformCharts } from './Charts'
 import { ContractsCard, PollsCard, QuorumsCard } from './ChainFacts'
 import { EpochNow, useEpochClaim } from './EpochNow'
 import { RecentEpochs } from './Epochs'
@@ -16,6 +16,8 @@ import { QuickEntry } from './QuickEntry'
 import { useInView } from './use-in-view'
 import { Validators } from './Validators'
 import { Vitals } from './Vitals'
+
+const PlatformCharts = deferred(() => import('./Charts').then((m) => m.PlatformCharts))
 
 export interface PlatformHomePageProps {
   range?: ChartRangeSearch

@@ -308,6 +308,12 @@ describe('Platform Explorer’s validator filters on the Platform view @PE-22', 
     await user.clear(hash)
     await user.type(hash, `${'AB'.repeat(32)}{Enter}`)
     expect(filter).toHaveBeenLastCalledWith({ hash: 'ab'.repeat(32) })
+    const more = screen.getByRole('button', { name: /More filters/ })
+    expect(more).toHaveAttribute('aria-expanded', 'false')
+    await user.click(more)
+    expect(more).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('group', { name: 'Last block height' })).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Last block date' })).toBeInTheDocument()
   })
   it('says apart the filters that wait, that failed and that read a cut-short list', () => {
     render(

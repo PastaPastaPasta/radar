@@ -6,21 +6,9 @@ import { sdkQueries } from '@/data/sdk/queries'
 import type { DocumentDto } from '@/data/sdk/methods'
 import { Entity, IdentityRef, PageFrame, useNetwork } from '@/features/entity'
 import { isPlatformId } from '@/lib/base58'
-import {
-  Badge,
-  Card,
-  Empty,
-  Hash,
-  JsonView,
-  KeyValue,
-  LinkOut,
-  Skeleton,
-  Stat,
-  Tabs,
-  Time,
-} from '@/ui'
+import { Badge, Card, Empty, Hash, JsonView, KeyValue, LinkOut, Stat, Tabs, Time } from '@/ui'
 import { typeKeepsHistory, useContract } from '../contract/contract-data'
-import { SdkGate } from '../contract/SdkGate'
+import { RecordLoading, SdkGate } from '../contract/SdkGate'
 import { ProvenanceTab } from './ProvenanceTab'
 import { RevisionsTab } from './RevisionsTab'
 
@@ -73,6 +61,8 @@ export function DocumentPage({ contract, type, id, search }: DocumentPageProps) 
               facts:
                 data && data.revision !== null ? (
                   <Stat label={t`Revision`} value={String(data.revision)} />
+                ) : doc.isPending ? (
+                  <Stat label={t`Revision`} value="" loading />
                 ) : undefined,
             },
           }
@@ -90,7 +80,7 @@ export function DocumentPage({ contract, type, id, search }: DocumentPageProps) 
           body={<Hash value={id} display="wrap" copy={false} />}
         />
       ) : (
-        <SdkGate query={doc} skeleton={<Skeleton shape="block" height={220} />}>
+        <SdkGate query={doc} skeleton={<RecordLoading />}>
           {!data || !doc.data ? (
             <Empty
               kind="not-found"

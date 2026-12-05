@@ -320,7 +320,7 @@ export function DateRangeFilter({ label, from, to, onChange }: DateRangeFilterPr
   const field = (side: 'from' | 'to', text: string) => (
     <input
       type="date"
-      className="dh-input dh-input--sm w-36 max-w-full"
+      className="dh-input dh-input--sm w-36 max-w-full max-[640px]:col-span-full max-[640px]:w-full"
       value={draft[side]}
       min={side === 'to' && validDate(draft.from) ? draft.from : undefined}
       max={side === 'from' && validDate(draft.to) ? draft.to : undefined}
@@ -335,14 +335,21 @@ export function DateRangeFilter({ label, from, to, onChange }: DateRangeFilterPr
   const active = validDate(from) || validDate(to)
   return (
     <div
-      className={cx(FIELD_GROUP, active ? FIELD_GROUP_ON : FIELD_GROUP_OFF)}
+      className={cx(
+        'rx-daterange',
+        FIELD_GROUP,
+        'max-[640px]:grid max-[640px]:grid-cols-[minmax(0,1fr)_auto]',
+        active ? FIELD_GROUP_ON : FIELD_GROUP_OFF,
+      )}
       role="group"
       aria-label={label}
     >
       <span className="whitespace-nowrap font-[var(--dh-w-ui)]">{label}</span>
       {field('from', t`${label} from`)}
-      <span className="inline-flex items-center gap-2">
-        <span aria-hidden="true">–</span>
+      <span className="inline-flex items-center gap-2 max-[640px]:contents">
+        <span className="max-[640px]:hidden" aria-hidden="true">
+          –
+        </span>
         {field('to', t`${label} to`)}
       </span>
       {active || draft.from || draft.to ? (

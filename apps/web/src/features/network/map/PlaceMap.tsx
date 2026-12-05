@@ -33,7 +33,11 @@ const GUESS_PX = 820
 const MIN_RING_PX = 3
 
 function useWidth(ref: React.RefObject<Element | null>): number {
-  const [w, setW] = useState(GUESS_PX)
+  const [w, setW] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth <= 640
+      ? Math.max(280, window.innerWidth - 32)
+      : GUESS_PX,
+  )
   useEffect(() => {
     const el = ref.current
     if (!el) return
@@ -74,10 +78,19 @@ export function PlaceMap({
   const land = useWorldLand()
   const frame = useRef<HTMLDivElement>(null)
   const px = useWidth(frame)
-  const box = regionBox(region)
+  const narrow = px < 520
+  const box = useMemo(() => regionBox(region), [region])
+  // On phones the map frame is taller (1000 / 560) so the world isn't a thin strip and labels get vertical breathing room.
+  const viewBox = useMemo(() => {
+    if (!narrow) return box
+    const targetH = box.w * 0.56
+    if (targetH <= box.h) return box
+    const extraY = (targetH - box.h) / 2
+    return { x: box.x, y: box.y - extraY, w: box.w, h: targetH }
+  }, [narrow, box])
   const zoomed = region !== 'world'
   /** Map units per screen pixel. */
-  const unit = box.w / px
+  const unit = viewBox.w / px
   const scale = (zoomed ? 1.25 : 1) * (box.w / 1000)
   /** A disc's radius in map units: its area follows the count, down to the smallest size that stays visible. */
   const radius = (n: number) => discPx(n, unit, scale) * unit
@@ -92,7 +105,7 @@ export function PlaceMap({
       }),
     [places],
   )
-  const font = (px < 520 ? 11.5 : 12.5) * unit
+  const font = (narrow ? 9.5 : 12.5) * unit
   const placed = useMemo(() => {
     const labelWidth = (text: string): number => {
       let units = 0
@@ -125,17 +138,20 @@ export function PlaceMap({
     const widthById = new Map(boxes.map((b) => [b.id, b.w]))
     const pad = font * 0.25
     const inset = {
-      x: box.x + pad,
-      y: box.y + pad,
-      w: Math.max(0, box.w - 2 * pad),
-      h: Math.max(0, box.h - 2 * pad),
+      x: viewBox.x + pad,
+      y: viewBox.y + pad,
+      w: Math.max(0, viewBox.w - 2 * pad),
+      h: Math.max(0, viewBox.h - 2 * pad),
     }
-    const max = px < 520 ? Math.min(labels, 4) : labels
+    const max = narrow ? Math.min(labels, zoomed ? 4 : 3) : labels
     return new Map(
-      placeLabels(boxes, inset, max).map((l) => [l.id, { ...l, w: widthById.get(l.id) ?? 0 }]),
+      placeLabels(boxes, inset, max, { strictDiscs: narrow && !zoomed }).map((l) => [
+        l.id,
+        { ...l, w: widthById.get(l.id) ?? 0 },
+      ]),
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `box` follows `region`
-  }, [discs, region, scale, font, labels, px])
+  }, [discs, region, scale, font, labels, px, narrow, zoomed, viewBox])
 
   const tip = hover ? discs.find((d) => d.p.id === hover) : undefined
   const selectedDisc = selected ? discs.find((d) => d.p.id === selected) : undefined
@@ -187,7 +203,8 @@ export function PlaceMap({
       >
         <svg
           className="rx-pmap__svg"
-          viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`}
+          viewBox={`${viewBox.x} ${viewBox.y} ${viewBox.w} ${viewBox.h}`}
+          style={{ aspectRatio: `${String(viewBox.w)} / ${String(viewBox.h)}` }}
           role="img"
           aria-label={`${regionLabels[region]}. ${summary}`}
         >
@@ -275,10 +292,10 @@ export function PlaceMap({
           <p
             className="rx-pmap__tip"
             role="presentation"
-            data-below={tip.y - box.y < box.h * 0.3 ? '' : undefined}
+            data-below={tip.y - viewBox.y < viewBox.h * 0.3 ? '' : undefined}
             style={{
-              left: `${String(((tip.x - box.x) / box.w) * 100)}%`,
-              top: `${String(((tip.y - box.y) / box.h) * 100)}%`,
+              left: `${String(((tip.x - viewBox.x) / viewBox.w) * 100)}%`,
+              top: `${String(((tip.y - viewBox.y) / viewBox.h) * 100)}%`,
             }}
           >
             <b>{placeName(tip.p)}</b>

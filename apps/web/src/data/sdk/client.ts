@@ -5,7 +5,7 @@ import { healthRegistry } from '../health'
 import { queryLog } from '../query-log'
 import type { ProofMeta, Sourced } from '../envelope'
 import { getDapiTransport } from '../dapi-core/client'
-import { registerSdkReadyProbe } from '../query/loader'
+import { registerSdkReadyProbe, registerSdkWarmer } from '../query/loader'
 import type {
   SdkMethodName,
   SdkMethods,
@@ -44,8 +44,8 @@ export type SdkTransport = SdkWorkerApi & {
 }
 
 export interface SdkClient {
-  /** Start loading and connecting. Never awaited by UI. */
-  warm(net: NetworkId): void
+  /** Start loading and connecting. Never awaited by UI. Pass `immediate = true` when a route actively needs the SDK now. */
+  warm(net: NetworkId, immediate?: boolean): void
   state(net: NetworkId): SdkState
   /** What the worker reported when it connected to this network, or nothing before that. */
   info(net: NetworkId): SdkInfo | undefined
@@ -249,8 +249,12 @@ export function createSdkClient(deps: SdkClientDeps): SdkClient {
   }
 
   return {
-    warm(net) {
+    warm(net, immediate = false) {
       if (entry(net).state !== 'cold') return
+      if (immediate) {
+        ensure(net).catch(() => undefined)
+        return
+      }
       deps.whenIdle(() => {
         if (entry(net).state === 'cold') ensure(net).catch(() => undefined)
       })
@@ -423,6 +427,9 @@ export const sdk: SdkClient = createSdkClient({
 })
 
 registerSdkReadyProbe((net) => sdk.state(net) === 'ready')
+registerSdkWarmer((net) => {
+  sdk.warm(net, true)
+})
 
 // A changed setting reaches the worker only through a new one: it keeps each connection for the config it was made with.
 let appliedSettings = JSON.stringify(getSdkSettings())

@@ -425,18 +425,20 @@ export function placeLabels(
   boxes: readonly LabelBox[],
   bounds: { x: number; y: number; w: number; h: number },
   max: number,
+  options?: { strictDiscs?: boolean },
 ): PlacedLabel[] {
   const placed: (PlacedLabel & { w: number; h: number })[] = []
   const discs = boxes.map((o) => ({ id: o.id, r: o.r, box: disc(o) }))
   const minR = boxes.reduce((m, o) => Math.min(m, o.r), Infinity)
   const significant = discs.filter((o) => o.r > minR * 1.15)
+  const strictDiscs = options?.strictDiscs === true
   for (const b of boxes) {
     if (placed.length >= max) break
     const gap = b.r * 0.25 + b.h * 0.2
     const side = b.r + gap
     const diag = b.r * 0.72 + gap
-    const padX = b.h * 0.3
-    const padY = b.h * 0.2
+    const padX = b.h * 0.35
+    const padY = b.h * 0.25
     const tries: PlacedLabel[] = [
       { id: b.id, x: b.x + side, y: b.y - b.h / 2, anchor: 'start' },
       { id: b.id, x: b.x - side - b.w, y: b.y - b.h / 2, anchor: 'end' },
@@ -460,10 +462,10 @@ export function placeLabels(
         !avoid.some((o) => o.id !== b.id && overlaps(box, o.box))
       )
     }
-    // Prefer a spot clear of every disc; for major cities ringed by tiny dots, still avoid all significant discs.
+    // Prefer a spot clear of every disc; for major cities ringed by tiny dots, still avoid all significant discs unless strictDiscs is requested.
     const fit =
       tries.find((p) => fits(p, discs)) ??
-      (b.r > minR * 1.15 ? tries.find((p) => fits(p, significant)) : undefined)
+      (!strictDiscs && b.r > minR * 1.15 ? tries.find((p) => fits(p, significant)) : undefined)
     if (fit) placed.push({ ...fit, w: b.w, h: b.h })
   }
   return placed.map(({ id, x, y, anchor }) => ({ id, x, y, anchor }))

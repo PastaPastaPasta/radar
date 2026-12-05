@@ -738,6 +738,12 @@ button.rx-mrank__row[aria-pressed='true'] {
 }
 
 @media (max-width: 640px) {
+  .rx-mapboard {
+    gap: 10px;
+  }
+  .rx-maptools {
+    gap: 8px 12px;
+  }
   .rx-maptools .rx-search {
     flex-basis: 100%;
     max-width: none;
@@ -749,6 +755,13 @@ button.rx-mrank__row[aria-pressed='true'] {
   }
   .rx-pmap__tools {
     justify-content: flex-start;
+    margin-bottom: 6px;
+  }
+  .rx-pmap__key {
+    gap: 10px 12px;
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.4;
   }
   .rx-mapstage {
     margin-top: 2px;
