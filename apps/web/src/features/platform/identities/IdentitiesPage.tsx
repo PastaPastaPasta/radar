@@ -30,7 +30,9 @@ import {
   Unavailable,
 } from '@/ui'
 import { MoreFilters } from '@/ui/more-filters'
+import { useOwnScrollAnchoring } from '@/ui/infinite'
 import {
+  hasTimestamp,
   IDENTITY_TYPES,
   inDateRange,
   parseIdentitySort,
@@ -89,8 +91,12 @@ function IdentityList({ search }: { search: IdentitiesFilters }) {
   )
   const net = useNetwork()
   const setFilters = useSetFilters()
+  useOwnScrollAnchoring()
+  const listKey = [JSON.stringify(peIdentitiesQuery(search, 1)), search.from, search.to].join(
+    '\u0000',
+  )
   const list = usePeScroll({
-    listKey: [JSON.stringify(peIdentitiesQuery(search, 1)), search.from, search.to].join('\u0000'),
+    listKey,
     start: search.page,
     limit: search.limit,
     page: (page) => peQueries.identities(net, peIdentitiesQuery(search, page)),
@@ -105,22 +111,20 @@ function IdentityList({ search }: { search: IdentitiesFilters }) {
   )
   const scrollChain = useMemo(() => {
     if (!isCreatedSort) return list
-    const undated = new Set(
-      sortedRows
-        .filter(
-          (r) =>
-            !(typeof r.timestamp === 'number' && Number.isFinite(r.timestamp) && r.timestamp > 0),
-        )
-        .map((r) => r.identifier),
-    )
+    const undated = new Set(sortedRows.filter((r) => !hasTimestamp(r)).map((r) => r.identifier))
     const loadedParams = list.pages.filter((p) => p.data !== undefined).map((p) => p.param)
     const lastParam = loadedParams.at(-1)
+    // Track filter/sort identity, top page index/availability, and every non-tail page's settled row
+    // count so prepends (e.g. ?page=3 scrolling up) and top evictions re-anchor the moment rows arrive,
+    // while bottom appends don't yank the viewport past newly-loaded dated rows.
+    const nonTailSig = list.pages
+      .slice(0, -1)
+      .map((p) => `${String(p.param)}:${p.data ? String(p.data.data.items.length) : 'p'}`)
+      .join(',')
     return {
       before: list.before,
       restart: list.restart,
-      // Only re-anchor when pages are prepended or dropped at the top; appending below lets newly
-      // loaded dated rows slide in smoothly ahead of the trailing undated block.
-      version: `${String(list.pages[0]?.param ?? 1)}:${String(list.before.has)}`,
+      version: `${listKey}:${search.sort}:${String(list.pages[0]?.param ?? 1)}:${String(list.before.has)}:${nonTailSig}`,
       paramOf: (id: string) => {
         if (undated.has(id) && lastParam !== undefined) {
           return { param: lastParam, earlier: loadedParams.slice(0, -1) }
@@ -128,7 +132,7 @@ function IdentityList({ search }: { search: IdentitiesFilters }) {
         return list.paramOf(id)
       },
     }
-  }, [isCreatedSort, list, sortedRows])
+  }, [isCreatedSort, list, listKey, search.sort, sortedRows])
 
   const columns = useMemo<ColumnDef<PeIdentity>[]>(
     () => [

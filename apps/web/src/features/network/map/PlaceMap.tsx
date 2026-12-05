@@ -33,7 +33,11 @@ const GUESS_PX = 820
 const MIN_RING_PX = 3
 
 function useWidth(ref: React.RefObject<Element | null>): number {
-  const [w, setW] = useState(GUESS_PX)
+  const [w, setW] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth <= 640
+      ? Math.max(280, window.innerWidth - 32)
+      : GUESS_PX,
+  )
   useEffect(() => {
     const el = ref.current
     if (!el) return
@@ -75,7 +79,7 @@ export function PlaceMap({
   const frame = useRef<HTMLDivElement>(null)
   const px = useWidth(frame)
   const narrow = px < 520
-  const box = regionBox(region)
+  const box = useMemo(() => regionBox(region), [region])
   // On phones the map frame is taller (1000 / 560) so the world isn't a thin strip and labels get vertical breathing room.
   const viewBox = useMemo(() => {
     if (!narrow) return box
@@ -200,6 +204,7 @@ export function PlaceMap({
         <svg
           className="rx-pmap__svg"
           viewBox={`${viewBox.x} ${viewBox.y} ${viewBox.w} ${viewBox.h}`}
+          style={{ aspectRatio: `${String(viewBox.w)} / ${String(viewBox.h)}` }}
           role="img"
           aria-label={`${regionLabels[region]}. ${summary}`}
         >

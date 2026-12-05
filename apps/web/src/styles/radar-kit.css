@@ -83,11 +83,6 @@
 .rx-stat__value .rx-amt--compact {
   flex-wrap: wrap;
 }
-.rx-stat__value .rx-amt--compact .rx-amt__main {
-  display: inline-flex;
-  align-items: baseline;
-  white-space: nowrap;
-}
 .rx-stat__value .rx-amt--compact .rx-u {
   flex: none;
 }
@@ -1179,6 +1174,7 @@ button.rx-srcline:hover {
   min-width: 0;
   overflow-x: auto;
   scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--cut-start) var(--cut-end);
   scrollbar-width: none;
   /* Where the rail has more beyond an edge, the first --cut px are fully hidden: the chevron sits there on the page
      ground, beside the links, and a link is never drawn under it. The fade follows the cut. */
@@ -1194,14 +1190,13 @@ button.rx-srcline:hover {
 }
 .rx-secrail li {
   scroll-snap-align: start;
-  transition: opacity 120ms ease;
 }
 .rx-secrail li[data-clipped='true'] {
-  opacity: 0;
+  clip-path: inset(100%);
   pointer-events: none;
 }
 .rx-secrail li[data-clipped='true']:focus-within {
-  opacity: 1;
+  clip-path: none;
   pointer-events: auto;
 }
 .rx-secrail > nav::-webkit-scrollbar {

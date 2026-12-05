@@ -9,7 +9,7 @@ export {
   type NumericRange,
 } from '@/data/query/prefetch/p-id'
 
-const hasTimestamp = (row: PeIdentity): row is PeIdentity & { timestamp: number } =>
+export const hasTimestamp = (row: PeIdentity): row is PeIdentity & { timestamp: number } =>
   typeof row.timestamp === 'number' && Number.isFinite(row.timestamp) && row.timestamp > 0
 
 /**

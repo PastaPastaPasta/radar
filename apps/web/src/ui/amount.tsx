@@ -79,12 +79,12 @@ export function Amount({
     >
       {usdFirst && rate !== undefined && duffs !== undefined ? (
         <>
-          <span className="rx-amt__main">{formatFiat(duffs, rate, signed)}</span>
+          {formatFiat(duffs, rate, signed)}
           <span className="rx-fiat">({dash})</span>
         </>
       ) : (
         <>
-          <span className="rx-amt__main">{dash}</span>
+          {dash}
           {fiat && rate !== undefined && duffs !== undefined ? (
             <span className="rx-fiat"> {formatFiat(duffs, rate)}</span>
           ) : null}
