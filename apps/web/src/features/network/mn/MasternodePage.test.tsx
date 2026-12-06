@@ -452,7 +452,7 @@ describe('Masternode page', () => {
       expect(card).not.toHaveTextContent('last 30 days')
       await waitFor(() =>
         expect(card).toHaveTextContent(
-          'It has 17 days of rewards, so it isn’t ranked over 30 days yet.',
+          'It registered 17 days ago, so it isn’t ranked over 30 days yet.',
         ),
       )
       expect(card).not.toHaveTextContent('Over the last 30 days')
@@ -468,20 +468,52 @@ describe('Masternode page', () => {
       expect(card).toHaveTextContent('0 of 28 turns, last 30 days')
     })
 
-    it('names one day and the first day of a record', async () => {
-      expect(await withHistory({ history_days: 1, since: 1_795_003_200 })).toHaveTextContent(
-        'Since 18 Nov (1 day)',
+    describe('under two days', () => {
+      const SINCE = Date.UTC(2026, 11, 5, 20)
+      afterEach(() => vi.useRealTimers())
+
+      it('gives the time since registration, not “today”, for a node registered the evening before', async () => {
+        vi.useFakeTimers({ toFake: ['Date'], now: SINCE + 14 * 3_600_000 })
+        const card = await withHistory({ history_days: 0, since: SINCE / 1000 })
+        expect(card).toHaveTextContent(/Since \d+ Dec \(14 h\)/)
+        expect(card).not.toHaveTextContent('today')
+        await waitFor(() =>
+          expect(card).toHaveTextContent(
+            'It registered less than a day ago, so it isn’t ranked over 30 days yet.',
+          ),
+        )
+      })
+
+      it('gives days and hours past the first day', async () => {
+        vi.useFakeTimers({ toFake: ['Date'], now: SINCE + 30 * 3_600_000 })
+        const card = await withHistory({ history_days: 1, since: SINCE / 1000 })
+        expect(card).toHaveTextContent(/Since \d+ Dec \(1 d 6 h\)/)
+        await waitFor(() =>
+          expect(card).toHaveTextContent(
+            'It registered 1 day ago, so it isn’t ranked over 30 days yet.',
+          ),
+        )
+      })
+    })
+
+    it('counts days from the second day on', async () => {
+      expect(await withHistory({ history_days: 2, since: 1_795_003_200 })).toHaveTextContent(
+        'Since 18 Nov (2 days)',
       )
     })
 
-    it('says when a record started today', async () => {
-      const card = await withHistory({ history_days: 0, since: 1_795_003_200 })
-      expect(card).toHaveTextContent('Since 18 Nov (today)')
-      await waitFor(() =>
-        expect(card).toHaveTextContent(
-          'It was registered today, so it isn’t ranked over 30 days yet.',
-        ),
-      )
+    it.each([
+      [29, [], ['Last 30 days', 'Last 90 days', 'Last 365 days']],
+      [30, ['Last 30 days'], ['Last 90 days', 'Last 365 days']],
+      [89, ['Last 30 days'], ['Last 90 days', 'Last 365 days']],
+      [90, ['Last 30 days', 'Last 90 days'], ['Last 365 days']],
+      [364, ['Last 30 days', 'Last 90 days'], ['Last 365 days', 'Since epoch 34']],
+      [365, ['Last 30 days', 'Last 90 days', 'Last 365 days', 'Since epoch 34'], []],
+    ])('shows the right windows at %i days', async (days, shown, hidden) => {
+      const card = await withHistory({ history_days: days, since: 1_760_000_000 })
+      for (const text of shown) expect(card).toHaveTextContent(text)
+      for (const text of hidden) expect(card).not.toHaveTextContent(text)
+      if (days < 365) expect(card).toHaveTextContent(`(${days} days)`)
     })
 
     it('does not rank a record under 30 days over 30 days when its start is unknown', async () => {
@@ -495,7 +527,7 @@ describe('Masternode page', () => {
       expect(card).toHaveTextContent('Since epoch 34')
       await waitFor(() =>
         expect(card).toHaveTextContent(
-          'It has 17 days of rewards, so it isn’t ranked over 30 days yet.',
+          'It registered 17 days ago, so it isn’t ranked over 30 days yet.',
         ),
       )
       expect(card).not.toHaveTextContent('Over the last 30 days')

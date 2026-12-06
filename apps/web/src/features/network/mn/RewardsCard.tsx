@@ -8,7 +8,7 @@ import type { SourceStamp } from '@/data/envelope'
 import { peQueries } from '@/data/pe/queries'
 import { radarQueries } from '@/data/radar/queries'
 import type { RadarMasternodeDetail, RadarPlatform } from '@/data/radar/schemas'
-import { formatDate, formatInt, formatNumber, formatPercent } from '@/lib/format'
+import { formatDate, formatDuration, formatInt, formatNumber, formatPercent } from '@/lib/format'
 import { Amount, Card, Chart, Empty, KeyValue, Stat, Stats, Time } from '@/ui'
 import type { MnContext } from './mn-context'
 import { coversWindow, dash, historyShorterThan, shareOfBlocks, spreadOf } from './platform-math'
@@ -148,8 +148,8 @@ export function RewardsCard({
                   label:
                     !young || sinceDay === null
                       ? t`Since epoch ${formatInt(p.first_epoch ?? 0)}`
-                      : young.days < 1
-                        ? t`Since ${sinceDay} (today)`
+                      : young.days < 2 && young.since !== null
+                        ? t`Since ${sinceDay} (${formatDuration(Date.now() - young.since)})`
                         : plural(young.days, {
                             one: `Since ${sinceDay} (# day)`,
                             other: `Since ${sinceDay} (# days)`,
@@ -332,11 +332,11 @@ function RankStrip({ platform, p }: { platform: RadarPlatform; p: Rewards }) {
           ? t`It earned more than ${formatPercent(below / values.length, 0)} of the ${formatInt(values.length)} evonodes that proposed blocks last epoch; the median is ${formatNumber(dash(spread.p50), { maximumFractionDigits: 2 })} DASH.`
           : t`It proposed no blocks last epoch.`}{' '}
         {short && short.days < 1
-          ? t`It was registered today, so it isn’t ranked over 30 days yet.`
+          ? t`It registered less than a day ago, so it isn’t ranked over 30 days yet.`
           : short
             ? plural(short.days, {
-                one: 'It has # day of rewards, so it isn’t ranked over 30 days yet.',
-                other: 'It has # days of rewards, so it isn’t ranked over 30 days yet.',
+                one: 'It registered # day ago, so it isn’t ranked over 30 days yet.',
+                other: 'It registered # days ago, so it isn’t ranked over 30 days yet.',
               })
             : p.d30_percentile != null && p.d30_of != null
               ? t`Over the last 30 days, more than ${formatPercent(p.d30_percentile, 0)} of all ${formatInt(p.d30_of)} enabled evonodes.`

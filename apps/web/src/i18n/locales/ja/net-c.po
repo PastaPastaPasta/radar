@@ -46,8 +46,8 @@ msgid "{0, plural, one {# withdrawal} other {# withdrawals}}{1}, "
 msgstr "{0, plural, other {出金 # 件}}{1}, "
 
 #. placeholder {0}: short.days
-msgid "{0, plural, one {It has # day of rewards, so it isn’t ranked over 30 days yet.} other {It has # days of rewards, so it isn’t ranked over 30 days yet.}}"
-msgstr "{0, plural, other {報酬の記録はまだ # 日分のため、30 日間の順位はまだありません。}}"
+msgid "{0, plural, one {It registered # day ago, so it isn’t ranked over 30 days yet.} other {It registered # days ago, so it isn’t ranked over 30 days yet.}}"
+msgstr "{0, plural, other {# 日前に登録されたため、30 日間の順位はまだありません。}}"
 
 #. placeholder {0}: young.days
 msgid "{0, plural, one {Since {sinceDay} (# day)} other {Since {sinceDay} (# days)}}"
@@ -571,8 +571,8 @@ msgstr "ブロックの提案なし"
 msgid "It proposed no blocks last epoch."
 msgstr "前エポックはブロックを提案していません。"
 
-msgid "It was registered today, so it isn’t ranked over 30 days yet."
-msgstr "本日登録されたため、30 日間の順位はまだありません。"
+msgid "It registered less than a day ago, so it isn’t ranked over 30 days yet."
+msgstr "登録から 1 日未満のため、30 日間の順位はまだありません。"
 
 msgid "its identity’s balance, read"
 msgstr "アイデンティティの残高、読み取り済み"
@@ -1254,8 +1254,9 @@ msgstr "ブロック割合"
 msgid "Show on map"
 msgstr "地図で表示"
 
-msgid "Since {sinceDay} (today)"
-msgstr "{sinceDay} 以降（本日）"
+#. placeholder {0}: formatDuration(Date.now() - young.since)
+msgid "Since {sinceDay} ({0})"
+msgstr "{sinceDay} 以降（{0}）"
 
 #. placeholder {0}: formatInt(p.first_epoch ?? 0)
 msgid "Since epoch {0}"
