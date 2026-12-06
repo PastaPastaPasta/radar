@@ -57,7 +57,7 @@ export function RewardsCard({
   const watched = p.watched?.find((w) => w.coverage >= 0.8 && w.expected != null)
   const short = historyShorterThan(p, 30)
   const young = historyShorterThan(p, 365)
-  const sinceDay = young ? shortDay(young.since) : ''
+  const sinceDay = young?.since != null ? shortDay(young.since) : null
   const windows = [
     { days: 30, label: t`Last 30 days`, value: totals.d30 },
     { days: 90, label: t`Last 90 days`, value: totals.d90 },
@@ -145,14 +145,15 @@ export function RewardsCard({
               items={[
                 ...windows.map((w) => ({ label: w.label, value: money(w.value) })),
                 {
-                  label: !young
-                    ? t`Since epoch ${formatInt(p.first_epoch ?? 0)}`
-                    : young.days < 1
-                      ? t`Since ${sinceDay} (today)`
-                      : plural(young.days, {
-                          one: `Since ${sinceDay} (# day)`,
-                          other: `Since ${sinceDay} (# days)`,
-                        }),
+                  label:
+                    !young || sinceDay === null
+                      ? t`Since epoch ${formatInt(p.first_epoch ?? 0)}`
+                      : young.days < 1
+                        ? t`Since ${sinceDay} (today)`
+                        : plural(young.days, {
+                            one: `Since ${sinceDay} (# day)`,
+                            other: `Since ${sinceDay} (# days)`,
+                          }),
                   value: <Amount value={totals.lifetime} kind="credits" />,
                   hint: plural(totals.epochs_paid ?? 0, {
                     one: '# epoch paid',
@@ -236,9 +237,10 @@ export function RewardsCard({
                   ? [
                       {
                         label: t`Missed turns Radar saw`,
-                        value: short
-                          ? t`${formatInt(p.turns_30d.missed)} of ${formatInt(p.turns_30d.turns)} turns, since ${sinceDay}`
-                          : t`${formatInt(p.turns_30d.missed)} of ${formatInt(p.turns_30d.turns)} turns, last 30 days`,
+                        value:
+                          short && sinceDay !== null
+                            ? t`${formatInt(p.turns_30d.missed)} of ${formatInt(p.turns_30d.turns)} turns, since ${sinceDay}`
+                            : t`${formatInt(p.turns_30d.missed)} of ${formatInt(p.turns_30d.turns)} turns, last 30 days`,
                       },
                     ]
                   : []),

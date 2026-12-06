@@ -138,7 +138,7 @@ describe('reward history windows', () => {
       since: 1_000,
     })
     expect(historyShorterThan({ history_days: 30, since: 1_000 }, 30)).toBeNull()
-    expect(historyShorterThan({ history_days: 17, since: null }, 30)).toBeNull()
+    expect(historyShorterThan({ history_days: 17 }, 30)).toEqual({ days: 17, since: null })
     expect(historyShorterThan({}, 30)).toBeNull()
   })
 })

@@ -484,6 +484,23 @@ describe('Masternode page', () => {
       )
     })
 
+    it('does not rank a record under 30 days over 30 days when its start is unknown', async () => {
+      const card = await withHistory({
+        history_days: 17,
+        since: null,
+        d30_percentile: 0.5,
+        d30_of: 300,
+      })
+      expect(card).not.toHaveTextContent(/Last (30|90|365) days/)
+      expect(card).toHaveTextContent('Since epoch 34')
+      await waitFor(() =>
+        expect(card).toHaveTextContent(
+          'It has 17 days of rewards, so it isn’t ranked over 30 days yet.',
+        ),
+      )
+      expect(card).not.toHaveTextContent('Over the last 30 days')
+    })
+
     it('keeps every window and the 30-day wording when the backend gives no history length', async () => {
       const card = await withHistory({ history_days: undefined, since: undefined })
       expect(card).toHaveTextContent('Last 30 days')
