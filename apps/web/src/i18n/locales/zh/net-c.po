@@ -46,8 +46,8 @@ msgid "{0, plural, one {# withdrawal} other {# withdrawals}}{1}, "
 msgstr "{0, plural, other {# 笔提现}}{1}，"
 
 #. placeholder {0}: short.days
-msgid "{0, plural, one {It has # day of rewards, so it isn’t ranked over 30 days yet.} other {It has # days of rewards, so it isn’t ranked over 30 days yet.}}"
-msgstr "{0, plural, other {奖励记录仅有 # 天，暂不参与 30 天排名。}}"
+msgid "{0, plural, one {It registered # day ago, so it isn’t ranked over 30 days yet.} other {It registered # days ago, so it isn’t ranked over 30 days yet.}}"
+msgstr "{0, plural, other {# 天前注册，暂不参与 30 天排名。}}"
 
 #. placeholder {0}: young.days
 msgid "{0, plural, one {Since {sinceDay} (# day)} other {Since {sinceDay} (# days)}}"
@@ -571,8 +571,8 @@ msgstr "它没有提议区块"
 msgid "It proposed no blocks last epoch."
 msgstr "它在上一纪元没有提议区块。"
 
-msgid "It was registered today, so it isn’t ranked over 30 days yet."
-msgstr "今天刚注册，暂不参与 30 天排名。"
+msgid "It registered less than a day ago, so it isn’t ranked over 30 days yet."
+msgstr "注册不到一天，暂不参与 30 天排名。"
 
 msgid "its identity’s balance, read"
 msgstr "其身份的余额，已读取"
@@ -1254,8 +1254,9 @@ msgstr "区块占比"
 msgid "Show on map"
 msgstr "在地图上显示"
 
-msgid "Since {sinceDay} (today)"
-msgstr "自 {sinceDay} 起（今天）"
+#. placeholder {0}: formatDuration(Date.now() - young.since)
+msgid "Since {sinceDay} ({0})"
+msgstr "自 {sinceDay} 起（{0}）"
 
 #. placeholder {0}: formatInt(p.first_epoch ?? 0)
 msgid "Since epoch {0}"

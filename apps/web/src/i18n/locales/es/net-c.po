@@ -46,8 +46,8 @@ msgid "{0, plural, one {# withdrawal} other {# withdrawals}}{1}, "
 msgstr "{0, plural, one {# retiro} other {# retiros}}{1}, "
 
 #. placeholder {0}: short.days
-msgid "{0, plural, one {It has # day of rewards, so it isn’t ranked over 30 days yet.} other {It has # days of rewards, so it isn’t ranked over 30 days yet.}}"
-msgstr "{0, plural, one {Solo # día de recompensas, así que aún no se clasifica en 30 días.} other {Solo # días de recompensas, así que aún no se clasifica en 30 días.}}"
+msgid "{0, plural, one {It registered # day ago, so it isn’t ranked over 30 days yet.} other {It registered # days ago, so it isn’t ranked over 30 days yet.}}"
+msgstr "{0, plural, one {Se registró hace # día, así que aún no se clasifica en 30 días.} other {Se registró hace # días, así que aún no se clasifica en 30 días.}}"
 
 #. placeholder {0}: young.days
 msgid "{0, plural, one {Since {sinceDay} (# day)} other {Since {sinceDay} (# days)}}"
@@ -571,8 +571,8 @@ msgstr "no propuso ningún bloque"
 msgid "It proposed no blocks last epoch."
 msgstr "No propuso ningún bloque en la última época."
 
-msgid "It was registered today, so it isn’t ranked over 30 days yet."
-msgstr "Se registró hoy, así que aún no se clasifica en 30 días."
+msgid "It registered less than a day ago, so it isn’t ranked over 30 days yet."
+msgstr "Se registró hace menos de un día, así que aún no se clasifica en 30 días."
 
 msgid "its identity’s balance, read"
 msgstr "el saldo de su identidad, leído"
@@ -1254,8 +1254,9 @@ msgstr "Proporción de bloques"
 msgid "Show on map"
 msgstr "Mostrar en el mapa"
 
-msgid "Since {sinceDay} (today)"
-msgstr "Desde el {sinceDay} (hoy)"
+#. placeholder {0}: formatDuration(Date.now() - young.since)
+msgid "Since {sinceDay} ({0})"
+msgstr "Desde el {sinceDay} ({0})"
 
 #. placeholder {0}: formatInt(p.first_epoch ?? 0)
 msgid "Since epoch {0}"

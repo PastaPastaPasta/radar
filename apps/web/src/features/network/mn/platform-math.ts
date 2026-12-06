@@ -136,11 +136,11 @@ export function withdrawalOf(doc: {
   }
 }
 
-/** Whether Radar's reward record spans a whole `days`-day window; a missing `history_days` (an older backend) does. */
+/** Whether an evonode registered at least `days` days ago, so a `days`-day window is whole; a missing `history_days` (an older backend) counts as yes. */
 export const coversWindow = (historyDays: number | null | undefined, days: number): boolean =>
   historyDays == null || historyDays >= days
 
-/** How many days an evonode's reward record spans, and where it starts if known, when that is shorter than `days`. */
+/** How many whole days ago an evonode registered, and when if known, when that is fewer than `days`. */
 export function historyShorterThan(
   p: { history_days?: number | null; since?: number | null },
   days: number,
