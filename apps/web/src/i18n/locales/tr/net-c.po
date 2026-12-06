@@ -49,7 +49,7 @@ msgstr "{0, plural, one {# çekim} other {# çekim}}{1}, "
 msgid "{0, plural, one {It has # day of rewards, so it isn’t ranked over 30 days yet.} other {It has # days of rewards, so it isn’t ranked over 30 days yet.}}"
 msgstr "{0, plural, one {Yalnızca # günlük ödül kaydı var, bu yüzden henüz 30 günlük sıralamada yok.} other {Yalnızca # günlük ödül kaydı var, bu yüzden henüz 30 günlük sıralamada yok.}}"
 
-#. placeholder {0}: short.days
+#. placeholder {0}: young.days
 msgid "{0, plural, one {Since {sinceDay} (# day)} other {Since {sinceDay} (# days)}}"
 msgstr "{0, plural, one {{sinceDay} tarihinden beri (# gün)} other {{sinceDay} tarihinden beri (# gün)}}"
 
@@ -1250,6 +1250,9 @@ msgstr "Blok payı"
 
 msgid "Show on map"
 msgstr "Haritada göster"
+
+msgid "Since {sinceDay} (today)"
+msgstr "{sinceDay} tarihinden beri (bugün)"
 
 #. placeholder {0}: formatInt(p.first_epoch ?? 0)
 msgid "Since epoch {0}"

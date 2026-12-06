@@ -140,12 +140,12 @@ export function withdrawalOf(doc: {
 export const coversWindow = (historyDays: number | null | undefined, days: number): boolean =>
   historyDays == null || historyDays >= days
 
-/** An evonode's reward record when it is younger than 30 days, so 30-day figures would only be its lifetime. */
-export function shortHistory(p: {
-  history_days?: number | null
-  since?: number | null
-}): { days: number; since: number } | null {
-  return p.history_days != null && p.since != null && !coversWindow(p.history_days, 30)
+/** Where an evonode's reward record starts and how many days it spans, when that is shorter than `days`. */
+export function historyShorterThan(
+  p: { history_days?: number | null; since?: number | null },
+  days: number,
+): { days: number; since: number } | null {
+  return p.history_days != null && p.since != null && !coversWindow(p.history_days, days)
     ? { days: p.history_days, since: p.since }
     : null
 }

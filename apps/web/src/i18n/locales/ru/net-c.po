@@ -49,7 +49,7 @@ msgstr "{0, plural, one {# вывод} few {# вывода} many {# выводо
 msgid "{0, plural, one {It has # day of rewards, so it isn’t ranked over 30 days yet.} other {It has # days of rewards, so it isn’t ranked over 30 days yet.}}"
 msgstr "{0, plural, one {Награды только за # день, поэтому рейтинга за 30 дней пока нет.} few {Награды только за # дня, поэтому рейтинга за 30 дней пока нет.} many {Награды только за # дней, поэтому рейтинга за 30 дней пока нет.} other {Награды только за # дня, поэтому рейтинга за 30 дней пока нет.}}"
 
-#. placeholder {0}: short.days
+#. placeholder {0}: young.days
 msgid "{0, plural, one {Since {sinceDay} (# day)} other {Since {sinceDay} (# days)}}"
 msgstr "{0, plural, one {С {sinceDay} (# день)} few {С {sinceDay} (# дня)} many {С {sinceDay} (# дней)} other {С {sinceDay} (# дня)}}"
 
@@ -1250,6 +1250,9 @@ msgstr "Доля блоков"
 
 msgid "Show on map"
 msgstr "Показать на карте"
+
+msgid "Since {sinceDay} (today)"
+msgstr "С {sinceDay} (сегодня)"
 
 #. placeholder {0}: formatInt(p.first_epoch ?? 0)
 msgid "Since epoch {0}"

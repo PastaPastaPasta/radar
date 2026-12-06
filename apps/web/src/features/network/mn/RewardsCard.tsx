@@ -11,7 +11,7 @@ import type { RadarMasternodeDetail, RadarPlatform } from '@/data/radar/schemas'
 import { formatDate, formatInt, formatNumber, formatPercent } from '@/lib/format'
 import { Amount, Card, Chart, Empty, KeyValue, Stat, Stats, Time } from '@/ui'
 import type { MnContext } from './mn-context'
-import { coversWindow, dash, shareOfBlocks, shortHistory, spreadOf } from './platform-math'
+import { coversWindow, dash, historyShorterThan, shareOfBlocks, spreadOf } from './platform-math'
 
 type Rewards = NonNullable<RadarMasternodeDetail['platform_rewards']>
 
@@ -55,8 +55,9 @@ export function RewardsCard({
       ? returns.annual_yield + p.annual_yield
       : null
   const watched = p.watched?.find((w) => w.coverage >= 0.8 && w.expected != null)
-  const short = shortHistory(p)
-  const sinceDay = short ? shortDay(short.since) : ''
+  const short = historyShorterThan(p, 30)
+  const young = historyShorterThan(p, 365)
+  const sinceDay = young ? shortDay(young.since) : ''
   const windows = [
     { days: 30, label: t`Last 30 days`, value: totals.d30 },
     { days: 90, label: t`Last 90 days`, value: totals.d90 },
@@ -144,12 +145,14 @@ export function RewardsCard({
               items={[
                 ...windows.map((w) => ({ label: w.label, value: money(w.value) })),
                 {
-                  label: short
-                    ? plural(short.days, {
-                        one: `Since ${sinceDay} (# day)`,
-                        other: `Since ${sinceDay} (# days)`,
-                      })
-                    : t`Since epoch ${formatInt(p.first_epoch ?? 0)}`,
+                  label: !young
+                    ? t`Since epoch ${formatInt(p.first_epoch ?? 0)}`
+                    : young.days < 1
+                      ? t`Since ${sinceDay} (today)`
+                      : plural(young.days, {
+                          one: `Since ${sinceDay} (# day)`,
+                          other: `Since ${sinceDay} (# days)`,
+                        }),
                   value: <Amount value={totals.lifetime} kind="credits" />,
                   hint: plural(totals.epochs_paid ?? 0, {
                     one: '# epoch paid',
@@ -287,7 +290,7 @@ function RankStrip({ platform, p }: { platform: RadarPlatform; p: Rewards }) {
   const H = 44
   const x = (v: bigint) => (Number(v) / Number(max || 1n)) * (W - 6) + 3
   const below = values.filter((v) => v < mine).length
-  const short = shortHistory(p)
+  const short = historyShorterThan(p, 30)
   return (
     <div data-rank-strip>
       <h4 className="rx-sm rx-dim">{t`Where it sits`}</h4>

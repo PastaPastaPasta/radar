@@ -440,7 +440,12 @@ describe('Masternode page', () => {
     }
 
     it('names the days and start of a record under 30 days instead of 30-day figures', async () => {
-      const card = await withHistory({ history_days: 17, since: 1_795_003_200 })
+      const card = await withHistory({
+        history_days: 17,
+        since: 1_795_003_200,
+        d30_percentile: 0.5,
+        d30_of: 300,
+      })
       expect(card).toHaveTextContent('Since 18 Nov (17 days)')
       expect(card).toHaveTextContent('0 of 28 turns, since 18 Nov')
       expect(card).not.toHaveTextContent(/Last (30|90|365) days/)
@@ -457,6 +462,27 @@ describe('Masternode page', () => {
       const card = await withHistory({ history_days: 42, since: 1_792_843_200 })
       expect(card).toHaveTextContent('Last 30 days')
       expect(card).not.toHaveTextContent(/Last (90|365) days/)
+      expect(card).toHaveTextContent('Since 24 Oct (42 days)')
+      expect(card).not.toHaveTextContent('Since epoch 34')
+      expect(card).toHaveTextContent('0 of 28 turns, last 30 days')
+    })
+
+    it('names one day and the first day of a record', async () => {
+      expect(await withHistory({ history_days: 1, since: 1_795_003_200 })).toHaveTextContent(
+        'Since 18 Nov (1 day)',
+      )
+    })
+
+    it('says a record that started today did', async () => {
+      expect(await withHistory({ history_days: 0, since: 1_795_003_200 })).toHaveTextContent(
+        'Since 18 Nov (today)',
+      )
+    })
+
+    it('keeps every window and the 30-day wording when the backend gives no history length', async () => {
+      const card = await withHistory({ history_days: undefined, since: undefined })
+      expect(card).toHaveTextContent('Last 30 days')
+      expect(card).toHaveTextContent('Last 365 days')
       expect(card).toHaveTextContent('Since epoch 34')
       expect(card).toHaveTextContent('0 of 28 turns, last 30 days')
     })

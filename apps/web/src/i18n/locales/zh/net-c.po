@@ -49,7 +49,7 @@ msgstr "{0, plural, other {# 笔提现}}{1}，"
 msgid "{0, plural, one {It has # day of rewards, so it isn’t ranked over 30 days yet.} other {It has # days of rewards, so it isn’t ranked over 30 days yet.}}"
 msgstr "{0, plural, other {奖励记录仅有 # 天，暂不参与 30 天排名。}}"
 
-#. placeholder {0}: short.days
+#. placeholder {0}: young.days
 msgid "{0, plural, one {Since {sinceDay} (# day)} other {Since {sinceDay} (# days)}}"
 msgstr "{0, plural, other {自 {sinceDay} 起（# 天）}}"
 
@@ -1250,6 +1250,9 @@ msgstr "区块占比"
 
 msgid "Show on map"
 msgstr "在地图上显示"
+
+msgid "Since {sinceDay} (today)"
+msgstr "自 {sinceDay} 起（今天）"
 
 #. placeholder {0}: formatInt(p.first_epoch ?? 0)
 msgid "Since epoch {0}"

@@ -49,7 +49,7 @@ msgstr "{0, plural, other {出金 # 件}}{1}, "
 msgid "{0, plural, one {It has # day of rewards, so it isn’t ranked over 30 days yet.} other {It has # days of rewards, so it isn’t ranked over 30 days yet.}}"
 msgstr "{0, plural, other {報酬の記録はまだ # 日分のため、30 日間の順位はまだありません。}}"
 
-#. placeholder {0}: short.days
+#. placeholder {0}: young.days
 msgid "{0, plural, one {Since {sinceDay} (# day)} other {Since {sinceDay} (# days)}}"
 msgstr "{0, plural, other {{sinceDay} 以降（# 日間）}}"
 
@@ -1250,6 +1250,9 @@ msgstr "ブロック割合"
 
 msgid "Show on map"
 msgstr "地図で表示"
+
+msgid "Since {sinceDay} (today)"
+msgstr "{sinceDay} 以降（本日）"
 
 #. placeholder {0}: formatInt(p.first_epoch ?? 0)
 msgid "Since epoch {0}"

@@ -49,7 +49,7 @@ msgstr "{0, plural, one {# Auszahlung} other {# Auszahlungen}}{1}, "
 msgid "{0, plural, one {It has # day of rewards, so it isn’t ranked over 30 days yet.} other {It has # days of rewards, so it isn’t ranked over 30 days yet.}}"
 msgstr "{0, plural, one {Belohnungen erst seit # Tag, daher noch kein Rang über 30 Tage.} other {Belohnungen erst seit # Tagen, daher noch kein Rang über 30 Tage.}}"
 
-#. placeholder {0}: short.days
+#. placeholder {0}: young.days
 msgid "{0, plural, one {Since {sinceDay} (# day)} other {Since {sinceDay} (# days)}}"
 msgstr "{0, plural, one {Seit {sinceDay} (# Tag)} other {Seit {sinceDay} (# Tage)}}"
 
@@ -1250,6 +1250,9 @@ msgstr "Anteil der Blöcke"
 
 msgid "Show on map"
 msgstr "Auf der Karte zeigen"
+
+msgid "Since {sinceDay} (today)"
+msgstr "Seit {sinceDay} (heute)"
 
 #. placeholder {0}: formatInt(p.first_epoch ?? 0)
 msgid "Since epoch {0}"

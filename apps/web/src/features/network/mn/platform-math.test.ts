@@ -6,7 +6,7 @@ import {
   payoutIn,
   rankIn,
   shareOfBlocks,
-  shortHistory,
+  historyShorterThan,
   spreadOf,
   withdrawalOf,
   type Finalized,
@@ -124,11 +124,21 @@ describe('reward history windows', () => {
     expect(coversWindow(null, 365)).toBe(true)
   })
 
-  it('is short under 30 days with a start, and not otherwise', () => {
-    expect(shortHistory({ history_days: 17, since: 1_000 })).toEqual({ days: 17, since: 1_000 })
-    expect(shortHistory({ history_days: 0, since: 1_000 })).toEqual({ days: 0, since: 1_000 })
-    expect(shortHistory({ history_days: 30, since: 1_000 })).toBeNull()
-    expect(shortHistory({ history_days: 17, since: null })).toBeNull()
-    expect(shortHistory({})).toBeNull()
+  it('gives the start and length of a record shorter than the window, and nothing otherwise', () => {
+    expect(historyShorterThan({ history_days: 17, since: 1_000 }, 30)).toEqual({
+      days: 17,
+      since: 1_000,
+    })
+    expect(historyShorterThan({ history_days: 0, since: 1_000 }, 30)).toEqual({
+      days: 0,
+      since: 1_000,
+    })
+    expect(historyShorterThan({ history_days: 42, since: 1_000 }, 365)).toEqual({
+      days: 42,
+      since: 1_000,
+    })
+    expect(historyShorterThan({ history_days: 30, since: 1_000 }, 30)).toBeNull()
+    expect(historyShorterThan({ history_days: 17, since: null }, 30)).toBeNull()
+    expect(historyShorterThan({}, 30)).toBeNull()
   })
 })
