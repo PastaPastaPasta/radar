@@ -45,6 +45,14 @@ msgstr "{0, plural, other {Hyphen の記録に特殊トランザクション # �
 msgid "{0, plural, one {# withdrawal} other {# withdrawals}}{1}, "
 msgstr "{0, plural, other {出金 # 件}}{1}, "
 
+#. placeholder {0}: short.days
+msgid "{0, plural, one {It has # day of rewards, so it isn’t ranked over 30 days yet.} other {It has # days of rewards, so it isn’t ranked over 30 days yet.}}"
+msgstr "{0, plural, other {報酬の記録はまだ # 日分のため、30 日間の順位はまだありません。}}"
+
+#. placeholder {0}: short.days
+msgid "{0, plural, one {Since {sinceDay} (# day)} other {Since {sinceDay} (# days)}}"
+msgstr "{0, plural, other {{sinceDay} 以降（# 日間）}}"
+
 #. placeholder {0}: up.days
 msgid "{0, plural, one {Uptime for # day} other {Uptime for # days}}"
 msgstr "{0, plural, other {稼働率（# 日間）}}"
@@ -97,6 +105,11 @@ msgstr "{0} / {1}"
 #. placeholder {1}: formatInt(p.turns_30d.turns)
 msgid "{0} of {1} turns, last 30 days"
 msgstr "直近 30 日で {1} ターン中 {0} ターン"
+
+#. placeholder {0}: formatInt(p.turns_30d.missed)
+#. placeholder {1}: formatInt(p.turns_30d.turns)
+msgid "{0} of {1} turns, since {sinceDay}"
+msgstr "{sinceDay} 以降で {1} ターン中 {0} ターン"
 
 #. placeholder {0}: formatPercent(yearly, 1)
 msgid "{0} on 4,000 DASH"

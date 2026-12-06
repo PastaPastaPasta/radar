@@ -45,6 +45,14 @@ msgstr "{0, plural, one {# Spezialtransaktion in der Aufzeichnung von Hyphen} ot
 msgid "{0, plural, one {# withdrawal} other {# withdrawals}}{1}, "
 msgstr "{0, plural, one {# Auszahlung} other {# Auszahlungen}}{1}, "
 
+#. placeholder {0}: short.days
+msgid "{0, plural, one {It has # day of rewards, so it isn’t ranked over 30 days yet.} other {It has # days of rewards, so it isn’t ranked over 30 days yet.}}"
+msgstr "{0, plural, one {Belohnungen erst seit # Tag, daher noch kein Rang über 30 Tage.} other {Belohnungen erst seit # Tagen, daher noch kein Rang über 30 Tage.}}"
+
+#. placeholder {0}: short.days
+msgid "{0, plural, one {Since {sinceDay} (# day)} other {Since {sinceDay} (# days)}}"
+msgstr "{0, plural, one {Seit {sinceDay} (# Tag)} other {Seit {sinceDay} (# Tage)}}"
+
 #. placeholder {0}: up.days
 msgid "{0, plural, one {Uptime for # day} other {Uptime for # days}}"
 msgstr "{0, plural, one {Verfügbarkeit über # Tag} other {Verfügbarkeit über # Tage}}"
@@ -97,6 +105,11 @@ msgstr "{0} von {1}"
 #. placeholder {1}: formatInt(p.turns_30d.turns)
 msgid "{0} of {1} turns, last 30 days"
 msgstr "{0} von {1} Runden, letzte 30 Tage"
+
+#. placeholder {0}: formatInt(p.turns_30d.missed)
+#. placeholder {1}: formatInt(p.turns_30d.turns)
+msgid "{0} of {1} turns, since {sinceDay}"
+msgstr "{0} von {1} Runden, seit {sinceDay}"
 
 #. placeholder {0}: formatPercent(yearly, 1)
 msgid "{0} on 4,000 DASH"

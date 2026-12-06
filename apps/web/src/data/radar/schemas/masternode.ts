@@ -36,6 +36,8 @@ const PlatformRewardsSchema = z.object({
   monthly_basis_days: z.number().nullish(),
   in_validator_sets: z.boolean().nullish(),
   first_epoch: z.number().nullish(),
+  history_days: z.number().nullish(),
+  since: seconds.nullish(),
   d30_of: z.number().nullish(),
   d30_percentile: z.number().nullish(),
   balance: z.object({ credits: zBigint, ts: seconds }).nullish(),

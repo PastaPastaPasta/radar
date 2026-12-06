@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest'
 import {
   blocksIn,
   compareEpochs,
+  coversWindow,
   payoutIn,
   rankIn,
   shareOfBlocks,
+  shortHistory,
   spreadOf,
   withdrawalOf,
   type Finalized,
@@ -109,5 +111,24 @@ describe('shareOfBlocks', () => {
   it('says nothing for an epoch with no known total', () => {
     expect(shareOfBlocks(15, null)).toBe('—')
     expect(shareOfBlocks(15, 0)).toBe('—')
+  })
+})
+
+describe('reward history windows', () => {
+  it('covers a window only when the record is at least that long', () => {
+    expect(coversWindow(42, 30)).toBe(true)
+    expect(coversWindow(42, 90)).toBe(false)
+    expect(coversWindow(30, 30)).toBe(true)
+    expect(coversWindow(29, 30)).toBe(false)
+    expect(coversWindow(undefined, 365)).toBe(true)
+    expect(coversWindow(null, 365)).toBe(true)
+  })
+
+  it('is short under 30 days with a start, and not otherwise', () => {
+    expect(shortHistory({ history_days: 17, since: 1_000 })).toEqual({ days: 17, since: 1_000 })
+    expect(shortHistory({ history_days: 0, since: 1_000 })).toEqual({ days: 0, since: 1_000 })
+    expect(shortHistory({ history_days: 30, since: 1_000 })).toBeNull()
+    expect(shortHistory({ history_days: 17, since: null })).toBeNull()
+    expect(shortHistory({})).toBeNull()
   })
 })

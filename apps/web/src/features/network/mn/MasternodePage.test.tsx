@@ -414,6 +414,62 @@ describe('Masternode page', () => {
     )
   })
 
+  describe('reward windows for an evonode younger than its windows @RA-38', () => {
+    const EVO = 'b5c4d7bba1b11f98497c419c4d81b72a525fe30ae788028c570dd4eb77255e77'
+    const withHistory = async (history: Record<string, unknown>) => {
+      const body = await fixtureBody<{ platform_rewards: Record<string, unknown> }>(
+        'radar',
+        'mainnet',
+        `masternodes__${EVO}`,
+      )
+      server.use(
+        http.get(`*/masternodes/${EVO}`, () =>
+          HttpResponse.json({
+            ...body,
+            platform_rewards: { ...body.platform_rewards, ...history },
+          }),
+        ),
+      )
+      renderAt(`/mn/${EVO}?tab=platform`)
+      return waitFor(() => {
+        const el = document.querySelector<HTMLElement>('#platform-rewards')
+        expect(el).not.toBeNull()
+        expect(el!.textContent).toContain('Earned on Platform')
+        return el!
+      })
+    }
+
+    it('names the days and start of a record under 30 days instead of 30-day figures', async () => {
+      const card = await withHistory({ history_days: 17, since: 1_795_003_200 })
+      expect(card).toHaveTextContent('Since 18 Nov (17 days)')
+      expect(card).toHaveTextContent('0 of 28 turns, since 18 Nov')
+      expect(card).not.toHaveTextContent(/Last (30|90|365) days/)
+      expect(card).not.toHaveTextContent('last 30 days')
+      await waitFor(() =>
+        expect(card).toHaveTextContent(
+          'It has 17 days of rewards, so it isn’t ranked over 30 days yet.',
+        ),
+      )
+      expect(card).not.toHaveTextContent('Over the last 30 days')
+    })
+
+    it('shows only the windows a 42-day record covers whole', async () => {
+      const card = await withHistory({ history_days: 42, since: 1_792_843_200 })
+      expect(card).toHaveTextContent('Last 30 days')
+      expect(card).not.toHaveTextContent(/Last (90|365) days/)
+      expect(card).toHaveTextContent('Since epoch 34')
+      expect(card).toHaveTextContent('0 of 28 turns, last 30 days')
+    })
+
+    it('keeps every window for a record a year or longer', async () => {
+      const card = await withHistory({ history_days: 400, since: 1_760_000_000 })
+      expect(card).toHaveTextContent('Last 30 days')
+      expect(card).toHaveTextContent('Last 90 days')
+      expect(card).toHaveTextContent('Last 365 days')
+      expect(card).toHaveTextContent('Since epoch 34')
+    })
+  })
+
   describe('validator record on the Platform tab @RA-38 @W2-09', () => {
     const EVO = 'b5c4d7bba1b11f98497c419c4d81b72a525fe30ae788028c570dd4eb77255e77'
     const record = async () =>

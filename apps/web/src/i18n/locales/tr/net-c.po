@@ -45,6 +45,14 @@ msgstr "{0, plural, one {Hyphen’in kaydında # özel işlem} other {Hyphen’i
 msgid "{0, plural, one {# withdrawal} other {# withdrawals}}{1}, "
 msgstr "{0, plural, one {# çekim} other {# çekim}}{1}, "
 
+#. placeholder {0}: short.days
+msgid "{0, plural, one {It has # day of rewards, so it isn’t ranked over 30 days yet.} other {It has # days of rewards, so it isn’t ranked over 30 days yet.}}"
+msgstr "{0, plural, one {Yalnızca # günlük ödül kaydı var, bu yüzden henüz 30 günlük sıralamada yok.} other {Yalnızca # günlük ödül kaydı var, bu yüzden henüz 30 günlük sıralamada yok.}}"
+
+#. placeholder {0}: short.days
+msgid "{0, plural, one {Since {sinceDay} (# day)} other {Since {sinceDay} (# days)}}"
+msgstr "{0, plural, one {{sinceDay} tarihinden beri (# gün)} other {{sinceDay} tarihinden beri (# gün)}}"
+
 #. placeholder {0}: up.days
 msgid "{0, plural, one {Uptime for # day} other {Uptime for # days}}"
 msgstr "{0, plural, one {# günlük çalışma süresi} other {# günlük çalışma süresi}}"
@@ -97,6 +105,11 @@ msgstr "{0} / {1}"
 #. placeholder {1}: formatInt(p.turns_30d.turns)
 msgid "{0} of {1} turns, last 30 days"
 msgstr "Son 30 günde {1} sıranın {0} tanesi"
+
+#. placeholder {0}: formatInt(p.turns_30d.missed)
+#. placeholder {1}: formatInt(p.turns_30d.turns)
+msgid "{0} of {1} turns, since {sinceDay}"
+msgstr "{sinceDay} tarihinden beri {1} sıranın {0} tanesi"
 
 #. placeholder {0}: formatPercent(yearly, 1)
 msgid "{0} on 4,000 DASH"
