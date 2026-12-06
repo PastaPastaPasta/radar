@@ -45,6 +45,14 @@ msgstr "{0, plural, one {# специальная транзакция в зап
 msgid "{0, plural, one {# withdrawal} other {# withdrawals}}{1}, "
 msgstr "{0, plural, one {# вывод} few {# вывода} many {# выводов} other {# вывода}}{1}, "
 
+#. placeholder {0}: short.days
+msgid "{0, plural, one {It has # day of rewards, so it isn’t ranked over 30 days yet.} other {It has # days of rewards, so it isn’t ranked over 30 days yet.}}"
+msgstr "{0, plural, one {Награды только за # день, поэтому рейтинга за 30 дней пока нет.} few {Награды только за # дня, поэтому рейтинга за 30 дней пока нет.} many {Награды только за # дней, поэтому рейтинга за 30 дней пока нет.} other {Награды только за # дня, поэтому рейтинга за 30 дней пока нет.}}"
+
+#. placeholder {0}: young.days
+msgid "{0, plural, one {Since {sinceDay} (# day)} other {Since {sinceDay} (# days)}}"
+msgstr "{0, plural, one {С {sinceDay} (# день)} few {С {sinceDay} (# дня)} many {С {sinceDay} (# дней)} other {С {sinceDay} (# дня)}}"
+
 #. placeholder {0}: up.days
 msgid "{0, plural, one {Uptime for # day} other {Uptime for # days}}"
 msgstr "{0, plural, one {Доступность за # день} few {Доступность за # дня} many {Доступность за # дней} other {Доступность за # дня}}"
@@ -97,6 +105,11 @@ msgstr "{0} из {1}"
 #. placeholder {1}: formatInt(p.turns_30d.turns)
 msgid "{0} of {1} turns, last 30 days"
 msgstr "{0} из {1} очередей за последние 30 дней"
+
+#. placeholder {0}: formatInt(p.turns_30d.missed)
+#. placeholder {1}: formatInt(p.turns_30d.turns)
+msgid "{0} of {1} turns, since {sinceDay}"
+msgstr "{0} из {1} очередей с {sinceDay}"
 
 #. placeholder {0}: formatPercent(yearly, 1)
 msgid "{0} on 4,000 DASH"
@@ -557,6 +570,9 @@ msgstr "блоков не предлагала"
 
 msgid "It proposed no blocks last epoch."
 msgstr "В прошлую эпоху она не предлагала блоков."
+
+msgid "It was registered today, so it isn’t ranked over 30 days yet."
+msgstr "Зарегистрирована сегодня, поэтому рейтинга за 30 дней пока нет."
 
 msgid "its identity’s balance, read"
 msgstr "баланс её идентичности, прочитан"
@@ -1237,6 +1253,9 @@ msgstr "Доля блоков"
 
 msgid "Show on map"
 msgstr "Показать на карте"
+
+msgid "Since {sinceDay} (today)"
+msgstr "С {sinceDay} (сегодня)"
 
 #. placeholder {0}: formatInt(p.first_epoch ?? 0)
 msgid "Since epoch {0}"

@@ -135,3 +135,17 @@ export function withdrawalOf(doc: {
     updatedAt: doc.updatedAt,
   }
 }
+
+/** Whether Radar's reward record spans a whole `days`-day window; a missing `history_days` (an older backend) does. */
+export const coversWindow = (historyDays: number | null | undefined, days: number): boolean =>
+  historyDays == null || historyDays >= days
+
+/** How many days an evonode's reward record spans, and where it starts if known, when that is shorter than `days`. */
+export function historyShorterThan(
+  p: { history_days?: number | null; since?: number | null },
+  days: number,
+): { days: number; since: number | null } | null {
+  return p.history_days != null && !coversWindow(p.history_days, days)
+    ? { days: p.history_days, since: p.since ?? null }
+    : null
+}

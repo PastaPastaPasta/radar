@@ -8,10 +8,10 @@ import type { SourceStamp } from '@/data/envelope'
 import { peQueries } from '@/data/pe/queries'
 import { radarQueries } from '@/data/radar/queries'
 import type { RadarMasternodeDetail, RadarPlatform } from '@/data/radar/schemas'
-import { formatInt, formatNumber, formatPercent } from '@/lib/format'
+import { formatDate, formatInt, formatNumber, formatPercent } from '@/lib/format'
 import { Amount, Card, Chart, Empty, KeyValue, Stat, Stats, Time } from '@/ui'
 import type { MnContext } from './mn-context'
-import { dash, shareOfBlocks, spreadOf } from './platform-math'
+import { coversWindow, dash, historyShorterThan, shareOfBlocks, spreadOf } from './platform-math'
 
 type Rewards = NonNullable<RadarMasternodeDetail['platform_rewards']>
 
@@ -55,6 +55,14 @@ export function RewardsCard({
       ? returns.annual_yield + p.annual_yield
       : null
   const watched = p.watched?.find((w) => w.coverage >= 0.8 && w.expected != null)
+  const short = historyShorterThan(p, 30)
+  const young = historyShorterThan(p, 365)
+  const sinceDay = young?.since != null ? shortDay(young.since) : null
+  const windows = [
+    { days: 30, label: t`Last 30 days`, value: totals.d30 },
+    { days: 90, label: t`Last 90 days`, value: totals.d90 },
+    { days: 365, label: t`Last 365 days`, value: totals.d365 },
+  ].filter((w) => coversWindow(p.history_days, w.days))
   return (
     <Card
       title={t`Platform rewards`}
@@ -135,11 +143,17 @@ export function RewardsCard({
             <h4 className="rx-sm rx-dim">{t`Earned on Platform`}</h4>
             <KeyValue
               items={[
-                { label: t`Last 30 days`, value: money(totals.d30) },
-                { label: t`Last 90 days`, value: money(totals.d90) },
-                { label: t`Last 365 days`, value: money(totals.d365) },
+                ...windows.map((w) => ({ label: w.label, value: money(w.value) })),
                 {
-                  label: t`Since epoch ${formatInt(p.first_epoch ?? 0)}`,
+                  label:
+                    !young || sinceDay === null
+                      ? t`Since epoch ${formatInt(p.first_epoch ?? 0)}`
+                      : young.days < 1
+                        ? t`Since ${sinceDay} (today)`
+                        : plural(young.days, {
+                            one: `Since ${sinceDay} (# day)`,
+                            other: `Since ${sinceDay} (# days)`,
+                          }),
                   value: <Amount value={totals.lifetime} kind="credits" />,
                   hint: plural(totals.epochs_paid ?? 0, {
                     one: '# epoch paid',
@@ -223,7 +237,10 @@ export function RewardsCard({
                   ? [
                       {
                         label: t`Missed turns Radar saw`,
-                        value: t`${formatInt(p.turns_30d.missed)} of ${formatInt(p.turns_30d.turns)} turns, last 30 days`,
+                        value:
+                          short && sinceDay !== null
+                            ? t`${formatInt(p.turns_30d.missed)} of ${formatInt(p.turns_30d.turns)} turns, since ${sinceDay}`
+                            : t`${formatInt(p.turns_30d.missed)} of ${formatInt(p.turns_30d.turns)} turns, last 30 days`,
                       },
                     ]
                   : []),
@@ -246,6 +263,8 @@ export function RewardsCard({
     </Card>
   )
 }
+
+const shortDay = (ms: number) => formatDate(ms, { time: false, year: false })
 
 function money(v: bigint | null | undefined) {
   return v == null ? '—' : <Amount value={v} kind="credits" />
@@ -273,6 +292,7 @@ function RankStrip({ platform, p }: { platform: RadarPlatform; p: Rewards }) {
   const H = 44
   const x = (v: bigint) => (Number(v) / Number(max || 1n)) * (W - 6) + 3
   const below = values.filter((v) => v < mine).length
+  const short = historyShorterThan(p, 30)
   return (
     <div data-rank-strip>
       <h4 className="rx-sm rx-dim">{t`Where it sits`}</h4>
@@ -311,9 +331,16 @@ function RankStrip({ platform, p }: { platform: RadarPlatform; p: Rewards }) {
         {mine > 0n
           ? t`It earned more than ${formatPercent(below / values.length, 0)} of the ${formatInt(values.length)} evonodes that proposed blocks last epoch; the median is ${formatNumber(dash(spread.p50), { maximumFractionDigits: 2 })} DASH.`
           : t`It proposed no blocks last epoch.`}{' '}
-        {p.d30_percentile != null && p.d30_of != null
-          ? t`Over the last 30 days, more than ${formatPercent(p.d30_percentile, 0)} of all ${formatInt(p.d30_of)} enabled evonodes.`
-          : ''}
+        {short && short.days < 1
+          ? t`It was registered today, so it isn’t ranked over 30 days yet.`
+          : short
+            ? plural(short.days, {
+                one: 'It has # day of rewards, so it isn’t ranked over 30 days yet.',
+                other: 'It has # days of rewards, so it isn’t ranked over 30 days yet.',
+              })
+            : p.d30_percentile != null && p.d30_of != null
+              ? t`Over the last 30 days, more than ${formatPercent(p.d30_percentile, 0)} of all ${formatInt(p.d30_of)} enabled evonodes.`
+              : ''}
       </p>
     </div>
   )

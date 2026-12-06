@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   blocksIn,
   compareEpochs,
+  coversWindow,
+  historyShorterThan,
   payoutIn,
   rankIn,
   shareOfBlocks,
@@ -109,5 +111,34 @@ describe('shareOfBlocks', () => {
   it('says nothing for an epoch with no known total', () => {
     expect(shareOfBlocks(15, null)).toBe('—')
     expect(shareOfBlocks(15, 0)).toBe('—')
+  })
+})
+
+describe('reward history windows', () => {
+  it('covers a window only when the record is at least that long', () => {
+    expect(coversWindow(42, 30)).toBe(true)
+    expect(coversWindow(42, 90)).toBe(false)
+    expect(coversWindow(30, 30)).toBe(true)
+    expect(coversWindow(29, 30)).toBe(false)
+    expect(coversWindow(undefined, 365)).toBe(true)
+    expect(coversWindow(null, 365)).toBe(true)
+  })
+
+  it('gives the start and length of a record shorter than the window, and nothing otherwise', () => {
+    expect(historyShorterThan({ history_days: 17, since: 1_000 }, 30)).toEqual({
+      days: 17,
+      since: 1_000,
+    })
+    expect(historyShorterThan({ history_days: 0, since: 1_000 }, 30)).toEqual({
+      days: 0,
+      since: 1_000,
+    })
+    expect(historyShorterThan({ history_days: 42, since: 1_000 }, 365)).toEqual({
+      days: 42,
+      since: 1_000,
+    })
+    expect(historyShorterThan({ history_days: 30, since: 1_000 }, 30)).toBeNull()
+    expect(historyShorterThan({ history_days: 17 }, 30)).toEqual({ days: 17, since: null })
+    expect(historyShorterThan({}, 30)).toBeNull()
   })
 })
