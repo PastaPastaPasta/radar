@@ -128,17 +128,19 @@ export function firstVisibleRow(
 
 /**
  * Keeps the rows the reader is looking at where they are when rows are added or dropped above them: the first row in
- * view is noted on every scroll, and after a change the page scrolls by however far it moved. `pinTop` leaves the view
- * alone while the reader sits at the very top of a list that follows its newest rows, so those are seen arriving. The
- * returned `reset` forgets the noted row, for a jump that moves the view on purpose. The list sets
- * `overflow-anchor: none` so the browser's own anchoring does not move it twice.
+ * view is noted on every scroll, and after a change the page scrolls by however far it moved. It is measured by where
+ * it sits in the page, not in the view, so a scroll the reader made since it was noted is kept, not undone; but when
+ * the page grew shorter under a reader at its end, the browser already moved the view up with it, so the view decides.
+ * `pinTop` leaves the view alone while the reader sits at the very top of a list that follows its newest rows, so those
+ * are seen arriving. The returned `reset` forgets the noted row, for a jump that moves the view on purpose. The list
+ * sets `overflow-anchor: none` so the browser's own anchoring does not move it twice.
  */
 export function useScrollAnchor(
   container: RefObject<HTMLElement | null>,
   version: unknown,
   pinTop = false,
 ): () => void {
-  const anchor = useRef<{ id: string; top: number } | null>(null)
+  const anchor = useRef<{ id: string; view: number; page: number } | null>(null)
   const pinned = useRef(pinTop)
   useEffect(() => {
     pinned.current = pinTop
@@ -151,7 +153,8 @@ export function useScrollAnchor(
         const el = container.current
         if (!el) return
         const atTop = el.getBoundingClientRect().top >= 0
-        anchor.current = pinned.current && atTop ? null : firstVisibleRow(el)
+        const row = pinned.current && atTop ? null : firstVisibleRow(el)
+        anchor.current = row && { id: row.id, view: row.top, page: row.top + window.scrollY }
       })
     }
     record()
@@ -167,9 +170,12 @@ export function useScrollAnchor(
     if (!el || !was) return
     const row = el.querySelector<HTMLElement>(`[data-row-id="${CSS.escape(was.id)}"]`)
     if (!row) return
-    const moved = row.getBoundingClientRect().top - was.top
-    scrollQuietly(moved)
-    anchor.current = { id: was.id, top: row.getBoundingClientRect().top }
+    const view = row.getBoundingClientRect().top
+    const y = window.scrollY
+    const atEnd = y >= document.documentElement.scrollHeight - window.innerHeight - 1
+    scrollQuietly(atEnd ? view - was.view : view + y - was.page)
+    const now = row.getBoundingClientRect().top
+    anchor.current = { id: was.id, view: now, page: now + window.scrollY }
   }, [container, version])
   return () => {
     anchor.current = null
