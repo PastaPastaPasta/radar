@@ -329,14 +329,16 @@ function RankStrip({ platform, p }: { platform: RadarPlatform; p: Rewards }) {
         {mine > 0n
           ? t`It earned more than ${formatPercent(below / values.length, 0)} of the ${formatInt(values.length)} evonodes that proposed blocks last epoch; the median is ${formatNumber(dash(spread.p50), { maximumFractionDigits: 2 })} DASH.`
           : t`It proposed no blocks last epoch.`}{' '}
-        {short
-          ? plural(short.days, {
-              one: 'It has # day of rewards, so it isn’t ranked over 30 days yet.',
-              other: 'It has # days of rewards, so it isn’t ranked over 30 days yet.',
-            })
-          : p.d30_percentile != null && p.d30_of != null
-            ? t`Over the last 30 days, more than ${formatPercent(p.d30_percentile, 0)} of all ${formatInt(p.d30_of)} enabled evonodes.`
-            : ''}
+        {short && short.days < 1
+          ? t`It was registered today, so it isn’t ranked over 30 days yet.`
+          : short
+            ? plural(short.days, {
+                one: 'It has # day of rewards, so it isn’t ranked over 30 days yet.',
+                other: 'It has # days of rewards, so it isn’t ranked over 30 days yet.',
+              })
+            : p.d30_percentile != null && p.d30_of != null
+              ? t`Over the last 30 days, more than ${formatPercent(p.d30_percentile, 0)} of all ${formatInt(p.d30_of)} enabled evonodes.`
+              : ''}
       </p>
     </div>
   )
