@@ -176,7 +176,7 @@ test.describe('Platform blocks list', () => {
   test('works on testnet @PE-10', async ({ page }) => {
     await page.goto('/platform/blocks?network=testnet')
     await expect(rows(page, '/platform/block/').first()).toBeVisible()
-    await expect(page.locator('dashhq-bar')).toHaveAttribute('network', 'testnet')
+    await expect(page.locator('[data-network-switch]')).toHaveAttribute('data-kind', 'test')
   })
 })
 

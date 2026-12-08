@@ -36,7 +36,10 @@ const FamilyFace = (
   </span>
 )
 
-export const NetworkMenu = deferred(() => import('./menus').then((m) => m.NetworkMenu), <NetworkFace />)
+export const NetworkMenu = deferred(
+  () => import('./menus').then((m) => m.NetworkMenu),
+  <NetworkFace />,
+)
 export const ThemeMenu = deferred(() => import('./menus').then((m) => m.ThemeMenu), <ThemeFace />)
 export const FamilyMenu = deferred<{ align?: 'start' | 'end' }>(
   () => import('./menus').then((m) => m.FamilyMenu),

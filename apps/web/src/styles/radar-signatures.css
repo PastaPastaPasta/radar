@@ -1,5 +1,5 @@
 /* Radar page signatures: home, value flow, record header, uptime, epoch clock, activity calendar. */
-/* ============================================================ 17. home: the claim and the node map share one panel, a row of readouts closes it, then the layers */
+/* ============================================================ 17. home: the claim, its readouts and the node map share one panel, then the layers */
 .rx-home {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -9,29 +9,21 @@
 .rx-hero {
   --rx-ground: var(--dh-surface);
   display: grid;
-  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
-  grid-template-rows: auto auto auto auto 1fr auto auto;
-  grid-template-areas:
-    'kicker map'
-    'title map'
-    'lede map'
-    'note map'
-    'actions map'
-    'figs figs'
-    'src src';
+  grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
   column-gap: 28px;
-  padding: 26px 28px 14px;
+  align-items: center;
+  padding: 26px 28px 22px;
   border: 1px solid var(--rx-panel-line);
   border-radius: var(--dh-r3);
   background: var(--rx-ground);
   box-shadow: var(--rx-panel-shadow);
 }
-/* The copy's parts are placed on the hero's own grid, so the readouts can run under the claim and the map alike. */
 .rx-hero__copy {
-  display: contents;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
 }
 .rx-hero__kicker {
-  grid-area: kicker;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -45,7 +37,6 @@
   font-weight: var(--dh-w-strong);
 }
 .rx-hero h1 {
-  grid-area: title;
   margin: 0;
   font: 700 clamp(28px, 2.7vw, 38px) / 1.08 var(--dh-font);
   letter-spacing: -0.02em;
@@ -59,7 +50,6 @@
   height: 0.7em;
 }
 .rx-hero__lede {
-  grid-area: lede;
   margin: 12px 0 0;
   max-width: 46ch;
   font-size: var(--dh-fs-body);
@@ -69,12 +59,9 @@
 }
 .rx-hero .rx-unavail,
 .rx-hero .rx-note {
-  grid-area: note;
   margin: 14px 0 0;
 }
 .rx-hero__actions {
-  grid-area: actions;
-  align-self: start;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -100,11 +87,9 @@
   margin: 28px 0 0;
 }
 .rx-hero .rx-figs {
-  grid-area: figs;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 16px 0;
-  margin: 22px -28px 0;
-  padding: 16px 28px 0;
+  margin: 22px 0 0;
+  padding-top: 18px;
   border-top: 1px solid var(--dh-line);
 }
 .rx-fig {
@@ -256,14 +241,11 @@
   }
 }
 .rx-hero .rx-home__src {
-  grid-area: src;
   margin: 14px 0 0;
 }
 
 /* the node map: beside the claim, inside the panel, with nothing floating over it */
 .rx-hero__map {
-  grid-area: map;
-  align-self: center;
   position: relative;
   min-width: 0;
   max-width: 860px;
@@ -360,13 +342,7 @@
 @media (max-width: 1023px) {
   .rx-hero {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    grid-template-areas: 'kicker' 'title' 'lede' 'note' 'actions' 'figs' 'src' 'map';
     padding: 20px 20px 16px;
-  }
-  .rx-hero .rx-figs {
-    margin-inline: -20px;
-    padding-inline: 20px;
   }
   .rx-hero__map {
     max-width: none;
@@ -400,10 +376,9 @@
     margin-top: 10px;
   }
   .rx-hero .rx-figs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px 0;
-    margin: 14px -14px 0;
-    padding: 12px 14px 0;
+    margin-top: 14px;
+    padding-top: 12px;
   }
   /* a difficulty or a supply is wider than a count: these go one to a row before they would run into each other */
   .rx-home__sec .rx-figs {
@@ -472,7 +447,7 @@
 }
 .rx-flow text.m {
   font-family: var(--dh-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   fill: var(--dh-brand-ink);
 }
 .rx-flow .c {

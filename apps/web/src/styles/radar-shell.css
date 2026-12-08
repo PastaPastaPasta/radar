@@ -130,7 +130,8 @@
   color: var(--dh-ink);
 }
 .rx-navlink:focus-visible,
-.rx-navgroup__head:focus-visible {
+.rx-navgroup__link:focus-visible,
+.rx-navgroup__toggle:focus-visible {
   outline: var(--dh-ring-w) solid var(--dh-focus);
   outline-offset: -2px;
 }
@@ -153,21 +154,21 @@
   background: var(--rx-l, var(--dh-brand));
 }
 .rx-navlink .dh-nav-icon,
-.rx-navgroup__head .rx-shell-ico,
-.rx-navgroup__head .dh-nav-icon {
+.rx-navgroup__link .rx-shell-ico,
+.rx-navgroup__link .dh-nav-icon {
   flex: none;
   width: 16px;
   height: 16px;
   color: var(--dh-ink-3);
 }
 /* A layer's mark wears its hue, so the column teaches the colours the pages use. */
-.rx-navgroup[data-layer] > .rx-navgroup__head .dh-nav-icon {
+.rx-navgroup[data-layer] .rx-navgroup__link .dh-nav-icon {
   color: var(--rx-l);
 }
 .rx-navlink--top[aria-current='page'] .dh-nav-icon {
   color: var(--dh-brand);
 }
-.rx-navgroup[data-here] > .rx-navgroup__head .rx-shell-ico {
+.rx-navgroup[data-here] .rx-navgroup__link .rx-shell-ico {
   color: var(--dh-ink);
 }
 .rx-navgroup {
@@ -176,25 +177,33 @@
 .rx-navgroup__head {
   display: flex;
   align-items: center;
+  gap: 2px;
+}
+.rx-navgroup__link {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
   gap: 10px;
-  width: 100%;
+  min-width: 0;
   min-height: 30px;
   padding: 0 8px 0 10px;
   border-radius: var(--dh-r2);
   color: var(--dh-ink);
   font: var(--dh-w-strong) var(--dh-fs-sm) / 1.2 var(--dh-font);
-  text-align: left;
+  text-decoration: none;
+}
+.rx-navgroup__toggle {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--dh-r2);
   cursor: pointer;
 }
-.rx-navgroup__head[aria-disabled='true'] {
-  cursor: default;
-}
-.rx-navgroup__head:not([aria-disabled='true']):hover {
+.rx-navgroup__link:hover,
+.rx-navgroup__toggle:hover {
   background: var(--dh-hover);
-}
-.rx-navgroup__head > span {
-  flex: 1 1 auto;
-  min-width: 0;
 }
 .rx-navgroup__chev {
   color: var(--dh-ink-3);
@@ -442,19 +451,22 @@
   background: var(--dh-surface);
   color: var(--dh-ink);
 }
-/* The unit sits in the bar where the bar has room, and at the foot of the navigation where it has not. */
-.rx-unit.rx-unit--side {
+/* The unit sits in the bar where the bar has room. Below that it is at the end of the page rail, and on a phone on
+   its own line under the rail, where the rail needs its full width. */
+.rx-unit.rx-unit--rail {
   display: none;
 }
+.rx-unit--rail select {
+  height: 28px;
+}
 @media (max-width: 899px) {
-  .rx-unit.rx-unit--side {
+  .rx-unit.rx-unit--rail {
     display: inline-flex;
   }
   .rx-unit.rx-unit--bar {
     display: none;
   }
 }
-
 @media (max-width: 899px) {
   .rx-topbar__in {
     gap: 8px;
@@ -488,10 +500,14 @@
 /* ============================================================ menus (network, theme, dashhq tools) */
 .rx-menu {
   z-index: 120;
+  outline: none;
   box-sizing: border-box;
   min-width: 200px;
   max-width: min(320px, calc(100vw - 16px));
-  max-height: var(--radix-dropdown-menu-content-available-height);
+  max-height: var(
+    --radix-dropdown-menu-content-available-height,
+    var(--radix-popover-content-available-height)
+  );
   padding: 6px;
   overflow-y: auto;
   border-radius: var(--dh-r3);
@@ -526,7 +542,8 @@
 a.rx-menu__item:not(:has(.rx-menu__tick)) {
   padding-left: 10px;
 }
-.rx-menu__item[data-highlighted] {
+.rx-menu__item[data-highlighted],
+a.rx-menu__item:hover {
   background: var(--dh-hover);
 }
 .rx-menu__item:focus-visible {
@@ -550,6 +567,7 @@ a.rx-menu__item:not(:has(.rx-menu__tick)) {
   color: var(--dh-ink-2);
 }
 .rx-menu__label {
+  margin: 0;
   padding: 8px 10px 4px;
   color: var(--dh-ink-2);
   font-size: var(--dh-fs-xs);
@@ -580,8 +598,12 @@ a.rx-menu__item:not(:has(.rx-menu__tick)) {
   .rx-navlink {
     min-height: 40px;
   }
-  .rx-navgroup__head {
+  .rx-navgroup__link {
     min-height: 40px;
+  }
+  .rx-navgroup__toggle {
+    width: 40px;
+    height: 40px;
   }
 }
 
@@ -592,9 +614,6 @@ a.rx-menu__item:not(:has(.rx-menu__tick)) {
   gap: 16px;
   margin-bottom: 20px;
   border-bottom: 1px solid var(--dh-line);
-}
-.rx-app[data-side='shown'] .rx-secbar {
-  display: none;
 }
 .rx-secrail {
   position: relative;
@@ -686,6 +705,48 @@ a.rx-menu__item:not(:has(.rx-menu__tick)) {
 .rx-secrail > nav[data-more-start='true'] ~ .rx-secrail__hint--start,
 .rx-secrail > nav[data-more-end='true'] ~ .rx-secrail__hint--end {
   display: flex;
+}
+
+/* On a phone the rail takes the row, and the unit switch its own line under it. */
+@media (max-width: 640px) {
+  .rx-secbar {
+    display: block;
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
+  .rx-secrail {
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--dh-line);
+  }
+  /* The select is 44 px tall for the thumb and its lower 18 px lie over the empty top padding of the page below; the
+     26 px box behind its top part carries the focus ring. */
+  .rx-unit.rx-unit--rail {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: max-content;
+    margin: -24px 0 -16px auto;
+  }
+  .rx-unit--rail::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 18px;
+    border-radius: var(--dh-r2);
+    pointer-events: none;
+  }
+  .rx-unit--rail:has(select:focus-visible)::before {
+    outline: 2px solid var(--dh-brand);
+    outline-offset: 2px;
+  }
+  .rx-unit--rail select {
+    position: relative;
+    height: 44px;
+    padding-bottom: 18px;
+    background-position: right 6px top 7px;
+  }
+  .rx-unit--rail select:focus-visible {
+    outline: none;
+  }
 }
 
 /* ============================================================ a phone's tabs */
@@ -878,7 +939,9 @@ a.rx-menu__item:not(:has(.rx-menu__tick)) {
   transform: translateX(-50%);
   border-radius: 14px;
   background: var(--dh-raised);
-  box-shadow: 0 30px 80px -24px rgba(6, 14, 22, 0.6), 0 0 0 1px var(--dh-line);
+  box-shadow:
+    0 30px 80px -24px rgba(6, 14, 22, 0.6),
+    0 0 0 1px var(--dh-line);
   color: var(--dh-ink);
 }
 .rx-cmd [cmdk-root] {

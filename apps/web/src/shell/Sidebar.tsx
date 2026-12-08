@@ -1,8 +1,9 @@
 import { useLingui } from '@lingui/react/macro'
 import { useRouterState } from '@tanstack/react-router'
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import {
   PageLink,
+  SECTION_ENTRY,
   findPage,
   railEntries,
   sectionLabel,
@@ -12,6 +13,7 @@ import {
 import { Icon } from '@/ui'
 import {
   CoreIcon,
+  GearIcon,
   HomeIcon,
   NetworkIcon,
   PlatformIcon,
@@ -21,7 +23,6 @@ import {
 } from './icons'
 import { FamilyMenu, ThemeMenu } from './menus.lazy'
 import type { NavPrefs } from './nav-state'
-import { UnitSwitch } from './UnitSwitch'
 
 const GROUPS: { section: SiteSection; icon: () => ReactNode }[] = [
   { section: 'core', icon: CoreIcon },
@@ -62,6 +63,18 @@ export function Sidebar({ prefs, onPrefs, onNavigate }: SidebarProps) {
   })
   const section = sectionOfPath(pathname)
   const current = findPage(routeId)
+  const navRef = useRef<HTMLElement>(null)
+  // The page the reader is on stays in sight: the column scrolls by itself when a link elsewhere leads to a page far
+  // down the list. Only the column moves, never the page.
+  useEffect(() => {
+    const nav = navRef.current
+    const here = nav?.querySelector<HTMLElement>('[aria-current="page"]')
+    if (!nav || !here) return
+    const box = nav.getBoundingClientRect()
+    const at = here.getBoundingClientRect()
+    if (at.top < box.top) nav.scrollTop -= box.top - at.top + 8
+    else if (at.bottom > box.bottom) nav.scrollTop += at.bottom - box.bottom + 8
+  }, [current?.path, section])
   const toggle = (s: SiteSection) => {
     const folded = prefs.folded.includes(s)
       ? prefs.folded.filter((f) => f !== s)
@@ -73,7 +86,7 @@ export function Sidebar({ prefs, onPrefs, onNavigate }: SidebarProps) {
       <div className="rx-side__head">
         <Brand />
       </div>
-      <nav className="rx-side__nav" aria-label={t`Radar`} data-site-nav>
+      <nav ref={navRef} className="rx-side__nav" aria-label={t`Radar`} data-site-nav>
         <PageLink
           to="/"
           className="rx-navlink rx-navlink--top"
@@ -87,29 +100,40 @@ export function Sidebar({ prefs, onPrefs, onNavigate }: SidebarProps) {
           const here = s === section
           const open = here || !prefs.folded.includes(s)
           const listId = `rx-nav-${s}`
+          const pages = t`${sectionLabel(s)} pages`
           return (
             <div
               key={s}
               className="rx-navgroup"
+              role="group"
+              aria-label={pages}
               data-layer={LAYERED.has(s) ? s : undefined}
               data-open={open}
               data-here={here || undefined}
+              // The section the reader is in is the page's section navigation, as the rail is where the column is not showing.
+              data-section-nav={here ? s : undefined}
             >
-              <button
-                type="button"
-                className="rx-navgroup__head"
-                aria-expanded={open}
-                aria-controls={listId}
-                // The section the reader is in stays open, so its pages never vanish from under them.
-                aria-disabled={here || undefined}
-                onClick={() => {
-                  if (!here) toggle(s)
-                }}
-              >
-                <GroupIcon />
-                <span>{sectionLabel(s)}</span>
-                {here ? null : <Icon name="chevron" size="sm" className="rx-navgroup__chev" />}
-              </button>
+              <div className="rx-navgroup__head">
+                <PageLink to={SECTION_ENTRY[s]} className="rx-navgroup__link" onClick={onNavigate}>
+                  <GroupIcon />
+                  <span>{sectionLabel(s)}</span>
+                </PageLink>
+                {/* The section the reader is in stays open, so its pages never vanish from under them. */}
+                {here ? null : (
+                  <button
+                    type="button"
+                    className="rx-navgroup__toggle"
+                    aria-label={pages}
+                    aria-expanded={open}
+                    aria-controls={listId}
+                    onClick={() => {
+                      toggle(s)
+                    }}
+                  >
+                    <Icon name="chevron" size="sm" className="rx-navgroup__chev" />
+                  </button>
+                )}
+              </div>
               <ul id={listId} hidden={!open}>
                 {railEntries(s).map((entry) => (
                   <li key={entry.key}>
@@ -132,8 +156,17 @@ export function Sidebar({ prefs, onPrefs, onNavigate }: SidebarProps) {
         })}
       </nav>
       <div className="rx-side__foot">
-        <UnitSwitch className="rx-unit--side" />
         <div className="rx-side__tools">
+          <PageLink
+            to="/settings"
+            className="rx-iconbtn"
+            aria-label={t`Settings`}
+            title={t`Settings`}
+            aria-current={current?.path === '/settings' ? 'page' : undefined}
+            onClick={onNavigate}
+          >
+            <GearIcon />
+          </PageLink>
           <ThemeMenu />
           <FamilyMenu align="start" />
         </div>

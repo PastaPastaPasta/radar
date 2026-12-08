@@ -22,11 +22,7 @@ export interface TopBarProps {
  */
 export function TopBar({ sideShown, wide, onMenu }: TopBarProps) {
   const { t } = useLingui()
-  const label = wide
-    ? sideShown
-      ? t`Hide navigation`
-      : t`Show navigation`
-    : t`Open navigation`
+  const label = wide ? (sideShown ? t`Hide navigation` : t`Show navigation`) : t`Open navigation`
   return (
     <header className="rx-topbar" data-shell-bar>
       <div className="rx-topbar__in">

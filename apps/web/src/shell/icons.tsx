@@ -81,6 +81,14 @@ export const GridIcon = () => (
     <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
   </svg>
 )
+export const GearIcon = () => (
+  <svg {...small}>
+    <path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1" />
+    <circle cx="15" cy="7" r="2" />
+    <circle cx="9" cy="12" r="2" />
+    <circle cx="17" cy="17" r="2" />
+  </svg>
+)
 export const ToolsIcon = () => (
   <svg {...small}>
     <path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13.5 4l-3 16" />

@@ -25,7 +25,7 @@ export function PhoneTabs() {
   const palette = useCommandPalette()
   const section = useRouterState({ select: (s) => sectionOfPath(s.location.pathname) })
   return (
-    <nav className="rx-tabbar-phone" aria-label={t`Main sections`} data-phone-tabs>
+    <nav className="rx-tabbar-phone" aria-label={t`Radar`} data-phone-tabs>
       {TABS.map(({ section: s, label, icon: TabIcon }) => (
         <PageLink
           key={s}

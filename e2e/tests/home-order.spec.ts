@@ -121,12 +121,15 @@ test.describe('one home order for eyes and keyboard', () => {
       )
       expect(spill).toHaveLength(4)
       for (const s of spill) expect(s).toBeLessThanOrEqual(0)
-      const [copy, map] = await Promise.all([
+      const [copy, map, hero] = await Promise.all([
         page.locator('.rx-hero__copy').boundingBox(),
         page.locator('.rx-hero__map .rx-map').boundingBox(),
+        page.locator('.rx-hero').boundingBox(),
       ])
       expect(map!.x, 'the map sits beside the words').toBeGreaterThan(copy!.x)
-      expect(map!.width, 'and takes at least two fifths of the width').toBeGreaterThan(width * 0.4)
+      expect(map!.width, 'and takes at least two fifths of its panel').toBeGreaterThan(
+        hero!.width * 0.4,
+      )
       const words = await page
         .locator('.rx-hero h1, .rx-hero__lede, [data-hero-figures] .rx-fig__value')
         .evaluateAll((els) =>

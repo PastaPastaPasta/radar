@@ -37,7 +37,9 @@ export const FAMILY_DOORS: FamilyDoor[] = [
 /** A dashhq tool's page, on the reader's network where that tool has networks. */
 export function familyHref(door: FamilyDoor, net: NetworkId): string {
   try {
-    return familyApi()?.href?.(door.key, door.path, { network: door.network ?? net }) ?? door.fallback
+    return (
+      familyApi()?.href?.(door.key, door.path, { network: door.network ?? net }) ?? door.fallback
+    )
   } catch {
     return door.fallback
   }

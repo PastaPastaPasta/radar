@@ -1,7 +1,8 @@
 import { useLingui } from '@lingui/react/macro'
 import * as Menu from '@radix-ui/react-dropdown-menu'
+import * as Popover from '@radix-ui/react-popover'
 import { useNavigate, useRouter, useRouterState } from '@tanstack/react-router'
-import type { MouseEvent, ReactNode } from 'react'
+import { useState, type MouseEvent, type ReactNode } from 'react'
 import { allDevnets, useDevnets } from '@/app/devnets'
 import { findPage, recordLabel, useNetwork } from '@/features/search'
 import { isDevnet, type NetworkId } from '@/lib/network'
@@ -12,12 +13,7 @@ import { FAMILY_DOORS, familyHref, networkHref } from './family-doors'
 import { GridIcon, MonitorIcon, MoonIcon, SunIcon } from './icons'
 import { switchTarget } from './network-switch'
 import { routerLocation } from './spa-links'
-import {
-  setThemePreference,
-  useTheme,
-  useThemePreference,
-  type ThemePreference,
-} from './theme'
+import { setThemePreference, useTheme, useThemePreference, type ThemePreference } from './theme'
 
 const plainClick = (e: MouseEvent) =>
   e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey
@@ -46,6 +42,31 @@ function MenuPanel({
   )
 }
 
+/** A popover of links. What it holds are places to go, not commands, so inside it is a navigation landmark. */
+function NavPanel({
+  label,
+  align = 'end',
+  children,
+}: {
+  label: string
+  align?: 'start' | 'end'
+  children: ReactNode
+}) {
+  return (
+    <Popover.Portal>
+      <Popover.Content
+        className="rx-menu"
+        align={align}
+        sideOffset={6}
+        collisionPadding={8}
+        aria-label={label}
+      >
+        <nav aria-label={label}>{children}</nav>
+      </Popover.Content>
+    </Popover.Portal>
+  )
+}
+
 const kindOf = (net: NetworkId) => (net === 'mainnet' ? 'main' : isDevnet(net) ? 'dev' : 'test')
 
 /** The network the reader is on, and the way to another: the same page where it exists there, a search for the record where it cannot. */
@@ -56,7 +77,9 @@ export function NetworkMenu() {
   const router = useRouter()
   const navigate = useNavigate()
   // Re-rendered on every navigation, so each link is built from the address the reader is on now.
-  const routeId = useRouterState({ select: (s) => `${s.location.href}|${s.matches.at(-1)?.routeId ?? ''}` })
+  const routeId = useRouterState({
+    select: (s) => `${s.location.href}|${s.matches.at(-1)?.routeId ?? ''}`,
+  })
   const page = findPage(routeId.slice(routeId.lastIndexOf('|') + 1))
   const record = page && recordLabel(page)
   const network = networkName(net)
@@ -76,32 +99,33 @@ export function NetworkMenu() {
       : proposed
   }
 
+  const [open, setOpen] = useState(false)
   const item = (to: NetworkId) => {
     const url = target(to)
     return (
-      <Menu.Item key={to} asChild>
-        <a
-          className="rx-menu__item"
-          href={url.href}
-          aria-current={to === net ? 'true' : undefined}
-          data-network-option={to}
-          onClick={(e) => {
-            if (!plainClick(e)) return
-            e.preventDefault()
-            void navigate(routerLocation(target(to)))
-          }}
-        >
-          <span className="rx-menu__tick">{to === net ? <Icon name="check" size="sm" /> : null}</span>
-          <span className="rx-netdot" data-kind={kindOf(to)} aria-hidden="true" />
-          {networkName(to)}
-        </a>
-      </Menu.Item>
+      <a
+        key={to}
+        className="rx-menu__item"
+        href={url.href}
+        aria-current={to === net ? 'true' : undefined}
+        data-network-option={to}
+        onClick={(e) => {
+          setOpen(false)
+          if (!plainClick(e)) return
+          e.preventDefault()
+          void navigate(routerLocation(target(to)))
+        }}
+      >
+        <span className="rx-menu__tick">{to === net ? <Icon name="check" size="sm" /> : null}</span>
+        <span className="rx-netdot" data-kind={kindOf(to)} aria-hidden="true" />
+        {networkName(to)}
+      </a>
     )
   }
 
   return (
-    <Menu.Root modal={false}>
-      <Menu.Trigger
+    <Popover.Root open={open} onOpenChange={setOpen}>
+      <Popover.Trigger
         className="rx-netbtn"
         data-kind={kindOf(net)}
         data-network-switch
@@ -111,19 +135,19 @@ export function NetworkMenu() {
         <span className="rx-netdot" data-kind={kindOf(net)} aria-hidden="true" />
         <span className="rx-netbtn__name">{network}</span>
         <Icon name="chevron" size="sm" />
-      </Menu.Trigger>
-      <MenuPanel label={t`Network`}>
+      </Popover.Trigger>
+      <NavPanel label={t`Network`}>
         {main.map(item)}
         {dev.length > 0 ? (
           <>
-            <Menu.Separator className="rx-menu__sep" />
-            <Menu.Label className="rx-menu__label">{t`Developer networks`}</Menu.Label>
+            <div className="rx-menu__sep" role="separator" />
+            <p className="rx-menu__label">{t`Developer networks`}</p>
             {dev.map(item)}
           </>
         ) : null}
         {record ? <p className="rx-menu__note">{t`This ${record} is on ${network}.`}</p> : null}
-      </MenuPanel>
-    </Menu.Root>
+      </NavPanel>
+    </Popover.Root>
   )
 }
 
@@ -171,32 +195,33 @@ export function FamilyMenu({ align = 'end' }: { align?: 'start' | 'end' }) {
   const { t } = useLingui()
   const net = useNetwork()
   return (
-    <Menu.Root modal={false}>
-      <Menu.Trigger
+    <Popover.Root>
+      <Popover.Trigger
         className="rx-iconbtn"
         aria-label={t`dashhq tools`}
         title={t`dashhq tools`}
         data-family-switch
       >
         <GridIcon />
-      </Menu.Trigger>
-      <MenuPanel label={t`dashhq tools`} align={align}>
-        <Menu.Label className="rx-menu__label">{t`dashhq tools`}</Menu.Label>
+      </Popover.Trigger>
+      <NavPanel label={t`dashhq tools`} align={align}>
+        <p className="rx-menu__label">{t`dashhq tools`}</p>
         {FAMILY_DOORS.map((door) => (
-          <Menu.Item key={door.key} asChild>
-            <a className="rx-menu__item" href={familyHref(door, net)} data-family={door.key}>
-              {door.name}
-            </a>
-          </Menu.Item>
-        ))}
-        <Menu.Separator className="rx-menu__sep" />
-        <Menu.Item asChild>
-          <a className="rx-menu__item" href={directoryHref()}>
-            {t`All Dash projects`}
-            <Icon name="ext" size="sm" className="rx-menu__end" />
+          <a
+            key={door.key}
+            className="rx-menu__item"
+            href={familyHref(door, net)}
+            data-family={door.key}
+          >
+            {door.name}
           </a>
-        </Menu.Item>
-      </MenuPanel>
-    </Menu.Root>
+        ))}
+        <div className="rx-menu__sep" role="separator" />
+        <a className="rx-menu__item" href={directoryHref()}>
+          {t`All Dash projects`}
+          <Icon name="ext" size="sm" className="rx-menu__end" />
+        </a>
+      </NavPanel>
+    </Popover.Root>
   )
 }

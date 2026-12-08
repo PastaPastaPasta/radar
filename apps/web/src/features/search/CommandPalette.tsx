@@ -45,11 +45,7 @@ export function CommandPalette() {
     >
       <Dialog.Portal>
         <Dialog.Overlay data-palette-overlay className="rx-cmd__scrim" />
-        <Dialog.Content
-          aria-describedby={undefined}
-          data-palette
-          className="rx-cmd"
-        >
+        <Dialog.Content aria-describedby={undefined} data-palette className="rx-cmd">
           <VisuallyHidden>
             <Dialog.Title>{t`Search Radar`}</Dialog.Title>
           </VisuallyHidden>
@@ -81,11 +77,7 @@ function PaletteHit({
         <KindGlyph kind={hit.kind} />
         <span className="rx-cmd__text">
           <span className="rx-cmd__title">{hit.title}</span>
-          {hit.subtitle ? (
-            <span className="rx-cmd__sub">
-              {hit.subtitle}
-            </span>
-          ) : null}
+          {hit.subtitle ? <span className="rx-cmd__sub">{hit.subtitle}</span> : null}
         </span>
       </span>
       <span className="rx-cmd__end">
@@ -192,9 +184,7 @@ function PaletteBody({ initialQuery, onDone }: { initialQuery: string; onDone: (
             className="rx-cmd__item"
           >
             <span>{p.title}</span>
-            <span className="rx-cmd__sub">
-              {sectionLabel(p.section)}
-            </span>
+            <span className="rx-cmd__sub">{sectionLabel(p.section)}</span>
           </Command.Item>
         ))}
       </Command.Group>

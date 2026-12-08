@@ -98,7 +98,7 @@ test.describe('the error page', () => {
     await expect(errorPage).toContainText('Radar was probably updated')
     await expect(errorPage.locator('details')).toHaveCount(0)
     await expect(page.getByText('Something went wrong')).toHaveCount(0)
-    await expect(page.locator('#root dashhq-bar')).toBeAttached()
+    await expect(page.locator('#root [data-shell-bar]')).toBeAttached()
     await expect(errorPage.getByRole('link', { name: 'Go home' })).toBeVisible()
     await expect(errorPage.getByRole('heading', { level: 1 })).toBeFocused()
     expect(await sawCodeError(page), 'recovery never shows the page for broken code').toBe(false)
@@ -125,7 +125,7 @@ test.describe('the error page', () => {
       'This page couldn’t be shown',
     )
     await expect(page.getByText('Something went wrong')).toHaveCount(0)
-    await expect(page.locator('#root dashhq-bar')).toBeAttached()
+    await expect(page.locator('#root [data-shell-bar]')).toBeAttached()
     expect(loads, 'an error that is not about fetching code does not reload').toBe(0)
 
     const detail = errorPage.locator('details[data-error-detail]')

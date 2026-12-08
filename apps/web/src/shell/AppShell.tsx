@@ -87,7 +87,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
                 <SourceModeMark place="strip" />
                 <RouteAnnouncer />
                 <main key={locale} id="main" tabIndex={-1} className="rx-app__main dh-container">
-                  <SectionNav />
+                  <SectionNav hidden={sideShown} />
                   <ErrorBoundary>
                     <NetworkGate>{children ?? <Outlet />}</NetworkGate>
                   </ErrorBoundary>

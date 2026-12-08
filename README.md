@@ -2,11 +2,11 @@
 
 A read-only explorer for the Dash network: Core blocks and transactions, masternodes and the node census, and Dash Platform. Platform reads go through the Evo SDK and are proof-checked where Platform offers a proof; Core reads go to DAPI nodes first, with hosted indexers (Hyphen, Insight, Platform Explorer, Radar's crawl) for what DAPI cannot answer. Decentralized only mode turns the hosted indexers off. Every figure carries its source. Radar holds no keys and signs nothing.
 
-It is a static single-page app (React, TanStack Router and Query, Lingui) served by a Cloudflare Worker (`workers/edge`). It covers mainnet, testnet and custom devnets.
+It is a static single-page app (React, TanStack Router and Query, Lingui) served by a Cloudflare Worker (`workers/edge`). The frame is a navigation column with every page, a bar that leads with search, and five tabs on a phone. It covers mainnet, testnet and custom devnets.
 
 ## Pages
 
-The pages follow the site map in `apps/web/src/features/entity/site-map.ts`. Each section's rail lists its pages; a group shares one rail entry and a row of tabs.
+The pages follow the site map in `apps/web/src/features/entity/site-map.ts`. The navigation column lists every section's pages; a group shares one entry and a row of tabs.
 
 **Home**
 
@@ -52,7 +52,7 @@ The pages follow the site map in `apps/web/src/features/entity/site-map.ts`. Eac
 
 - `/query`: Query, read-only SQL over a contract's documents.
 - `/tools/transition`: Transition decoder.
-- `/tools/$decoder`: Decoders for raw bytes (transaction, block, identity, contract, document, proof); the rail opens `/tools/contract`.
+- `/tools/$decoder`: Decoders for raw bytes (transaction, block, identity, contract, document, proof); the navigation opens `/tools/contract`.
 - `/tools/verify-message`: Verify message.
 - `/tools/qr`: QR reader.
 - `/sdk-reference`: SDK reference.
