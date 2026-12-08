@@ -24,6 +24,7 @@ import {
   Unavailable,
 } from '@/ui'
 import { HistoryTab } from './HistoryTab'
+import { deferred } from '@/ui/deferred'
 import type { MnContext } from './mn-context'
 import { useDapiFacts, useRadarRecord } from './mn-data'
 import {
@@ -40,7 +41,9 @@ import {
 import { NetworkTab } from './NetworkTab'
 import { OverviewTab } from './OverviewTab'
 import { PaymentsTab } from './PaymentsTab'
-import { PlatformTab } from './PlatformTab'
+
+/** Only an evonode has a Platform tab, and only its reader opens it: the tab's code loads then. */
+const PlatformTab = deferred(() => import('./PlatformTab').then((m) => m.PlatformTab))
 
 export interface MasternodePageProps {
   protx: string

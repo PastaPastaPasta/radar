@@ -16,7 +16,6 @@ import { PhoneTabs } from './PhoneTabs'
 import { SectionNav } from './SectionNav'
 import { Sidebar } from './Sidebar'
 import { SourceModeMark } from './SourceModeMark'
-import { ShellFooter } from './ShellFooter'
 import { ShortcutsProvider } from './shortcuts'
 import { TopBar } from './TopBar'
 import { useSpaLinks } from './spa-links'
@@ -24,6 +23,9 @@ import { TestnetKeyline } from './TestnetKeyline'
 
 /** The drawer is a dialog nobody needs until the menu button is pressed. */
 const NavDrawer = deferred(() => import('./NavDrawer').then((m) => m.NavDrawer))
+/** The footer is under the page: it loads after first paint, and its line is kept for it until then. */
+const footerRoom = <footer className="rx-footer rx-footer--room" aria-hidden="true" />
+const ShellFooter = deferred(() => import('./ShellFooter').then((m) => m.ShellFooter), footerRoom)
 /** Loads after first paint: until a source fails there is nothing for it to say. */
 const SourceNotice = deferred(() => import('./SourceNotice').then((m) => m.SourceNotice))
 
@@ -100,7 +102,9 @@ export function AppShell({ children }: { children?: ReactNode }) {
                     <NetworkGate>{children ?? <Outlet />}</NetworkGate>
                   </ErrorBoundary>
                 </main>
-                <ShellFooter pages={!sideShown} />
+                <ErrorBoundary fallback={() => footerRoom}>
+                  <ShellFooter pages={!sideShown} />
+                </ErrorBoundary>
               </div>
             </div>
             <PhoneTabs />
