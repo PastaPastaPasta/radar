@@ -1,8 +1,14 @@
 import { useLingui } from '@lingui/react/macro'
-import * as Menu from '@radix-ui/react-dropdown-menu'
-import * as Popover from '@radix-ui/react-popover'
 import { useNavigate, useRouter, useRouterState } from '@tanstack/react-router'
-import { useState, type MouseEvent, type ReactNode } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+} from 'react'
 import { allDevnets, useDevnets } from '@/app/devnets'
 import { findPage, recordLabel, useNetwork } from '@/features/search'
 import { isDevnet, type NetworkId } from '@/lib/network'
@@ -10,60 +16,84 @@ import { Icon } from '@/ui'
 import { networkName } from '@/ui/base'
 import { directoryHref } from './family'
 import { FAMILY_DOORS, familyHref, networkHref } from './family-doors'
-import { GridIcon, MonitorIcon, MoonIcon, SunIcon } from './icons'
+import { GridIcon, ThemeIcon } from './icons'
+import { MonitorIcon, MoonIcon, SunIcon } from './menu-icons'
 import { switchTarget } from './network-switch'
 import { routerLocation } from './spa-links'
-import { setThemePreference, useTheme, useThemePreference, type ThemePreference } from './theme'
+import { setThemePreference, useThemePreference, type ThemePreference } from './theme'
 
 const plainClick = (e: MouseEvent) =>
   e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey
 
-function MenuPanel({
-  label,
-  align = 'end',
-  children,
-}: {
-  label: string
-  align?: 'start' | 'end'
-  children: ReactNode
-}) {
-  return (
-    <Menu.Portal>
-      <Menu.Content
-        className="rx-menu"
-        align={align}
-        sideOffset={6}
-        collisionPadding={8}
-        aria-label={label}
-      >
-        {children}
-      </Menu.Content>
-    </Menu.Portal>
-  )
+interface TriggerProps {
+  'aria-expanded': boolean
+  'aria-controls': string | undefined
+  onClick: () => void
 }
 
-/** A popover of links. What it holds are places to go, not commands, so inside it is a navigation landmark. */
-function NavPanel({
+/**
+ * A button that shows a small panel beside it: a disclosure, closed by Escape, by a press outside it and by focus
+ * leaving it. What the panel holds are links, so it is a navigation landmark, or a group of choices.
+ */
+function Popup({
   label,
-  align = 'end',
+  place,
+  as: Panel = 'nav',
+  trigger,
   children,
 }: {
   label: string
-  align?: 'start' | 'end'
-  children: ReactNode
+  place: 'below-end' | 'above-end' | 'above-start'
+  as?: 'nav' | 'div'
+  trigger: (props: TriggerProps) => ReactNode
+  children: (close: () => void) => ReactNode
 }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLSpanElement>(null)
+  const id = useId()
+  const close = useCallback(() => setOpen(false), [])
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: PointerEvent) => {
+      if (!ref.current?.contains(e.target as Node)) close()
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      close()
+      ref.current?.querySelector('button')?.focus()
+    }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open, close])
   return (
-    <Popover.Portal>
-      <Popover.Content
-        className="rx-menu"
-        align={align}
-        sideOffset={6}
-        collisionPadding={8}
-        aria-label={label}
-      >
-        <nav aria-label={label}>{children}</nav>
-      </Popover.Content>
-    </Popover.Portal>
+    <span
+      className="rx-pop"
+      ref={ref}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close()
+      }}
+    >
+      {trigger({
+        'aria-expanded': open,
+        'aria-controls': open ? id : undefined,
+        onClick: () => setOpen((v) => !v),
+      })}
+      {open ? (
+        <Panel
+          id={id}
+          className="rx-menu"
+          data-place={place}
+          aria-label={label}
+          {...(Panel === 'div' ? { role: 'group' } : {})}
+        >
+          {children(close)}
+        </Panel>
+      ) : null}
+    </span>
   )
 }
 
@@ -99,8 +129,7 @@ export function NetworkMenu() {
       : proposed
   }
 
-  const [open, setOpen] = useState(false)
-  const item = (to: NetworkId) => {
+  const item = (to: NetworkId, close: () => void) => {
     const url = target(to)
     return (
       <a
@@ -110,7 +139,7 @@ export function NetworkMenu() {
         aria-current={to === net ? 'true' : undefined}
         data-network-option={to}
         onClick={(e) => {
-          setOpen(false)
+          close()
           if (!plainClick(e)) return
           e.preventDefault()
           void navigate(routerLocation(target(to)))
@@ -124,30 +153,38 @@ export function NetworkMenu() {
   }
 
   return (
-    <Popover.Root open={open} onOpenChange={setOpen}>
-      <Popover.Trigger
-        className="rx-netbtn"
-        data-kind={kindOf(net)}
-        data-network-switch
-        aria-label={t`Network: ${network}`}
-        title={t`Network: ${network}`}
-      >
-        <span className="rx-netdot" data-kind={kindOf(net)} aria-hidden="true" />
-        <span className="rx-netbtn__name">{network}</span>
-        <Icon name="chevron" size="sm" />
-      </Popover.Trigger>
-      <NavPanel label={t`Network`}>
-        {main.map(item)}
-        {dev.length > 0 ? (
-          <>
-            <div className="rx-menu__sep" role="separator" />
-            <p className="rx-menu__label">{t`Developer networks`}</p>
-            {dev.map(item)}
-          </>
-        ) : null}
-        {record ? <p className="rx-menu__note">{t`This ${record} is on ${network}.`}</p> : null}
-      </NavPanel>
-    </Popover.Root>
+    <Popup
+      label={t`Network`}
+      place="below-end"
+      trigger={(props) => (
+        <button
+          type="button"
+          className="rx-netbtn"
+          data-kind={kindOf(net)}
+          data-network-switch
+          aria-label={t`Network: ${network}`}
+          title={t`Network: ${network}`}
+          {...props}
+        >
+          <span className="rx-netdot" data-kind={kindOf(net)} aria-hidden="true" />
+          <span className="rx-netbtn__name">{network}</span>
+          <Icon name="chevron" size="sm" />
+        </button>
+      )}
+    >
+      {(close) => (
+        <>
+          {main.map((n) => item(n, close))}
+          {dev.length > 0 ? (
+            <>
+              <div className="rx-menu__sep" role="separator" />
+              {dev.map((n) => item(n, close))}
+            </>
+          ) : null}
+          {record ? <p className="rx-menu__note">{t`This ${record} is on ${network}.`}</p> : null}
+        </>
+      )}
+    </Popup>
   )
 }
 
@@ -155,73 +192,94 @@ export function NetworkMenu() {
 export function ThemeMenu() {
   const { t } = useLingui()
   const pref = useThemePreference()
-  const resolved = useTheme()
   const options: { value: ThemePreference; label: string; icon: ReactNode }[] = [
     { value: 'light', label: t`Light`, icon: <SunIcon /> },
     { value: 'dark', label: t`Dark`, icon: <MoonIcon /> },
     { value: 'system', label: t`Match device`, icon: <MonitorIcon /> },
   ]
   return (
-    <Menu.Root modal={false}>
-      <Menu.Trigger className="rx-iconbtn" aria-label={t`Theme`} title={t`Theme`} data-theme-switch>
-        {resolved === 'dark' ? <MoonIcon /> : <SunIcon />}
-      </Menu.Trigger>
-      <MenuPanel label={t`Theme`}>
-        <Menu.RadioGroup
-          value={pref}
-          onValueChange={(value) => {
-            setThemePreference(value as ThemePreference)
-          }}
+    <Popup
+      label={t`Theme`}
+      place="above-start"
+      as="div"
+      trigger={(props) => (
+        <button
+          type="button"
+          className="rx-iconbtn"
+          aria-label={t`Theme`}
+          title={t`Theme`}
+          data-theme-switch
+          {...props}
         >
-          {options.map((o) => (
-            <Menu.RadioItem key={o.value} value={o.value} className="rx-menu__item">
-              <span className="rx-menu__tick">
-                <Menu.ItemIndicator>
-                  <Icon name="check" size="sm" />
-                </Menu.ItemIndicator>
-              </span>
-              {o.icon}
-              {o.label}
-            </Menu.RadioItem>
-          ))}
-        </Menu.RadioGroup>
-      </MenuPanel>
-    </Menu.Root>
+          <ThemeIcon />
+        </button>
+      )}
+    >
+      {(close) =>
+        options.map((o) => (
+          <button
+            key={o.value}
+            type="button"
+            className="rx-menu__item"
+            aria-pressed={pref === o.value}
+            onClick={() => {
+              setThemePreference(o.value)
+              close()
+            }}
+          >
+            <span className="rx-menu__tick">
+              {pref === o.value ? <Icon name="check" size="sm" /> : null}
+            </span>
+            {o.icon}
+            {o.label}
+          </button>
+        ))
+      }
+    </Popup>
   )
 }
 
 /** The other dashhq tools: Radar is one of a family, and each of them opens on the reader's network. */
-export function FamilyMenu({ align = 'end' }: { align?: 'start' | 'end' }) {
+export function FamilyMenu() {
   const { t } = useLingui()
   const net = useNetwork()
   return (
-    <Popover.Root>
-      <Popover.Trigger
-        className="rx-iconbtn"
-        aria-label={t`dashhq tools`}
-        title={t`dashhq tools`}
-        data-family-switch
-      >
-        <GridIcon />
-      </Popover.Trigger>
-      <NavPanel label={t`dashhq tools`} align={align}>
-        <p className="rx-menu__label">{t`dashhq tools`}</p>
-        {FAMILY_DOORS.map((door) => (
-          <a
-            key={door.key}
-            className="rx-menu__item"
-            href={familyHref(door, net)}
-            data-family={door.key}
-          >
-            {door.name}
+    <Popup
+      label={t`dashhq tools`}
+      place="above-end"
+      trigger={(props) => (
+        <button
+          type="button"
+          className="rx-iconbtn"
+          aria-label={t`dashhq tools`}
+          title={t`dashhq tools`}
+          data-family-switch
+          {...props}
+        >
+          <GridIcon />
+        </button>
+      )}
+    >
+      {() => (
+        <>
+          <p className="rx-menu__label">{t`dashhq tools`}</p>
+          {FAMILY_DOORS.map((door) => (
+            <a
+              key={door.key}
+              className="rx-menu__item"
+              href={familyHref(door, net)}
+              data-family={door.key}
+            >
+              {door.name}
+            </a>
+          ))}
+          <div className="rx-menu__sep" role="separator" />
+          <a className="rx-menu__item" href={directoryHref()}>
+            dashhq.org
+            <Icon name="ext" size="sm" className="rx-menu__end" />
           </a>
-        ))}
-        <div className="rx-menu__sep" role="separator" />
-        <a className="rx-menu__item" href={directoryHref()}>
-          {t`All Dash projects`}
-          <Icon name="ext" size="sm" className="rx-menu__end" />
-        </a>
-      </NavPanel>
-    </Popover.Root>
+        </>
+      )}
+    </Popup>
   )
 }

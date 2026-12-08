@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it } from 'vitest'
 import { FamilyMenu, NetworkMenu, ThemeMenu } from './menus'
@@ -26,13 +26,24 @@ describe('NetworkMenu', () => {
 })
 
 describe('ThemeMenu', () => {
-  it('offers light, dark and the device setting, with the reader’s choice checked', async () => {
+  it('offers light, dark and the device setting, with the reader’s choice pressed', async () => {
     document.documentElement.dataset.themePref = 'dark'
     await renderInShell(<ThemeMenu />)
     await userEvent.click(screen.getByRole('button', { name: 'Theme' }))
-    const options = await screen.findAllByRole('menuitemradio')
+    const options = within(screen.getByRole('group', { name: 'Theme' })).getAllByRole('button')
     expect(options.map((o) => o.textContent)).toEqual(['Light', 'Dark', 'Match device'])
-    expect(screen.getByRole('menuitemradio', { name: 'Dark' })).toBeChecked()
+    expect(options.map((o) => o.getAttribute('aria-pressed'))).toEqual(['false', 'true', 'false'])
+  })
+
+  it('closes on Escape and gives the focus back to its button', async () => {
+    await renderInShell(<ThemeMenu />)
+    const trigger = screen.getByRole('button', { name: 'Theme' })
+    await userEvent.click(trigger)
+    expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    await userEvent.keyboard('{Escape}')
+    expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('group', { name: 'Theme' })).toBeNull()
+    expect(trigger).toHaveFocus()
   })
 })
 
@@ -40,7 +51,9 @@ describe('FamilyMenu', () => {
   it('links to the other dashhq tools, with the start-here tools on Testnet as the family menu has them', async () => {
     await renderInShell(<FamilyMenu />)
     await userEvent.click(screen.getByRole('button', { name: 'dashhq tools' }))
-    const names = (await screen.findAllByRole('link')).map((i) => i.textContent)
+    const names = within(screen.getByRole('navigation', { name: 'dashhq tools' }))
+      .getAllByRole('link')
+      .map((i) => i.textContent)
     expect(names).toEqual([
       'Radar',
       'Governance',
@@ -49,7 +62,7 @@ describe('FamilyMenu', () => {
       'Architecture',
       'DAPI console',
       'Faucet',
-      'All Dash projects',
+      'dashhq.org',
     ])
     expect(screen.getByRole('link', { name: 'Governance' })).toHaveAttribute(
       'href',

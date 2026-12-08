@@ -3,8 +3,7 @@ import { isDevnet } from '@/lib/network'
 import { Icon } from '@/ui'
 import { networkName } from '@/ui/base'
 import { deferred } from '@/ui/deferred'
-import { GridIcon, MoonIcon, SunIcon } from './icons'
-import { useTheme } from './theme'
+import { GridIcon, ThemeIcon } from './icons'
 
 /**
  * The bar's menus load after first paint, so the menu code stays out of the entry chunk. Until it arrives each
@@ -22,13 +21,11 @@ function NetworkFace() {
   )
 }
 
-function ThemeFace() {
-  return (
-    <span className="rx-iconbtn" data-pending aria-hidden="true">
-      {useTheme() === 'dark' ? <MoonIcon /> : <SunIcon />}
-    </span>
-  )
-}
+const ThemeFace = (
+  <span className="rx-iconbtn" data-pending aria-hidden="true">
+    <ThemeIcon />
+  </span>
+)
 
 const FamilyFace = (
   <span className="rx-iconbtn" data-pending aria-hidden="true">
@@ -40,8 +37,5 @@ export const NetworkMenu = deferred(
   () => import('./menus').then((m) => m.NetworkMenu),
   <NetworkFace />,
 )
-export const ThemeMenu = deferred(() => import('./menus').then((m) => m.ThemeMenu), <ThemeFace />)
-export const FamilyMenu = deferred<{ align?: 'start' | 'end' }>(
-  () => import('./menus').then((m) => m.FamilyMenu),
-  FamilyFace,
-)
+export const ThemeMenu = deferred(() => import('./menus').then((m) => m.ThemeMenu), ThemeFace)
+export const FamilyMenu = deferred(() => import('./menus').then((m) => m.FamilyMenu), FamilyFace)

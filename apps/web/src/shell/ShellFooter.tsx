@@ -2,7 +2,7 @@ import { useLingui } from '@lingui/react/macro'
 import { PageLink, findPage, pageTitle, sectionLabel } from '@/features/search'
 import { LanguageSelect } from '@/i18n/LanguageSelect'
 import { Icon } from '@/ui'
-import { directoryHref, FAMILY_HOME } from './family'
+import { FAMILY_HOME } from './family'
 import { RateNote } from './RateNote'
 import { useShortcuts } from './shortcuts'
 
@@ -23,12 +23,9 @@ export function ShellFooter({ pages = false }: { pages?: boolean }) {
       <div className="dh-container rx-footer__in">
         <RateNote />
         <div className="rx-foot">
-          <p className="rx-foot__about">
-            <a href={FAMILY_HOME} className="rx-foot__wm">
-              dashhq
-            </a>
-            <span>{t`Radar is one of the dashhq tools for the Dash network.`}</span>
-          </p>
+          <a href={FAMILY_HOME} className="rx-foot__wm">
+            dashhq
+          </a>
           <div className="rx-foot__links">
             {pages ? (
               <>
@@ -43,8 +40,7 @@ export function ShellFooter({ pages = false }: { pages?: boolean }) {
                 })}
               </>
             ) : null}
-            <a href={SOURCE_URL}>{t`Source code`}</a>
-            <a href={directoryHref()}>{t`All Dash projects`}</a>
+            <a href={SOURCE_URL}>{t`Radar on GitHub`}</a>
           </div>
           <div className="rx-foot__tools">
             <button type="button" onClick={() => shortcuts.open()}>

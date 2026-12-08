@@ -22,7 +22,8 @@ export interface TopBarProps {
  */
 export function TopBar({ sideShown, wide, onMenu }: TopBarProps) {
   const { t } = useLingui()
-  const label = wide ? (sideShown ? t`Hide navigation` : t`Show navigation`) : t`Navigation`
+  // One name at every width; `aria-expanded` says whether the column is showing, and the drawer is a dialog.
+  const label = t`Navigation`
   return (
     <header className="rx-topbar" data-shell-bar>
       <div className="rx-topbar__in">
@@ -43,7 +44,7 @@ export function TopBar({ sideShown, wide, onMenu }: TopBarProps) {
           <Icon name="search" className="rx-topbar__searchico" />
           <SearchTrigger
             className="rx-searchbox"
-            label={t`Search blocks, transactions, addresses, identities, names…`}
+            label={t`Search blocks, transactions, masternodes, names…`}
           />
         </div>
         <div className="rx-topbar__end">

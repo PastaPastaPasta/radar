@@ -36,9 +36,8 @@ const LAYERED = new Set<SiteSection>(['core', 'network', 'platform'])
 
 /** Radar's name and mark, linking home. */
 export function Brand() {
-  const { t } = useLingui()
   return (
-    <PageLink to="/" className="rx-brand" aria-label={t`Radar home`}>
+    <PageLink to="/" className="rx-brand">
       <RadarMark />
       <span className="rx-brand__name">Radar</span>
     </PageLink>
@@ -168,7 +167,7 @@ export function Sidebar({ prefs, onPrefs, onNavigate }: SidebarProps) {
             <GearIcon />
           </PageLink>
           <ThemeMenu />
-          <FamilyMenu align="start" />
+          <FamilyMenu />
         </div>
       </div>
     </div>
