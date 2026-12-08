@@ -14,7 +14,6 @@ import { Proposers } from './Proposers'
 import { Pulse } from './Pulse'
 import { QuickEntry } from './QuickEntry'
 import { useInView } from './use-in-view'
-import { Validators } from './Validators'
 import { Vitals } from './Vitals'
 
 const PlatformCharts = deferred(() => import('./Charts').then((m) => m.PlatformCharts))
@@ -106,7 +105,6 @@ export function PlatformHomePage({
           <div className="rx-pile" ref={historyRef}>
             <PlatformCharts range={range} active={historySeen} />
             <Leaderboards rich={rich} active={historySeen} />
-            <Validators active={historySeen} />
           </div>
         </Section>
       ) : null}
