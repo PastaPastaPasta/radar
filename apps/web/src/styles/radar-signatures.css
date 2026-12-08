@@ -4,24 +4,25 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
-  --rx-map-land: color-mix(in srgb, var(--dh-ink) 22%, transparent);
 }
+/* the claim on the left, the node map filling the rest of the panel to its edges, the readouts in a strip below */
 .rx-hero {
   --rx-ground: var(--dh-surface);
+  --rx-hero-pad: 28px;
   display: grid;
-  grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
-  column-gap: 28px;
-  align-items: center;
-  padding: 26px 28px 22px;
+  grid-template-columns: clamp(340px, 36%, 450px) minmax(0, 1fr);
   border: 1px solid var(--rx-panel-line);
   border-radius: var(--dh-r3);
   background: var(--rx-ground);
   box-shadow: var(--rx-panel-shadow);
+  overflow: hidden;
 }
 .rx-hero__copy {
   position: relative;
   z-index: 1;
+  align-self: center;
   min-width: 0;
+  padding: var(--rx-hero-pad) 8px var(--rx-hero-pad) var(--rx-hero-pad);
 }
 .rx-hero__kicker {
   display: flex;
@@ -87,9 +88,11 @@
   margin: 28px 0 0;
 }
 .rx-hero .rx-figs {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px 0;
-  margin: 22px 0 0;
-  padding-top: 18px;
+  margin: 0;
+  padding: 18px var(--rx-hero-pad) 16px;
   border-top: 1px solid var(--dh-line);
 }
 .rx-fig {
@@ -241,39 +244,71 @@
   }
 }
 .rx-hero .rx-home__src {
-  margin: 14px 0 0;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0 var(--rx-hero-pad) 14px;
 }
 
-/* the node map: beside the claim, inside the panel, with nothing floating over it */
+/* the node map: sea to the panel's edges, land with its borders, a disc per city */
+.rx-hero__map,
+.rx-minimap {
+  --rx-map-sea: var(--dh-sunken);
+  --rx-map-land: var(--dh-surface);
+  --rx-map-coast: color-mix(in srgb, var(--dh-ink) 26%, var(--dh-surface));
+  --rx-map-border: color-mix(in srgb, var(--dh-ink) 12%, var(--dh-surface));
+}
+:root[data-theme='dark'] :is(.rx-hero__map, .rx-minimap) {
+  --rx-map-land: color-mix(in srgb, var(--dh-ink) 7%, var(--dh-surface));
+  --rx-map-coast: color-mix(in srgb, var(--dh-ink) 24%, var(--dh-surface));
+  --rx-map-border: color-mix(in srgb, var(--dh-ink) 13%, var(--dh-surface));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) :is(.rx-hero__map, .rx-minimap) {
+    --rx-map-land: color-mix(in srgb, var(--dh-ink) 7%, var(--dh-surface));
+    --rx-map-coast: color-mix(in srgb, var(--dh-ink) 24%, var(--dh-surface));
+    --rx-map-border: color-mix(in srgb, var(--dh-ink) 13%, var(--dh-surface));
+  }
+}
 .rx-hero__map {
   position: relative;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  max-width: 860px;
-  justify-self: end;
-  width: 100%;
+  min-height: 380px;
+  padding: 14px 16px 12px 0;
+  background: linear-gradient(90deg, var(--rx-ground), var(--rx-map-sea) 26%);
 }
 .rx-map {
   display: block;
+  flex: 1 1 auto;
   width: 100%;
   height: auto;
-  overflow: visible;
+  min-height: 0;
 }
 .rx-map .land {
+  fill: var(--rx-map-land);
+  stroke: var(--rx-map-coast);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+.rx-map .border {
   fill: none;
-  stroke: var(--rx-map-land);
-  stroke-width: 2.6;
-  stroke-linecap: round;
+  stroke: var(--rx-map-border);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+#rx-map-disc stop {
+  stop-color: var(--dh-brand);
 }
 .rx-map .mn {
-  fill: var(--dh-brand);
-  fill-opacity: 0.55;
+  fill: url(#rx-map-disc);
   stroke: var(--dh-brand);
-  stroke-width: 0.8;
+  stroke-width: 1.1;
 }
 .rx-map .mn--all {
   fill: none;
-  stroke-opacity: 0.5;
-  stroke-width: 1;
+  stroke-opacity: 0.45;
+  stroke-width: 0.9;
 }
 .rx-maplegend {
   position: relative;
@@ -282,7 +317,7 @@
   align-items: center;
   justify-content: flex-end;
   gap: 4px 16px;
-  margin: 2px 0 0;
+  margin: 6px 0 0;
   font-size: 12.5px;
   color: var(--dh-ink-2);
 }
@@ -341,14 +376,22 @@
 }
 @media (max-width: 1023px) {
   .rx-hero {
+    --rx-hero-pad: 20px;
     grid-template-columns: minmax(0, 1fr);
-    padding: 20px 20px 16px;
+  }
+  .rx-hero__copy {
+    padding: var(--rx-hero-pad) var(--rx-hero-pad) 16px;
   }
   .rx-hero__map {
-    max-width: none;
-    margin: 16px 0 0;
-    padding-top: 12px;
-    border-top: 1px solid var(--dh-line);
+    min-height: 0;
+    padding: 10px var(--rx-hero-pad) 10px;
+    background: var(--rx-map-sea);
+  }
+  .rx-map {
+    aspect-ratio: 926 / 400;
+  }
+  .rx-hero .rx-figs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .rx-maplegend {
     justify-content: flex-start;
@@ -356,7 +399,7 @@
 }
 @media (max-width: 640px) {
   .rx-hero {
-    padding: 16px 14px 12px;
+    --rx-hero-pad: 14px;
   }
   .rx-hero__kicker {
     margin-bottom: 6px;
@@ -376,8 +419,9 @@
     margin-top: 10px;
   }
   .rx-hero .rx-figs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px 0;
-    margin-top: 14px;
+    margin-top: 0;
     padding-top: 12px;
   }
   /* a difficulty or a supply is wider than a count: these go one to a row before they would run into each other */
@@ -392,7 +436,7 @@
     right: 0;
   }
   .rx-hero .rx-home__src {
-    margin-top: 10px;
+    margin-top: 0;
   }
   .rx-hero__actions {
     margin-top: 12px;
@@ -854,8 +898,8 @@
   border-radius: 8px;
   overflow: hidden;
 }
-.rx-minimap .rx-map .land {
-  stroke-width: 2.2;
+.rx-minimap {
+  background: var(--rx-map-sea);
 }
 
 /* epoch reward bars with an 80% band (masternode page) */

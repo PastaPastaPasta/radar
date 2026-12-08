@@ -246,9 +246,14 @@ export function Hero() {
   const crawlStale = crawled !== undefined && isCrawlStale(now - crawled.asOf)
 
   return (
-    <section className="rx-hero" aria-labelledby="h-hero" data-census={crawl ? 'ready' : 'none'}>
-      <div className="rx-hero__copy" data-source-scope="">
-        <SourceSection source={sources}>
+    <section
+      className="rx-hero"
+      aria-labelledby="h-hero"
+      data-census={crawl ? 'ready' : 'none'}
+      data-source-scope=""
+    >
+      <SourceSection source={sources}>
+        <div className="rx-hero__copy">
           <Kicker crawlStale={crawlStale} />
           <h1 id="h-hero">
             <span className="sr-only">{t`Radar:`} </span>
@@ -288,82 +293,6 @@ export function Hero() {
               </Link>
             ) : null}
           </div>
-          <Figures data-hero-figures>
-            {crawl || counting ? (
-              <Figure
-                layer="network"
-                attrs={{ 'data-pulse': 'census' }}
-                tone={
-                  share === undefined
-                    ? undefined
-                    : share >= 0.98
-                      ? 'good'
-                      : share >= 0.9
-                        ? 'warn'
-                        : 'bad'
-                }
-                label={
-                  <Link className="rx-fig__link" to="/masternodes">
-                    {t`Masternodes answering`}
-                  </Link>
-                }
-                loading={share === undefined}
-                value={share === undefined ? '—' : formatPercent(share, 1)}
-                note={
-                  silent > 0
-                    ? plural(silent, { one: "# didn't answer", other: "# didn't answer" })
-                    : undefined
-                }
-                source={crawled}
-              />
-            ) : null}
-            {core.figure}
-            {platform.figure}
-            {crawl || counting ? (
-              <>
-                <Figure
-                  label={
-                    <PageLink
-                      className="rx-fig__link"
-                      to="/masternodes"
-                      search={{ type: 'evo', status: 'enabled' }}
-                    >
-                      {t`Evonodes`}
-                    </PageLink>
-                  }
-                  loading={!crawl}
-                  value={formatInt(countOf(mn?.type, 'Evo'))}
-                  note={t({ message: 'enabled', context: 'evonodes counted' })}
-                  source={crawled}
-                />
-                <Figure
-                  label={
-                    <PageLink className="rx-fig__link" to="/nodes" hash="countries">
-                      {t`Countries`}
-                    </PageLink>
-                  }
-                  loading={!crawl}
-                  value={formatInt((all?.country ?? []).filter(([k]) => k !== UNKNOWN).length)}
-                  note={t`all nodes`}
-                  source={crawled}
-                />
-                <Figure
-                  label={
-                    <PageLink
-                      className="rx-fig__link"
-                      to="/masternodes"
-                      search={{ status: 'pose-banned' }}
-                    >
-                      {t`PoSe-banned`}
-                    </PageLink>
-                  }
-                  loading={!crawl}
-                  value={formatInt(countOf(mn?.status, 'pose_banned'))}
-                  source={crawled}
-                />
-              </>
-            ) : null}
-          </Figures>
           {off ? (
             <Unavailable compact title={t`The node count and map need Radar's crawler`} />
           ) : devnet ? (
@@ -375,10 +304,86 @@ export function Hero() {
               {t`Radar isn't answering, so the map shows no nodes.`}
             </p>
           ) : null}
-          <SectionSources className="rx-home__src" />
-        </SourceSection>
-      </div>
-      <HomeMap />
+        </div>
+        <HomeMap />
+        <Figures data-hero-figures>
+          {crawl || counting ? (
+            <Figure
+              layer="network"
+              attrs={{ 'data-pulse': 'census' }}
+              tone={
+                share === undefined
+                  ? undefined
+                  : share >= 0.98
+                    ? 'good'
+                    : share >= 0.9
+                      ? 'warn'
+                      : 'bad'
+              }
+              label={
+                <Link className="rx-fig__link" to="/masternodes">
+                  {t`Masternodes answering`}
+                </Link>
+              }
+              loading={share === undefined}
+              value={share === undefined ? '—' : formatPercent(share, 1)}
+              note={
+                silent > 0
+                  ? plural(silent, { one: "# didn't answer", other: "# didn't answer" })
+                  : undefined
+              }
+              source={crawled}
+            />
+          ) : null}
+          {core.figure}
+          {platform.figure}
+          {crawl || counting ? (
+            <>
+              <Figure
+                label={
+                  <PageLink
+                    className="rx-fig__link"
+                    to="/masternodes"
+                    search={{ type: 'evo', status: 'enabled' }}
+                  >
+                    {t`Evonodes`}
+                  </PageLink>
+                }
+                loading={!crawl}
+                value={formatInt(countOf(mn?.type, 'Evo'))}
+                note={t({ message: 'enabled', context: 'evonodes counted' })}
+                source={crawled}
+              />
+              <Figure
+                label={
+                  <PageLink className="rx-fig__link" to="/nodes" hash="countries">
+                    {t`Countries`}
+                  </PageLink>
+                }
+                loading={!crawl}
+                value={formatInt((all?.country ?? []).filter(([k]) => k !== UNKNOWN).length)}
+                note={t`all nodes`}
+                source={crawled}
+              />
+              <Figure
+                label={
+                  <PageLink
+                    className="rx-fig__link"
+                    to="/masternodes"
+                    search={{ status: 'pose-banned' }}
+                  >
+                    {t`PoSe-banned`}
+                  </PageLink>
+                }
+                loading={!crawl}
+                value={formatInt(countOf(mn?.status, 'pose_banned'))}
+                source={crawled}
+              />
+            </>
+          ) : null}
+        </Figures>
+        <SectionSources className="rx-home__src" />
+      </SourceSection>
     </section>
   )
 }
