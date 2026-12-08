@@ -381,6 +381,9 @@ test.describe('Transaction page', () => {
     await expect(chip.getByText('InstantSend', { exact: true })).toBeVisible()
     await expect(step).toHaveAttribute('data-state', 'pending')
     await expect(step.getByText('waiting for the masternodes to lock it')).toBeVisible()
+    // The inputs' amounts arrive after the transaction and size the figures and the flow: measure once they are in.
+    await expect(page.locator('.rx-kpis')).not.toContainText('Loading inputs')
+    await expect(page.locator('#flow svg').first()).toBeVisible()
     await pageSettled(page)
     const places = () =>
       page.evaluate(() => ({
