@@ -123,7 +123,7 @@ test.describe('Network internals has its own place in Core', () => {
     page,
   }) => {
     await page.goto('/blocks')
-    const rail = page.locator('nav[data-section-nav="core"]')
+    const rail = page.locator('[data-section-nav="core"]')
     const link = rail.getByRole('link', { name: 'Network internals' })
     await link.scrollIntoViewIfNeeded()
     await link.click()

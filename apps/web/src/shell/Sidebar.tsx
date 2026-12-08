@@ -8,6 +8,7 @@ import {
   railEntries,
   sectionLabel,
   sectionOfPath,
+  useNetwork,
   type SiteSection,
 } from '@/features/search'
 import { Icon } from '@/ui'
@@ -74,6 +75,9 @@ export function Sidebar({ prefs, onPrefs, onNavigate }: SidebarProps) {
     if (at.top < box.top) nav.scrollTop -= box.top - at.top + 8
     else if (at.bottom > box.bottom) nav.scrollTop += at.bottom - box.bottom + 8
   }, [current?.path, section])
+  const net = useNetwork()
+  const entryHref = (s: SiteSection) =>
+    net === 'mainnet' ? SECTION_ENTRY[s] : `${SECTION_ENTRY[s]}?network=${net}`
   const toggle = (s: SiteSection) => {
     const folded = prefs.folded.includes(s)
       ? prefs.folded.filter((f) => f !== s)
@@ -113,15 +117,12 @@ export function Sidebar({ prefs, onPrefs, onNavigate }: SidebarProps) {
               data-section-nav={here ? s : undefined}
             >
               <div className="rx-navgroup__head">
-                <PageLink
-                  to={SECTION_ENTRY[s]}
-                  className="rx-navgroup__link"
-                  activeOptions={{ exact: true, includeSearch: false }}
-                  onClick={onNavigate}
-                >
+                {/* A plain link, which the app still follows in place: a router link would mark itself the current page
+                    on the section's first page, beside that page's own entry. */}
+                <a href={entryHref(s)} className="rx-navgroup__link" onClick={onNavigate}>
                   <GroupIcon />
                   <span>{sectionLabel(s)}</span>
-                </PageLink>
+                </a>
                 {/* The section the reader is in stays open, so its pages never vanish from under them. */}
                 {here ? null : (
                   <button
