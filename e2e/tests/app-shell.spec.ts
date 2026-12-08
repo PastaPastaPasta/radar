@@ -615,9 +615,11 @@ test.describe('a backend that is down', () => {
                   ).__radarFixtures.refusedReads(source),
                 backend,
               )
+              // The page says it in a panel, or the frame's one notice names the source for the whole page.
               const saysMissing =
                 (await page.locator('main').locator(SAYS_SOMETHING_IS_MISSING).count()) +
-                (MISSING_WORDS.test(await page.locator('main').innerText()) ? 1 : 0)
+                (MISSING_WORDS.test(await page.locator('main').innerText()) ? 1 : 0) +
+                (await page.locator(`[data-source-notice] [data-source="${backend}"]`).count())
               return asked > 0
                 ? saysMissing
                 : saysMissing +
