@@ -146,6 +146,12 @@ export function PlaceMap({
   useEffect(() => {
     live.current = { view, base, aspect, size }
   })
+  /** Moves the map now, and keeps the handlers' view current before the next render does. */
+  const place = (next: ViewBox | undefined) => {
+    const now = live.current
+    live.current = { ...now, view: next ? allowed(next, now.aspect) : now.base }
+    setMoved(next)
+  }
   const tween = useRef(0)
   const gesture = useRef<Gesture>(undefined)
   const dragged = useRef(false)
@@ -156,7 +162,7 @@ export function PlaceMap({
     const from = live.current.view
     const to = target ?? live.current.base
     if (reducedMotion() || typeof requestAnimationFrame !== 'function') {
-      setMoved(target)
+      place(target)
       return
     }
     const t0 = performance.now()
@@ -164,14 +170,14 @@ export function PlaceMap({
       const p = Math.min(1, (now - t0) / 260)
       const e = 1 - (1 - p) ** 3
       if (p >= 1) {
-        setMoved(target)
+        place(target)
         return
       }
       const w = from.w + (to.w - from.w) * e
       const h = from.h + (to.h - from.h) * e
       const cx = from.x + from.w / 2 + (to.x + to.w / 2 - from.x - from.w / 2) * e
       const cy = from.y + from.h / 2 + (to.y + to.h / 2 - from.y - from.h / 2) * e
-      setMoved({ x: cx - w / 2, y: cy - h / 2, w, h })
+      place({ x: cx - w / 2, y: cy - h / 2, w, h })
       tween.current = requestAnimationFrame(step)
     }
     tween.current = requestAnimationFrame(step)
@@ -193,7 +199,7 @@ export function PlaceMap({
     const h = v.h / factor
     const next = allowed({ x: v.x + fx * (v.w - w), y: v.y + fy * (v.h - h), w, h }, now.aspect)
     if (smooth) flyTo(next)
-    else setMoved(next)
+    else place(next)
   }
 
   const shownRegion = useRef(region)
@@ -201,6 +207,7 @@ export function PlaceMap({
     if (shownRegion.current === region) return
     shownRegion.current = region
     flyTo(undefined)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `flyTo` reads the live view through a ref
   }, [region])
 
   const discs = useMemo(
@@ -216,7 +223,7 @@ export function PlaceMap({
   const [shownSelected, setShownSelected] = useState(selected)
   if (shownSelected !== selected) {
     setShownSelected(selected)
-    if (selectedDisc && moved && !inBox(view, selectedDisc.x, selectedDisc.y)) {
+    if (selectedDisc && !inBox(view, selectedDisc.x, selectedDisc.y)) {
       setMoved({ ...view, x: selectedDisc.x - view.w / 2, y: selectedDisc.y - view.h / 2 })
     }
   }
@@ -228,7 +235,8 @@ export function PlaceMap({
       if (!e.ctrlKey && !e.metaKey) return
       e.preventDefault()
       const box = el.getBoundingClientRect()
-      zoomBy(Math.exp(-e.deltaY * 0.012), { x: e.clientX - box.left, y: e.clientY - box.top })
+      const turn = Math.max(-60, Math.min(60, e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY))
+      zoomBy(Math.exp(-turn * 0.01), { x: e.clientX - box.left, y: e.clientY - box.top })
     }
     el.addEventListener('wheel', wheel, { passive: false })
     return () => {
@@ -269,6 +277,11 @@ export function PlaceMap({
   const move = (e: React.PointerEvent) => {
     const g = gesture.current
     if (!g?.pointers.has(e.pointerId)) return
+    if (e.pointerType === 'mouse' && e.buttons === 0) {
+      gesture.current = undefined
+      setGrabbing(false)
+      return
+    }
     const at = local(e)
     g.pointers.set(e.pointerId, at)
     const now = live.current
@@ -278,7 +291,7 @@ export function PlaceMap({
       const factor = pinch.span / g.span
       const w = g.start.w / factor
       const h = g.start.h / factor
-      setMoved(
+      place(
         allowed(
           {
             x: g.start.x + (g.x / now.size.w) * g.start.w - (pinch.x / now.size.w) * w,
@@ -300,9 +313,7 @@ export function PlaceMap({
       setGrabbing(true)
       frame.current?.setPointerCapture(e.pointerId)
     }
-    setMoved(
-      allowed({ ...g.start, x: g.start.x - dx * unit, y: g.start.y - dy * unit }, now.aspect),
-    )
+    place(allowed({ ...g.start, x: g.start.x - dx * unit, y: g.start.y - dy * unit }, now.aspect))
   }
   const up = (e: React.PointerEvent) => {
     const g = gesture.current
@@ -435,11 +446,13 @@ export function PlaceMap({
         data-map-view
         data-ready={land ? '' : undefined}
         data-zoomed={zoomed ? '' : undefined}
+        data-close={view.w < base.w * 0.98 ? '' : undefined}
         data-grabbing={grabbing ? '' : undefined}
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}
         onPointerCancel={up}
+        onLostPointerCapture={up}
         onPointerLeave={() => {
           setHover(undefined)
         }}
@@ -558,7 +571,7 @@ export function PlaceMap({
                 flyTo(undefined)
                 return
               }
-              setMoved(live.current.view)
+              place(live.current.view)
               onRegion(r as Region)
             }}
           />
@@ -567,9 +580,9 @@ export function PlaceMap({
           <button
             type="button"
             aria-label={t`Zoom in`}
-            disabled={closest}
+            aria-disabled={closest}
             onClick={() => {
-              zoomBy(1.8, undefined, true)
+              if (!closest) zoomBy(1.8, undefined, true)
             }}
           >
             <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -579,9 +592,9 @@ export function PlaceMap({
           <button
             type="button"
             aria-label={t`Zoom out`}
-            disabled={widest}
+            aria-disabled={widest}
             onClick={() => {
-              zoomBy(1 / 1.8, undefined, true)
+              if (!widest) zoomBy(1 / 1.8, undefined, true)
             }}
           >
             <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -591,9 +604,9 @@ export function PlaceMap({
           <button
             type="button"
             aria-label={t`Reset the map`}
-            disabled={moved === undefined}
+            aria-disabled={moved === undefined}
             onClick={() => {
-              flyTo(undefined)
+              if (moved !== undefined) flyTo(undefined)
             }}
           >
             <svg viewBox="0 0 16 16" aria-hidden="true">

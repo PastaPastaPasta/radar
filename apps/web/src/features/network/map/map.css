@@ -158,7 +158,7 @@
   user-select: none;
   -webkit-user-select: none;
 }
-.rx-pmap__frame[data-zoomed] {
+.rx-pmap__frame[data-close] {
   touch-action: none;
 }
 .rx-pmap__frame[data-grabbing] {
@@ -257,10 +257,10 @@
 .rx-pmap__zoom button + button {
   border-top: 1px solid var(--dh-line);
 }
-.rx-pmap__zoom button:hover:not(:disabled) {
+.rx-pmap__zoom button:hover:not([aria-disabled='true']) {
   background: var(--dh-hover);
 }
-.rx-pmap__zoom button:disabled {
+.rx-pmap__zoom button[aria-disabled='true'] {
   color: var(--dh-ink-3);
   cursor: default;
 }

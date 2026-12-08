@@ -16,7 +16,6 @@ import { IndexDiffered } from '../IndexDiffered'
 import { useIndexedFirst } from '../indexed-first'
 import {
   Amount,
-  Badge,
   Card,
   ErrorState,
   Hash,
@@ -356,7 +355,6 @@ function TxView({
                   <InstantSendBadge state={instantChip} source={instant.source} steady={!mined} />
                 ) : null}
                 <ChainLockBadge locked={tx.isChainLocked === true} claim={tx.chainLockClaim} />
-                {mined ? null : <Badge tone="warning">{t`Unconfirmed`}</Badge>}
                 {confirmations === undefined || !mined ? null : (
                   <span>
                     {plural(confirmations, { one: '# confirmation', other: '# confirmations' })}
@@ -396,7 +394,7 @@ function TxView({
             label={t`Size`}
             value={formatInt(tx.size)}
             unit={t`bytes`}
-            note={formatBytes(tx.size)}
+            note={tx.size < 1000 ? undefined : formatBytes(tx.size)}
           />
           <Stat
             label={mined ? t`Mined` : t`Status`}

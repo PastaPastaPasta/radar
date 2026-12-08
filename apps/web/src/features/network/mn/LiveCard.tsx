@@ -1,7 +1,7 @@
 import { plural } from '@lingui/core/macro'
 import { useLingui } from '@lingui/react/macro'
 import type { ColumnDef } from '@tanstack/react-table'
-import { useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
 import type { SourceStamp } from '@/data/envelope'
 import { Entity } from '@/features/entity'
 import { formatInt } from '@/lib/format'
@@ -44,6 +44,7 @@ export function LiveCard({ ctx, standalone = false }: { ctx: MnContext; standalo
   const live = usePlatformLive(ctx.net, ctx.protx)
   const { id, current, balance, thisEpoch, finalized, withdrawals, vote } = live
   const [allWithdrawals, setAllWithdrawals] = useState(false)
+  const withdrawalsRef = useRef<HTMLDivElement>(null)
 
   const infos = finalized.data?.data
   const radarEpochs = useMemo(
@@ -96,13 +97,9 @@ export function LiveCard({ ctx, standalone = false }: { ctx: MnContext; standalo
   const protx = ctx.protx.toLowerCase()
   const now = current.data?.data
   const voted = vote.data?.data.get(protx)
-  const verdict: ReactNode = sdkOnly ? null : finalized.isError ? (
+  const verdict: ReactNode = finalized.isError ? (
     failed(finalized.error)
-  ) : !finalized.data ? (
-    '…'
-  ) : sdkOnly ? (
-    <span className="rx-dim">{t`not compared: Radar’s record is not in use`}</span>
-  ) : checked.length === 0 ? (
+  ) : sdkOnly || !finalized.data ? null : checked.length === 0 ? (
     <span className="rx-dim">{t`no epochs to compare yet`}</span>
   ) : differing.length > 0 ? (
     <Badge tone="danger">{t`differ in ${differing.map((r) => r.epoch).join(', ')}`}</Badge>
@@ -381,11 +378,11 @@ export function LiveCard({ ctx, standalone = false }: { ctx: MnContext; standalo
             />
           ) : finalized.isPending || current.isPending ? (
             <p className="rx-dim">{t`Loading the Platform SDK (once per visit)…`}</p>
-          ) : (
+          ) : finalized.isError || current.isError ? null : (
             <Empty kind="none-yet" title={t`No finalized epochs came back to compare.`} />
           )}
         </div>
-        <div data-withdrawals>
+        <div data-withdrawals ref={withdrawalsRef} tabIndex={-1}>
           <h4 className="rx-sm rx-dim">{t`Withdrawals`}</h4>
           {withdrawals.isError ? (
             <p className="rx-dim">{t`Couldn’t list withdrawals: ${message(withdrawals.error)}`}</p>
@@ -413,6 +410,7 @@ export function LiveCard({ ctx, standalone = false }: { ctx: MnContext; standalo
                   data-withdrawals-all
                   onClick={() => {
                     setAllWithdrawals(true)
+                    withdrawalsRef.current?.focus()
                   }}
                 >
                   {t`Show ${formatInt(Math.min(docs.length, 50))} withdrawals`}

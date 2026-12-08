@@ -776,6 +776,10 @@
 .rx-kpis > .rx-stat {
   padding-right: 16px;
 }
+.rx-kpis .rx-stat__value {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 @media (max-width: 760px) {
   .rx-rec {
     grid-template-columns: auto minmax(0, 1fr);
