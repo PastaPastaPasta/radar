@@ -8,7 +8,6 @@ import type { ChartRangeSearch } from '@/lib/chart-range'
 import { ContractsCard, PollsCard, QuorumsCard } from './ChainFacts'
 import { EpochNow, useEpochClaim } from './EpochNow'
 import { RecentEpochs } from './Epochs'
-import { Leaderboards } from './Leaderboards'
 import { NewestBlocks, NewestTransitions } from './Newest'
 import { Proposers } from './Proposers'
 import { Pulse } from './Pulse'
@@ -17,6 +16,7 @@ import { useInView } from './use-in-view'
 import { Vitals } from './Vitals'
 
 const PlatformCharts = deferred(() => import('./Charts').then((m) => m.PlatformCharts))
+const Leaderboards = deferred(() => import('./Leaderboards').then((m) => m.Leaderboards))
 
 export interface PlatformHomePageProps {
   range?: ChartRangeSearch
