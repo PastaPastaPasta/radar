@@ -27,6 +27,18 @@ export function useTheme(): ResolvedTheme {
   return useSyncExternalStore(subscribe, currentTheme, () => 'light')
 }
 
+export type ThemePreference = 'system' | 'light' | 'dark'
+
+function currentPreference(): ThemePreference {
+  const pref = document.documentElement.dataset.themePref
+  return pref === 'light' || pref === 'dark' ? pref : 'system'
+}
+
+/** The reader's choice, where `useTheme` gives what it resolves to. */
+export function useThemePreference(): ThemePreference {
+  return useSyncExternalStore(subscribe, currentPreference, () => 'system')
+}
+
 export function setThemePreference(pref: 'system' | 'light' | 'dark'): void {
   api()?.set?.(pref)
 }

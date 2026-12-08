@@ -1,0 +1,135 @@
+/* Radar's own identity, laid over the family tokens: Sofia Sans and JetBrains Mono, a cool canvas with white panels
+   in light and stepped slate grounds in dark, and softer shapes. The vendored token file stays untouched; everything
+   Radar changes about a family token is in this file. The dark set is written twice, as the family's is. */
+:root {
+  --dh-font:
+    'Sofia Sans Variable', 'Sofia Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --dh-mono:
+    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas,
+    monospace;
+
+  /* grounds: the canvas, the panels that stand on it, and the wells inside a panel */
+  --dh-page: #f2f5f8;
+  --dh-surface: #ffffff;
+  --dh-sunken: #e9eef2;
+  --dh-chip: #edf1f5;
+  --dh-hover: rgba(13, 27, 42, 0.05);
+  /* a button is told by its ground and its word, so its edge can be quiet; fields keep the 3:1 edge (--dh-line-2) */
+  --dh-raised-line: #c6d0da;
+  --dh-raised-hover: #f3f6f9;
+
+  --dh-ink: #0d1b2a;
+  --dh-ink-2: #4a5a6a;
+  --dh-ink-3: #71808e;
+  --dh-line: #dbe2e9;
+  --dh-line-2: #7b8a99;
+
+  --dh-brand-soft: #e2f0fb;
+  --dh-shadow-pop: 0 18px 40px -18px rgba(13, 27, 42, 0.32), 0 2px 6px -2px rgba(13, 27, 42, 0.1),
+    0 0 0 1px var(--dh-line);
+
+  /* type: Sofia Sans has no width axis, so the family's stretch tokens rest at normal */
+  --dh-fs-h1: 26px;
+  --dh-fs-h2: 17px;
+  --dh-fs-h3: 15px;
+  --dh-fs-lead: 16px;
+  --dh-w-ui: 500;
+  --dh-w-strong: 600;
+  --dh-w-head: 650;
+  --dh-stretch-display: 100%;
+  --dh-stretch-head: 100%;
+  --dh-stretch-stat: 100%;
+  --dh-stretch-dense: 100%;
+
+  --dh-r1: 4px;
+  --dh-r2: 8px;
+  --dh-r3: 12px;
+
+  /* the frame: the top bar's height is the family's bar height, so every sticky offset keeps working */
+  --dh-bar-h: 56px;
+  --dh-max: 1400px;
+  --dh-gutter: clamp(16px, 2.6vw, 32px);
+  --rx-side-w: 244px;
+  --rx-side: #f9fafc;
+  --rx-bar: color-mix(in srgb, var(--dh-page) 86%, transparent);
+  --rx-panel-pad: 20px;
+  --rx-panel-line: var(--dh-line);
+  --rx-panel-shadow: 0 1px 2px rgba(13, 27, 42, 0.04);
+
+  --rx-core-soft: #e2f0fb;
+  --rx-plat-soft: #ddf4f1;
+  --rx-net: #17324a;
+  --rx-net-soft: #e6ecf2;
+  --rx-net-line: #37546e;
+  --rx-net-text: #24415b;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --dh-bar-h: 52px;
+    --dh-fs-h1: 22px;
+    --rx-panel-pad: 14px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --dh-page: #0c131b;
+    --dh-surface: #131c26;
+    --dh-sunken: #090f15;
+    --dh-raised: #1b2733;
+    --dh-raised-hover: #243240;
+    --dh-raised-line: #35475a;
+    --dh-chip: #1c2835;
+    --dh-hover: rgba(220, 232, 244, 0.06);
+    --dh-ink: #e4ecf3;
+    --dh-ink-2: #a9b8c6;
+    --dh-ink-3: #6f8191;
+    --dh-line: #212e3b;
+    --dh-line-2: #5a6d7f;
+    --dh-brand-ink: #62c0f7;
+    --dh-brand-soft: #0f2a40;
+    --dh-good-soft: #0f2a20;
+    --dh-warn-soft: #33220f;
+    --dh-bad-soft: #3a1917;
+    --dh-shadow-pop: 0 20px 44px -16px rgba(0, 0, 0, 0.72), 0 0 0 1px #2a3948;
+    --rx-side: #0f1720;
+    --rx-panel-shadow: none;
+    --rx-core-soft: #0f2a40;
+    --rx-plat-soft: #10343a;
+    --rx-net: #a9c9e2;
+    --rx-net-soft: #17222e;
+    --rx-net-line: #8fb3cf;
+    --rx-net-text: #a9c9e2;
+  }
+}
+:root[data-theme='dark'] {
+  --dh-page: #0c131b;
+  --dh-surface: #131c26;
+  --dh-sunken: #090f15;
+  --dh-raised: #1b2733;
+  --dh-raised-hover: #243240;
+  --dh-raised-line: #35475a;
+  --dh-chip: #1c2835;
+  --dh-hover: rgba(220, 232, 244, 0.06);
+  --dh-ink: #e4ecf3;
+  --dh-ink-2: #a9b8c6;
+  --dh-ink-3: #6f8191;
+  --dh-line: #212e3b;
+  --dh-line-2: #5a6d7f;
+  --dh-brand-ink: #62c0f7;
+  --dh-brand-soft: #0f2a40;
+  --dh-good-soft: #0f2a20;
+  --dh-warn-soft: #33220f;
+  --dh-bad-soft: #3a1917;
+  --dh-shadow-pop: 0 20px 44px -16px rgba(0, 0, 0, 0.72), 0 0 0 1px #2a3948;
+  --rx-side: #0f1720;
+  --rx-panel-shadow: none;
+  --rx-core-soft: #0f2a40;
+  --rx-plat-soft: #10343a;
+  --rx-net: #a9c9e2;
+  --rx-net-soft: #17222e;
+  --rx-net-line: #8fb3cf;
+  --rx-net-text: #a9c9e2;
+}

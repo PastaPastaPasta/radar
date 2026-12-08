@@ -9,11 +9,16 @@ import { UnitsMount } from '@/app/units-mount'
 import { useRenderedNetworkSync } from '@/app/rendered-network'
 import { CommandPalette, CommandPaletteProvider } from '@/features/search'
 import { I18nProvider, i18n, useLocale } from '@/i18n'
+import { useMediaQuery } from '@/ui/hooks'
+import { NavDrawer } from './NavDrawer'
+import { useNavPrefs, WIDE_QUERY } from './nav-state'
+import { PhoneTabs } from './PhoneTabs'
 import { SectionNav } from './SectionNav'
-import { ShellBar } from './ShellBar'
+import { Sidebar } from './Sidebar'
 import { SourceModeMark } from './SourceModeMark'
 import { ShellFooter } from './ShellFooter'
 import { ShortcutsProvider } from './shortcuts'
+import { TopBar } from './TopBar'
 import { useSpaLinks } from './spa-links'
 import { TestnetKeyline } from './TestnetKeyline'
 
@@ -36,12 +41,19 @@ function RouteAnnouncer() {
   )
 }
 
-/** The frame of every page. `children` stands in for the route's page, as for an error the root route caught. */
+/**
+ * The frame of every page: the navigation column, the bar, the page, the footer. `children` stands in for the route's
+ * page, as for an error the root route caught.
+ */
 export function AppShell({ children }: { children?: ReactNode }) {
   const { locale } = useLocale()
   useSpaLinks()
   useRenderedNetworkSync()
   useLiveTip()
+  const wide = useMediaQuery(WIDE_QUERY)
+  const [prefs, setPrefs] = useNavPrefs()
+  const [drawer, setDrawer] = useState(false)
+  const sideShown = wide && prefs.side
   return (
     <I18nProvider i18n={i18n}>
       <UnitsMount>
@@ -54,21 +66,36 @@ export function AppShell({ children }: { children?: ReactNode }) {
               {t`Skip to content`}
             </a>
             <TestnetKeyline />
-            <ShellBar />
-            <SourceModeMark place="strip" />
-            <RouteAnnouncer />
-            <main
-              key={locale}
-              id="main"
-              tabIndex={-1}
-              className="dh-container min-h-[60vh] pt-3 sm:pt-6"
-            >
-              <SectionNav />
-              <ErrorBoundary>
-                <NetworkGate>{children ?? <Outlet />}</NetworkGate>
-              </ErrorBoundary>
-            </main>
-            <ShellFooter />
+            <div className="rx-app" data-side={sideShown ? 'shown' : 'hidden'}>
+              {sideShown ? (
+                <aside className="rx-side" data-shell-side>
+                  <Sidebar prefs={prefs} onPrefs={setPrefs} />
+                </aside>
+              ) : null}
+              <div className="rx-app__col">
+                <TopBar
+                  sideShown={sideShown}
+                  wide={wide}
+                  onMenu={() => {
+                    if (wide) setPrefs({ side: !prefs.side })
+                    else setDrawer(true)
+                  }}
+                />
+                <SourceModeMark place="strip" />
+                <RouteAnnouncer />
+                <main key={locale} id="main" tabIndex={-1} className="rx-app__main dh-container">
+                  <SectionNav />
+                  <ErrorBoundary>
+                    <NetworkGate>{children ?? <Outlet />}</NetworkGate>
+                  </ErrorBoundary>
+                </main>
+                <ShellFooter />
+              </div>
+            </div>
+            <PhoneTabs />
+            <NavDrawer open={drawer && !wide} onOpenChange={setDrawer}>
+              <Sidebar prefs={prefs} onPrefs={setPrefs} onNavigate={() => setDrawer(false)} />
+            </NavDrawer>
             <ErrorBoundary fallback={() => null}>
               <CommandPalette />
             </ErrorBoundary>

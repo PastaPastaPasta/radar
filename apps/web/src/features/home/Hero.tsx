@@ -277,6 +277,17 @@ export function Hero() {
               t`Core blocks, masternodes and Platform records in one place. Every figure says where it came from and how fresh it is.`
             )}
           </p>
+          <div className="rx-hero__actions">
+            <PageLink to="/map" className="dh-btn dh-btn--primary">
+              {t`Open the map`}
+            </PageLink>
+            <SearchButton />
+            {v24 ? (
+              <Link to="/v24" className="rx-go" data-v24-link>
+                {t`Core 24 activation`}
+              </Link>
+            ) : null}
+          </div>
           <Figures data-hero-figures>
             {crawl || counting ? (
               <Figure
@@ -365,17 +376,6 @@ export function Hero() {
             </p>
           ) : null}
           <SectionSources className="rx-home__src" />
-          <div className="rx-hero__actions">
-            <PageLink to="/map" className="dh-btn dh-btn--primary">
-              {t`Open the map`}
-            </PageLink>
-            <SearchButton />
-            {v24 ? (
-              <Link to="/v24" className="rx-go" data-v24-link>
-                {t`Core 24 activation`}
-              </Link>
-            ) : null}
-          </div>
         </SourceSection>
       </div>
       <HomeMap />

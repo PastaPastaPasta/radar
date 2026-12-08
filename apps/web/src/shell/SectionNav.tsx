@@ -4,7 +4,6 @@ import { useRouterState } from '@tanstack/react-router'
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import { PageLink, sectionLabel, findPage, railEntries, sectionOfPath } from '@/features/search'
 import { Icon } from '@/ui'
-import { UnitSwitch } from './UnitSwitch'
 
 /** Matches `--cut-start` / `--cut-end` (22px) in `radar-kit.css`. */
 const CUT_PX = 22
@@ -36,7 +35,7 @@ function markOverflow(el: HTMLElement) {
   }
 }
 
-/** The page layer of navigation: the other pages in this section. */
+/** The other pages of this section, as a rail above the page, where the navigation column is not showing. */
 export function SectionNav() {
   const { pathname, routeId } = useRouterState({
     select: (s) => ({ pathname: s.location.pathname, routeId: s.matches.at(-1)?.routeId ?? '' }),
@@ -121,7 +120,6 @@ export function SectionNav() {
           </span>
         ))}
       </div>
-      <UnitSwitch className="rx-unit--rail" />
     </div>
   )
 }

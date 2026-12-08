@@ -405,7 +405,7 @@ function TxView({
         {coinjoin ? <CoinJoinNote /> : null}
       </CoreBand>
 
-      <div style={{ paddingBlock: '28px 64px' }}>
+      <div className="rx-pile">
         <SectionIndex
           sections={[
             ...(info && payload ? [{ id: 'payload', label: t`Payload` }] : []),

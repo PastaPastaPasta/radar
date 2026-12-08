@@ -6,9 +6,13 @@
 @import '../vendor/dashhq/dashhq-shell.css' layer(dashhq);
 @import '../vendor/dashhq/dashhq-components.css' layer(dashhq);
 @import './styles/radar-tokens.css' layer(dashhq);
+@import '@fontsource-variable/sofia-sans/wght.css' layer(dashhq);
+@import '@fontsource-variable/jetbrains-mono/wght.css' layer(dashhq);
+@import './styles/radar-theme.css' layer(dashhq);
 @import './styles/radar-components.css' layer(components);
 @import './styles/radar-signatures.css' layer(components);
 @import './styles/radar-kit.css' layer(components);
+@import './styles/radar-shell.css' layer(components);
 @import 'tailwindcss/utilities.css' layer(utilities);
 
 @custom-variant dark {

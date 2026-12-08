@@ -733,7 +733,7 @@ export function BlocksPage({
         />
       </CoreBand>
 
-      <div style={{ paddingBlock: '28px 64px' }}>
+      <div className="rx-pile">
         <Section
           id="blocks"
           title={dateLabel ? t`Blocks on ${dateLabel}` : t`Latest blocks`}

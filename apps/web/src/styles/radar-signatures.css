@@ -1,29 +1,42 @@
 /* Radar page signatures: home, value flow, record header, uptime, epoch clock, activity calendar. */
-/* ============================================================ 17. home: one claim and the node map, then the layers */
+/* ============================================================ 17. home: the claim and the node map share one panel, a row of readouts closes it, then the layers */
 .rx-home {
-  /* The space beside the container, less a classic scrollbar's width, so the map never causes a sideways scroll. */
-  --rx-bleed: max(0px, (100vw - min(100vw, var(--dh-max))) / 2 + var(--dh-gutter) - 12px);
-  --rx-map-land: color-mix(in srgb, var(--dh-ink) 24%, transparent);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  --rx-map-land: color-mix(in srgb, var(--dh-ink) 22%, transparent);
 }
 .rx-hero {
+  --rx-ground: var(--dh-surface);
   display: grid;
-  grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
-  column-gap: 16px;
-  align-items: center;
-  padding: 28px 0 44px;
-  border-bottom: 1px solid var(--dh-line);
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto 1fr auto auto;
+  grid-template-areas:
+    'kicker map'
+    'title map'
+    'lede map'
+    'note map'
+    'actions map'
+    'figs figs'
+    'src src';
+  column-gap: 28px;
+  padding: 26px 28px 14px;
+  border: 1px solid var(--rx-panel-line);
+  border-radius: var(--dh-r3);
+  background: var(--rx-ground);
+  box-shadow: var(--rx-panel-shadow);
 }
+/* The copy's parts are placed on the hero's own grid, so the readouts can run under the claim and the map alike. */
 .rx-hero__copy {
-  position: relative;
-  z-index: 1;
-  min-width: 0;
+  display: contents;
 }
 .rx-hero__kicker {
+  grid-area: kicker;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   font-size: var(--dh-fs-sm);
   color: var(--dh-ink-2);
 }
@@ -32,9 +45,9 @@
   font-weight: var(--dh-w-strong);
 }
 .rx-hero h1 {
+  grid-area: title;
   margin: 0;
-  font: 680 clamp(30px, 4.2vw, 48px) / 1.06 var(--dh-font);
-  font-stretch: 118%;
+  font: 700 clamp(28px, 2.7vw, 38px) / 1.08 var(--dh-font);
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -46,23 +59,27 @@
   height: 0.7em;
 }
 .rx-hero__lede {
-  margin: 16px 0 0;
+  grid-area: lede;
+  margin: 12px 0 0;
   max-width: 46ch;
-  font-size: 17px;
+  font-size: var(--dh-fs-body);
   line-height: 1.5;
   color: var(--dh-ink-2);
   text-wrap: pretty;
 }
 .rx-hero .rx-unavail,
 .rx-hero .rx-note {
-  margin: 20px 0 0;
+  grid-area: note;
+  margin: 14px 0 0;
 }
 .rx-hero__actions {
+  grid-area: actions;
+  align-self: start;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 14px;
-  margin-top: 26px;
+  margin-top: 20px;
 }
 /* The page's link colour is declared in a later layer than the shell's buttons, so a link styled as a button says its own. */
 .rx-hero__actions .dh-btn {
@@ -82,15 +99,26 @@
   gap: 18px 24px;
   margin: 28px 0 0;
 }
+.rx-hero .rx-figs {
+  grid-area: figs;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px 0;
+  margin: 22px -28px 0;
+  padding: 16px 28px 0;
+  border-top: 1px solid var(--dh-line);
+}
 .rx-fig {
   position: relative;
   min-width: 0;
-  padding-left: 12px;
-  border-left: 2px solid var(--dh-line);
+  padding-left: 14px;
+  border-left: 1px solid var(--dh-line);
+}
+.rx-hero .rx-fig {
+  padding-right: 12px;
 }
 .rx-fig[data-tone] {
-  padding-left: 10px;
-  border-left-width: 4px;
+  padding-left: 12px;
+  border-left-width: 3px;
 }
 .rx-fig[data-tone='good'] {
   border-left-color: var(--dh-good);
@@ -128,8 +156,7 @@
 }
 .rx-fig__value {
   margin-top: 2px;
-  font: 650 24px/1.2 var(--dh-font);
-  font-stretch: 110%;
+  font: 650 23px/1.2 var(--dh-font);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
 }
@@ -154,7 +181,6 @@
   display: block;
   margin: 2px 0 0;
   font: 450 12.5px/1.4 var(--dh-font);
-  font-stretch: 100%;
   letter-spacing: 0;
   color: var(--dh-ink-2);
 }
@@ -202,7 +228,7 @@
   overflow: visible;
   clip-path: none;
   border-radius: var(--dh-r2);
-  background: var(--dh-surface);
+  background: var(--dh-raised);
   box-shadow: var(--dh-shadow-pop);
 }
 /* a proof-checked row of a key-value list holds its own mark the same way */
@@ -230,16 +256,19 @@
   }
 }
 .rx-hero .rx-home__src {
-  margin: 18px 0 0;
+  grid-area: src;
+  margin: 14px 0 0;
 }
 
-/* the node map: on the page ground, bleeding past the container, with nothing floating over it */
+/* the node map: beside the claim, inside the panel, with nothing floating over it */
 .rx-hero__map {
+  grid-area: map;
+  align-self: center;
   position: relative;
   min-width: 0;
-  max-width: 920px;
-  margin-left: -40px;
-  margin-right: calc(-1 * var(--rx-bleed));
+  max-width: 860px;
+  justify-self: end;
+  width: 100%;
 }
 .rx-map {
   display: block;
@@ -269,8 +298,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 4px 16px;
-  margin: 6px 0 0 96px;
+  margin: 2px 0 0;
   font-size: 12.5px;
   color: var(--dh-ink-2);
 }
@@ -294,29 +324,20 @@
   box-shadow: inset 0 0 0 1.4px color-mix(in srgb, var(--dh-brand) 60%, transparent);
 }
 
-/* the layer sections under the hero: on the page ground, the hero's rule above the first and a rule between them */
+/* the layer sections under the hero are panels like any other section */
 .rx-home__sec {
-  padding: 34px 0 38px;
-  border-top: 0;
-  border-bottom: 1px solid var(--dh-line);
-  scroll-margin-top: 8px;
-}
-.rx-home__sec:last-child {
-  padding-bottom: 8px;
-  border-bottom: 0;
+  scroll-margin-top: calc(var(--dh-bar-h) + 8px);
 }
 .rx-home__sec > .rx-sec__body {
   margin-top: 0;
 }
 .rx-home__sec .rx-figs {
-  max-width: 760px;
-  margin-top: 22px;
+  margin-top: 18px;
 }
 /* the Core row holds four figures: difficulty, hash rate, supply and size */
 @media (min-width: 1024px) {
   #core-figures .rx-figs {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    max-width: 1000px;
   }
 }
 .rx-home__sec .rx-note,
@@ -328,8 +349,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: 20px;
-  margin-top: 26px;
+  gap: 20px 40px;
+  margin-top: 22px;
 }
 @media (min-width: 900px) {
   .rx-home__lists {
@@ -339,29 +360,34 @@
 @media (max-width: 1023px) {
   .rx-hero {
     grid-template-columns: minmax(0, 1fr);
-    padding: 12px 0 28px;
+    grid-template-rows: none;
+    grid-template-areas: 'kicker' 'title' 'lede' 'note' 'actions' 'figs' 'src' 'map';
+    padding: 20px 20px 16px;
   }
-  .rx-hero__copy {
-    max-width: 640px;
+  .rx-hero .rx-figs {
+    margin-inline: -20px;
+    padding-inline: 20px;
   }
   .rx-hero__map {
     max-width: none;
-    margin: 24px 0 0;
+    margin: 16px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--dh-line);
   }
   .rx-maplegend {
-    margin-left: 0;
+    justify-content: flex-start;
   }
 }
 @media (max-width: 640px) {
   .rx-hero {
-    padding: 0 0 20px;
+    padding: 16px 14px 12px;
   }
   .rx-hero__kicker {
     margin-bottom: 6px;
   }
   .rx-hero h1 {
     font-size: clamp(23px, 6.2vw, 28px);
-    line-height: 1.06;
+    line-height: 1.08;
   }
   .rx-hero__lede {
     margin-top: 6px;
@@ -372,6 +398,12 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px 14px;
     margin-top: 10px;
+  }
+  .rx-hero .rx-figs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 0;
+    margin: 14px -14px 0;
+    padding: 12px 14px 0;
   }
   /* a difficulty or a supply is wider than a count: these go one to a row before they would run into each other */
   .rx-home__sec .rx-figs {
@@ -385,14 +417,11 @@
     right: 0;
   }
   .rx-hero .rx-home__src {
-    margin-top: 6px;
+    margin-top: 10px;
   }
   .rx-hero__actions {
-    margin-top: 8px;
+    margin-top: 12px;
     gap: 8px 10px;
-  }
-  .rx-hero__map {
-    margin-top: 6px;
   }
   .rx-maplegend {
     margin-top: 2px;
@@ -404,9 +433,6 @@
   }
   .rx-maplegend .rx-maplegend__short {
     display: inline;
-  }
-  .rx-home__sec {
-    padding: 26px 0 30px;
   }
 }
 
