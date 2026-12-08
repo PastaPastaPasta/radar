@@ -38,7 +38,8 @@ const LAYERED = new Set<SiteSection>(['core', 'network', 'platform'])
 /** Radar's name and mark, linking home. */
 export function Brand({ onNavigate }: { onNavigate?: (() => void) | undefined }) {
   return (
-    <PageLink to="/" className="rx-brand" onClick={onNavigate}>
+    // Named here, not by its wordmark: the narrowest bar shows the mark alone.
+    <PageLink to="/" className="rx-brand" aria-label="Radar" onClick={onNavigate}>
       <RadarMark />
       <span className="rx-brand__name">Radar</span>
     </PageLink>
