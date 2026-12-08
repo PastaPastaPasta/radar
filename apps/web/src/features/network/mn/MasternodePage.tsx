@@ -133,7 +133,7 @@ interface RecordProps {
   activity: MnActivity | undefined
 }
 
-function Record({ net, protx, off, tab, epoch, before, activity }: RecordProps) {
+function Record({ net, protx, off, tab, before, activity }: RecordProps) {
   const { t } = useLingui()
   const radar = useRadarRecord(net, protx)
   const dapi = useDapiFacts(net, protx)
@@ -206,7 +206,7 @@ function Record({ net, protx, off, tab, epoch, before, activity }: RecordProps) 
       ) : null}
       {current === 'overview' ? <OverviewTab ctx={ctx} /> : null}
       {current === 'network' ? <NetworkTab ctx={ctx} /> : null}
-      {current === 'platform' ? <PlatformTab ctx={ctx} epoch={epoch} activity={activity} /> : null}
+      {current === 'platform' ? <PlatformTab ctx={ctx} activity={activity} /> : null}
       {current === 'history' ? <HistoryTab ctx={ctx} /> : null}
       {current === 'payments' ? <PaymentsTab ctx={ctx} before={before} /> : null}
     </SourceSection>

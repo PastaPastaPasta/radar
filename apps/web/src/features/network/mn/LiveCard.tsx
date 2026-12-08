@@ -1,15 +1,18 @@
 import { plural } from '@lingui/core/macro'
 import { useLingui } from '@lingui/react/macro'
 import type { ColumnDef } from '@tanstack/react-table'
-import { useMemo, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import type { SourceStamp } from '@/data/envelope'
 import { Entity } from '@/features/entity'
 import { formatInt } from '@/lib/format'
-import { Amount, Badge, Card, DataTable, Empty, KeyValue, Time, stampsOf } from '@/ui'
+import { Amount, Badge, Card, DataTable, Empty, Hash, KeyValue, Time, stampsOf } from '@/ui'
 import type { MnContext } from './mn-context'
 import { usePlatformLive } from './mn-data'
+import { protxToBase58 } from './mn-info'
 import {
   compareEpochs,
+  rankIn,
+  shareOfBlocks,
   withdrawalOf,
   type EpochRow,
   type Withdrawal,
@@ -18,11 +21,29 @@ import {
 
 const message = (e: unknown): string => (e instanceof Error ? e.message : String(e))
 
-/** Figures read from Platform itself, each marked proof-checked where its call is. */
-export function LiveCard({ ctx }: { ctx: MnContext }) {
+/** Withdrawals listed before the reader asks for the rest. */
+const WITHDRAWALS_SHOWN = 5
+
+/** An epoch's line in the table: the running epoch first, then each finalized one with what it paid. */
+interface Line {
+  epoch: number
+  now: boolean
+  blocks: bigint | undefined
+  total: number | null | undefined
+  rank: { rank: number; of: number } | null
+  paid: bigint | null
+  compared: EpochRow | undefined
+}
+
+/**
+ * An evonode's epochs and withdrawals, read from Platform itself with proofs. Beside the reward estimates it leaves
+ * out what they already say; alone (`standalone`) it also gives the balance and the running epoch's blocks.
+ */
+export function LiveCard({ ctx, standalone = false }: { ctx: MnContext; standalone?: boolean }) {
   const { t } = useLingui()
   const live = usePlatformLive(ctx.net, ctx.protx)
-  const { id, current, balance, thisEpoch, finalized, withdrawals } = live
+  const { id, current, balance, thisEpoch, finalized, withdrawals, vote } = live
+  const [allWithdrawals, setAllWithdrawals] = useState(false)
 
   const infos = finalized.data?.data
   const radarEpochs = useMemo(
@@ -56,7 +77,6 @@ export function LiveCard({ ctx }: { ctx: MnContext }) {
     finalized.data,
     withdrawals.data,
   )
-  const answers = stamps.length
   const combined: SourceStamp | null = finalized.data
     ? {
         source: 'local',
@@ -73,115 +93,198 @@ export function LiveCard({ ctx }: { ctx: MnContext }) {
   const bal = balance.data?.data.get(id)
   const mine = thisEpoch.data?.data.get(ctx.protx.toLowerCase())
 
+  const protx = ctx.protx.toLowerCase()
+  const now = current.data?.data
+  const voted = vote.data?.data.get(protx)
+  const verdict: ReactNode = sdkOnly ? null : finalized.isError ? (
+    failed(finalized.error)
+  ) : !finalized.data ? (
+    '…'
+  ) : sdkOnly ? (
+    <span className="rx-dim">{t`not compared: Radar’s record is not in use`}</span>
+  ) : checked.length === 0 ? (
+    <span className="rx-dim">{t`no epochs to compare yet`}</span>
+  ) : differing.length > 0 ? (
+    <Badge tone="danger">{t`differ in ${differing.map((r) => r.epoch).join(', ')}`}</Badge>
+  ) : (
+    <Badge tone="success">{t`match for ${plural(checked.length, { one: '# epoch', other: '# epochs' })}`}</Badge>
+  )
+  const radarNow = ctx.d?.platform_rewards?.current
+  const lines: Line[] = [
+    ...(now
+      ? [
+          {
+            epoch: now.index,
+            now: true,
+            blocks: thisEpoch.data?.data.get(protx) ?? (thisEpoch.data ? 0n : undefined),
+            total: radarNow?.blocks_total,
+            rank:
+              radarNow?.rank != null && radarNow.proposers != null
+                ? { rank: radarNow.rank, of: radarNow.proposers }
+                : null,
+            paid: null,
+            compared: undefined,
+          },
+        ]
+      : []),
+    ...rows.map((r) => {
+      const info = infos?.find((i) => i.index === r.epoch)
+      return {
+        epoch: r.epoch,
+        now: false,
+        blocks: r.sdkBlocks,
+        total: info?.totalBlocks,
+        rank: info ? rankIn(info, protx) : null,
+        paid: r.sdkPaid,
+        compared: r,
+      }
+    }),
+  ]
   const items = [
+    ...(standalone
+      ? [
+          {
+            label: t`Claimable now`,
+            value: balance.isError ? (
+              failed(balance.error)
+            ) : balance.data ? (
+              bal === null || bal === undefined ? (
+                t`no identity`
+              ) : (
+                <>
+                  <Amount value={bal} kind="credits" /> {proof}
+                </>
+              )
+            ) : (
+              '…'
+            ),
+            hint: t`the evonode’s identity balance`,
+          },
+          {
+            label: t`Blocks this epoch`,
+            value: thisEpoch.isError ? (
+              failed(thisEpoch.error)
+            ) : thisEpoch.data && current.data ? (
+              <>
+                {t`${formatInt(Number(mine ?? 0n))} in epoch ${formatInt(current.data.data.index)}`}{' '}
+                {proof}
+              </>
+            ) : (
+              '…'
+            ),
+          },
+        ]
+      : []),
     {
-      label: t`Claimable now`,
-      value: balance.isError ? (
-        failed(balance.error)
-      ) : balance.data ? (
-        bal === null || bal === undefined ? (
-          t`no identity`
-        ) : (
-          <>
-            <Amount value={bal} kind="credits" /> {proof}
-          </>
-        )
-      ) : (
+      label: t`Upgrade vote`,
+      value: !now ? (
         '…'
+      ) : voted === undefined ? (
+        <Badge tone="neutral">{t`No vote seen`}</Badge>
+      ) : voted > now.protocolVersion ? (
+        <Badge tone="success">{t`Votes for protocol ${voted}`}</Badge>
+      ) : (
+        <Badge tone="neutral">{t`On protocol ${voted}`}</Badge>
       ),
-      hint: t`the evonode’s identity balance`,
+      hint: t`Platform keeps each masternode’s latest vote`,
     },
     {
-      label: t`Blocks this epoch`,
-      value: thisEpoch.isError ? (
-        failed(thisEpoch.error)
-      ) : thisEpoch.data && current.data ? (
-        <>
-          {t`${formatInt(Number(mine ?? 0n))} in epoch ${formatInt(current.data.data.index)}`}{' '}
-          {proof}
-        </>
-      ) : (
-        '…'
-      ),
-    },
-    {
-      label: t`Radar’s epoch numbers`,
-      value: finalized.isError ? (
-        failed(finalized.error)
-      ) : !finalized.data ? (
-        '…'
-      ) : sdkOnly ? (
-        <span className="rx-dim">{t`not compared: Radar’s record is not in use`}</span>
-      ) : checked.length === 0 ? (
-        <span className="rx-dim">{t`no epochs to compare yet`}</span>
-      ) : differing.length > 0 ? (
-        <Badge tone="danger">{t`differ in ${differing.map((r) => r.epoch).join(', ')}`}</Badge>
-      ) : (
-        <Badge tone="success">{t`match for ${plural(checked.length, { one: '# epoch', other: '# epochs' })}`}</Badge>
-      ),
+      label: t`ProTx (base58, its identity)`,
+      value: <Hash value={protxToBase58(protx)} display="full" />,
     },
   ]
 
-  const radarColumns: ColumnDef<EpochRow>[] = [
+  /** Radar's own figures are a column only where they disagree with the proofs; agreement is one badge. */
+  const disputed = differing.length > 0
+  const radarColumns: ColumnDef<Line>[] = [
     {
       id: 'radar',
       header: t`Radar’s record`,
-      cell: ({ row }) =>
-        row.original.radarPaid === null ? (
+      cell: ({ row }) => {
+        const c = row.original.compared
+        return c?.radarPaid == null ? (
           '—'
         ) : (
           <>
-            <Amount value={row.original.radarPaid} kind="credits" />
+            <Amount value={c.radarPaid} kind="credits" />
             {', '}
-            {formatInt(row.original.radarBlocks ?? 0)}
+            {formatInt(c.radarBlocks ?? 0)}
           </>
-        ),
+        )
+      },
       meta: { align: 'end', numeric: true, phone: 'secondary' },
     },
     {
       id: 'verdict',
       header: t`Verdict`,
-      cell: ({ row }) =>
-        row.original.matches === null ? (
+      cell: ({ row }) => {
+        const c = row.original.compared
+        return c?.matches == null ? (
           '—'
         ) : (
-          <Badge tone={row.original.matches ? 'success' : 'danger'}>
-            {row.original.matches ? t`match` : t`differ`}
-          </Badge>
-        ),
+          <Badge tone={c.matches ? 'success' : 'danger'}>{c.matches ? t`match` : t`differ`}</Badge>
+        )
+      },
       meta: { phone: 'hidden' },
     },
   ]
-  const compareColumns = useMemo<ColumnDef<EpochRow>[]>(
+  const epochColumns = useMemo<ColumnDef<Line>[]>(
     () => [
       {
         id: 'epoch',
         header: t`Epoch`,
         cell: ({ row }) => (
-          <Entity
-            kind="epoch"
-            id={String(row.original.epoch)}
-            label={formatInt(row.original.epoch)}
-          />
+          <>
+            <Entity
+              kind="epoch"
+              id={String(row.original.epoch)}
+              label={formatInt(row.original.epoch)}
+            />
+            {row.original.now ? <span className="rx-dim"> · {t`now`}</span> : null}
+          </>
         ),
         meta: { phone: 'title' },
       },
       {
         id: 'blocks',
-        header: t`Blocks (proofs)`,
-        cell: ({ row }) => formatInt(Number(row.original.sdkBlocks)),
+        header: t`Blocks proposed`,
+        cell: ({ row }) =>
+          row.original.blocks === undefined ? '…' : formatInt(Number(row.original.blocks)),
         meta: { align: 'end', numeric: true },
       },
       {
+        id: 'share',
+        header: t`Share of blocks`,
+        cell: ({ row }) =>
+          row.original.blocks === undefined
+            ? '—'
+            : shareOfBlocks(row.original.blocks, row.original.total),
+        meta: { align: 'end', numeric: true, phone: 'hidden' },
+      },
+      {
+        id: 'rank',
+        header: t`Rank`,
+        cell: ({ row }) =>
+          row.original.rank
+            ? t`${formatInt(row.original.rank.rank)} of ${formatInt(row.original.rank.of)}`
+            : '—',
+        meta: { align: 'end', numeric: true, phone: 'secondary' },
+      },
+      {
         id: 'paid',
-        header: t`Paid (proofs)`,
-        cell: ({ row }) => <Amount value={row.original.sdkPaid} kind="credits" />,
+        header: t`Paid`,
+        cell: ({ row }) =>
+          row.original.paid === null ? (
+            <span className="rx-dim">{t`so far this epoch`}</span>
+          ) : (
+            <Amount value={row.original.paid} kind="credits" />
+          ),
         meta: { align: 'end', numeric: true, phone: 'primary' },
       },
-      ...(sdkOnly ? [] : radarColumns),
+      ...(disputed ? radarColumns : []),
     ],
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- radarColumns follows t and sdkOnly
-    [t, sdkOnly],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- radarColumns follows t and disputed
+    [t, disputed],
   )
 
   const statusLabel = (s: WithdrawalStatus): string => {
@@ -263,22 +366,19 @@ export function LiveCard({ ctx }: { ctx: MnContext }) {
       subtitle={t`Read from Platform with proofs, checked in your browser`}
     >
       <div className="grid gap-5">
-        <KeyValue items={items} />
         <div data-epoch-comparison>
-          <h4 className="rx-sm rx-dim">{t`The last 12 epochs`}</h4>
-          {rows.length > 0 ? (
-            <>
-              <DataTable
-                caption={t`Blocks and rewards of the last 12 finalized epochs, from Platform’s proofs`}
-                columns={compareColumns}
-                rows={rows}
-                getRowId={(r) => String(r.epoch)}
-                state="ready"
-              />
-              <p className="rx-dim rx-sm" data-combined>
-                {t`Combined from ${plural(answers, { one: '# proof-checked answer', other: '# proof-checked answers' })}: the finalized epochs, the current epoch and this evonode’s proposed blocks.`}
-              </p>
-            </>
+          <h4 className="rx-sm rx-dim flex flex-wrap items-center gap-2">
+            {t`The last 12 epochs`}
+            {verdict}
+          </h4>
+          {lines.length > 0 ? (
+            <DataTable
+              caption={t`Blocks and rewards of the last 12 finalized epochs, from Platform’s proofs`}
+              columns={epochColumns}
+              rows={lines}
+              getRowId={(r) => String(r.epoch)}
+              state="ready"
+            />
           ) : finalized.isPending || current.isPending ? (
             <p className="rx-dim">{t`Loading the Platform SDK (once per visit)…`}</p>
           ) : (
@@ -302,13 +402,26 @@ export function LiveCard({ ctx }: { ctx: MnContext }) {
               <DataTable
                 caption={t`Withdrawals from this evonode’s identity`}
                 columns={withdrawalColumns}
-                rows={docs.slice(0, 50)}
+                rows={docs.slice(0, allWithdrawals ? 50 : WITHDRAWALS_SHOWN)}
                 getRowId={(w) => w.id}
                 state="ready"
               />
+              {docs.length > WITHDRAWALS_SHOWN && !allWithdrawals ? (
+                <button
+                  type="button"
+                  className="dh-btn dh-btn--sm mt-2"
+                  data-withdrawals-all
+                  onClick={() => {
+                    setAllWithdrawals(true)
+                  }}
+                >
+                  {t`Show ${formatInt(Math.min(docs.length, 50))} withdrawals`}
+                </button>
+              ) : null}
             </>
           )}
         </div>
+        <KeyValue items={items} />
       </div>
     </Card>
   )

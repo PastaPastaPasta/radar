@@ -19,8 +19,6 @@ describe('section rails', () => {
       '/nodes',
       '/masternodes',
       '/map',
-      '/epochs',
-      '/protocol',
       '/v24',
       '/changes',
     ])
@@ -32,6 +30,8 @@ describe('section rails', () => {
       { to: '/platform', title: 'Overview' },
       { to: '/platform/blocks', title: 'Blocks' },
       { to: '/platform/txs', title: 'Transitions' },
+      { to: '/epochs', title: 'Epochs' },
+      { to: '/protocol', title: 'Protocol' },
       { to: '/identities', title: 'Identities' },
       { to: '/contracts', title: 'Contracts' },
       { to: '/tokens', title: 'Tokens' },

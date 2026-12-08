@@ -50,10 +50,10 @@ describe('section panels @W2-42', () => {
     expect(rule).not.toMatch(/border-image/)
   })
 
-  it('puts a section about another layer, and a record header, on that layer’s ground', () => {
+  it('puts a section about another layer on that layer’s ground, and leaves a record header plain', () => {
     expect(flat).toContain(
       tight(
-        "[data-ground='layer']:is(.rx-sec, .rx-card), .rx-rec[data-masternode-header], .rx-band.rx-page__band { --rx-ground: var(--rx-l-soft, var(--dh-surface));",
+        "[data-ground='layer']:is(.rx-sec, .rx-card) { --rx-ground: var(--rx-l-soft, var(--dh-surface));",
       ),
     )
   })

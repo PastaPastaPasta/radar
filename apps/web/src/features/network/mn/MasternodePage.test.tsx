@@ -404,14 +404,12 @@ describe('Masternode page', () => {
       `/mn/${'b5c4d7bba1b11f98497c419c4d81b72a525fe30ae788028c570dd4eb77255e77'}?tab=platform`,
     )
     const card = await waitFor(() => {
-      const el = document.querySelector<HTMLElement>('#epoch-record')
+      const el = document.querySelector<HTMLElement>('[data-epoch-comparison]')
       expect(el).not.toBeNull()
       expect(el!.textContent).toMatch(/Share of blocks/)
       return el!
     })
-    await waitFor(() =>
-      expect(card).toHaveTextContent(/Share of blocks\d+\.\d\d% \(\d+ \/ [\d,]+\)/),
-    )
+    await waitFor(() => expect(card).toHaveTextContent(/\d+\.\d\d% \(\d+ \/ [\d,]+\)/))
   })
 
   describe('reward windows for an evonode younger than its windows @RA-38', () => {
