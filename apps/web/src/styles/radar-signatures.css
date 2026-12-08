@@ -20,7 +20,9 @@
 .rx-hero__copy {
   position: relative;
   z-index: 1;
-  align-self: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   min-width: 0;
   padding: var(--rx-hero-pad) 8px var(--rx-hero-pad) var(--rx-hero-pad);
 }

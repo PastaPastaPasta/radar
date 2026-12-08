@@ -130,18 +130,21 @@ test.describe('one home order for eyes and keyboard', () => {
       expect(map!.width, 'and takes at least two fifths of its panel').toBeGreaterThan(
         hero!.width * 0.4,
       )
-      const words = await page
-        .locator('.rx-hero h1, .rx-hero__lede, [data-hero-figures] .rx-fig__value')
-        .evaluateAll((els) =>
-          els.map((el) => {
-            const range = document.createRange()
-            range.selectNodeContents(el)
-            return range.getBoundingClientRect().right
-          }),
-        )
+      const words = await page.locator('.rx-hero h1, .rx-hero__lede').evaluateAll((els) =>
+        els.map((el) => {
+          const range = document.createRange()
+          range.selectNodeContents(el)
+          return range.getBoundingClientRect().right
+        }),
+      )
       for (const right of words) {
         expect(right, 'no words run under the map').toBeLessThanOrEqual(map!.x + 1)
       }
+      const figures = await page.locator('[data-hero-figures]').boundingBox()
+      expect(figures!.y, 'the figures are a strip under both').toBeGreaterThanOrEqual(
+        map!.y + map!.height - 1,
+      )
+      expect(figures!.width, 'across the panel').toBeGreaterThan(hero!.width * 0.9)
     })
   }
 
