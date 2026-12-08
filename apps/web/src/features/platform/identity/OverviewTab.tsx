@@ -43,7 +43,7 @@ export function OverviewTab({ id }: IdentityTabProps) {
   )
 
   return (
-    <>
+    <div className="rx-pair">
       <Card
         title={t`Summary`}
         layer="platform"
@@ -53,7 +53,6 @@ export function OverviewTab({ id }: IdentityTabProps) {
         onRetry={() => void balance.refetch()}
       >
         <KeyValue
-          columns={2}
           items={[
             {
               label: t`Nonce`,
@@ -88,6 +87,6 @@ export function OverviewTab({ id }: IdentityTabProps) {
         />
       </Card>
       <IdentityTotals indexed={indexed} blocked={blocked} />
-    </>
+    </div>
   )
 }

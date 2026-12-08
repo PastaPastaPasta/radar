@@ -222,7 +222,7 @@ export function RangeTable({ from, to }: { from?: number | undefined; to?: numbe
     <Card
       level="section"
       id="range"
-      layer="network"
+      layer="platform"
       title={t`Epochs`}
       subtitle={
         range

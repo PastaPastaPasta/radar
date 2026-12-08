@@ -201,7 +201,6 @@ export function PlaceMap({
     if (shownRegion.current === region) return
     shownRegion.current = region
     flyTo(undefined)
-     
   }, [region])
 
   const discs = useMemo(

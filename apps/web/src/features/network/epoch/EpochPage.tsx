@@ -52,8 +52,8 @@ export function EpochPage({ n }: { n: string }) {
     <PageFrame
       path="/epoch/$n"
       title={title}
-      eyebrow={t`Network`}
-      layer="network"
+      eyebrow={t`Platform`}
+      layer="platform"
       lede={t`One finalized Platform epoch: its totals, its activity, who proposed its blocks, and the epochs on either side.`}
       share
     >
@@ -71,7 +71,7 @@ export function EpochPage({ n }: { n: string }) {
       ) : current === undefined ? (
         <Card
           id="epoch-totals"
-          layer="network"
+          layer="platform"
           title={t`Totals`}
           source={stampsOf(tip.data)}
           {...queryView(tip)}
@@ -151,7 +151,7 @@ function PastEpoch({ index }: { index: number }) {
         <>
           <Card
             id="epoch-totals"
-            layer="network"
+            layer="platform"
             title={t`Totals`}
             subtitle={t`Final once the epoch ended.`}
             source={stampsOf(finalized.data, span.data)}
@@ -235,7 +235,7 @@ function EpochProposers({
   return (
     <Card
       id="epoch-proposers"
-      layer="network"
+      layer="platform"
       title={t`Proposers`}
       subtitle={
         info

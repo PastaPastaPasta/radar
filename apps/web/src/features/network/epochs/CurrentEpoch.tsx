@@ -50,7 +50,7 @@ export function CurrentEpoch() {
     <Card
       level="section"
       id="current-epoch"
-      layer="network"
+      layer="platform"
       title={t`Current epoch`}
       source={stampsOf(tip.data)}
       {...queryView(tip)}

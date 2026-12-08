@@ -42,7 +42,7 @@ export function EpochActivity({
   return (
     <Card
       id="epoch-activity"
-      layer="network"
+      layer="platform"
       title={current ? t`Activity so far` : t`Activity`}
       subtitle={
         current
