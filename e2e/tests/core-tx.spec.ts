@@ -390,9 +390,14 @@ test.describe('Transaction page', () => {
         chips: [...document.querySelectorAll('.rx-rec__meta > *')]
           .slice(0, 2)
           .map((el) => Math.round(el.getBoundingClientRect().x)),
+        // The last section's own rows fill in as its lookups answer, so only where it starts is compared.
         blocks: ['.rx-rec__meta', '.rx-kpis', '#settlement', '#io'].map((selector) => {
           const box = document.querySelector(selector)!.getBoundingClientRect()
-          return [selector, Math.round(box.y + scrollY), Math.round(box.height)]
+          return [
+            selector,
+            Math.round(box.y + scrollY),
+            selector === '#io' ? 0 : Math.round(box.height),
+          ]
         }),
         steps: [...document.querySelectorAll('#settlement [data-step]')].map((el) =>
           Math.round(el.getBoundingClientRect().height),
