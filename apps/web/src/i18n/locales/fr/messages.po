@@ -960,11 +960,11 @@ msgstr "Insight est en retard : le sommet de DAPI est déjà au bloc #{0}."
 msgid "Insight’s {name} index is behind too: {lag}."
 msgstr "L’index {name} d’Insight est lui aussi en retard : {lag}."
 
-msgid "InstantSend lock recorded by Hyphen"
-msgstr "Verrou InstantSend enregistré par Hyphen"
+msgid "InstantSend"
+msgstr "InstantSend"
 
-msgid "InstantSend lock reported by one node"
-msgstr "Verrou InstantSend signalé par un seul nœud"
+msgid "InstantSend lock"
+msgstr "Verrou InstantSend"
 
 msgid "InstantSend locked"
 msgstr "Verrouillé par InstantSend"
@@ -1394,6 +1394,9 @@ msgstr "Reçu"
 msgid "Reconnecting…"
 msgstr "Reconnexion…"
 
+msgid "recorded by Hyphen; no second source has confirmed it"
+msgstr "enregistré par Hyphen ; aucune seconde source ne l’a confirmé"
+
 msgid "Refreshes with each new block."
 msgstr "Mis à jour à chaque nouveau bloc."
 
@@ -1403,6 +1406,9 @@ msgstr "Masternodes standard"
 #. placeholder {0}: tok.label
 msgid "Remove filter {0}"
 msgstr "Supprimer le filtre {0}"
+
+msgid "reported by one node; no second source has confirmed it"
+msgstr "signalé par un seul nœud ; aucune seconde source ne l’a confirmé"
 
 msgid "Requested"
 msgstr "Demandé"
@@ -1948,6 +1954,9 @@ msgstr "Fenêtre de vote"
 
 msgid "Waiting for the camera…"
 msgstr "En attente de la caméra…"
+
+msgid "waiting for the masternodes to lock it"
+msgstr "en attente que les masternodes la verrouillent"
 
 msgid "Watching DAPI's live feed for payments to this address. Without an indexer, a spend of coins it already held can't be recognized."
 msgstr "Surveillance du flux en direct de DAPI pour les paiements vers cette adresse. Sans indexeur, une dépense de pièces qu’elle détenait déjà ne peut pas être reconnue."

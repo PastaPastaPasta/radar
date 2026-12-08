@@ -160,7 +160,7 @@ describe('Identity activity totals', () => {
     const card = await waitFor(
       () => {
         const el = document.getElementById('identity-totals')
-        expect(el?.querySelector('[role="alert"]') ?? null).not.toBeNull()
+        expect(el?.querySelector('.rx-errrow') ?? null).not.toBeNull()
         return el!
       },
       { timeout: 10_000 },

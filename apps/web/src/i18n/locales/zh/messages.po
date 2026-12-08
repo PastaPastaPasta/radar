@@ -960,11 +960,11 @@ msgstr "Insight 落后了:DAPI 的链顶已在区块 #{0}。"
 msgid "Insight’s {name} index is behind too: {lag}."
 msgstr "Insight 的 {name} 索引也落后了:{lag}。"
 
-msgid "InstantSend lock recorded by Hyphen"
-msgstr "Hyphen 记录了 InstantSend 锁"
+msgid "InstantSend"
+msgstr "InstantSend"
 
-msgid "InstantSend lock reported by one node"
-msgstr "由一个节点报告的 InstantSend 锁"
+msgid "InstantSend lock"
+msgstr "InstantSend 锁"
 
 msgid "InstantSend locked"
 msgstr "已被 InstantSend 锁定"
@@ -1394,6 +1394,9 @@ msgstr "已接收"
 msgid "Reconnecting…"
 msgstr "正在重新连接…"
 
+msgid "recorded by Hyphen; no second source has confirmed it"
+msgstr "由 Hyphen 记录；尚无第二个来源确认"
+
 msgid "Refreshes with each new block."
 msgstr "每出一个新区块刷新一次。"
 
@@ -1403,6 +1406,9 @@ msgstr "普通主节点"
 #. placeholder {0}: tok.label
 msgid "Remove filter {0}"
 msgstr "移除筛选条件 {0}"
+
+msgid "reported by one node; no second source has confirmed it"
+msgstr "由一个节点报告；尚无第二个来源确认"
 
 msgid "Requested"
 msgstr "已请求"
@@ -1948,6 +1954,9 @@ msgstr "投票窗口"
 
 msgid "Waiting for the camera…"
 msgstr "正在等待摄像头…"
+
+msgid "waiting for the masternodes to lock it"
+msgstr "等待主节点将其锁定"
 
 msgid "Watching DAPI's live feed for payments to this address. Without an indexer, a spend of coins it already held can't be recognized."
 msgstr "正在通过 DAPI 实时数据流监视发往此地址的付款。没有索引器时，无法识别该地址原有币的花费。"

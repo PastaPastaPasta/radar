@@ -220,7 +220,7 @@ describe('Token digest @PE-25', () => {
     const card = await waitFor(
       () => {
         const el = document.getElementById('token-activity-note')
-        expect(el?.querySelector('[role="alert"][data-source="pe"]')).toBeTruthy()
+        expect(el?.querySelector('.rx-errrow[data-source="pe"]')).toBeTruthy()
         return el!
       },
       { timeout: 10_000 },

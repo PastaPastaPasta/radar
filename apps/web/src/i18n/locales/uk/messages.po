@@ -960,11 +960,11 @@ msgstr "Insight відстає: вершина DAPI вже на блоці #{0}.
 msgid "Insight’s {name} index is behind too: {lag}."
 msgstr "Індекс {name} у Insight теж відстає: {lag}."
 
-msgid "InstantSend lock recorded by Hyphen"
-msgstr "Блокування InstantSend записано Hyphen"
+msgid "InstantSend"
+msgstr "InstantSend"
 
-msgid "InstantSend lock reported by one node"
-msgstr "Блокування InstantSend повідомлено одним вузлом"
+msgid "InstantSend lock"
+msgstr "Блокування InstantSend"
 
 msgid "InstantSend locked"
 msgstr "Заблоковано InstantSend"
@@ -1394,6 +1394,9 @@ msgstr "Отримано"
 msgid "Reconnecting…"
 msgstr "Перепідключення…"
 
+msgid "recorded by Hyphen; no second source has confirmed it"
+msgstr "записано Hyphen; другого підтвердження немає"
+
 msgid "Refreshes with each new block."
 msgstr "Оновлюється з кожним новим блоком."
 
@@ -1403,6 +1406,9 @@ msgstr "Звичайні мастерноди"
 #. placeholder {0}: tok.label
 msgid "Remove filter {0}"
 msgstr "Прибрати фільтр {0}"
+
+msgid "reported by one node; no second source has confirmed it"
+msgstr "повідомлено одним вузлом; друге джерело не підтвердило"
 
 msgid "Requested"
 msgstr "Запитано"
@@ -1948,6 +1954,9 @@ msgstr "Вікно голосування"
 
 msgid "Waiting for the camera…"
 msgstr "Очікування камери…"
+
+msgid "waiting for the masternodes to lock it"
+msgstr "очікування, поки мастерноди її заблокують"
 
 msgid "Watching DAPI's live feed for payments to this address. Without an indexer, a spend of coins it already held can't be recognized."
 msgstr "Стеження за живим потоком DAPI: платежі на цю адресу. Без індексатора неможливо розпізнати витрату монет, які вже були на ній."
