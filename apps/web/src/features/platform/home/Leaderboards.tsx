@@ -120,11 +120,8 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
   const [kind, setKind] = useState<Kind>('identities')
   const on = (k: Kind) => active && kind === k
   const span = { ...BOARD_PAGE, ...rangeWindow(SPAN) }
-  const recent = {
-    placeholderData: keepWithinNetwork(net),
-    staleTime: SPAN_FRESH_MS,
-    refetchOnWindowFocus: false,
-  }
+  const settled = { staleTime: SPAN_FRESH_MS, refetchOnWindowFocus: false }
+  const recent = { ...settled, placeholderData: keepWithinNetwork(net) }
   const activeIds = useQuery({
     ...peQueries.activeIdentities(net, span),
     ...recent,
@@ -143,7 +140,6 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
     }),
     enabled: on('identities'),
   })
-  const settled = { staleTime: SPAN_FRESH_MS, refetchOnWindowFocus: false }
   const documents = useQuery({
     ...peQueries.dataContracts(net, { limit: TOP, order: 'desc', order_by: 'documents_count' }),
     ...settled,
@@ -162,9 +158,8 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
     : undefined
   const mostBlocks = useQuery({
     ...peQueries.validatorsWithBlocks(net, floor ?? 1),
-    ...settled,
+    ...recent,
     enabled: on('validators') && floor !== undefined,
-    placeholderData: keepWithinNetwork(net),
   })
   const newest = useQuery({ ...peQueries.blocks(net, NEWEST_BLOCKS), enabled: on('validators') })
   const quiet = t`No activity in the last 30 days.`

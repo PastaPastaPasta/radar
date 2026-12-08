@@ -92,9 +92,8 @@ export function LiveCard({ ctx, standalone = false }: { ctx: MnContext; standalo
   )
   const proof = <Badge tone="success">{t`proof checked`}</Badge>
   const bal = balance.data?.data.get(id)
-  const mine = thisEpoch.data?.data.get(ctx.protx.toLowerCase())
-
   const protx = ctx.protx.toLowerCase()
+  const mine = thisEpoch.data?.data.get(protx)
   const now = current.data?.data
   const voted = vote.data?.data.get(protx)
   const verdict: ReactNode = finalized.isError ? (
@@ -113,7 +112,7 @@ export function LiveCard({ ctx, standalone = false }: { ctx: MnContext; standalo
           {
             epoch: now.index,
             now: true,
-            blocks: thisEpoch.data?.data.get(protx) ?? (thisEpoch.data ? 0n : undefined),
+            blocks: mine ?? (thisEpoch.data ? 0n : undefined),
             total: radarNow?.blocks_total,
             rank:
               radarNow?.rank != null && radarNow.proposers != null

@@ -285,7 +285,6 @@ export function PlaceMap({
     const at = local(e)
     g.pointers.set(e.pointerId, at)
     const now = live.current
-    const unit = g.start.w / now.size.w
     const pinch = pinchOf(g)
     if (pinch) {
       const factor = pinch.span / g.span
@@ -306,13 +305,14 @@ export function PlaceMap({
     }
     const dx = at.x - g.x
     const dy = at.y - g.y
-    if (!g.moved && Math.hypot(dx, dy) < DRAG_PX) return
     if (!g.moved) {
+      if (Math.hypot(dx, dy) < DRAG_PX) return
       g.moved = true
       dragged.current = true
       setGrabbing(true)
       frame.current?.setPointerCapture(e.pointerId)
     }
+    const unit = g.start.w / now.size.w
     place(allowed({ ...g.start, x: g.start.x - dx * unit, y: g.start.y - dy * unit }, now.aspect))
   }
   const up = (e: React.PointerEvent) => {
@@ -328,7 +328,8 @@ export function PlaceMap({
     if (rest) Object.assign(g, rest, { start: live.current.view })
   }
 
-  const zoomed = view.w < base.w * 0.98 || moved !== undefined
+  const close = view.w < base.w * 0.98
+  const zoomed = close || moved !== undefined
   /** Map units per screen pixel. */
   const unit = view.w / size.w
   const scale = (view.w / WORLD_WIDTH) ** (1 - DISC_GROWTH)
@@ -404,35 +405,24 @@ export function PlaceMap({
   }, [discs, view, unit, scale, font, labels, narrow, zoomed])
 
   const tip = hover && !grabbing ? discs.find((d) => d.p.id === hover) : undefined
-  const markedDisc = marked?.place ? discs.find((d) => d.p.id === marked.place) : undefined
-  const mark = markedDisc
-    ? { x: markedDisc.x, y: markedDisc.y, r: radius(markedDisc.p.n) }
-    : marked
-      ? (() => {
-          const [x, y] = projectWorld(marked.lon, marked.lat)
-          return { x, y, r: MIN_RING_PX * unit }
-        })()
-      : undefined
-  const flashDisc = flash?.place ? discs.find((d) => d.p.id === flash.place) : undefined
-  const pulse = flash
-    ? flashDisc
-      ? { x: flashDisc.x, y: flashDisc.y, r: radius(flashDisc.p.n) }
-      : (() => {
-          const [x, y] = projectWorld(flash.lon, flash.lat)
-          return { x, y, r: MIN_RING_PX * unit }
-        })()
-    : undefined
+  const ringOf = (node: { lon: number; lat: number; place: string | undefined } | undefined) => {
+    if (!node) return undefined
+    const disc = node.place ? discs.find((d) => d.p.id === node.place) : undefined
+    if (disc) return { x: disc.x, y: disc.y, r: radius(disc.p.n) }
+    const [x, y] = projectWorld(node.lon, node.lat)
+    return { x, y, r: MIN_RING_PX * unit }
+  }
+  const mark = ringOf(marked)
+  const pulse = ringOf(flash)
   const regionLabels: Record<Region, string> = {
     world: t`World`,
     europe: t`Europe`,
     americas: t`Americas`,
     asia: t`Asia and Oceania`,
   }
-  const top = KEY_STEPS.findIndex((n) => discPx(n, unit, scale) <= KEY_MAX_PX)
-  const keySizes = KEY_STEPS.slice(
-    top < 0 ? KEY_STEPS.length - 3 : top,
-    (top < 0 ? KEY_STEPS.length - 3 : top) + 3,
-  )
+  const fits = KEY_STEPS.findIndex((n) => discPx(n, unit, scale) <= KEY_MAX_PX)
+  const top = fits < 0 ? KEY_STEPS.length - 3 : fits
+  const keySizes = KEY_STEPS.slice(top, top + 3)
     .filter((n, i) => i === 0 || n >= smallest)
     .reverse()
   const closest = view.w <= WORLD_WIDTH / MAX_ZOOM + 0.01
@@ -446,7 +436,7 @@ export function PlaceMap({
         data-map-view
         data-ready={land ? '' : undefined}
         data-zoomed={zoomed ? '' : undefined}
-        data-close={view.w < base.w * 0.98 ? '' : undefined}
+        data-close={close ? '' : undefined}
         data-grabbing={grabbing ? '' : undefined}
         onPointerDown={down}
         onPointerMove={move}

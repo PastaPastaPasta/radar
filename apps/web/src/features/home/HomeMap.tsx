@@ -75,24 +75,16 @@ export function HomeMap() {
         <g>
           {[...points].reverse().map((p) => {
             const [x, y] = project(p.lon, p.lat)
+            const cx = x.toFixed(1)
+            const cy = y.toFixed(1)
             return (
               <g key={`${p.lat},${p.lon}`}>
                 <title>
                   {place(p)}: {t`${formatInt(p.masternodes)} masternodes`}
                 </title>
-                <circle
-                  className="mn mn--all"
-                  cx={x.toFixed(1)}
-                  cy={y.toFixed(1)}
-                  r={radius(p.nodes).toFixed(2)}
-                />
+                <circle className="mn mn--all" cx={cx} cy={cy} r={radius(p.nodes).toFixed(2)} />
                 {p.masternodes > 0 ? (
-                  <circle
-                    className="mn"
-                    cx={x.toFixed(1)}
-                    cy={y.toFixed(1)}
-                    r={radius(p.masternodes).toFixed(2)}
-                  />
+                  <circle className="mn" cx={cx} cy={cy} r={radius(p.masternodes).toFixed(2)} />
                 ) : null}
               </g>
             )
