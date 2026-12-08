@@ -1,6 +1,6 @@
 import type { MessageDescriptor } from '@lingui/core'
 import { i18n } from '@lingui/core'
-import { sectionLabel, SITE_MAP, type SiteSection } from '@/features/entity'
+import { PAGE_KEYWORDS, sectionLabel, SITE_MAP, type SiteSection } from '@/features/entity'
 
 const FEATURED = [
   '/blocks',
@@ -28,7 +28,7 @@ interface Candidate {
   path: string
   title: MessageDescriptor
   section: SiteSection
-  keywords: string[]
+  keywords: readonly string[]
 }
 
 let searchable: Candidate[] | undefined
@@ -36,12 +36,19 @@ let searchable: Candidate[] | undefined
 const candidates = (): Candidate[] =>
   (searchable ??= SITE_MAP.flatMap((p) =>
     p.nav
-      ? [{ path: p.path, title: p.title, section: p.section, keywords: p.keywords ?? [] }]
+      ? [
+          {
+            path: p.path,
+            title: p.title,
+            section: p.section,
+            keywords: PAGE_KEYWORDS[p.path] ?? [],
+          },
+        ]
       : (p.entries ?? []).map((e) => ({
           path: e.href,
           title: e.title,
           section: p.section,
-          keywords: e.keywords ?? [],
+          keywords: PAGE_KEYWORDS[e.href] ?? [],
         })),
   ))
 
