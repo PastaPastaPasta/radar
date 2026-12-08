@@ -54,6 +54,57 @@ describe('health registry states', () => {
     expect(reg.get('mainnet', 'hyphen').state).not.toBe('down')
   })
 
+  it('counts a burst of failures on one endpoint once, so it does not take the source down', () => {
+    const { reg, advance } = setup()
+    reg.report('mainnet', 'pe', ok())
+    for (let i = 0; i < 15; i++)
+      reg.report('mainnet', 'pe', { ...fail('network'), endpoint: '/epoch/' })
+    advance(4_000)
+    for (let i = 0; i < 13; i++)
+      reg.report('mainnet', 'pe', { ...fail('timeout'), endpoint: '/epoch/' })
+    expect(reg.get('mainnet', 'pe').state).not.toBe('down')
+    expect(reg.get('mainnet', 'pe').lastError).toMatchObject({ kind: 'timeout' })
+  })
+
+  it('is down when three endpoints fail, or one keeps failing for longer than a burst', () => {
+    const { reg, advance } = setup()
+    reg.report('mainnet', 'pe', ok())
+    for (const endpoint of ['/blocks', '/validators']) {
+      reg.report('mainnet', 'pe', { ...fail('timeout'), endpoint })
+    }
+    expect(reg.get('mainnet', 'pe').state).not.toBe('down')
+    reg.report('mainnet', 'pe', { ...fail('timeout'), endpoint: '/transactions' })
+    expect(reg.get('mainnet', 'pe').state).toBe('down')
+
+    reg.report('mainnet', 'pe', ok())
+    expect(reg.get('mainnet', 'pe').state).not.toBe('down')
+    for (let i = 0; i < 3; i++) {
+      reg.report('mainnet', 'pe', { ...fail('network'), endpoint: '/epoch/' })
+      advance(16_000)
+    }
+    expect(reg.get('mainnet', 'pe').state).toBe('down')
+  })
+
+  it('starts the count again when the source answers between failures', () => {
+    const { reg } = setup()
+    reg.report('mainnet', 'pe', ok())
+    reg.report('mainnet', 'pe', { ...fail('network'), endpoint: '/blocks' })
+    reg.report('mainnet', 'pe', { ...fail('network'), endpoint: '/validators' })
+    reg.report('mainnet', 'pe', ok())
+    reg.report('mainnet', 'pe', { ...fail('network'), endpoint: '/blocks' })
+    reg.report('mainnet', 'pe', { ...fail('network'), endpoint: '/validators' })
+    expect(reg.get('mainnet', 'pe').state).not.toBe('down')
+  })
+
+  it('needs a second endpoint to call a silent source down on a named endpoint’s failure', () => {
+    const { reg } = setup()
+    for (let i = 0; i < 6; i++)
+      reg.report('mainnet', 'pe', { ...fail('timeout'), endpoint: '/epoch/' })
+    expect(reg.get('mainnet', 'pe').state).not.toBe('down')
+    reg.report('mainnet', 'pe', { ...fail('timeout'), endpoint: '/status' })
+    expect(reg.get('mainnet', 'pe').state).toBe('down')
+  })
+
   it('does not count rate limits or invalid responses towards down', () => {
     const { reg } = setup()
     for (let i = 0; i < 4; i++) reg.report('mainnet', 'pe', fail('rate-limited'))

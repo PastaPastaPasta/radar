@@ -112,8 +112,179 @@ describe('sharedGet', () => {
     expect(calls.sort()).toEqual([`${BASE}/block/1`, `${BASE}/status`])
   })
 
+  describe('Platform Explorer’s room', () => {
+    const PE = 'https://api.pe.dashhq.org'
+    /** Each request waits here until the test answers it. */
+    let release: (() => void)[]
+    const tick = () => new Promise((r) => setTimeout(r, 0))
+    beforeEach(() => {
+      release = []
+      answer = (url) => new Promise<Response>((r) => release.push(() => r(Response.json({ url }))))
+    })
+
+    it('asks for at most six reads at a time, and starts the next as one is answered', async () => {
+      const reads = Array.from({ length: 9 }, (_, n) => read(`${PE}/blocks?page=${n}`))
+      expect(calls).toHaveLength(6)
+      release[0]!()
+      await reads[0]
+      expect(calls).toHaveLength(7)
+      expect(calls[6]).toBe(`${PE}/blocks?page=6`)
+      for (let n = 1; n < 9; n++) {
+        await tick()
+        release[n]!()
+      }
+      await Promise.all(reads)
+      expect(calls).toHaveLength(9)
+    })
+
+    it('asks for two epochs at a time, and lets other reads go by the ones that wait', async () => {
+      const epochs = Array.from({ length: 5 }, (_, n) => read(`${PE}/epoch/${n}`))
+      const status = read(`${PE}/status`)
+      expect(calls).toEqual([`${PE}/epoch/0`, `${PE}/epoch/1`, `${PE}/status`])
+      release[1]!()
+      await epochs[1]
+      expect(calls[3]).toBe(`${PE}/epoch/2`)
+      release[2]!()
+      await status
+      expect(calls).toHaveLength(4)
+      for (let n = 0; n < 6; n++) {
+        await tick()
+        release[n]?.()
+      }
+      await Promise.all(epochs)
+      expect(calls).toHaveLength(6)
+    })
+
+    it('gives each of its hosts its own room, and makes no other source wait', async () => {
+      for (let n = 0; n < 7; n++) void read(`${PE}/blocks?page=${n}`)
+      void read('https://api.testnet.pe.dashhq.org/status')
+      for (let n = 0; n < 8; n++) void read(`${BASE}/block/${n}`)
+      expect(calls).toHaveLength(6 + 1 + 8)
+      await tick()
+    })
+
+    it('tells a caller when its read goes out, not when it joined the queue', async () => {
+      const started: string[] = []
+      const go = (path: string) =>
+        sharedGet(`${PE}/${path}`, {
+          signal: new AbortController().signal,
+          onStart: () => started.push(path),
+        })
+      const first = [go('epoch/1'), go('epoch/2')]
+      const queued = go('epoch/3')
+      const joined = go('epoch/3')
+      expect(started).toEqual(['epoch/1', 'epoch/2'])
+      release[0]!()
+      await first[0]
+      expect(started).toEqual(['epoch/1', 'epoch/2', 'epoch/3', 'epoch/3'])
+      const late = go('epoch/3')
+      expect(started).toHaveLength(5)
+      release[1]!()
+      release[2]!()
+      await Promise.all([first[1], queued, joined, late])
+      expect(calls).toHaveLength(3)
+    })
+
+    it('never sends a read its caller gave up while it waited, and frees no room it did not hold', async () => {
+      const running = [read(`${PE}/epoch/1`), read(`${PE}/epoch/2`)]
+      const quitter = new AbortController()
+      const gone = read(`${PE}/epoch/3`, quitter.signal)
+      const next = read(`${PE}/epoch/4`)
+      quitter.abort()
+      await expect(gone).rejects.toMatchObject({ name: 'AbortError' })
+      expect(calls).toHaveLength(2)
+      release[0]!()
+      await running[0]
+      expect(calls).toEqual([`${PE}/epoch/1`, `${PE}/epoch/2`, `${PE}/epoch/4`])
+      release[1]!()
+      release[2]!()
+      await Promise.all([running[1], next])
+    })
+
+    it('frees a read’s room when it fails or is given up while it runs', async () => {
+      answer = (url) => {
+        if (url.endsWith('/epoch/1')) return Promise.reject(new TypeError('Failed to fetch'))
+        const signal = signals[signals.length - 1]!
+        return new Promise<Response>((_, reject) =>
+          signal.addEventListener('abort', () => reject(new DOMException('gone', 'AbortError'))),
+        )
+      }
+      const failed = read(`${PE}/epoch/1`)
+      const quitter = new AbortController()
+      const gone = read(`${PE}/epoch/2`, quitter.signal)
+      void read(`${PE}/epoch/3`)
+      void read(`${PE}/epoch/4`)
+      await expect(failed).rejects.toBeInstanceOf(TypeError)
+      await tick()
+      expect(calls).toHaveLength(3)
+      quitter.abort()
+      await expect(gone).rejects.toMatchObject({ name: 'AbortError' })
+      await tick()
+      expect(calls).toEqual([1, 2, 3, 4].map((n) => `${PE}/epoch/${n}`))
+    })
+  })
+
   describe('with batching on', () => {
     beforeEach(() => enableHyphenBatching())
+
+    it('keeps a read that asks to go alone out of the batch', async () => {
+      const page = location.origin
+      answer = (url) =>
+        url.startsWith(`${page}/x/batch?`)
+          ? ndjson([
+              { status: 200, body: { n: 1 } },
+              { status: 200, body: { n: 2 } },
+            ])
+          : Response.json({ alone: url })
+      const [epoch] = await Promise.all([
+        sharedGet('https://api.pe.dashhq.org/epoch/88', {
+          signal: new AbortController().signal,
+          alone: true,
+        }),
+        read('https://api.pe.dashhq.org/status'),
+        read('https://api.pe.dashhq.org/blocks'),
+      ])
+      expect(await epoch.json()).toEqual({ alone: 'https://api.pe.dashhq.org/epoch/88' })
+      expect(calls).toEqual([
+        'https://api.pe.dashhq.org/epoch/88',
+        `${page}/x/batch?r=${encodeURIComponent('pe/mainnet/status')}&r=${encodeURIComponent('pe/mainnet/blocks')}`,
+      ])
+    })
+
+    it('sends the reads that leave the queue together as one batch', async () => {
+      const page = location.origin
+      const done: (() => void)[] = []
+      answer = (url) =>
+        new Promise<Response>((r) =>
+          done.push(() =>
+            r(
+              ndjson(
+                [...new URL(url).searchParams.getAll('r')].map((path) => ({
+                  status: 200,
+                  body: { path },
+                })),
+              ),
+            ),
+          ),
+        )
+      const reads = Array.from({ length: 8 }, (_, n) =>
+        read(`https://api.pe.dashhq.org/blocks?page=${n}`),
+      )
+      await new Promise((r) => setTimeout(r, 10))
+      expect(calls).toHaveLength(1)
+      expect(new URL(calls[0]!).searchParams.getAll('r')).toHaveLength(6)
+      done[0]!()
+      await reads[0]
+      await new Promise((r) => setTimeout(r, 10))
+      expect(calls).toHaveLength(2)
+      expect(new URL(calls[1]!).searchParams.getAll('r')).toEqual([
+        'pe/mainnet/blocks?page=6',
+        'pe/mainnet/blocks?page=7',
+      ])
+      expect(calls[1]!.startsWith(`${page}/x/batch?`)).toBe(true)
+      done[1]!()
+      expect(await (await reads[7]!).json()).toEqual({ path: 'pe/mainnet/blocks?page=7' })
+    })
 
     it('sends Hyphen reads started together as one batch and hands each its own answer', async () => {
       answer = (url) =>

@@ -21,6 +21,8 @@ export interface SourceErrorInit {
   cause?: unknown
   /** A timeout that fell while the reply was still arriving: a slow link, not a failing node. */
   bytesFlowing?: boolean
+  /** The source kept the read waiting for seconds before it failed: it is under load, and a retry waits longer. */
+  slow?: boolean
 }
 
 export class SourceError extends Error {
@@ -30,6 +32,7 @@ export class SourceError extends Error {
   readonly retryAfterMs?: number
   readonly node?: string
   readonly bytesFlowing?: boolean
+  readonly slow?: boolean
   constructor(init: SourceErrorInit) {
     super(init.message, init.cause === undefined ? undefined : { cause: init.cause })
     this.name = 'SourceError'
@@ -39,6 +42,7 @@ export class SourceError extends Error {
     this.retryAfterMs = init.retryAfterMs
     this.node = init.node
     this.bytesFlowing = init.bytesFlowing
+    this.slow = init.slow
   }
 }
 

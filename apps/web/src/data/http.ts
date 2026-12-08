@@ -46,6 +46,8 @@ export interface FetchSourcedRequest<S extends z.ZodType, N extends 'throw' | 'n
 }
 
 export const DEFAULT_TIMEOUT_MS = 10_000
+/** A read that failed only after this long was kept waiting by a source under load, so its retry waits longer. */
+const SLOW_FAILURE_MS = 5_000
 
 /** Fragment that marks a health probe's request for the fixture layer; it is never sent over the wire. */
 export const PROBE_FRAGMENT = '#radar-probe'
@@ -148,6 +150,10 @@ function issuePath(path: readonly PropertyKey[]): string {
   return path.map((p) => String(p)).join('.') || '(root)'
 }
 
+/** The endpoint a URL reads, less the ids in it: a burst of failures on one endpoint counts once (`health.ts`). */
+const endpointOf = (url: string): string =>
+  url.replace(/[?#].*$/, '').replace(/\/[^/]*\d[^/]*(?=\/|$)/g, '/')
+
 function logWhat(req: FetchSourcedRequest<z.ZodType, 'throw' | 'null'>): string {
   const method = req.method ?? 'GET'
   try {
@@ -200,11 +206,14 @@ async function readSourced<S extends z.ZodType, N extends 'throw' | 'null' = 'th
   // An answer the edge inlined is no round trip to the source, so it says nothing about the source's health.
   let inlined: FirstDataAnswer | undefined
   const report = (r: Parameters<typeof healthRegistry.report>[2]) => {
-    if (!inlined) healthRegistry.report(net, source, r)
+    // A probe measures the source on purpose, so each of its failures counts.
+    if (!inlined) {
+      healthRegistry.report(net, source, req.probe ? r : { ...r, endpoint: endpointOf(url) })
+    }
   }
   const { source } = req
   const url = typeof req.url === 'function' ? req.url() : req.url
-  const started = performance.now()
+  let started = performance.now()
   const timeoutMs = req.timeoutMs ?? DEFAULT_TIMEOUT_MS
 
   const fail = (init: {
@@ -234,6 +243,7 @@ async function readSourced<S extends z.ZodType, N extends 'throw' | 'null' = 'th
       status: init.status,
       retryAfterMs: init.retryAfterMs,
       cause: init.cause,
+      slow: performance.now() - started >= SLOW_FAILURE_MS,
     })
   }
 
@@ -243,10 +253,17 @@ async function readSourced<S extends z.ZodType, N extends 'throw' | 'null' = 'th
 
   const controller = new AbortController()
   let timedOut = false
-  const timer = setTimeout(() => {
-    timedOut = true
-    controller.abort()
-  }, timeoutMs)
+  let over = false
+  let timer: ReturnType<typeof setTimeout> | undefined
+  // The clock starts when the read goes out, not while it waits its turn for a busy source (`sharedGet`).
+  const arm = () => {
+    if (over) return
+    started = performance.now()
+    timer = setTimeout(() => {
+      timedOut = true
+      controller.abort()
+    }, timeoutMs)
+  }
   const interrupted = (cause: unknown): SourceError | undefined => {
     if (timedOut) return fail({ kind: 'timeout', cause })
     if (req.signal?.aborted) return cancelled(source, cause)
@@ -258,16 +275,21 @@ async function readSourced<S extends z.ZodType, N extends 'throw' | 'null' = 'th
   try {
     let res: Response
     try {
+      const get = (req.method ?? 'GET') === 'GET' && req.body === undefined
       // A probe measures the source itself, so it always goes out.
-      inlined =
-        (req.method ?? 'GET') === 'GET' && req.body === undefined && !req.probe
-          ? firstDataAnswer(resolveUrl(url))
-          : undefined
+      inlined = get && !req.probe ? firstDataAnswer(resolveUrl(url)) : undefined
       const fragment = req.probe ? PROBE_FRAGMENT : ''
+      if (inlined || !get) arm()
       res =
         inlined?.response ??
-        (await ((req.method ?? 'GET') === 'GET' && req.body === undefined
-          ? sharedGet(resolveUrl(url), { signal: controller.signal, fragment })
+        (await (get
+          ? sharedGet(resolveUrl(url), {
+              signal: controller.signal,
+              fragment,
+              onStart: arm,
+              // The edge gives a batched read 9 s, so one that asks for longer goes to its source itself.
+              alone: timeoutMs > DEFAULT_TIMEOUT_MS,
+            })
           : fetch(`${resolveUrl(url)}${fragment}`, {
               method: req.method ?? 'GET',
               headers: {
@@ -365,6 +387,7 @@ async function readSourced<S extends z.ZodType, N extends 'throw' | 'null' = 'th
     if (height !== undefined && req.heightChain) out.heightChain = req.heightChain
     return out
   } finally {
+    over = true
     clearTimeout(timer)
     req.signal?.removeEventListener('abort', onAbort)
     // Lets go of a shared read (`sharedGet`), so the last caller to finish or give up ends it.

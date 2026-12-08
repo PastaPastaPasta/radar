@@ -10,7 +10,6 @@ import { Card, Empty, KeyValue, Unavailable, queryView, stampsOf, useAfterIdle }
 import { useCurrentEpoch } from './current-epoch'
 
 const count = (n: number | null | undefined) => (n == null ? '—' : formatInt(n))
-const ENDED_STALE_MS = 5 * 60_000
 /** A read that has not started: while the epoch's number is unknown, nothing cached under another number counts. */
 const NOT_YET = { data: undefined, isError: false, error: null, refetch: () => Promise.resolve() }
 
@@ -35,9 +34,8 @@ export function EpochActivity({
   const ready = useAfterIdle()
   const known = index !== undefined
   const query = useQuery({
-    ...peQueries.epoch(net, index ?? 0),
+    ...peQueries.epoch(net, index ?? 0, !current),
     enabled: ready && known && !off && !devnet,
-    ...(current ? {} : { staleTime: ENDED_STALE_MS }),
   })
   const shown = known && !off && !devnet ? query.data : undefined
   const detail = shown?.data

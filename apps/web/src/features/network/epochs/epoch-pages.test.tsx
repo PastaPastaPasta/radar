@@ -1,7 +1,7 @@
 import { createMemoryHistory } from '@tanstack/react-router'
 import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { http, HttpResponse } from 'msw'
+import { delay, http, HttpResponse } from 'msw'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { App } from '@/app'
 import { getDapiTransport, setDapiTransport } from '@/data/dapi-core'
@@ -432,6 +432,31 @@ describe('Epoch activity', () => {
     )
     expect(figure(activity, 'Transitions')).toBeUndefined()
     expect(asked).toEqual([])
+  })
+
+  it('asks Platform Explorer for two epochs at a time, newest first, and each one once @G11 @NX-52', async () => {
+    const asked: number[] = []
+    let running = 0
+    let most = 0
+    server.use(
+      http.get('https://api.pe.dashhq.org/epoch/:n', async ({ params }) => {
+        asked.push(Number(params.n))
+        most = Math.max(most, ++running)
+        await delay(10)
+        running--
+        return undefined
+      }),
+    )
+    renderAt('/epochs')
+    const range = await card('range')
+    await waitFor(() => expect(rows(range)).toHaveLength(20))
+    await waitFor(() => expect(new Set(asked).size).toBe(20))
+    await waitFor(() => expect(running).toBe(0))
+    expect(most).toBe(2)
+    // The current epoch is asked for once by its number, for the list and for "Activity so far" alike.
+    expect(asked).toHaveLength(20)
+    expect(asked.slice(0, 4)).toEqual([88, 87, 86, 85])
+    expect(asked[19]).toBe(69)
   })
 
   it('counts each epoch’s transitions in the list @G11', async () => {

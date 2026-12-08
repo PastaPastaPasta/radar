@@ -14,15 +14,27 @@ describe('pe.status health reporting', () => {
       http.get(`${MAIN}/status`, () => HttpResponse.json({ error: 'down' }, { status: 503 })),
     )
 
+    const probe = () => pe.status('mainnet', undefined, { probe: true })
     for (let i = 0; i < 2; i++) {
-      const e = await pe.status('mainnet').catch((error: unknown) => error)
+      const e = await probe().catch((error: unknown) => error)
       expect(isSourceError(e) && [e.kind, e.status]).toEqual(['http', 503])
     }
     expect(healthRegistry.get('mainnet', 'pe').state).not.toBe('down')
 
-    await pe.status('mainnet').catch(() => undefined)
+    await probe().catch(() => undefined)
     const h = healthRegistry.get('mainnet', 'pe')
     expect(h.state).toBe('down')
+    expect(h.lastError).toMatchObject({ kind: 'http' })
+  })
+
+  it('counts a page’s reads of /status that fail together once, so they alone do not take it down', async () => {
+    await pe.status('mainnet')
+    server.use(
+      http.get(`${MAIN}/status`, () => HttpResponse.json({ error: 'down' }, { status: 503 })),
+    )
+    for (let i = 0; i < 4; i++) await pe.status('mainnet').catch(() => undefined)
+    const h = healthRegistry.get('mainnet', 'pe')
+    expect(h.state).toBe('degraded')
     expect(h.lastError).toMatchObject({ kind: 'http' })
   })
 
@@ -38,7 +50,9 @@ describe('pe.status health reporting', () => {
     server.use(
       http.get(`${MAIN}/status`, () => HttpResponse.json({ error: 'down' }, { status: 503 })),
     )
-    for (let i = 0; i < 3; i++) await pe.status('mainnet').catch(() => undefined)
+    for (let i = 0; i < 3; i++) {
+      await pe.status('mainnet', undefined, { probe: true }).catch(() => undefined)
+    }
     expect(healthRegistry.get('mainnet', 'pe').state).toBe('down')
     server.resetHandlers()
     await pe.status('mainnet')

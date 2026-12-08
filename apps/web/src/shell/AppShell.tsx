@@ -24,6 +24,8 @@ import { TestnetKeyline } from './TestnetKeyline'
 
 /** The drawer is a dialog nobody needs until the menu button is pressed. */
 const NavDrawer = deferred(() => import('./NavDrawer').then((m) => m.NavDrawer))
+/** Loads after first paint: until a source fails there is nothing for it to say. */
+const SourceNotice = deferred(() => import('./SourceNotice').then((m) => m.SourceNotice))
 
 function RouteAnnouncer() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
@@ -102,6 +104,9 @@ export function AppShell({ children }: { children?: ReactNode }) {
               </div>
             </div>
             <PhoneTabs />
+            <ErrorBoundary fallback={() => null}>
+              <SourceNotice />
+            </ErrorBoundary>
             {drawer ? (
               <ErrorBoundary fallback={() => null}>
                 <NavDrawer

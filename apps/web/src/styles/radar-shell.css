@@ -1109,3 +1109,102 @@ a.rx-menu__item:not(:has(.rx-menu__tick)) {
   border: 1px dashed var(--dh-line-2);
   border-radius: var(--dh-r3);
 }
+
+/* ============================================================ a source that keeps the page waiting (SourceNotice)
+   One notice in a corner, over the page and never in its flow, so nothing moves when it comes or goes. It stays clear
+   of the bar (it is at the foot) and of a phone's tabs, and steps above the update notice when both show. */
+.rx-notice {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + var(--dh-tabs-h, 0px));
+  z-index: 60;
+  display: flex;
+  justify-content: flex-end;
+  width: min(440px, calc(100vw - 32px));
+  pointer-events: none;
+}
+body:has([data-update-notice]) .rx-notice {
+  bottom: calc(96px + var(--dh-tabs-h, 0px));
+}
+.rx-notice__box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 8px 10px 14px;
+  border-radius: var(--dh-r3);
+  background: var(--dh-raised);
+  box-shadow: var(--dh-shadow-pop);
+  color: var(--dh-ink);
+  font-size: var(--dh-fs-ui);
+  line-height: 1.35;
+  pointer-events: auto;
+}
+.rx-notice__box > .rx-ico {
+  flex: none;
+  color: var(--dh-warn);
+}
+.rx-notice__text {
+  flex: 1;
+  min-width: 0;
+}
+.rx-notice__text p {
+  margin: 0;
+}
+.rx-notice__text p + p {
+  margin-top: 6px;
+}
+.rx-notice__text strong {
+  display: block;
+  font-weight: var(--dh-w-strong);
+}
+.rx-notice__text span {
+  display: block;
+  color: var(--dh-ink-2);
+}
+.rx-notice__box .dh-btn {
+  flex: none;
+}
+@media (max-width: 640px) {
+  .rx-notice {
+    right: 12px;
+    bottom: calc(10px + var(--dh-tabs-h, 0px));
+    width: calc(100vw - 24px);
+  }
+  body:has([data-update-notice]) .rx-notice {
+    bottom: calc(176px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rx-notice__box {
+    animation: rx-notice-in 180ms ease-out;
+  }
+  @keyframes rx-notice-in {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+}
+/* A card whose source the notice names: its failure is one quiet line, in the room its loading rows held. */
+.rx-card__failed {
+  display: grid;
+}
+.rx-card__failed > * {
+  grid-area: 1 / 1;
+}
+.rx-card__failed > [data-room] {
+  visibility: hidden;
+}
+.rx-card__failed > [data-room] > .rx-skel {
+  animation: none;
+}
+.rx-card__failed > .rx-errrow {
+  align-self: start;
+}
+.rx-errrow[data-quiet] {
+  color: var(--dh-ink-2);
+}
+.rx-errrow[data-quiet] .rx-ico {
+  color: var(--dh-ink-3);
+}

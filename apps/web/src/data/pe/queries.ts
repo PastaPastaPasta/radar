@@ -7,7 +7,9 @@ import { peKeys } from '../query/keys'
 import { dataClass, POLL_MS } from '../query/stale'
 import { pe } from './client'
 import type { PeQuery, PeRange, PeTimeframe } from './params'
-import type { PeStatus, PeValidator } from './schemas'
+import type { PeEpochDetail, PeStatus, PeValidator } from './schemas'
+
+const EPOCH_SETTLE_MS = 10 * 60_000
 
 /** PE answers at most this many validators per call. */
 const VALIDATORS_PAGE = 100
@@ -79,11 +81,23 @@ export const peQueries = {
       queryFn: ({ signal }) => pe.status(net, signal),
       ...dataClass('index'),
     }),
-  epoch: (net: NetworkId, index?: number) =>
+  /**
+   * One epoch's activity. `ended` says the epoch is over, so its counts no longer change: the answer is kept like any
+   * other immutable one (persisted, never read again on focus) under a key of its own, apart from what was read while
+   * the epoch ran. Platform Explorer trails the chain by a few blocks, so an answer read within `EPOCH_SETTLE_MS` of
+   * the epoch's end is read once more.
+   */
+  epoch: (net: NetworkId, index?: number, ended = false) =>
     queryOptions({
-      queryKey: peKeys(net, 'epoch', { index }),
+      queryKey: peKeys(net, 'epoch', ended ? { index, ended } : { index }),
       queryFn: ({ signal }) => pe.epoch(net, index, signal),
-      ...dataClass('index'),
+      ...dataClass(ended ? 'immutable' : 'index'),
+      ...(ended && {
+        staleTime: ({ state }: { state: { data?: Sourced<PeEpochDetail> } }) =>
+          state.data && state.data.fetchedAt - state.data.data.epoch.endTime < EPOCH_SETTLE_MS
+            ? EPOCH_SETTLE_MS
+            : Infinity,
+      }),
     }),
   blocks: list('blocks', (n, q, sig) => pe.blocks(n, q, sig)),
   latestBlocks: (net: NetworkId, limit = 5) =>
