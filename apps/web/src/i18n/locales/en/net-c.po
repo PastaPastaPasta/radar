@@ -96,8 +96,8 @@ msgstr "{0} ms"
 msgid "{0} ms from Radar’s crawler"
 msgstr "{0} ms from Radar’s crawler"
 
-#. placeholder {0}: formatInt(rank.rank)
-#. placeholder {1}: formatInt(rank.of)
+#. placeholder {0}: formatInt(row.original.rank.rank)
+#. placeholder {1}: formatInt(row.original.rank.of)
 msgid "{0} of {1}"
 msgstr "{0} of {1}"
 
@@ -180,9 +180,6 @@ msgstr "Address type"
 
 msgid "Addresses, keys and PoSe status, as Radar recorded them"
 msgstr "Addresses, keys and PoSe status, as Radar recorded them"
-
-msgid "among the evonodes that proposed blocks"
-msgstr "among the evonodes that proposed blocks"
 
 msgid "Amount"
 msgstr "Amount"
@@ -268,9 +265,6 @@ msgstr "Block {0}"
 msgid "Blocks"
 msgstr "Blocks"
 
-msgid "Blocks (proofs)"
-msgstr "Blocks (proofs)"
-
 msgid "Blocks and rewards of the last 12 finalized epochs, from Platform’s proofs"
 msgstr "Blocks and rewards of the last 12 finalized epochs, from Platform’s proofs"
 
@@ -282,9 +276,6 @@ msgstr "Blocks proposed, all time"
 
 msgid "Blocks this epoch"
 msgstr "Blocks this epoch"
-
-msgid "Blocks this evonode proposed in one epoch, from Platform"
-msgstr "Blocks this evonode proposed in one epoch, from Platform"
 
 #. placeholder {0}: timeframe === '24h' ? t`24 hours` : t`week`
 msgid "Blocks this evonode proposed, over the last {0}"
@@ -329,9 +320,6 @@ msgstr "Collateral"
 
 msgid "Collateral address"
 msgstr "Collateral address"
-
-msgid "Combined from {answers, plural, one {# proof-checked answer} other {# proof-checked answers}}: the finalized epochs, the current epoch and this evonode’s proposed blocks."
-msgstr "Combined from {answers, plural, one {# proof-checked answer} other {# proof-checked answers}}: the finalized epochs, the current epoch and this evonode’s proposed blocks."
 
 msgid "Compact block filters"
 msgstr "Compact block filters"
@@ -419,21 +407,9 @@ msgstr "Enabled, PoSe penalty {0}"
 msgid "Epoch"
 msgstr "Epoch"
 
-#. placeholder {0}: formatInt(selected)
-#. placeholder {1}: infos.length
-msgid "Epoch {0} is outside the {1, plural, one {# recent epoch} other {# recent epochs}} read here, or not final yet."
-msgstr "Epoch {0} is outside the {1, plural, one {# recent epoch} other {# recent epochs}} read here, or not final yet."
-
 #. placeholder {0}: formatInt(watched.epoch)
 msgid "Epoch {0}, blocks"
 msgstr "Epoch {0}, blocks"
-
-#. placeholder {0}: info.protocolVersion
-msgid "Epoch ran protocol {0}"
-msgstr "Epoch ran protocol {0}"
-
-msgid "Epoch record"
-msgstr "Epoch record"
 
 msgid "Error"
 msgstr "Error"
@@ -495,9 +471,6 @@ msgstr "from its payments over {0} days"
 
 msgid "From Platform Explorer’s index of Platform."
 msgstr "From Platform Explorer’s index of Platform."
-
-msgid "from Radar’s count"
-msgstr "from Radar’s count"
 
 msgid "Grade"
 msgstr "Grade"
@@ -624,9 +597,6 @@ msgstr "Left the list"
 #. placeholder {0}: formatInt(left.height)
 msgid "Left the list at block {0}"
 msgstr "Left the list at block {0}"
-
-msgid "Listed by DAPI"
-msgstr "Listed by DAPI"
 
 msgid "Live from Platform"
 msgstr "Live from Platform"
@@ -847,10 +817,6 @@ msgstr "nothing yet"
 msgid "now"
 msgstr "now"
 
-#. placeholder {0}: formatInt(total)
-msgid "of {0}"
-msgstr "of {0}"
-
 msgid "On protocol {voted}"
 msgstr "On protocol {voted}"
 
@@ -901,9 +867,6 @@ msgstr "P2P {0}"
 
 msgid "Paid"
 msgstr "Paid"
-
-msgid "Paid (proofs)"
-msgstr "Paid (proofs)"
 
 msgid "Paid to"
 msgstr "Paid to"
@@ -1063,9 +1026,6 @@ msgstr "ProTx"
 msgid "ProTx (base58, its identity)"
 msgstr "ProTx (base58, its identity)"
 
-msgid "ProTx (hex)"
-msgstr "ProTx (hex)"
-
 msgid "Quantum safe"
 msgstr "Quantum safe"
 
@@ -1108,9 +1068,6 @@ msgstr "Radar’s crawl has no record of this masternode."
 
 msgid "Radar’s crawl, which also lists nodes missing from DAPI’s list, is off"
 msgstr "Radar’s crawl, which also lists nodes missing from DAPI’s list, is off"
-
-msgid "Radar’s epoch numbers"
-msgstr "Radar’s epoch numbers"
 
 msgid "Radar’s last crawl differs"
 msgstr "Radar’s last crawl differs"
@@ -1251,6 +1208,10 @@ msgstr "Set peerblockfilters=1 and blockfilterindex=1, or remove a =0 for either
 msgid "Share of blocks"
 msgstr "Share of blocks"
 
+#. placeholder {0}: formatInt(Math.min(docs.length, 50))
+msgid "Show {0} withdrawals"
+msgstr "Show {0} withdrawals"
+
 msgid "Show on map"
 msgstr "Show on map"
 
@@ -1282,9 +1243,6 @@ msgstr "Speed test"
 
 msgid "Speed test results by location"
 msgstr "Speed test results by location"
-
-msgid "started"
-msgstr "started"
 
 msgid "Status"
 msgstr "Status"
@@ -1460,9 +1418,6 @@ msgstr "Vote in Governance"
 msgid "Votes"
 msgstr "Votes"
 
-msgid "votes are not kept per epoch"
-msgstr "votes are not kept per epoch"
-
 msgid "Votes for protocol {voted}"
 msgstr "Votes for protocol {voted}"
 
@@ -1501,9 +1456,6 @@ msgstr "Withdrawals"
 
 msgid "Withdrawals from this evonode’s identity"
 msgstr "Withdrawals from this evonode’s identity"
-
-msgid "worked out from the epoch’s proven fees"
-msgstr "worked out from the epoch’s proven fees"
 
 msgid "Yes"
 msgstr "Yes"

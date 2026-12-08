@@ -96,8 +96,8 @@ msgstr "{0} ms"
 msgid "{0} ms from Radar’s crawler"
 msgstr "{0} ms desde el rastreador de Radar"
 
-#. placeholder {0}: formatInt(rank.rank)
-#. placeholder {1}: formatInt(rank.of)
+#. placeholder {0}: formatInt(row.original.rank.rank)
+#. placeholder {1}: formatInt(row.original.rank.of)
 msgid "{0} of {1}"
 msgstr "{0} de {1}"
 
@@ -180,9 +180,6 @@ msgstr "Tipo de dirección"
 
 msgid "Addresses, keys and PoSe status, as Radar recorded them"
 msgstr "Direcciones, claves y estado de PoSe, tal como los registró Radar"
-
-msgid "among the evonodes that proposed blocks"
-msgstr "entre los evonodes que propusieron bloques"
 
 msgid "Amount"
 msgstr "Importe"
@@ -268,9 +265,6 @@ msgstr "Bloque {0}"
 msgid "Blocks"
 msgstr "Bloques"
 
-msgid "Blocks (proofs)"
-msgstr "Bloques (pruebas)"
-
 msgid "Blocks and rewards of the last 12 finalized epochs, from Platform’s proofs"
 msgstr "Bloques y recompensas de las últimas 12 épocas finalizadas, a partir de las pruebas de Platform"
 
@@ -282,9 +276,6 @@ msgstr "Bloques propuestos, en total"
 
 msgid "Blocks this epoch"
 msgstr "Bloques en esta época"
-
-msgid "Blocks this evonode proposed in one epoch, from Platform"
-msgstr "Bloques que este evonode propuso en una época, según Platform"
 
 #. placeholder {0}: timeframe === '24h' ? t`24 hours` : t`week`
 msgid "Blocks this evonode proposed, over the last {0}"
@@ -329,9 +320,6 @@ msgstr "Colateral"
 
 msgid "Collateral address"
 msgstr "Dirección del colateral"
-
-msgid "Combined from {answers, plural, one {# proof-checked answer} other {# proof-checked answers}}: the finalized epochs, the current epoch and this evonode’s proposed blocks."
-msgstr "Combinado a partir de {answers, plural, one {# respuesta verificada con prueba} other {# respuestas verificadas con prueba}}: las épocas finalizadas, la época actual y los bloques propuestos por este evonode."
 
 msgid "Compact block filters"
 msgstr "Filtros de bloques compactos"
@@ -419,21 +407,9 @@ msgstr "Habilitado, penalización PoSe {0}"
 msgid "Epoch"
 msgstr "Época"
 
-#. placeholder {0}: formatInt(selected)
-#. placeholder {1}: infos.length
-msgid "Epoch {0} is outside the {1, plural, one {# recent epoch} other {# recent epochs}} read here, or not final yet."
-msgstr "La época {0} está fuera de {1, plural, one {la # época reciente leída} other {las # épocas recientes leídas}} aquí, o aún no es definitiva."
-
 #. placeholder {0}: formatInt(watched.epoch)
 msgid "Epoch {0}, blocks"
 msgstr "Época {0}, bloques"
-
-#. placeholder {0}: info.protocolVersion
-msgid "Epoch ran protocol {0}"
-msgstr "La época funcionó con el protocolo {0}"
-
-msgid "Epoch record"
-msgstr "Registro de la época"
 
 msgid "Error"
 msgstr "Error"
@@ -495,9 +471,6 @@ msgstr "a partir de sus pagos en {0} días"
 
 msgid "From Platform Explorer’s index of Platform."
 msgstr "Del índice de Platform de Platform Explorer."
-
-msgid "from Radar’s count"
-msgstr "según el recuento de Radar"
 
 msgid "Grade"
 msgstr "Nota"
@@ -624,9 +597,6 @@ msgstr "Salió de la lista"
 #. placeholder {0}: formatInt(left.height)
 msgid "Left the list at block {0}"
 msgstr "Salió de la lista en el bloque {0}"
-
-msgid "Listed by DAPI"
-msgstr "En la lista de DAPI"
 
 msgid "Live from Platform"
 msgstr "En directo desde Platform"
@@ -847,10 +817,6 @@ msgstr "nada aún"
 msgid "now"
 msgstr "ahora"
 
-#. placeholder {0}: formatInt(total)
-msgid "of {0}"
-msgstr "de {0}"
-
 msgid "On protocol {voted}"
 msgstr "En el protocolo {voted}"
 
@@ -901,9 +867,6 @@ msgstr "P2P {0}"
 
 msgid "Paid"
 msgstr "Pagado"
-
-msgid "Paid (proofs)"
-msgstr "Pagado (pruebas)"
 
 msgid "Paid to"
 msgstr "Pagado a"
@@ -1063,9 +1026,6 @@ msgstr "ProTx"
 msgid "ProTx (base58, its identity)"
 msgstr "ProTx (base58, su identidad)"
 
-msgid "ProTx (hex)"
-msgstr "ProTx (hex)"
-
 msgid "Quantum safe"
 msgstr "Resistente a la cuántica"
 
@@ -1108,9 +1068,6 @@ msgstr "El rastreo de Radar no tiene registro de este masternode."
 
 msgid "Radar’s crawl, which also lists nodes missing from DAPI’s list, is off"
 msgstr "El rastreo de Radar, que también lista nodos ausentes de la lista de DAPI, está desactivado"
-
-msgid "Radar’s epoch numbers"
-msgstr "Números de época de Radar"
 
 msgid "Radar’s last crawl differs"
 msgstr "El último rastreo de Radar difiere"
@@ -1251,6 +1208,10 @@ msgstr "Establece peerblockfilters=1 y blockfilterindex=1, o quita un =0 de cual
 msgid "Share of blocks"
 msgstr "Proporción de bloques"
 
+#. placeholder {0}: formatInt(Math.min(docs.length, 50))
+msgid "Show {0} withdrawals"
+msgstr "Mostrar {0} retiros"
+
 msgid "Show on map"
 msgstr "Mostrar en el mapa"
 
@@ -1282,9 +1243,6 @@ msgstr "Prueba de velocidad"
 
 msgid "Speed test results by location"
 msgstr "Resultados de la prueba de velocidad por ubicación"
-
-msgid "started"
-msgstr "iniciado"
 
 msgid "Status"
 msgstr "Estado"
@@ -1460,9 +1418,6 @@ msgstr "Votar en Governance"
 msgid "Votes"
 msgstr "Votos"
 
-msgid "votes are not kept per epoch"
-msgstr "los votos no se guardan por época"
-
 msgid "Votes for protocol {voted}"
 msgstr "Vota por el protocolo {voted}"
 
@@ -1501,9 +1456,6 @@ msgstr "Retiros"
 
 msgid "Withdrawals from this evonode’s identity"
 msgstr "Retiros de la identidad de este evonode"
-
-msgid "worked out from the epoch’s proven fees"
-msgstr "calculado a partir de las comisiones probadas de la época"
 
 msgid "Yes"
 msgstr "Sí"

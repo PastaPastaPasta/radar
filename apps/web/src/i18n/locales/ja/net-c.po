@@ -96,8 +96,8 @@ msgstr "{0} ms"
 msgid "{0} ms from Radar’s crawler"
 msgstr "Radar のクローラーから {0} ms"
 
-#. placeholder {0}: formatInt(rank.rank)
-#. placeholder {1}: formatInt(rank.of)
+#. placeholder {0}: formatInt(row.original.rank.rank)
+#. placeholder {1}: formatInt(row.original.rank.of)
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
@@ -180,9 +180,6 @@ msgstr "アドレスの種類"
 
 msgid "Addresses, keys and PoSe status, as Radar recorded them"
 msgstr "Radar が記録したアドレス、鍵、PoSe ステータス"
-
-msgid "among the evonodes that proposed blocks"
-msgstr "ブロックを提案した evonode のうち"
 
 msgid "Amount"
 msgstr "金額"
@@ -268,9 +265,6 @@ msgstr "ブロック {0}"
 msgid "Blocks"
 msgstr "ブロック"
 
-msgid "Blocks (proofs)"
-msgstr "ブロック（証明済み）"
-
 msgid "Blocks and rewards of the last 12 finalized epochs, from Platform’s proofs"
 msgstr "Platform の証明に基づく、確定済み直近 12 エポックのブロックと報酬"
 
@@ -282,9 +276,6 @@ msgstr "提案ブロック数（累計）"
 
 msgid "Blocks this epoch"
 msgstr "このエポックのブロック"
-
-msgid "Blocks this evonode proposed in one epoch, from Platform"
-msgstr "この evonode が 1 エポックで提案したブロック（Platform より）"
 
 #. placeholder {0}: timeframe === '24h' ? t`24 hours` : t`week`
 msgid "Blocks this evonode proposed, over the last {0}"
@@ -329,9 +320,6 @@ msgstr "担保"
 
 msgid "Collateral address"
 msgstr "担保アドレス"
-
-msgid "Combined from {answers, plural, one {# proof-checked answer} other {# proof-checked answers}}: the finalized epochs, the current epoch and this evonode’s proposed blocks."
-msgstr "{answers, plural, other {証明で検証済みの応答 # 件}}を統合: 確定済みエポック、現在のエポック、この evonode が提案したブロック。"
 
 msgid "Compact block filters"
 msgstr "コンパクトブロックフィルター"
@@ -419,21 +407,9 @@ msgstr "有効、PoSe ペナルティ {0}"
 msgid "Epoch"
 msgstr "エポック"
 
-#. placeholder {0}: formatInt(selected)
-#. placeholder {1}: infos.length
-msgid "Epoch {0} is outside the {1, plural, one {# recent epoch} other {# recent epochs}} read here, or not final yet."
-msgstr "エポック {0} は、ここで読み込む直近 {1, plural, other {# エポック}}の範囲外か、まだ確定していません。"
-
 #. placeholder {0}: formatInt(watched.epoch)
 msgid "Epoch {0}, blocks"
 msgstr "エポック {0}、ブロック"
-
-#. placeholder {0}: info.protocolVersion
-msgid "Epoch ran protocol {0}"
-msgstr "エポックはプロトコル {0} で実行"
-
-msgid "Epoch record"
-msgstr "エポック記録"
 
 msgid "Error"
 msgstr "エラー"
@@ -495,9 +471,6 @@ msgstr "{0} 日間の支払いから"
 
 msgid "From Platform Explorer’s index of Platform."
 msgstr "Platform Explorer による Platform のインデックスから。"
-
-msgid "from Radar’s count"
-msgstr "Radar の集計から"
 
 msgid "Grade"
 msgstr "評価"
@@ -624,9 +597,6 @@ msgstr "リストから外れた"
 #. placeholder {0}: formatInt(left.height)
 msgid "Left the list at block {0}"
 msgstr "ブロック {0} でリストから外れた"
-
-msgid "Listed by DAPI"
-msgstr "DAPI の一覧に掲載"
 
 msgid "Live from Platform"
 msgstr "Platform から取得"
@@ -847,10 +817,6 @@ msgstr "まだなし"
 msgid "now"
 msgstr "今"
 
-#. placeholder {0}: formatInt(total)
-msgid "of {0}"
-msgstr "{0} 中"
-
 msgid "On protocol {voted}"
 msgstr "プロトコル {voted} を使用中"
 
@@ -901,9 +867,6 @@ msgstr "P2P {0}"
 
 msgid "Paid"
 msgstr "支払済み"
-
-msgid "Paid (proofs)"
-msgstr "支払い済み（証明済み）"
 
 msgid "Paid to"
 msgstr "支払先"
@@ -1063,9 +1026,6 @@ msgstr "ProTx"
 msgid "ProTx (base58, its identity)"
 msgstr "ProTx（base58、そのアイデンティティ）"
 
-msgid "ProTx (hex)"
-msgstr "ProTx（hex）"
-
 msgid "Quantum safe"
 msgstr "量子安全"
 
@@ -1108,9 +1068,6 @@ msgstr "Radar のクロール結果にこのマスターノードの記録はあ
 
 msgid "Radar’s crawl, which also lists nodes missing from DAPI’s list, is off"
 msgstr "DAPI の一覧にないノードも載せる Radar のクロールはオフです"
-
-msgid "Radar’s epoch numbers"
-msgstr "Radar のエポック番号"
 
 msgid "Radar’s last crawl differs"
 msgstr "Radar の直近のクロールと異なる"
@@ -1251,6 +1208,10 @@ msgstr "peerblockfilters=1 と blockfilterindex=1 を設定するか、どちら
 msgid "Share of blocks"
 msgstr "ブロック割合"
 
+#. placeholder {0}: formatInt(Math.min(docs.length, 50))
+msgid "Show {0} withdrawals"
+msgstr "{0} 件の出金を表示"
+
 msgid "Show on map"
 msgstr "地図で表示"
 
@@ -1282,9 +1243,6 @@ msgstr "速度テスト"
 
 msgid "Speed test results by location"
 msgstr "拠点別の速度テスト結果"
-
-msgid "started"
-msgstr "開始"
 
 msgid "Status"
 msgstr "ステータス"
@@ -1460,9 +1418,6 @@ msgstr "Governance で投票"
 msgid "Votes"
 msgstr "投票数"
 
-msgid "votes are not kept per epoch"
-msgstr "投票はエポックごとには保持されません"
-
 msgid "Votes for protocol {voted}"
 msgstr "プロトコル {voted} に投票"
 
@@ -1501,9 +1456,6 @@ msgstr "出金"
 
 msgid "Withdrawals from this evonode’s identity"
 msgstr "この evonode のアイデンティティからの出金"
-
-msgid "worked out from the epoch’s proven fees"
-msgstr "そのエポックの検証済み手数料から算出"
 
 msgid "Yes"
 msgstr "はい"

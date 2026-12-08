@@ -96,8 +96,8 @@ msgstr "{0} мс"
 msgid "{0} ms from Radar’s crawler"
 msgstr "{0} мс от краулера Radar"
 
-#. placeholder {0}: formatInt(rank.rank)
-#. placeholder {1}: formatInt(rank.of)
+#. placeholder {0}: formatInt(row.original.rank.rank)
+#. placeholder {1}: formatInt(row.original.rank.of)
 msgid "{0} of {1}"
 msgstr "{0} из {1}"
 
@@ -180,9 +180,6 @@ msgstr "Тип адреса"
 
 msgid "Addresses, keys and PoSe status, as Radar recorded them"
 msgstr "Адреса, ключи и статус PoSe в том виде, в каком их записал Radar"
-
-msgid "among the evonodes that proposed blocks"
-msgstr "среди эвонод, предложивших блоки"
 
 msgid "Amount"
 msgstr "Сумма"
@@ -268,9 +265,6 @@ msgstr "Блок {0}"
 msgid "Blocks"
 msgstr "Блоки"
 
-msgid "Blocks (proofs)"
-msgstr "Блоки (доказательства)"
-
 msgid "Blocks and rewards of the last 12 finalized epochs, from Platform’s proofs"
 msgstr "Блоки и награды за последние 12 завершённых эпох по доказательствам Platform"
 
@@ -282,9 +276,6 @@ msgstr "Предложено блоков за всё время"
 
 msgid "Blocks this epoch"
 msgstr "Блоков в этой эпохе"
-
-msgid "Blocks this evonode proposed in one epoch, from Platform"
-msgstr "Блоки, предложенные этой эвонодой за одну эпоху, по данным Platform"
 
 #. placeholder {0}: timeframe === '24h' ? t`24 hours` : t`week`
 msgid "Blocks this evonode proposed, over the last {0}"
@@ -329,9 +320,6 @@ msgstr "Залог"
 
 msgid "Collateral address"
 msgstr "Адрес залога"
-
-msgid "Combined from {answers, plural, one {# proof-checked answer} other {# proof-checked answers}}: the finalized epochs, the current epoch and this evonode’s proposed blocks."
-msgstr "Объединено из {answers, plural, one {# ответа с проверкой доказательства} few {# ответов с проверкой доказательств} many {# ответов с проверкой доказательств} other {# ответа с проверкой доказательств}}: завершённые эпохи, текущая эпоха и блоки, предложенные этой эвонодой."
 
 msgid "Compact block filters"
 msgstr "Компактные фильтры блоков"
@@ -419,21 +407,9 @@ msgstr "Включена, штраф PoSe {0}"
 msgid "Epoch"
 msgstr "Эпоха"
 
-#. placeholder {0}: formatInt(selected)
-#. placeholder {1}: infos.length
-msgid "Epoch {0} is outside the {1, plural, one {# recent epoch} other {# recent epochs}} read here, or not final yet."
-msgstr "Эпоха {0} вне {1, plural, one {# недавней эпохи} few {# недавних эпох} many {# недавних эпох} other {# недавней эпохи}}, которые читаются здесь, или ещё не завершена."
-
 #. placeholder {0}: formatInt(watched.epoch)
 msgid "Epoch {0}, blocks"
 msgstr "Эпоха {0}, блоки"
-
-#. placeholder {0}: info.protocolVersion
-msgid "Epoch ran protocol {0}"
-msgstr "В эпоху работал протокол {0}"
-
-msgid "Epoch record"
-msgstr "Запись эпохи"
 
 msgid "Error"
 msgstr "Ошибка"
@@ -495,9 +471,6 @@ msgstr "по её выплатам за {0} дн."
 
 msgid "From Platform Explorer’s index of Platform."
 msgstr "По индексу Platform от Platform Explorer."
-
-msgid "from Radar’s count"
-msgstr "по подсчёту Radar"
 
 msgid "Grade"
 msgstr "Оценка"
@@ -624,9 +597,6 @@ msgstr "Вышла из списка"
 #. placeholder {0}: formatInt(left.height)
 msgid "Left the list at block {0}"
 msgstr "Вышла из списка в блоке {0}"
-
-msgid "Listed by DAPI"
-msgstr "В списке DAPI"
 
 msgid "Live from Platform"
 msgstr "Вживую из Platform"
@@ -847,10 +817,6 @@ msgstr "пока ничего"
 msgid "now"
 msgstr "сейчас"
 
-#. placeholder {0}: formatInt(total)
-msgid "of {0}"
-msgstr "из {0}"
-
 msgid "On protocol {voted}"
 msgstr "На протоколе {voted}"
 
@@ -901,9 +867,6 @@ msgstr "P2P {0}"
 
 msgid "Paid"
 msgstr "Выплачено"
-
-msgid "Paid (proofs)"
-msgstr "Выплачено (доказательства)"
 
 msgid "Paid to"
 msgstr "Выплачено"
@@ -1063,9 +1026,6 @@ msgstr "ProTx"
 msgid "ProTx (base58, its identity)"
 msgstr "ProTx (base58, её идентичность)"
 
-msgid "ProTx (hex)"
-msgstr "ProTx (hex)"
-
 msgid "Quantum safe"
 msgstr "Квантово-безопасен"
 
@@ -1108,9 +1068,6 @@ msgstr "В обходе Radar этой мастерноды нет."
 
 msgid "Radar’s crawl, which also lists nodes missing from DAPI’s list, is off"
 msgstr "Обход Radar, который также перечисляет узлы, которых нет в списке DAPI, отключён"
-
-msgid "Radar’s epoch numbers"
-msgstr "Номера эпох Radar"
 
 msgid "Radar’s last crawl differs"
 msgstr "Последний обход Radar расходится"
@@ -1251,6 +1208,10 @@ msgstr "Задайте peerblockfilters=1 и blockfilterindex=1 или убер�
 msgid "Share of blocks"
 msgstr "Доля блоков"
 
+#. placeholder {0}: formatInt(Math.min(docs.length, 50))
+msgid "Show {0} withdrawals"
+msgstr "Показать выводы: {0}"
+
 msgid "Show on map"
 msgstr "Показать на карте"
 
@@ -1282,9 +1243,6 @@ msgstr "Тест скорости"
 
 msgid "Speed test results by location"
 msgstr "Результаты теста скорости по локациям"
-
-msgid "started"
-msgstr "начато"
 
 msgid "Status"
 msgstr "Статус"
@@ -1460,9 +1418,6 @@ msgstr "Голосовать в Governance"
 msgid "Votes"
 msgstr "Голоса"
 
-msgid "votes are not kept per epoch"
-msgstr "голоса не хранятся по эпохам"
-
 msgid "Votes for protocol {voted}"
 msgstr "Голосует за протокол {voted}"
 
@@ -1501,9 +1456,6 @@ msgstr "Выводы"
 
 msgid "Withdrawals from this evonode’s identity"
 msgstr "Выводы с идентичности этой эвоноды"
-
-msgid "worked out from the epoch’s proven fees"
-msgstr "посчитано по подтверждённым комиссиям эпохи"
 
 msgid "Yes"
 msgstr "Да"
