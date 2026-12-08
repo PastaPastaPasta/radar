@@ -92,7 +92,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
                     <NetworkGate>{children ?? <Outlet />}</NetworkGate>
                   </ErrorBoundary>
                 </main>
-                <ShellFooter />
+                <ShellFooter pages={!sideShown} />
               </div>
             </div>
             <PhoneTabs />

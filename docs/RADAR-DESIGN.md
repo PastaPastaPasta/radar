@@ -52,14 +52,14 @@ Lists stack in the page's order on a phone; nothing is reordered by CSS.
 
 Each record type gets one visual that only it has. They earn their place by answering the page's main question faster than a table can.
 
-| Page | Signature | Answers |
-|---|---|---|
-| `/` | the claim and the node map (§1.1) | How big and how healthy is the network right now? |
-| `/tx/<txid>` | value-flow ribbon + settlement steps (seen → InstantSend → mined → ChainLocked) | Where did the money go, and is it final? |
-| `/mn/<protx>` | uptime strip (one cell per crawled day) + rewards-by-epoch bars against the middle 80% band (the bars wait for M2) | Is this node healthy and earning like its peers? |
-| `/identity/<id>` | activity calendar (one square a day, a year wide) | How active is this identity, and when? |
-| `/epochs`, Platform home | the headline (“Epoch 88 is 59% through”) over the epoch clock (track with blocks-so-far and ETA) | Where are we in the epoch? |
-| `/masternodes` | the headline (“2,845 of 2,990 enabled masternodes answered the last crawl”) over the status mix in one row | How much of the list is healthy? |
+| Page                     | Signature                                                                                                          | Answers                                           |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
+| `/`                      | the claim and the node map (§1.1)                                                                                  | How big and how healthy is the network right now? |
+| `/tx/<txid>`             | value-flow ribbon + settlement steps (seen → InstantSend → mined → ChainLocked)                                    | Where did the money go, and is it final?          |
+| `/mn/<protx>`            | uptime strip (one cell per crawled day) + rewards-by-epoch bars against the middle 80% band (the bars wait for M2) | Is this node healthy and earning like its peers?  |
+| `/identity/<id>`         | activity calendar (one square a day, a year wide)                                                                  | How active is this identity, and when?            |
+| `/epochs`, Platform home | the headline (“Epoch 88 is 59% through”) over the epoch clock (track with blocks-so-far and ETA)                   | Where are we in the epoch?                        |
+| `/masternodes`           | the headline (“2,845 of 2,990 enabled masternodes answered the last crawl”) over the status mix in one row         | How much of the list is healthy?                  |
 
 ---
 
@@ -67,12 +67,12 @@ Each record type gets one visual that only it has. They earn their place by answ
 
 ### 2.1 The frame
 
-| Part | Size | What it holds |
-|---|---|---|
-| Navigation column (`.rx-side`) | 232 px (`--rx-side-w`), the height of the window, sticky | Radar's mark and name; Home; one group a section (Core, Network, Platform, Tools, You) with every page of the site map (`railEntries`); at its foot Settings, the theme menu and the dashhq tools menu |
-| Bar (`.rx-topbar`) | 56 px (`--dh-bar-h`; 52 px on a phone), sticky | the button that shows or hides the column; the search box (620 px at most), which opens the palette; the Decentralized only mark; the live Core tip; the unit; the network |
-| Page (`#main`, `.dh-container`) | 1400 px at most (`--dh-max`), gutter `clamp(16px, 2.6vw, 32px)` | the page rail where the column is not showing, then the page |
-| Footer (`.rx-footer`) | one line | what Radar is, its source, the directory of Dash projects, the USD rate's note, the keyboard shortcuts and the language |
+| Part                            | Size                                                            | What it holds                                                                                                                                                                                          |
+| ------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Navigation column (`.rx-side`)  | 232 px (`--rx-side-w`), the height of the window, sticky        | Radar's mark and name; Home; one group a section (Core, Network, Platform, Tools, You) with every page of the site map (`railEntries`); at its foot Settings, the theme menu and the dashhq tools menu |
+| Bar (`.rx-topbar`)              | 56 px (`--dh-bar-h`; 52 px on a phone), sticky                  | the button that shows or hides the column; the search box (620 px at most), which opens the palette; the Decentralized only mark; the live Core tip; the unit; the network                             |
+| Page (`#main`, `.dh-container`) | 1400 px at most (`--dh-max`), gutter `clamp(16px, 2.6vw, 32px)` | the page rail where the column is not showing, then the page                                                                                                                                           |
+| Footer (`.rx-footer`)           | one line                                                        | what Radar is, its source, the directory of Dash projects, the USD rate's note, the keyboard shortcuts and the language; where the column is not on screen, also links to Tools, Data sources, Status, Radar API, Saved, Settings and About                                                                                |
 
 - **The column.** A group is a `nav` named for its section ("Core pages"). Its head folds it; the section the reader is in cannot be folded, and Tools and You start folded. The reader's choices, and whether the column is shown at all, are kept in this browser (`radar.nav`). The page the reader is on is ink on a raised ground with a dot in its layer's hue, and the column scrolls by itself to keep it in sight. A layer's glyph wears its hue.
 - **Below 1180 px the column is a drawer** the bar's button opens (a dialog: focus is trapped, Esc and the scrim close it, following a link closes it). The pages of the reader's section then also run across the top of the page as the **page rail** (`SectionNav`), which scrolls sideways with a chevron on each edge that has more.
@@ -82,23 +82,23 @@ Each record type gets one visual that only it has. They earn their place by answ
 
 ### 2.2 Grid
 
-| Token | Value | Use |
-|---|---|---|
-| grid | 12 columns, 16 px gap (`.rx-grid`, `.rx-c3…c12`) | zones, card rows |
-| split | `minmax(0, 1fr) 360px`, 24 px gap (`.rx-split`) | record pages: main column + facts aside |
-| page | one column, 16 px between panels (`.rx-page`, `.rx-pile`) | every page |
-| tab bar | 44 px, sticky under the bar | record pages |
+| Token   | Value                                                     | Use                                     |
+| ------- | --------------------------------------------------------- | --------------------------------------- |
+| grid    | 12 columns, 16 px gap (`.rx-grid`, `.rx-c3…c12`)          | zones, card rows                        |
+| split   | `minmax(0, 1fr) 360px`, 24 px gap (`.rx-split`)           | record pages: main column + facts aside |
+| page    | one column, 16 px between panels (`.rx-page`, `.rx-pile`) | every page                              |
+| tab bar | 44 px, sticky under the bar                               | record pages                            |
 
 ### 2.3 Breakpoints
 
-| Width | Changes |
-|---|---|
-| ≥ 1180 | the navigation column beside the page (unless the reader hid it); no page rail |
-| 1179 – 641 | the column is a drawer; the page rail runs across the top of the page |
-| ≥ 1024 | 12-col grid; split with 360 px aside; the home map beside the claim |
-| 1023 – 861 | grid items fall to 6 columns (wide ones full); split stacks (aside under main); the home hero is one column |
-| 1099 – 641 | inputs/outputs stack with a rotated arrow; record actions wrap under the title |
-| ≤ 899 | the unit moves from the bar to the page rail |
+| Width         | Changes                                                                                                                                    |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| ≥ 1180        | the navigation column beside the page (unless the reader hid it); no page rail                                                             |
+| 1179 – 641    | the column is a drawer; the page rail runs across the top of the page                                                                      |
+| ≥ 1024        | 12-col grid; split with 360 px aside; the home map beside the claim                                                                        |
+| 1023 – 861    | grid items fall to 6 columns (wide ones full); split stacks (aside under main); the home hero is one column                                |
+| 1099 – 641    | inputs/outputs stack with a rotated arrow; record actions wrap under the title                                                             |
+| ≤ 899         | the unit moves from the bar to the page rail                                                                                               |
 | ≤ 640 (phone) | single column; stat rows 2-up; tables become cards (§6.7); bottom tab bar (§11); the palette takes the screen's width; panel padding 14 px |
 
 Page rhythm: 24 px above the page (12 px on a phone); 16 px between panels; inside a panel 20 px sides (`--rx-panel-pad`; 14 px on a phone and in the masternode list, whose dozen columns need the room), 18 px above its head and 20 px under its content.
@@ -109,21 +109,21 @@ Page rhythm: 24 px above the page (12 px on a phone); 16 px between panels; insi
 
 Sofia Sans (variable weight, `@fontsource-variable/sofia-sans`) for everything that is read, JetBrains Mono (`@fontsource-variable/jetbrains-mono`) for hashes, addresses, versions and keys. Both ship Latin, Latin Extended and Cyrillic as separate files the browser fetches by `unicode-range`. Sofia Sans has no width axis: the family's stretch tokens rest at 100%, and a dense table gets its room from the face's own narrowness. All numbers use tabular figures.
 
-| Role | Size / line | Weight | Token |
-|---|---|---|---|
-| Home claim | `clamp(28px, 2.7vw, 38px)` / 1.08 | 700 | — |
-| Home lede | 15 px / 1.5 (14 px phone) | 400 | — |
-| Home readout value | 23 px / 1.2 (19 px phone) | 650 | — |
-| Page title (`h1`, record header) | 26 px (22 px phone) | 650 | `--dh-fs-h1` |
-| Section title (`h2`) | 17 px | 650 | `--dh-fs-h2` |
-| Card title | 15 px | 600 | `--dh-fs-h3` |
-| Stat value | 23 px | 650 | — |
-| Body | 15 px / 1.5 | 400 | `--dh-fs-body` |
-| UI (tabs, buttons, table) | 14 px | 500 | `--dh-fs-ui` |
-| Navigation column | 13.5 px (group heads 13 px, weight 600) | 500 | — |
-| Small (labels, notes, sources) | 13 px; notes 12.5 px | 400–500 | `--dh-fs-sm` |
-| Mono chip | 13 px; mono small 12.5 px | 400 | `--rx-fs-mono-sm` |
-| Badge / count | 11–12 px | 600–650 | — |
+| Role                             | Size / line                             | Weight  | Token             |
+| -------------------------------- | --------------------------------------- | ------- | ----------------- |
+| Home claim                       | `clamp(28px, 2.7vw, 38px)` / 1.08       | 700     | —                 |
+| Home lede                        | 15 px / 1.5 (14 px phone)               | 400     | —                 |
+| Home readout value               | 23 px / 1.2 (19 px phone)               | 650     | —                 |
+| Page title (`h1`, record header) | 26 px (22 px phone)                     | 650     | `--dh-fs-h1`      |
+| Section title (`h2`)             | 17 px                                   | 650     | `--dh-fs-h2`      |
+| Card title                       | 15 px                                   | 600     | `--dh-fs-h3`      |
+| Stat value                       | 23 px                                   | 650     | —                 |
+| Body                             | 15 px / 1.5                             | 400     | `--dh-fs-body`    |
+| UI (tabs, buttons, table)        | 14 px                                   | 500     | `--dh-fs-ui`      |
+| Navigation column                | 13.5 px (group heads 13 px, weight 600) | 500     | —                 |
+| Small (labels, notes, sources)   | 13 px; notes 12.5 px                    | 400–500 | `--dh-fs-sm`      |
+| Mono chip                        | 13 px; mono small 12.5 px               | 400     | `--rx-fs-mono-sm` |
+| Badge / count                    | 11–12 px                                | 600–650 | —                 |
 
 Rules:
 
@@ -141,17 +141,17 @@ Rules:
 
 Radar gives the family's ground tokens its own values (`radar-theme.css`): a cool canvas with white panels in light, and stepped slate grounds in dark, where the canvas, a panel and a well are three distinct steps and none is black.
 
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| `--dh-page` | `#F2F5F8` | `#0C131B` | the canvas, and the bar over it (86%, blurred) |
-| `--rx-side` | `#F9FAFC` | `#0F1720` | the navigation column |
-| `--dh-surface` | `#FFFFFF` | `#131C26` | panels, fields, the current page in the column |
-| `--dh-sunken` | `#E9EEF2` | `#090F15` | wells: code, segmented-control tracks |
-| `--dh-raised` | `#FFFFFF` | `#1B2733` | buttons, menus, the palette |
-| `--dh-line` | `#DBE2E9` | `#212E3B` | panel edges, table rules |
-| `--dh-line-2` | `#7B8A99` | `#5A6D7F` | field edges (3:1 or more on canvas and panel) |
-| `--dh-raised-line` | `#C6D0DA` | `#35475A` | a button's edge: quiet, because its ground and its word say it is a button |
-| `--dh-ink` / `--dh-ink-2` | `#0D1B2A` / `#4A5A6A` | `#E4ECF3` / `#B0C6D4` | text; secondary text (AA on canvas, panel and well) |
+| Token                     | Light                 | Dark                  | Use                                                                        |
+| ------------------------- | --------------------- | --------------------- | -------------------------------------------------------------------------- |
+| `--dh-page`               | `#F2F5F8`             | `#0C131B`             | the canvas, and the bar over it (86%, blurred)                             |
+| `--rx-side`               | `#F9FAFC`             | `#0F1720`             | the navigation column                                                      |
+| `--dh-surface`            | `#FFFFFF`             | `#131C26`             | panels, fields, the current page in the column                             |
+| `--dh-sunken`             | `#E9EEF2`             | `#090F15`             | wells: code, segmented-control tracks                                      |
+| `--dh-raised`             | `#FFFFFF`             | `#1B2733`             | buttons, menus, the palette                                                |
+| `--dh-line`               | `#DBE2E9`             | `#212E3B`             | panel edges, table rules                                                   |
+| `--dh-line-2`             | `#7B8A99`             | `#5A6D7F`             | field edges (3:1 or more on canvas and panel)                              |
+| `--dh-raised-line`        | `#C6D0DA`             | `#35475A`             | a button's edge: quiet, because its ground and its word say it is a button |
+| `--dh-ink` / `--dh-ink-2` | `#0D1B2A` / `#4A5A6A` | `#E4ECF3` / `#B0C6D4` | text; secondary text (AA on canvas, panel and well)                        |
 
 Radii: 4 px pills and `kbd`, 8 px controls, 12 px panels, 14 px the palette and dialogs. A panel has a 1 px edge and, in light only, a 1 px shadow; nothing else on a page casts one except what floats (menus, hover cards, the palette).
 
@@ -159,11 +159,11 @@ Radii: 4 px pills and `kbd`, 8 px controls, 12 px panels, 14 px the palette and 
 
 Layers are grounds, tiles and keylines; they are not status. Each layer has five tokens: fill, ink on fill, soft ground, line (keylines, chart marks, ≥ 3:1 on white), text (≥ 4.5:1 on its soft ground and on white).
 
-| Layer | Fill | Ink | Soft | Line | Text | Dark fill / soft / text |
-|---|---|---|---|---|---|---|
-| Core | `#0070C4` | `#FFFFFF` | `#E0EFFA` | `#008DE4` | `#0067AD` | `#1A9CF0` / `#0D2B40` / `#5EC2F6` |
+| Layer    | Fill      | Ink       | Soft      | Line      | Text      | Dark fill / soft / text           |
+| -------- | --------- | --------- | --------- | --------- | --------- | --------------------------------- |
+| Core     | `#0070C4` | `#FFFFFF` | `#E0EFFA` | `#008DE4` | `#0067AD` | `#1A9CF0` / `#0D2B40` / `#5EC2F6` |
 | Platform | `#25B8A6` | `#0A2A3D` | `#DCF4F1` | `#1E9586` | `#0B6B60` | `#25B8A6` / `#103A40` / `#5FD9C7` |
-| Network | `#0A2A3D` | `#CFE6F7` | `#E4EBF0` | `#0A2A3D` | `#0A2A3D` | `#A6D8F7` / `#10222F` / `#A6D8F7` |
+| Network  | `#0A2A3D` | `#CFE6F7` | `#E4EBF0` | `#0A2A3D` | `#0A2A3D` | `#A6D8F7` / `#10222F` / `#A6D8F7` |
 
 Tokens: `--rx-core`, `--rx-core-ink`, `--rx-core-soft`, `--rx-core-line`, `--rx-core-text`, and the same for `--rx-plat-*` and `--rx-net-*`.
 
@@ -181,20 +181,20 @@ A **type badge takes the layer the type touches**, not the chain it is recorded 
 
 No page stands on the plate now: the frame of §2 took its place as what makes Radar recognisable, and a dark island inside a light page was the one thing that broke theme parity. The tokens and `.rx-plate` stay for the kit page and the components that were built to work on it.
 
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| `--rx-plate` | `#0A2A3D` | `#0D3149` | plate ground |
-| `--rx-plate-2` | `#103650` | `#123A52` | cards and callouts on the plate |
-| `--rx-plate-3` | `#16435F` | `#18475F` | raised, meter tracks, chips |
-| `--rx-plate-line` | `rgba(166,216,247,.16)` | same | rules and the 22 px dot grid |
-| `--rx-plate-dot` | `rgba(166,216,247,.36)` | same | map land dots |
-| `--rx-plate-0` | `#061E2D` | same | wells on the plate (`--dh-sunken` inside it) |
-| `--rx-plate-4` | `#1E5170` | same | hover on plate-3 |
-| `--rx-plate-edge` | `#2C5A78` | same | decorative edges (callouts, kbd) |
-| `--rx-plate-ctl` | `#7A9DB4` | same | control borders: 3:1 or more on every plate surface, both themes |
-| `--rx-callout` | `rgba(6,30,45,.92)` | same | map callouts |
-| `--rx-tip-core` / `-line` | `#123F5C` / `#3D7BA6` | same | newest Core block in the lane chain |
-| `--rx-tip-plat` / `-line` | `#0F4447` / `#2E9C8F` | same | newest Platform block in the lane chain |
+| Token                     | Light                   | Dark      | Use                                                              |
+| ------------------------- | ----------------------- | --------- | ---------------------------------------------------------------- |
+| `--rx-plate`              | `#0A2A3D`               | `#0D3149` | plate ground                                                     |
+| `--rx-plate-2`            | `#103650`               | `#123A52` | cards and callouts on the plate                                  |
+| `--rx-plate-3`            | `#16435F`               | `#18475F` | raised, meter tracks, chips                                      |
+| `--rx-plate-line`         | `rgba(166,216,247,.16)` | same      | rules and the 22 px dot grid                                     |
+| `--rx-plate-dot`          | `rgba(166,216,247,.36)` | same      | map land dots                                                    |
+| `--rx-plate-0`            | `#061E2D`               | same      | wells on the plate (`--dh-sunken` inside it)                     |
+| `--rx-plate-4`            | `#1E5170`               | same      | hover on plate-3                                                 |
+| `--rx-plate-edge`         | `#2C5A78`               | same      | decorative edges (callouts, kbd)                                 |
+| `--rx-plate-ctl`          | `#7A9DB4`               | same      | control borders: 3:1 or more on every plate surface, both themes |
+| `--rx-callout`            | `rgba(6,30,45,.92)`     | same      | map callouts                                                     |
+| `--rx-tip-core` / `-line` | `#123F5C` / `#3D7BA6`   | same      | newest Core block in the lane chain                              |
+| `--rx-tip-plat` / `-line` | `#0F4447` / `#2E9C8F`   | same      | newest Platform block in the lane chain                          |
 
 `.rx-plate` redeclares every `--dh-*` token to its dark value inside the element (ink `#E4F3FC`, ink-2 `#9BBDD2`, brand-ink `#8FD0FA`, line-2 `--rx-plate-ctl`, good `#4CC38A`, warn `#F29C5F`, bad `#FF8F86`, focus `#8FD0FA`), so family components (buttons, badges, kv lists, seg controls) work unchanged on the navy. The plate is the same navy in both themes and a step lighter in dark so it still reads as a distinct band against the dark page (`#06131B`).
 
@@ -204,19 +204,19 @@ No page stands on the plate now: the frame of §2 took its place as what makes R
 - **Core charts** (`/charts`): every chart is drawn in the Core line colour (`--rx-core-line`, at least 3:1 on the page ground in both themes). Each chart has its own title and axis, so a hue per chart told the reader nothing and put six colours on one page. The chart's wrapper sets `--rx-l`.
 - **Named series** (versions, providers, countries, anything with a legend): six categorical slots, `--rx-s1…6`, chosen per theme and checked with the palette validator on both grounds (adjacent slots at least ΔE 8 apart under colour-vision deficiency and ΔE 15 in full colour; each at least 3:1 on the page and on a raised band).
 
-  | Slot | Hue | Light | Dark |
-  |---|---|---|---|
-  | 1 | blue | `#008de4` | `#1a9cf0` |
-  | 2 | orange | `#d95926` | `#d95926` |
-  | 3 | teal | `#1e9586` | `#1ea898` |
-  | 4 | ochre | `#bd7f00` | `#c98500` |
-  | 5 | rose | `#d55181` | `#d55181` |
-  | 6 | moss | `#6b8e00` | `#7a9a22` |
-
+  | Slot | Hue    | Light     | Dark      |
+  | ---- | ------ | --------- | --------- |
+  | 1    | blue   | `#008de4` | `#1a9cf0` |
+  | 2    | orange | `#d95926` | `#d95926` |
+  | 3    | teal   | `#1e9586` | `#1ea898` |
+  | 4    | ochre  | `#bd7f00` | `#c98500` |
+  | 5    | rose   | `#d55181` | `#d55181` |
+  | 6    | moss   | `#6b8e00` | `#7a9a22` |
   - `--rx-series-1…6` is the order a chart uses. It is slots 1–6, except inside `[data-layer='platform']`, where teal leads and blue takes the third place.
   - **A key keeps its slot.** `SeriesSlots` (`ui/series.ts`, `useSeriesSlots`) gives each key the first free slot and holds it for as long as the key is on the page: a filter or a new crawl that changes the ranking never repaints a version. A seventh key gets no slot; it folds into "Other" in `--dh-ink-3`.
   - **Two or more named series always have a legend** (`.rx-legend`, HTML under the chart, swatch and name in ink). `Chart` draws it from the series names; a single series has none, because the title names it.
   - No green and no violet among the slots: green means "good" (§4.5) and violet is outside the family. Slot 3 is the nearest to status green, so a slot colour and a status colour never share one bar; a chart is either categorical or a status chart.
+
 - **Status in a chart** takes the status tokens by name (`itemStyle: { color: 'var(--dh-good)' }`); `withTokenColors` resolves them when the chart is drawn, so a donut and the tiles beside it are the same colours in both themes (governance: funded good, passing brand blue, not passing warn).
 - **Ramps** (`--dh-ramp-1…5`, `--rx-teal-1…5`) are for magnitude only: a heatmap, a choropleth, a density. They never tell named series apart.
 - **Heatmaps** (activity calendar): `--rx-cal-1…3`, each at least 3:1 against the empty cell: light `#1E9586 #0B6B60 #06403A`, dark `#1E9586 #5FD9C7 #BDEBE4`.
@@ -248,32 +248,63 @@ The app loads the dashhq tokens first, then adds these. Values are `var()` refer
 ```css
 @theme inline {
   /* layers */
-  --color-core: var(--rx-core);         --color-core-ink: var(--rx-core-ink);   --color-core-soft: var(--rx-core-soft);
-  --color-core-line: var(--rx-core-line); --color-core-text: var(--rx-core-text);
-  --color-plat: var(--rx-plat);         --color-plat-ink: var(--rx-plat-ink);   --color-plat-soft: var(--rx-plat-soft);
-  --color-plat-line: var(--rx-plat-line); --color-plat-text: var(--rx-plat-text);
-  --color-net: var(--rx-net);           --color-net-ink: var(--rx-net-ink);     --color-net-soft: var(--rx-net-soft);
-  --color-net-line: var(--rx-net-line); --color-net-text: var(--rx-net-text);
-  --color-layer: var(--rx-l);           --color-layer-fill: var(--rx-l-fill);   --color-layer-ink: var(--rx-l-ink);
-  --color-layer-soft: var(--rx-l-soft); --color-layer-text: var(--rx-l-text);
+  --color-core: var(--rx-core);
+  --color-core-ink: var(--rx-core-ink);
+  --color-core-soft: var(--rx-core-soft);
+  --color-core-line: var(--rx-core-line);
+  --color-core-text: var(--rx-core-text);
+  --color-plat: var(--rx-plat);
+  --color-plat-ink: var(--rx-plat-ink);
+  --color-plat-soft: var(--rx-plat-soft);
+  --color-plat-line: var(--rx-plat-line);
+  --color-plat-text: var(--rx-plat-text);
+  --color-net: var(--rx-net);
+  --color-net-ink: var(--rx-net-ink);
+  --color-net-soft: var(--rx-net-soft);
+  --color-net-line: var(--rx-net-line);
+  --color-net-text: var(--rx-net-text);
+  --color-layer: var(--rx-l);
+  --color-layer-fill: var(--rx-l-fill);
+  --color-layer-ink: var(--rx-l-ink);
+  --color-layer-soft: var(--rx-l-soft);
+  --color-layer-text: var(--rx-l-text);
   /* plate */
-  --color-plate: var(--rx-plate); --color-plate-2: var(--rx-plate-2); --color-plate-3: var(--rx-plate-3);
-  --color-plate-line: var(--rx-plate-line); --color-plate-dot: var(--rx-plate-dot);
-  --color-plate-0: var(--rx-plate-0); --color-plate-4: var(--rx-plate-4); --color-plate-edge: var(--rx-plate-edge);
-  --color-plate-ctl: var(--rx-plate-ctl); --color-callout: var(--rx-callout);
-  --color-tip-core: var(--rx-tip-core); --color-tip-core-line: var(--rx-tip-core-line);
-  --color-tip-plat: var(--rx-tip-plat); --color-tip-plat-line: var(--rx-tip-plat-line);
-  --color-cal-1: var(--rx-cal-1); --color-cal-2: var(--rx-cal-2); --color-cal-3: var(--rx-cal-3);
+  --color-plate: var(--rx-plate);
+  --color-plate-2: var(--rx-plate-2);
+  --color-plate-3: var(--rx-plate-3);
+  --color-plate-line: var(--rx-plate-line);
+  --color-plate-dot: var(--rx-plate-dot);
+  --color-plate-0: var(--rx-plate-0);
+  --color-plate-4: var(--rx-plate-4);
+  --color-plate-edge: var(--rx-plate-edge);
+  --color-plate-ctl: var(--rx-plate-ctl);
+  --color-callout: var(--rx-callout);
+  --color-tip-core: var(--rx-tip-core);
+  --color-tip-core-line: var(--rx-tip-core-line);
+  --color-tip-plat: var(--rx-tip-plat);
+  --color-tip-plat-line: var(--rx-tip-plat-line);
+  --color-cal-1: var(--rx-cal-1);
+  --color-cal-2: var(--rx-cal-2);
+  --color-cal-3: var(--rx-cal-3);
   /* data */
-  --color-teal-1: var(--rx-teal-1); --color-teal-2: var(--rx-teal-2); --color-teal-3: var(--rx-teal-3);
-  --color-teal-4: var(--rx-teal-4); --color-teal-5: var(--rx-teal-5);
-  --color-id-0: var(--rx-id-0); /* … through */ --color-id-7: var(--rx-id-7);
-  --color-testnet: var(--rx-testnet); --color-testnet-ink: var(--rx-testnet-ink); --color-testnet-soft: var(--rx-testnet-soft);
-  --color-flash-core: var(--rx-flash-core); --color-flash-plat: var(--rx-flash-plat);
+  --color-teal-1: var(--rx-teal-1);
+  --color-teal-2: var(--rx-teal-2);
+  --color-teal-3: var(--rx-teal-3);
+  --color-teal-4: var(--rx-teal-4);
+  --color-teal-5: var(--rx-teal-5);
+  --color-id-0: var(--rx-id-0); /* … through */
+  --color-id-7: var(--rx-id-7);
+  --color-testnet: var(--rx-testnet);
+  --color-testnet-ink: var(--rx-testnet-ink);
+  --color-testnet-soft: var(--rx-testnet-soft);
+  --color-flash-core: var(--rx-flash-core);
+  --color-flash-plat: var(--rx-flash-plat);
   /* type, motion, sizes */
-  --text-hero: 62px; --text-big: 34px; --text-mono-sm: 12.5px;
-  --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
-  --animate-enter: rx-enter 240ms cubic-bezier(.16, 1, .3, 1);
+  --text-hero: 62px;
+  --text-big: 34px;
+  --text-mono-sm: 12.5px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-enter: rx-enter 240ms cubic-bezier(0.16, 1, 0.3, 1);
   --animate-flash: rx-flash 1200ms ease-out;
   --width-hovercard: 340px;
 }
@@ -320,18 +351,18 @@ A **section head** is a 17 px title with actions ("All 2,997 masternodes →") r
 
 **A page opens with its claim, not its name.** The navigation column already says where you are, so the `h1` says what the page found: one specific, live sentence, as the old radar.dashhq.org did ("2,593 Dash nodes answered our last crawl"). The description of the page goes into the lede under it.
 
-| Page | Name (document title, site map, rail) | `h1` once the data is in |
-|---|---|---|
-| `/nodes` | Nodes | 2,190 masternodes answered the last crawl (each counted once; reachable addresses are counted as addresses, since one node can answer on several networks, as radar.dashhq.org does since dash-nodes #33) |
-| `/masternodes` | Masternodes | 2,845 of 2,990 enabled masternodes answered the last crawl (Decentralized only: 2,990 of 3,012 masternodes are enabled) |
-| `/platform`, `/epochs` | Platform, Epochs | Epoch 88 is 59% through |
-| `/map` | Map | Half of the 2,091 masternodes run in 3 cities |
-| `/changes` | Changes | 14 changes to the masternode list in the last 24 hours |
-| `/v24` | Core 24 activation | the phase as a sentence ("Miners are signalling for Core 24") |
-| `/blocks` | Blocks | The latest block was mined 2 min ago |
-| `/mempool` | Mempool | 37 transactions are waiting for a block |
-| `/governance` | Governance | 6 of 9 open proposals have the votes to be funded |
-| `/status` | Status | Every source is answering |
+| Page                   | Name (document title, site map, rail) | `h1` once the data is in                                                                                                                                                                                  |
+| ---------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/nodes`               | Nodes                                 | 2,190 masternodes answered the last crawl (each counted once; reachable addresses are counted as addresses, since one node can answer on several networks, as radar.dashhq.org does since dash-nodes #33) |
+| `/masternodes`         | Masternodes                           | 2,845 of 2,990 enabled masternodes answered the last crawl (Decentralized only: 2,990 of 3,012 masternodes are enabled)                                                                                   |
+| `/platform`, `/epochs` | Platform, Epochs                      | Epoch 88 is 59% through                                                                                                                                                                                   |
+| `/map`                 | Map                                   | Half of the 2,091 masternodes run in 3 cities                                                                                                                                                             |
+| `/changes`             | Changes                               | 14 changes to the masternode list in the last 24 hours                                                                                                                                                    |
+| `/v24`                 | Core 24 activation                    | the phase as a sentence ("Miners are signalling for Core 24")                                                                                                                                             |
+| `/blocks`              | Blocks                                | The latest block was mined 2 min ago                                                                                                                                                                      |
+| `/mempool`             | Mempool                               | 37 transactions are waiting for a block                                                                                                                                                                   |
+| `/governance`          | Governance                            | 6 of 9 open proposals have the votes to be funded                                                                                                                                                         |
+| `/status`              | Status                                | Every source is answering                                                                                                                                                                                 |
 
 - `PageFrame` takes the sentence as `claim`, or the part of the page that reads the data hands it up with `usePageClaim(sentence)` (`@/features/entity`). The page's `title` still names the document and the site map.
 - **The name is the fallback.** Until the data arrives, when its source is down, and where Decentralized only mode leaves the data out, the `h1` is the page's name. Never an empty `h1`, a skeleton or a sentence with a blank in it. A claim is `undefined` until every number in it is known.
@@ -420,17 +451,17 @@ Mono, `--dh-ink`. `short`: 6…4 with the ellipsis in `--dh-ink-2`. `full`: one 
 
 Type → glyph → layer:
 
-| Types | Glyph | Layer |
-|---|---|---|
-| Payment, coinbase, asset lock, asset unlock | arrows, coin, lock | Core |
-| ProRegTx, ProUpServTx, ProUpRegTx, ProUpRevTx, quorum commitment, MnHF signal | node, quorum, flag | Network |
-| Identity create, top-up, update | person, plus | Platform |
-| Credit transfer, credit withdrawal | arrows, up-arrow | Platform / Core |
-| Shield from asset lock, shielded transfer, shielded withdrawal | shield | Core (from/to Core) / Platform |
-| Data contract create/update | cube | Platform |
-| Document create/replace/delete/transfer/purchase | document | Platform |
-| Token mint/burn/transfer/freeze/claim/… | token | Platform |
-| Masternode vote | ballot | Network |
+| Types                                                                         | Glyph              | Layer                          |
+| ----------------------------------------------------------------------------- | ------------------ | ------------------------------ |
+| Payment, coinbase, asset lock, asset unlock                                   | arrows, coin, lock | Core                           |
+| ProRegTx, ProUpServTx, ProUpRegTx, ProUpRevTx, quorum commitment, MnHF signal | node, quorum, flag | Network                        |
+| Identity create, top-up, update                                               | person, plus       | Platform                       |
+| Credit transfer, credit withdrawal                                            | arrows, up-arrow   | Platform / Core                |
+| Shield from asset lock, shielded transfer, shielded withdrawal                | shield             | Core (from/to Core) / Platform |
+| Data contract create/update                                                   | cube               | Platform                       |
+| Document create/replace/delete/transfer/purchase                              | document           | Platform                       |
+| Token mint/burn/transfer/freeze/claim/…                                       | token              | Platform                       |
+| Masternode vote                                                               | ballot             | Network                        |
 
 ### 6.7 `DataTable`
 
@@ -452,17 +483,17 @@ Paging: `page` shows "1–22 of 2,207" + Previous/Next (small secondary buttons,
 
 Phone (`phone="cards"`, default) — each row becomes a 2-column block, 10 px above and below, no side padding, 1 px rule between rows. Aim for two lines a row: a title with its state or age, then one line of detail; and no label the row does not need (`/changes`: the masternode and when, then the change with its block at the right). Column `phone` meta places cells:
 
-| meta | Position |
-|---|---|
-| `title` | row 1, left; 15 px ink; the row link stretches over the whole card |
-| `primary` | row 1, right; right-aligned (status, age) |
-| `secondary` | row 2, left and right (`u`, `s` slots in the mockup) |
-| (no meta) | full-width line below, label prefix from the header ("Paid 2,569,990") |
-| `hidden` | not shown |
+| meta        | Position                                                               |
+| ----------- | ---------------------------------------------------------------------- |
+| `title`     | row 1, left; 15 px ink; the row link stretches over the whole card     |
+| `primary`   | row 1, right; right-aligned (status, age)                              |
+| `secondary` | row 2, left and right (`u`, `s` slots in the mockup)                   |
+| (no meta)   | full-width line below, label prefix from the header ("Paid 2,569,990") |
+| `hidden`    | not shown                                                              |
 
 Masternode card: nodeprint + IP:port + type tag | Answering; version | country + city; "Paid 2,569,990 · 5 min ago".
 
-**The masternode list at 1440 px** is one dense table of twelve columns, in the old page's order: ProTx, address, country, hosting, version, protocol, status, uptime 7d, uptime 30d, last paid (age, with the blocks since), registered (height and age) and PoSe. Above it sit one row with the status mix (legend and stack bar) and one row of filters (type, search, status, version, country, hosting, columns, export), so the first row is on the first screen. The page shows 100 rows a page. In Decentralized only mode the crawl's columns are left out, with one notice. The ProTx cell keeps 7.75 rem so the hash reads as `00ae93…0633`; city and hosting give way first (`.rx-clip`). At 1024 px the table scrolls inside its block. On a phone the head reads claim, paragraph, source line, and only then the view switch and the buttons.
+**The masternode list at 1440 px** is one dense table of twelve columns, in the old page's order: ProTx, address, country, hosting, version, protocol, status, uptime 7d, uptime 30d, last paid (age, with the blocks since), registered (height and age) and PoSe. Above it sit one row with the status mix (legend and stack bar) and one row of filters (type, search, status, version, country, hosting, columns, export), so the first row is on the first screen. The page shows 100 rows a page. In Decentralized only mode the crawl's columns are left out, with one notice. The ProTx cell keeps 8.25 rem so the hash reads as `00ae93…0633`; city and hosting give way first (`.rx-clip`). At 1024 px the table scrolls inside its block. On a phone the head reads claim, paragraph, source line, and only then the view switch and the buttons.
 
 **Proposals** (`/governance`, `.rx-proptable`): the name cell starts 14 px in from the status edge, so the 3 px edge never cuts the first letter. On a phone each proposal is a card: the name and its status on the first line, the amount and the end date on the second, the status edge down the left; the vote columns are left to the proposal's own page and nothing scrolls sideways.
 
@@ -478,17 +509,17 @@ Links, not buttons. 44 px high, 22 px gap, 14 px weight 520 `--dh-ink-2`; curren
 
 Compact mark (the family source tag): 20 px min height, 1 × 6 px padding, 1 px dotted `--dh-line-2` border, 3 px radius, transparent ground, 12 px weight 520 `--dh-ink-2` (6.0:1 or better on every card surface in both themes), 12–13 px glyph. Wording is ARCHITECTURE.md §7.3; the looks:
 
-| Stamp | Look |
-|---|---|
-| `sdk`, proved — Proof-checked | `--dh-good` text, solid border at 45% good; shield-check glyph; a button that opens the proof inspector (hover: good-soft ground) |
-| `sdk`, not proved — Served by DAPI · not proved | neutral, antenna glyph |
-| `sdk-cold` — Indexed by Platform Explorer · checking… | neutral, database glyph, 12 px spinner in place of the age |
-| `dapi` — Served by DAPI | neutral, antenna glyph; the serving node in a tooltip |
-| `pe` / `hyphen` — Indexed by … | neutral, database glyph |
-| `hyphen` fallback — Indexed by Hyphen · DAPI busy / unreachable | neutral; "DAPI unreachable" also turns the mark `--stale` |
-| `radar` — Crawled by Radar (· an earlier crawl) / Checked by Radar | neutral, radar glyph |
-| `local` — Computed in your browser | neutral, cpu glyph |
-| `rate` — Price from … | neutral, coin glyph |
+| Stamp                                                              | Look                                                                                                                              |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `sdk`, proved — Proof-checked                                      | `--dh-good` text, solid border at 45% good; shield-check glyph; a button that opens the proof inspector (hover: good-soft ground) |
+| `sdk`, not proved — Served by DAPI · not proved                    | neutral, antenna glyph                                                                                                            |
+| `sdk-cold` — Indexed by Platform Explorer · checking…              | neutral, database glyph, 12 px spinner in place of the age                                                                        |
+| `dapi` — Served by DAPI                                            | neutral, antenna glyph; the serving node in a tooltip                                                                             |
+| `pe` / `hyphen` — Indexed by …                                     | neutral, database glyph                                                                                                           |
+| `hyphen` fallback — Indexed by Hyphen · DAPI busy / unreachable    | neutral; "DAPI unreachable" also turns the mark `--stale`                                                                         |
+| `radar` — Crawled by Radar (· an earlier crawl) / Checked by Radar | neutral, radar glyph                                                                                                              |
+| `local` — Computed in your browser                                 | neutral, cpu glyph                                                                                                                |
+| `rate` — Price from …                                              | neutral, coin glyph                                                                                                               |
 
 ARCHITECTURE.md lists a glyph only for Proof-checked; the glyphs above are part of the look and every mark keeps its words, so the glyph never carries meaning alone.
 
@@ -558,7 +589,7 @@ Not an error and not a warning: the viewer chose this, so the state is calm and 
 
 ### 6.14 Search palette (`CommandPalette`)
 
-- Opens with ⌘K / Ctrl+K or `/`, from the bar's search box, the phone's Search tab or the home page's "Search Radar" button. The bar's search box is a link to `/search` drawn as the field it leads to (36 px, 10 px radius, a search glyph, "Search blocks, transactions, addresses, identities, names…" and a `/` key hint), so it works without scripts.
+- Opens with ⌘K / Ctrl+K or `/`, from the bar's search box or the home page's "Search Radar" button. A phone's Search tab opens the search page instead. The bar's search box is a link to `/search` drawn as the field it leads to (36 px, 10 px radius, a search glyph, "Search blocks, transactions, addresses, identities, names…" and a `/` key hint), so it works without scripts.
 - Scrim `rgba(6,14,22,.5)`. Panel 680 px wide (`min(680px, 100vw − 32px)`), top 9vh, max-height `min(640px, 82vh)`, 14 px radius, `--dh-raised`, deep shadow plus a 1 px line ring. Opens with a 160 ms fade and 6 px rise; closes instantly.
 - Input row 56 px: a 20 px search glyph and a 17 px input. Under it, in 13 px `--dh-ink-2`: what the query looks like ("Looks like a block height"), "Searching…" while lookups are out, and which lookups did not answer. A typed secret gets one plain sentence and no results.
 - Results: groups with 12 px weight 600 headings. A row is 38 px (44 px on a phone): the kind's glyph in its layer's hue, the title and a 12 px detail line, then at the end a Proof-checked mark when the hit was proved and the kind as a small badge. The selected row is on `--dh-select-soft` with a 2 px `--dh-select` edge. A guess is set apart by a dashed outline and the heading "A guess, not a result".
@@ -582,32 +613,61 @@ Charts read tokens at mount and on theme change (`getComputedStyle(document.docu
 
 ```js
 export const radarChartTheme = (t /* resolved token values */) => ({
-  color: [t['rx-series-1'], t['rx-series-2'], t['rx-series-3'], t['rx-series-4'], t['rx-series-5'], t['rx-series-6']], // §4.3; a single series is drawn in t['rx-l']
+  color: [
+    t['rx-series-1'],
+    t['rx-series-2'],
+    t['rx-series-3'],
+    t['rx-series-4'],
+    t['rx-series-5'],
+    t['rx-series-6'],
+  ], // §4.3; a single series is drawn in t['rx-l']
   backgroundColor: 'transparent',
-  textStyle: { fontFamily: "'Sofia Sans Variable', system-ui, sans-serif", fontSize: 12, color: t['dh-ink-2'] },
+  textStyle: {
+    fontFamily: "'Sofia Sans Variable', system-ui, sans-serif",
+    fontSize: 12,
+    color: t['dh-ink-2'],
+  },
   grid: { left: 8, right: 8, top: 16, bottom: 24, containLabel: true },
   categoryAxis: {
-    axisLine: { lineStyle: { color: t['dh-line-2'] } }, axisTick: { show: false },
-    axisLabel: { color: t['dh-ink-2'], fontSize: 12, hideOverlap: true }, splitLine: { show: false },
+    axisLine: { lineStyle: { color: t['dh-line-2'] } },
+    axisTick: { show: false },
+    axisLabel: { color: t['dh-ink-2'], fontSize: 12, hideOverlap: true },
+    splitLine: { show: false },
   },
   valueAxis: {
-    axisLine: { show: false }, axisTick: { show: false },
+    axisLine: { show: false },
+    axisTick: { show: false },
     axisLabel: { color: t['dh-ink-2'], fontSize: 12 },
     splitLine: { lineStyle: { color: t['dh-line'], type: [2, 4] } },
   },
-  timeAxis: { /* as categoryAxis */ },
-  line: { symbol: 'none', lineStyle: { width: 1.75 }, areaStyle: { opacity: 0.14 }, emphasis: { focus: 'series' } },
+  timeAxis: {/* as categoryAxis */},
+  line: {
+    symbol: 'none',
+    lineStyle: { width: 1.75 },
+    areaStyle: { opacity: 0.14 },
+    emphasis: { focus: 'series' },
+  },
   bar: { barMaxWidth: 18, barCategoryGap: '24%', itemStyle: { borderRadius: [2, 2, 0, 0] } },
   pie: { itemStyle: { borderColor: t['dh-surface'], borderWidth: 2 } }, // donuts only, never pies
   tooltip: {
-    trigger: 'axis', backgroundColor: t['dh-surface'], borderColor: t['dh-line'], borderWidth: 1,
-    padding: [8, 10], textStyle: { color: t['dh-ink'], fontSize: 12.5 },
+    trigger: 'axis',
+    backgroundColor: t['dh-surface'],
+    borderColor: t['dh-line'],
+    borderWidth: 1,
+    padding: [8, 10],
+    textStyle: { color: t['dh-ink'], fontSize: 12.5 },
     extraCssText: 'border-radius:8px;box-shadow:0 8px 24px -8px rgba(0,30,50,.35);',
     axisPointer: { type: 'line', lineStyle: { color: t['dh-ink-2'], width: 1 } },
   },
-  legend: { show: false },              // legends are HTML (.rx-legend) under the chart, drawn by Chart for two or more named series
-  dataZoom: { borderColor: t['dh-line'], fillerColor: t['dh-brand-soft'], handleStyle: { color: t['dh-surface'], borderColor: t['dh-line-2'] } },
-  animationDuration: 400, animationDurationUpdate: 240, animationEasing: 'cubicOut',
+  legend: { show: false }, // legends are HTML (.rx-legend) under the chart, drawn by Chart for two or more named series
+  dataZoom: {
+    borderColor: t['dh-line'],
+    fillerColor: t['dh-brand-soft'],
+    handleStyle: { color: t['dh-surface'], borderColor: t['dh-line-2'] },
+  },
+  animationDuration: 400,
+  animationDurationUpdate: 240,
+  animationEasing: 'cubicOut',
 })
 ```
 
@@ -638,16 +698,16 @@ The **home map and minimaps** are the same land and projection (`ui/world-map.ts
 
 Motion shows that something changed or arrived. It never decorates.
 
-| Event | Motion | Duration / easing |
-|---|---|---|
-| New row in a live table | slide down 8 px + fade, then layer flash fading out | 240 ms `--rx-ease-out` (`cubic-bezier(.16,1,.3,1)`), flash 1200 ms ease-out |
-| New block in the two-lane chain | enters from the right 24 px, the oldest leaves; tie line draws in | 520 ms `--rx-ease-out`; tie 400 ms |
-| Stat value change | digits roll down .45 em | 240 ms |
-| Freshness dot on data landing | one ring pulse | 900 ms |
-| Hover card | fade + 4 px rise | 160 ms `--dh-ease` |
-| Palette open | fade + 6 px rise; close instant | 160 ms |
-| Tabs, buttons, hovers | colour only | 90 ms (`--dh-dur-1`) |
-| Skeleton | shimmer sweep | 1400 ms loop |
+| Event                           | Motion                                                            | Duration / easing                                                           |
+| ------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| New row in a live table         | slide down 8 px + fade, then layer flash fading out               | 240 ms `--rx-ease-out` (`cubic-bezier(.16,1,.3,1)`), flash 1200 ms ease-out |
+| New block in the two-lane chain | enters from the right 24 px, the oldest leaves; tie line draws in | 520 ms `--rx-ease-out`; tie 400 ms                                          |
+| Stat value change               | digits roll down .45 em                                           | 240 ms                                                                      |
+| Freshness dot on data landing   | one ring pulse                                                    | 900 ms                                                                      |
+| Hover card                      | fade + 4 px rise                                                  | 160 ms `--dh-ease`                                                          |
+| Palette open                    | fade + 6 px rise; close instant                                   | 160 ms                                                                      |
+| Tabs, buttons, hovers           | colour only                                                       | 90 ms (`--dh-dur-1`)                                                        |
+| Skeleton                        | shimmer sweep                                                     | 1400 ms loop                                                                |
 
 Rules:
 
@@ -674,7 +734,7 @@ Mockup: `home.html?testnet`, shot `shots/home-testnet--desk-light.png`.
 
 ## 11. Phone navigation
 
-- A fixed bottom tab bar (`PhoneTabs`), 57 px + safe area, five tabs with 22 px icons and 11 px labels: **Home, Core, Network, Platform, Search**. The current tab is ink with a 2 px brand rule over it and its icon in brand ink; others `--dh-ink-2`. "Search" opens the palette. `--dh-tabs-h` is the bar's height, so the page, the footer and the scroll padding clear it.
+- A fixed bottom tab bar (`PhoneTabs`), 57 px + safe area, five tabs with 22 px icons and 11 px labels: **Home, Core, Network, Platform, Search**. The current tab is ink with a 2 px brand rule over it and its icon in brand ink; others `--dh-ink-2`. "Search" opens the search page, whose field takes the keyboard. `--dh-tabs-h` is the bar's height, so the page, the footer and the scroll padding clear it.
 - The bar keeps the drawer's button, Radar's mark and name (the mark alone below 380 px), the live Core height and the network. The drawer holds every page, Settings, the theme and the dashhq tools.
 - The page rail and record tabs scroll horizontally; the current one scrolls into view.
 - **Page rail:** every page maps to one rail item, a record to the list it belongs to (`/identity/*` to Identities). That item carries `aria-current="page"` and a 2 px layer underline. Where the rail scrolls, the links fade out under an 18 px gutter that holds the chevron, so a chevron never sits on link text. The unit switch is on its own line under the rail.
@@ -722,15 +782,15 @@ List pages open with their claim (§5.2), then one panel: tools row → active f
 
 ## 14. Mockups
 
-| File | Route | Shows |
-|---|---|---|
-| `mockups/home.html` | `/` | superseded by §1.1 (the mockup shows the earlier scope, pulses and two-lane chain) |
-| `mockups/masternodes.html` | `/masternodes` | plate band with status stack and census stats, tools + filters, scannable table with nodeprints, open hover card, phone cards |
-| `mockups/mn.html` | `/mn/<protx>` | evonode record header, KPIs, uptime strip, rewards-by-epoch vs the middle 80%, payments, minimap, registration, quorum checks |
-| `mockups/identity.html` | `/identity/<id>` | identicon header with Verified, proof-checked balance, activity calendar, transitions, usernames, keys (security level pips), funded from Core |
-| `mockups/tx.html` | `/tx/<txid>` | Core band, value flow (phone: stacked bar), settlement steps, inputs/outputs |
-| `mockups/search.html` | ⌘K over `/` | classifier row, grouped results, preview, foot hints, testnet hint; full screen on phone |
-| `mockups/index.html` | — | links to every mockup, plus a States section: loading skeleton, `Empty`, `ErrorState`, a card whose source is down, every `SourceLine` state and the Live/Pause pill |
+| File                       | Route            | Shows                                                                                                                                                                |
+| -------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mockups/home.html`        | `/`              | superseded by §1.1 (the mockup shows the earlier scope, pulses and two-lane chain)                                                                                   |
+| `mockups/masternodes.html` | `/masternodes`   | plate band with status stack and census stats, tools + filters, scannable table with nodeprints, open hover card, phone cards                                        |
+| `mockups/mn.html`          | `/mn/<protx>`    | evonode record header, KPIs, uptime strip, rewards-by-epoch vs the middle 80%, payments, minimap, registration, quorum checks                                        |
+| `mockups/identity.html`    | `/identity/<id>` | identicon header with Verified, proof-checked balance, activity calendar, transitions, usernames, keys (security level pips), funded from Core                       |
+| `mockups/tx.html`          | `/tx/<txid>`     | Core band, value flow (phone: stacked bar), settlement steps, inputs/outputs                                                                                         |
+| `mockups/search.html`      | ⌘K over `/`      | classifier row, grouped results, preview, foot hints, testnet hint; full screen on phone                                                                             |
+| `mockups/index.html`       | —                | links to every mockup, plus a States section: loading skeleton, `Empty`, `ErrorState`, a card whose source is down, every `SourceLine` state and the Live/Pause pill |
 
 Append `?static` to freeze motion (screenshots) and `?testnet` for the frame. Shots: `mockups/shots/<page>--desk-light.png`, `--desk-dark.png` (1440 × 900, full page) and `--phone-light.png` (390 × 844, full page; the search shot is viewport-only).
 
@@ -749,7 +809,6 @@ Data in the mockups is real, captured from the Radar crawl API, Platform Explore
 - **Tabs carry the layer.** The current tab's underline is 3 px in the layer line colour instead of the family's 2 px selection blue, so a record page's tabs match its header.
 - **`Stat` needs a `tone`.** Status figures (answering %, quorum-ready, failures) colour their keyline and value; ARCHITECTURE.md's `Stat` has no prop for it yet.
 - **Stale is orange, not amber.** ARCHITECTURE.md §7.3 says the age "turns amber" when stale; the look is `--dh-warn`, because amber is reserved for the primary action.
-
 
 ## 16. Round 9 corrections
 

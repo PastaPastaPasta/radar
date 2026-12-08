@@ -2,13 +2,7 @@ import { msg } from '@lingui/core/macro'
 import type { MessageDescriptor } from '@lingui/core'
 import { useLingui } from '@lingui/react/macro'
 import { useRouterState } from '@tanstack/react-router'
-import {
-  PageLink,
-  SECTION_ENTRY,
-  sectionOfPath,
-  useCommandPalette,
-  type SiteSection,
-} from '@/features/search'
+import { PageLink, SECTION_ENTRY, sectionOfPath, type SiteSection } from '@/features/search'
 import { CoreIcon, HomeIcon, NetworkIcon, PlatformIcon, SearchIcon } from './icons'
 
 const TABS: { section: SiteSection; label: MessageDescriptor; icon: () => React.JSX.Element }[] = [
@@ -19,29 +13,14 @@ const TABS: { section: SiteSection; label: MessageDescriptor; icon: () => React.
   { section: 'search', label: msg`Search`, icon: SearchIcon },
 ]
 
-/** A phone's way between the layers: five tabs in reach of a thumb. Search opens the palette. */
+/** A phone's way between the layers: five tabs in reach of a thumb. Search opens the search page. */
 export function PhoneTabs() {
   const { t, i18n } = useLingui()
-  const palette = useCommandPalette()
   const section = useRouterState({ select: (s) => sectionOfPath(s.location.pathname) })
   return (
     <nav className="rx-tabbar-phone" aria-label={t`Radar`} data-phone-tabs>
       {TABS.map(({ section: s, label, icon: TabIcon }) => (
-        <PageLink
-          key={s}
-          to={SECTION_ENTRY[s]}
-          aria-current={s === section ? 'page' : undefined}
-          {...(s === 'search'
-            ? {
-                'data-palette-trigger': '',
-                onClick: (e) => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
-                  e.preventDefault()
-                  palette.open()
-                },
-              }
-            : {})}
-        >
+        <PageLink key={s} to={SECTION_ENTRY[s]} aria-current={s === section ? 'page' : undefined}>
           <TabIcon />
           <span>{i18n._(label)}</span>
         </PageLink>

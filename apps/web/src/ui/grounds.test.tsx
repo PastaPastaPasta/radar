@@ -42,7 +42,8 @@ describe('section panels @W2-42', () => {
   })
 
   it('draws a panel as a bordered, rounded box on the surface', () => {
-    const rule = /\.rx-band\.rx-page__band\{(--rx-ground:var\(--dh-surface\);[^}]*)\}/.exec(flat)?.[1] ?? ''
+    const rule =
+      /\.rx-band\.rx-page__band\{(--rx-ground:var\(--dh-surface\);[^}]*)\}/.exec(flat)?.[1] ?? ''
     expect(rule).toContain(tight('border: 1px solid var(--rx-panel-line)'))
     expect(rule).toContain(tight('border-radius: var(--dh-r3)'))
     expect(rule).toContain(tight('background: var(--rx-ground)'))

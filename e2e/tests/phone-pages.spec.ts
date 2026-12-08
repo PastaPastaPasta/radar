@@ -200,8 +200,21 @@ test.describe('every route on a phone', () => {
       )
       expect(stiff, 'tables that keep their header row instead of becoming cards').toEqual([])
 
-      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
-      await page.waitForTimeout(100)
+      // A page that draws more as its end comes into view grows under the reader: scroll until the end stays the end.
+      await expect
+        .poll(
+          async () => {
+            await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+            await page.waitForTimeout(150)
+            return page.evaluate(
+              () =>
+                document.documentElement.scrollHeight -
+                Math.ceil(window.scrollY + window.innerHeight),
+            )
+          },
+          { message: 'px left below the viewport after scrolling to the end' },
+        )
+        .toBeLessThanOrEqual(1)
       const covered = await page.evaluate(() => {
         const last = document.querySelector('main')
         if (!last) return []

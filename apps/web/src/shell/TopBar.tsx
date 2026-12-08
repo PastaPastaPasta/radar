@@ -22,7 +22,7 @@ export interface TopBarProps {
  */
 export function TopBar({ sideShown, wide, onMenu }: TopBarProps) {
   const { t } = useLingui()
-  const label = wide ? (sideShown ? t`Hide navigation` : t`Show navigation`) : t`Open navigation`
+  const label = wide ? (sideShown ? t`Hide navigation` : t`Show navigation`) : t`Navigation`
   return (
     <header className="rx-topbar" data-shell-bar>
       <div className="rx-topbar__in">
@@ -32,6 +32,7 @@ export function TopBar({ sideShown, wide, onMenu }: TopBarProps) {
           aria-label={label}
           title={label}
           aria-expanded={wide ? sideShown : undefined}
+          aria-haspopup={wide ? undefined : 'dialog'}
           data-nav-toggle
           onClick={onMenu}
         >

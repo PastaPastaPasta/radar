@@ -717,8 +717,10 @@
   background: var(--dh-select-soft);
   box-shadow: inset 3px 0 0 var(--dh-select);
 }
-.rx-cellbtn:hover::after,
-.rx-cellbtn:focus-visible::after {
+/* The filter glyph belongs to a cell that filters. An action set in a cell (Remove) keeps its width, so pointing at it
+   moves nothing. */
+.rx-cellbtn:not(.dh-btn):hover::after,
+.rx-cellbtn:not(.dh-btn):focus-visible::after {
   content: '';
   display: inline-block;
   width: 11px;

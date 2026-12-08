@@ -179,7 +179,7 @@ test.describe('search page', () => {
       if (s.withheld) {
         await expect(page.locator('[data-classified]')).toBeVisible()
         await settled(page)
-        await expect(page.getByRole('link', { name: s.withheld })).toHaveCount(0)
+        await expect(page.getByRole('main').getByRole('link', { name: s.withheld })).toHaveCount(0)
       }
     })
   }

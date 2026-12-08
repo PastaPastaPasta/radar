@@ -110,10 +110,12 @@ test.describe('Name', () => {
     await open(page, `/name/${NAMES.contested}`, `${NAMES.contested}.dash`)
     await expect(page.locator('[data-status="contested"]')).toBeVisible()
     await expect(page.locator(`main a[href="/contest/${NAMES.contested}"]`).first()).toBeVisible()
-    await expect(page.getByRole('link', { name: /Governance/ }).first()).toHaveAttribute(
-      'target',
-      '_blank',
-    )
+    await expect(
+      page
+        .getByRole('main')
+        .getByRole('link', { name: /Governance/ })
+        .first(),
+    ).toHaveAttribute('target', '_blank')
   })
 
   test('shows a name whose contest is over as registered on testnet @NX-40', async ({ page }) => {

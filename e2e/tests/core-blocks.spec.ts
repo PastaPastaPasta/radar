@@ -126,7 +126,7 @@ test.describe('Blocks list', () => {
     })
     await page
       .getByRole('navigation', { name: 'Radar' })
-      .getByRole('link', { name: 'Core' })
+      .getByRole('link', { name: 'Core', exact: true })
       .click()
     await expect(page.locator(`a[href="/block/${TIP}"]`).first()).toBeVisible()
     await expect(rows).toHaveCount(20)
