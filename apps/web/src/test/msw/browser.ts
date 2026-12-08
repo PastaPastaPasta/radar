@@ -5,7 +5,7 @@ import { setDapiTransport } from '@/data/dapi-core'
 import { PROBE_FRAGMENT } from '@/data/http'
 import { sdk, setSdkTransport, type SdkTransport } from '@/data/sdk/client'
 import type { NetworkId } from '@/lib/network'
-import { FixtureDapiTransport } from './dapi-transport'
+import { FixtureDapiTransport, type UnminedAnswer } from './dapi-transport'
 import { FixtureSdkTransport } from './sdk-transport'
 import { advancePlatformTip, cutPlatform } from './platform-tip'
 import { addPlatformBlocks, fixtureHandlers, HTTP_SOURCE_PATTERNS, onFixtureMiss } from './handlers'
@@ -48,7 +48,7 @@ export interface RadarFixtureHooks {
   failNewChunks(mode: 'missing' | 'broken', only?: string): void
 }
 
-/** `sessionStorage` key a spec sets before the page loads: `{ [txid]: { instantLocked } }`, transactions to answer as unmined. */
+/** `sessionStorage` key a spec sets before the page loads: `{ [txid]: UnminedAnswer }`, transactions to answer as unmined. */
 export const FIXTURE_UNMINED_KEY = 'radar.fixture.unmined'
 
 /**
@@ -148,11 +148,11 @@ const unreachableSdk: SdkTransport = {
     }),
 }
 
-function unminedFromSession(): Record<string, { instantLocked: boolean }> {
+function unminedFromSession(): Record<string, UnminedAnswer> {
   try {
     return JSON.parse(sessionStorage.getItem(FIXTURE_UNMINED_KEY) ?? '{}') as Record<
       string,
-      { instantLocked: boolean }
+      UnminedAnswer
     >
   } catch {
     return {}

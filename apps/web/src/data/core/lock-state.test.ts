@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { instantLockFields, instantLockKeepDepth, instantLockView } from './lock-state'
+import { instantLockFields, instantLockKeepDepth } from './lock-fields'
+import { awaitsInstantLock, instantLockView } from './lock-state'
 import type { DecodedTx } from './types'
 
 const pending: Partial<DecodedTx> = {}
@@ -26,6 +27,42 @@ describe('InstantSend lock state @IN-05 @HY-07', () => {
       state: 'corroborated',
       source: 'dapi',
     })
+  })
+
+  it('attaches no claim to a lock a second source reports too, pending or mined', () => {
+    const seconded = instantLockFields(true, 'dapi', true)
+    expect(seconded).toEqual({ isInstantLocked: true, instantLockSource: 'dapi' })
+    for (const base of [pending, mined]) {
+      expect(instantLockView({ ...base, ...seconded })).toEqual({
+        state: 'corroborated',
+        source: 'dapi',
+      })
+    }
+  })
+
+  it('never takes a second source for a lock where the first reports none', () => {
+    expect(instantLockFields(false, 'dapi', true)).toEqual({ isInstantLocked: false })
+  })
+})
+
+describe('a pending transaction is read again until its lock is settled @IN-05', () => {
+  it.each([
+    ['no lock yet', instantLockFields(false), true],
+    ['a lock one node reports', instantLockFields(true), true],
+    ['a lock two sources report', instantLockFields(true, 'dapi', true), false],
+    ['Hyphen’s silence', instantLockFields(false, 'hyphen'), false],
+    ['a lock Hyphen records', instantLockFields(true, 'hyphen'), false],
+  ])('with %s: %s', (_name, fields, again) => {
+    expect(awaitsInstantLock({ ...pending, ...fields })).toBe(again)
+  })
+
+  it.each([
+    ['mined', mined],
+    ['ChainLocked', chainLocked],
+  ])('leaves a %s transaction to the next block, whatever its lock', (_name, base) => {
+    for (const fields of [instantLockFields(false), instantLockFields(true)]) {
+      expect(awaitsInstantLock({ ...base, ...fields })).toBe(false)
+    }
   })
 })
 

@@ -183,7 +183,10 @@ describe('TxHoverCard', () => {
     const root = (
       await screen.findByText(/In block 2,570,000/, {}, { timeout: 5000 })
     ).closest<HTMLElement>('[data-hover-card="tx"]')!
-    expect(within(root).getByText('InstantSend lock reported by one node')).toBeInTheDocument()
+    const lock = root.querySelector<HTMLElement>('[data-instant]')!
+    expect(lock).toHaveAttribute('data-claim', 'one-node')
+    expect(lock).toHaveTextContent('InstantSend lock')
+    expect(lock).toHaveAttribute('title', 'reported by one node; no second source has confirmed it')
     expect(root.querySelector('[data-amount="200000000"]')).toHaveTextContent('2')
     expect(within(root).getByText('1 → 2')).toBeInTheDocument()
   })
@@ -226,6 +229,33 @@ describe('TxHoverCard', () => {
     },
   )
 
+  it.each([
+    ['a mined transaction', {}],
+    ['one still in the mempool', { height: undefined, confirmations: 0 }],
+  ])(
+    'says %s two sources report locked is InstantSend locked @X-06 @IN-05',
+    async (_name, over) => {
+      setCoreClient(
+        core({
+          tx: () =>
+            Promise.resolve({
+              ...stamp,
+              data: { ...tx, ...over, instantLockClaim: undefined, instantLockSource: 'dapi' },
+            }),
+        }),
+      )
+      const { TxHoverCard } = await import('./tx')
+      const Harness = await harness(<TxHoverCard id={TXID} />)
+      render(<Harness />)
+      const lock = (
+        await screen.findByText('InstantSend locked', {}, { timeout: 5000 })
+      ).closest<HTMLElement>('[data-instant]')!
+      expect(lock).toHaveAttribute('data-instant', 'locked')
+      expect(lock).not.toHaveAttribute('data-claim')
+      expect(lock.querySelector('[data-reserve]')).toBeNull()
+    },
+  )
+
   it('shows a transaction without a block as in the mempool', async () => {
     setCoreClient(
       core({
@@ -240,6 +270,7 @@ describe('TxHoverCard', () => {
     const Harness = await harness(<TxHoverCard id={TXID} />)
     render(<Harness />)
     expect(await screen.findByText('In the mempool', {}, { timeout: 5000 })).toBeInTheDocument()
+    expect(document.querySelector('[data-instant]')).toBeNull()
   })
 })
 

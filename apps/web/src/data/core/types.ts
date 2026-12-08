@@ -58,7 +58,7 @@ export interface DecodedTx {
   isChainLocked?: boolean
   /** One node reported the ChainLock and nothing corroborates it yet. */
   chainLockClaim?: 'one-node'
-  /** Whoever reports an InstantSend lock is the node that answered; no second source is asked. */
+  /** One source reported the InstantSend lock and no second source has agreed. Absent once two report it. */
   instantLockClaim?: 'one-node'
   /**
    * Who answered about the lock. Absent means a DAPI node. `hyphen` with no lock means Hyphen does not know: its lock

@@ -1,12 +1,16 @@
 import { useLingui } from '@lingui/react/macro'
 import { Link } from '@tanstack/react-router'
-import { instantLockView } from '@/data/core/lock-state'
+import { instantLockView, type InstantLockState } from '@/data/core/lock-state'
 import type { DecodedTx } from '@/data/core/types'
 import { formatInt } from '@/lib/format'
 import { Icon, Time } from '@/ui'
+import { Reserve } from '@/ui/lock-badges'
 import type { FirstSeen } from './useFirstSeen'
 
 type State = 'done' | 'claimed' | 'pending' | 'skipped' | 'unknown' | 'future'
+
+/** Steps share a row as tall as the tallest: each keeps its lines at the top, so titles line up across them. */
+const TOP = { alignContent: 'start' } as const
 
 function Step({
   state,
@@ -24,6 +28,7 @@ function Step({
       data-step={name}
       data-state={state}
       className={state === 'pending' ? 'is-now' : state === 'done' ? 'is-done' : undefined}
+      style={TOP}
     >
       <b>{title}</b>
       <span>{detail}</span>
@@ -35,7 +40,9 @@ function Step({
  * Received → InstantSend → mined → ChainLocked. Once the block is ChainLocked the InstantSend lock no longer
  * matters, so its step is left out and the timeline reads Mined → ChainLocked. The received time is the mempool's
  * first sighting, shown while the transaction is pending and for one this page watched arrive. No source keeps it
- * once a transaction is mined, so a mined one opens at the step it has, with one line saying why.
+ * once a transaction is mined, so a mined one opens at the step it has, with one line saying why. A pending
+ * transaction is locked while the page is open, so its InstantSend step keeps the room of every wording it may take
+ * and nothing moves when the lock arrives.
  */
 export function Settlement({
   tx,
@@ -52,6 +59,40 @@ export function Settlement({
   const lock = instantLockView(tx)
   const instant = lock.state
   const received = !coinbase && (firstSeen !== undefined || !mined)
+  const instantStep = (of: InstantLockState): { state: State; title: string; detail: string } =>
+    of === 'corroborated'
+      ? {
+          state: 'done',
+          title: t`InstantSend locked`,
+          detail: t`masternodes locked its inputs; final from here`,
+        }
+      : of === 'claimed'
+        ? {
+            state: 'claimed',
+            title: t`InstantSend lock`,
+            detail:
+              lock.source === 'hyphen'
+                ? t`recorded by Hyphen; no second source has confirmed it`
+                : t`reported by one node; no second source has confirmed it`,
+          }
+        : of === 'unknown'
+          ? {
+              state: 'unknown',
+              title: t`InstantSend`,
+              detail: t`not known from this source: Hyphen only reports locks its node relayed while it was watching`,
+            }
+          : {
+              state: mined ? 'skipped' : 'pending',
+              title: t`InstantSend`,
+              detail: mined
+                ? t`No InstantSend lock was seen`
+                : t`waiting for the masternodes to lock it`,
+            }
+  const shown = instantStep(instant)
+  const arriving = !mined && instant !== 'unknown' && lock.source !== 'hyphen'
+  const others = arriving
+    ? (['none', 'claimed', 'corroborated'] as const).filter((of) => of !== instant).map(instantStep)
+    : []
   return (
     <>
       <ol className="rx-life">
@@ -74,40 +115,14 @@ export function Settlement({
         {coinbase || instant === 'settled' ? null : (
           <Step
             name="instantsend"
-            state={
-              instant === 'corroborated'
-                ? 'done'
-                : instant === 'claimed'
-                  ? 'claimed'
-                  : instant === 'unknown'
-                    ? 'unknown'
-                    : mined
-                      ? 'skipped'
-                      : 'pending'
-            }
+            state={shown.state}
             title={
               <>
                 <Icon name="is" size="sm" />
-                {instant === 'corroborated'
-                  ? t`InstantSend locked`
-                  : instant === 'claimed'
-                    ? t`InstantSend lock`
-                    : t`InstantSend`}
+                <Reserve also={others.map((o) => o.title)}>{shown.title}</Reserve>
               </>
             }
-            detail={
-              instant === 'corroborated'
-                ? t`masternodes locked its inputs; final from here`
-                : instant === 'claimed'
-                  ? lock.source === 'hyphen'
-                    ? t`recorded by Hyphen; no second source has confirmed it`
-                    : t`reported by one node; no second source has confirmed it`
-                  : instant === 'unknown'
-                    ? t`not known from this source: Hyphen only reports locks its node relayed while it was watching`
-                    : mined
-                      ? t`No InstantSend lock was seen`
-                      : t`waiting for the masternodes to lock it`
-            }
+            detail={<Reserve also={others.map((o) => o.detail)}>{shown.detail}</Reserve>}
           />
         )}
         <Step
