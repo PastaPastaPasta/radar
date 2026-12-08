@@ -193,10 +193,10 @@ export function SearchPage({ q }: { q?: string }) {
               autoComplete="off"
               autoCapitalize="off"
               spellCheck={false}
-              className="w-full min-w-0 rounded border px-3 py-2"
+              className="dh-input"
             />
           </label>
-          <button type="submit" className="rounded px-4 py-2 font-medium">
+          <button type="submit" className="dh-btn">
             {t`Search`}
           </button>
         </form>
@@ -323,7 +323,7 @@ export function SearchPage({ q }: { q?: string }) {
             <section
               aria-label={t`A guess`}
               data-guess
-              className="grid grid-cols-[minmax(0,1fr)] gap-2 rounded border border-dashed p-4"
+              className="rx-guess grid grid-cols-[minmax(0,1fr)] gap-2 p-4"
             >
               <h2 className="text-sm font-medium text-[var(--dh-ink-2,inherit)]">
                 {t`A guess, not a result`}

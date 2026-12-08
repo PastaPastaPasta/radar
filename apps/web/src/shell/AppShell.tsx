@@ -9,8 +9,8 @@ import { UnitsMount } from '@/app/units-mount'
 import { useRenderedNetworkSync } from '@/app/rendered-network'
 import { CommandPalette, CommandPaletteProvider } from '@/features/search'
 import { I18nProvider, i18n, useLocale } from '@/i18n'
+import { deferred } from '@/ui/deferred'
 import { useMediaQuery } from '@/ui/hooks'
-import { NavDrawer } from './NavDrawer'
 import { useNavPrefs, WIDE_QUERY } from './nav-state'
 import { PhoneTabs } from './PhoneTabs'
 import { SectionNav } from './SectionNav'
@@ -21,6 +21,9 @@ import { ShortcutsProvider } from './shortcuts'
 import { TopBar } from './TopBar'
 import { useSpaLinks } from './spa-links'
 import { TestnetKeyline } from './TestnetKeyline'
+
+/** The drawer is a dialog nobody needs until the menu button is pressed. */
+const NavDrawer = deferred(() => import('./NavDrawer').then((m) => m.NavDrawer))
 
 function RouteAnnouncer() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
@@ -93,9 +96,11 @@ export function AppShell({ children }: { children?: ReactNode }) {
               </div>
             </div>
             <PhoneTabs />
-            <NavDrawer open={drawer && !wide} onOpenChange={setDrawer}>
-              <Sidebar prefs={prefs} onPrefs={setPrefs} onNavigate={() => setDrawer(false)} />
-            </NavDrawer>
+            {drawer && !wide ? (
+              <NavDrawer open onOpenChange={setDrawer}>
+                <Sidebar prefs={prefs} onPrefs={setPrefs} onNavigate={() => setDrawer(false)} />
+              </NavDrawer>
+            ) : null}
             <ErrorBoundary fallback={() => null}>
               <CommandPalette />
             </ErrorBoundary>

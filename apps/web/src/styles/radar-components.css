@@ -1050,6 +1050,8 @@ button.rx-src--proof:hover {
   grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   min-width: 0;
+  /* a dozen columns: the list's panel gives the table its narrowest margin, so they fit beside the navigation */
+  --rx-panel-pad: 14px;
 }
 .rx-mnlist .rx-tools,
 .rx-mnlist .rx-activef {
@@ -2839,11 +2841,12 @@ html[data-scroll-gutter] {
    A card inside a section is part of that section's panel and draws no box of its own. `data-ground="page"` keeps a
    block off a panel (a note, a row of controls); `data-ground="layer"` tints a block about another layer than its
    page with that layer's ground. */
-:is(.rx-sec, .rx-card):not(
-    :is(.rx-sec, .rx-card, .rx-band, .rx-hc, .rx-nopanel, [role='dialog'], [role='tooltip']) *,
+:is(.rx-sec, .rx-card, .rx-mnlist):not(
+    :is(.rx-sec, .rx-card, .rx-mnlist, .rx-band, .rx-hc, .rx-nopanel, [role='dialog'], [role='tooltip']) *,
     [data-ground='page'],
     .rx-nopanel
   ),
+.rx-rec[data-masternode-header],
 .rx-band.rx-page__band {
   --rx-ground: var(--dh-surface);
   box-sizing: border-box;
@@ -2855,10 +2858,12 @@ html[data-scroll-gutter] {
   box-shadow: var(--rx-panel-shadow);
 }
 [data-ground='layer']:is(.rx-sec, .rx-card),
+.rx-rec[data-masternode-header],
 .rx-band.rx-page__band {
   --rx-ground: var(--rx-l-soft, var(--dh-surface));
   --rx-panel-line: color-mix(in srgb, var(--rx-l, var(--dh-line)) 22%, var(--dh-line));
 }
+.rx-rec[data-masternode-header],
 .rx-band.rx-page__band {
   padding-block: 20px 22px;
 }

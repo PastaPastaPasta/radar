@@ -19,7 +19,7 @@ import {
   ToolsIcon,
   YouIcon,
 } from './icons'
-import { FamilyMenu, ThemeMenu } from './menus'
+import { FamilyMenu, ThemeMenu } from './menus.lazy'
 import type { NavPrefs } from './nav-state'
 import { UnitSwitch } from './UnitSwitch'
 
@@ -81,7 +81,7 @@ export function Sidebar({ prefs, onPrefs, onNavigate }: SidebarProps) {
           onClick={onNavigate}
         >
           <HomeIcon />
-          {t`Overview`}
+          {t`Home`}
         </PageLink>
         {GROUPS.map(({ section: s, icon: GroupIcon }) => {
           const here = s === section

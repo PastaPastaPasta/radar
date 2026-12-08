@@ -44,11 +44,11 @@ export function CommandPalette() {
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay data-palette-overlay className="fixed inset-0 z-[100] bg-black/40" />
+        <Dialog.Overlay data-palette-overlay className="rx-cmd__scrim" />
         <Dialog.Content
           aria-describedby={undefined}
           data-palette
-          className="fixed top-[10vh] left-1/2 z-[101] w-[min(40rem,calc(100vw-2rem))] -translate-x-1/2 rounded-lg border bg-[var(--dh-surface,Canvas)] text-[var(--dh-ink,CanvasText)] shadow-xl"
+          className="rx-cmd"
         >
           <VisuallyHidden>
             <Dialog.Title>{t`Search Radar`}</Dialog.Title>
@@ -75,20 +75,20 @@ function PaletteHit({
     <Command.Item
       value={`${hit.kind}:${hit.id}`}
       onSelect={() => onSelect(hit.href)}
-      className={`flex items-center justify-between gap-3 rounded ${guess ? 'border border-dashed ' : ''}px-2 py-2 data-[selected=true]:bg-black/5`}
+      className={guess ? 'rx-cmd__item rx-cmd__item--guess' : 'rx-cmd__item'}
     >
-      <span className="flex min-w-0 items-center gap-2">
+      <span className="rx-cmd__main">
         <KindGlyph kind={hit.kind} />
-        <span className="min-w-0">
-          <span className="block truncate">{hit.title}</span>
+        <span className="rx-cmd__text">
+          <span className="rx-cmd__title">{hit.title}</span>
           {hit.subtitle ? (
-            <span className="block truncate text-xs text-[var(--dh-ink-2,inherit)]">
+            <span className="rx-cmd__sub">
               {hit.subtitle}
             </span>
           ) : null}
         </span>
       </span>
-      <span className="flex shrink-0 items-center gap-2">
+      <span className="rx-cmd__end">
         {hit.stamp.proved ? <SourceLine stamp={hit.stamp} compact /> : null}
         <Badge size="sm">{badge}</Badge>
       </span>
@@ -189,10 +189,10 @@ function PaletteBody({ initialQuery, onDone }: { initialQuery: string; onDone: (
             key={p.path}
             value={`page:${p.path}`}
             onSelect={() => go({ to: p.path as '/' })}
-            className="flex items-center justify-between gap-3 rounded px-2 py-2 data-[selected=true]:bg-black/5"
+            className="rx-cmd__item"
           >
             <span>{p.title}</span>
-            <span className="text-xs text-[var(--dh-ink-2,inherit)]">
+            <span className="rx-cmd__sub">
               {sectionLabel(p.section)}
             </span>
           </Command.Item>
@@ -215,38 +215,38 @@ function PaletteBody({ initialQuery, onDone }: { initialQuery: string; onDone: (
         onValueChange={setQuery}
         placeholder={t`Search blocks, transactions, masternodes, names…`}
         aria-label={t`Search Radar`}
-        className="w-full border-b bg-transparent px-4 py-3 text-base outline-none"
+        className="rx-cmd__input"
       />
-      <div className="empty:hidden">
+      <div className="rx-cmd__status">
         {secret ? (
-          <p role="status" className="px-2 py-3 text-sm">
+          <p role="status" className="rx-cmd__note rx-cmd__note--lead">
             {t`${secretNotice(secret).title}. Radar never sends it anywhere.`}
           </p>
         ) : null}
         {!secret && trimmed.length > 0 && description.length > 0 ? (
-          <p data-classified className="px-2 py-1 text-xs text-[var(--dh-ink-2,inherit)]">
+          <p data-classified className="rx-cmd__note">
             {t`Looks like ${description.join(' · ')}`}
           </p>
         ) : null}
 
         {pending.length > 0 ? (
-          <p role="status" className="px-2 py-1 text-xs text-[var(--dh-ink-2,inherit)]">
+          <p role="status" className="rx-cmd__note">
             {t`Searching…`}
           </p>
         ) : null}
 
         {failedNames.length > 0 ? (
-          <p role="status" className="px-2 py-1 text-xs text-[var(--dh-ink-2,inherit)]">
+          <p role="status" className="rx-cmd__note">
             {t`Some lookups didn’t answer: ${failedList}.`}
           </p>
         ) : null}
         {noResults ? (
-          <p role="status" data-no-results className="px-2 py-3 text-sm">
+          <p role="status" data-no-results className="rx-cmd__note rx-cmd__note--lead">
             {t`No results`}
           </p>
         ) : null}
       </div>
-      <Command.List className="max-h-[60vh] overflow-y-auto p-2">
+      <Command.List className="rx-cmd__list">
         {pagesFirst ? pagesGroup : null}
         {groups.map(([group, items]) => (
           <Command.Group key={group} heading={groupLabel(group)}>
@@ -282,7 +282,7 @@ function PaletteBody({ initialQuery, onDone }: { initialQuery: string; onDone: (
             <Command.Item
               value={SEARCH_ALL}
               onSelect={openSearchPage}
-              className="rounded px-2 py-2 data-[selected=true]:bg-black/5"
+              className="rx-cmd__item rx-cmd__item--all"
             >
               {net === 'mainnet'
                 ? t`See all results for “${trimmed}”`

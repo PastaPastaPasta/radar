@@ -55,27 +55,22 @@ export function ShortcutsProvider({ children }: { children: ReactNode }) {
       {children}
       <Dialog.Root open={isOpen} onOpenChange={setOpen}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-[100] bg-black/40" />
-          <Dialog.Content
-            aria-describedby={undefined}
-            className="fixed top-[12vh] left-1/2 z-[101] w-[min(28rem,calc(100vw-2rem))] -translate-x-1/2 rounded-lg border bg-[var(--dh-surface,Canvas)] p-5 text-[var(--dh-ink,CanvasText)] shadow-xl"
-          >
-            <Dialog.Title className="mb-3 text-lg font-semibold">{t`Keyboard shortcuts`}</Dialog.Title>
-            <dl className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2">
+          <Dialog.Overlay className="rx-dialog__scrim" />
+          <Dialog.Content aria-describedby={undefined} className="rx-dialog">
+            <Dialog.Title className="rx-dialog__title">{t`Keyboard shortcuts`}</Dialog.Title>
+            <dl className="rx-keys">
               {ROWS.map((row) => (
-                <div key={row.keys.join('+') + row.does.id} className="contents">
-                  <dt className="flex gap-1">
+                <div key={row.keys.join('+') + row.does.id}>
+                  <dt>
                     {row.keys.map((k) => (
-                      <kbd key={k} className="rounded border px-1.5 text-sm">
-                        {k}
-                      </kbd>
+                      <kbd key={k}>{k}</kbd>
                     ))}
                   </dt>
                   <dd>{i18n._(row.does)}</dd>
                 </div>
               ))}
             </dl>
-            <Dialog.Close className="mt-4 rounded border px-3 py-1.5">{t`Close`}</Dialog.Close>
+            <Dialog.Close className="dh-btn">{t`Close`}</Dialog.Close>
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>

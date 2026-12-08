@@ -18,10 +18,11 @@ export const COMMON_CHUNK = 'common'
 export const AFTER_PAINT_CHUNK = 'after-paint'
 /**
  * What every page loads on its own right after its first paint: the DAPI pool, its cache and seed list, the header's tip,
- * the fiat rate, the You boot, the command palette and its word list. One chunk instead of a request each.
+ * the fiat rate, the You boot, the command palette and its word list, the bar's menus and the navigation drawer. One
+ * chunk instead of a request each.
  */
 const AFTER_PAINT =
-  /\/src\/(?:(?:data\/dapi-core\/(?:pool|cache)|features\/entity\/HeaderTip|app\/fiat-rate|features\/you\/boot|features\/search\/(?:CommandPalette|bip39-words))\.tsx?|data\/dapi-core\/seed\.(?:mainnet|testnet)\.json)$/
+  /\/src\/(?:(?:data\/dapi-core\/(?:pool|cache)|features\/entity\/HeaderTip|app\/fiat-rate|features\/you\/boot|features\/search\/(?:CommandPalette|bip39-words)|shell\/(?:menus|NavDrawer))\.tsx?|data\/dapi-core\/seed\.(?:mainnet|testnet)\.json)$/
 const APP_AREA = 'app'
 /** Feature folders whose pages share another area's chunk; a page from no feature folder (settings, sources) is You's. */
 const AREA_OF_FEATURE: Record<string, string> = { home: 'core', search: 'you' }

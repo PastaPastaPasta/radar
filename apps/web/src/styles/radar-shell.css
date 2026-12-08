@@ -160,9 +160,15 @@
   height: 16px;
   color: var(--dh-ink-3);
 }
-.rx-navlink--top[aria-current='page'] .dh-nav-icon,
-.rx-navgroup[data-here] > .rx-navgroup__head :is(.rx-shell-ico, .dh-nav-icon) {
-  color: var(--rx-l, var(--dh-brand));
+/* A layer's mark wears its hue, so the column teaches the colours the pages use. */
+.rx-navgroup[data-layer] > .rx-navgroup__head .dh-nav-icon {
+  color: var(--rx-l);
+}
+.rx-navlink--top[aria-current='page'] .dh-nav-icon {
+  color: var(--dh-brand);
+}
+.rx-navgroup[data-here] > .rx-navgroup__head .rx-shell-ico {
+  color: var(--dh-ink);
 }
 .rx-navgroup {
   margin-top: 8px;
@@ -848,4 +854,207 @@ a.rx-menu__item:not(:has(.rx-menu__tick)) {
     height: 38px;
     font-size: 16px;
   }
+}
+
+/* ============================================================ search: the palette the bar's search box opens */
+.rx-cmd__scrim,
+.rx-dialog__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(6, 14, 22, 0.5);
+}
+.rx-cmd {
+  position: fixed;
+  top: 9vh;
+  left: 50%;
+  z-index: 101;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(680px, calc(100vw - 32px));
+  max-height: min(640px, 82vh);
+  overflow: hidden;
+  transform: translateX(-50%);
+  border-radius: 14px;
+  background: var(--dh-raised);
+  box-shadow: 0 30px 80px -24px rgba(6, 14, 22, 0.6), 0 0 0 1px var(--dh-line);
+  color: var(--dh-ink);
+}
+.rx-cmd [cmdk-root] {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.rx-cmd__input {
+  flex: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 56px;
+  padding: 0 18px 0 48px;
+  border: 0;
+  border-bottom: 1px solid var(--dh-line);
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237b8a99' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E")
+    16px center / 20px no-repeat;
+  color: var(--dh-ink);
+  font: var(--dh-w-body) 17px/1.2 var(--dh-font);
+  outline: none;
+  caret-color: var(--dh-brand);
+}
+.rx-cmd__input::placeholder {
+  color: var(--rx-placeholder);
+  opacity: 1;
+}
+.rx-cmd__status:empty {
+  display: none;
+}
+.rx-cmd__status {
+  flex: none;
+  padding: 6px 0 2px;
+}
+.rx-cmd__note {
+  margin: 0;
+  padding: 3px 18px;
+  color: var(--dh-ink-2);
+  font-size: var(--dh-fs-sm);
+}
+.rx-cmd__note--lead {
+  padding-block: 8px;
+  color: var(--dh-ink);
+  font-size: var(--dh-fs-ui);
+}
+.rx-cmd__list {
+  min-height: 0;
+  padding: 6px 8px 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.rx-cmd [cmdk-group-heading] {
+  padding: 10px 10px 4px;
+  color: var(--dh-ink-2);
+  font: var(--dh-w-strong) var(--dh-fs-xs) / 1.2 var(--dh-font);
+}
+.rx-cmd__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: var(--dh-fs-ui);
+  cursor: pointer;
+}
+.rx-cmd__item[data-selected='true'] {
+  background: var(--dh-select-soft);
+  box-shadow: inset 2px 0 0 var(--dh-select);
+}
+.rx-cmd__item--guess {
+  outline: 1px dashed var(--dh-line-2);
+  outline-offset: -1px;
+}
+.rx-cmd__item--all {
+  color: var(--dh-brand-ink);
+  font-weight: var(--dh-w-ui);
+}
+.rx-cmd__main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.rx-cmd__text {
+  min-width: 0;
+}
+.rx-cmd__title,
+.rx-cmd__text > .rx-cmd__sub {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rx-cmd__sub {
+  color: var(--dh-ink-2);
+  font-size: var(--dh-fs-xs);
+}
+.rx-cmd__end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rx-cmd[data-state='open'],
+  .rx-dialog[data-state='open'] {
+    animation: rx-cmd-in 160ms var(--rx-ease-out);
+  }
+  .rx-cmd__scrim[data-state='open'],
+  .rx-dialog__scrim[data-state='open'] {
+    animation: rx-fade-in 160ms ease-out;
+  }
+}
+@keyframes rx-cmd-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+/* A phone gives the search the screen: the keyboard takes the lower half. */
+@media (max-width: 640px) {
+  .rx-cmd {
+    top: 8px;
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .rx-cmd__item {
+    min-height: 44px;
+  }
+}
+
+/* ============================================================ a small dialog (keyboard shortcuts) */
+.rx-dialog {
+  position: fixed;
+  top: 12vh;
+  left: 50%;
+  z-index: 101;
+  box-sizing: border-box;
+  width: min(460px, calc(100vw - 32px));
+  max-height: 76vh;
+  padding: 20px 22px;
+  overflow-y: auto;
+  transform: translateX(-50%);
+  border-radius: 14px;
+  background: var(--dh-raised);
+  box-shadow: var(--dh-shadow-pop);
+  color: var(--dh-ink);
+}
+.rx-dialog__title {
+  margin: 0 0 14px;
+  font: var(--dh-w-head) var(--dh-fs-h2) / 1.25 var(--dh-font);
+}
+.rx-keys {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 16px;
+  margin: 0 0 18px;
+  font-size: var(--dh-fs-ui);
+}
+.rx-keys > div {
+  display: contents;
+}
+.rx-keys dt {
+  display: flex;
+  gap: 4px;
+}
+.rx-keys dd {
+  margin: 0;
+  color: var(--dh-ink-2);
+}
+/* a guess on the search page: set apart by a dashed edge, never as a result */
+.rx-guess {
+  border: 1px dashed var(--dh-line-2);
+  border-radius: var(--dh-r3);
 }

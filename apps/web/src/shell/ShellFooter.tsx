@@ -23,7 +23,7 @@ export function ShellFooter() {
             <span>{t`Radar is one of the dashhq tools for the Dash network.`}</span>
           </p>
           <div className="rx-foot__links">
-            <a href={SOURCE_URL}>{t`Source`}</a>
+            <a href={SOURCE_URL}>{t`Source code`}</a>
             <a href={directoryHref()}>{t`All Dash projects`}</a>
           </div>
           <div className="rx-foot__tools">
