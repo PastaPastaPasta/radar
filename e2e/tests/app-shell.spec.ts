@@ -358,10 +358,10 @@ test.describe('phone navigation', () => {
     )
   })
 
-  test('the network menu opens inside the screen from 320 to 430 px and the header names the network @IN-16 @HY-17 @HY-18', async ({
-    page,
-  }) => {
-    for (const width of [320, 340, 359, 360, 390, 430]) {
+  for (const width of [320, 340, 359, 360, 390, 430]) {
+    test(`the network menu opens inside the screen at ${width} px and the header names the network @IN-16 @HY-17 @HY-18`, async ({
+      page,
+    }) => {
       await page.setViewportSize({ width, height: 800 })
       for (const [path, name] of [
         ['/', 'Mainnet'],
@@ -398,8 +398,8 @@ test.describe('phone navigation', () => {
         }
         await page.keyboard.press('Escape')
       }
-    }
-  })
+    })
+  }
 
   test('Home, Core, Network, Platform and Search are the tabs @X-08 @HY-18', async ({ page }) => {
     await page.goto('/')
