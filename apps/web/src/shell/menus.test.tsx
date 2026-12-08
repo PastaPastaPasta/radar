@@ -23,6 +23,15 @@ describe('NetworkMenu', () => {
     expect(testnet).toHaveAttribute('aria-current', 'true')
     expect(mainnet).not.toHaveAttribute('aria-current')
   })
+  it('closes on the network the reader is already on, and goes nowhere', async () => {
+    await renderInShell(<NetworkMenu />, '/?network=testnet')
+    const trigger = screen.getByRole('button', { name: 'Network: Testnet' })
+    await userEvent.click(trigger)
+    const before = window.location.href
+    await userEvent.click(screen.getByRole('link', { name: 'Testnet' }))
+    expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    expect(window.location.href).toBe(before)
+  })
 })
 
 describe('ThemeMenu', () => {

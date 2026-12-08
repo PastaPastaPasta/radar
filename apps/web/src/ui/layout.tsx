@@ -64,9 +64,9 @@ export interface CardProps {
 }
 
 /**
- * The ground a block of a page stands on. Blocks of a page alternate between the page ground and a raised band on
- * their own; `band` and `page` fix one, and `layer` puts a block about another layer than its page on that layer's
- * ground.
+ * The ground a block of a page stands on. An outermost block is a panel on its own; `page` keeps it off a panel (a
+ * note, a row of controls), `layer` puts a block about another layer than its page on that layer's ground, and `band`
+ * is the panel, kept for callers that name it.
  */
 export type Ground = 'page' | 'band' | 'layer'
 

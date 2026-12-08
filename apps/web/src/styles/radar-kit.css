@@ -234,8 +234,8 @@
 .rx-hdrtip[data-connection='stopped'] .rx-hdrtip__short {
   color: var(--dh-bad);
 }
-/* the mark that Decentralized only mode is on. In the bar it is a glyph alone: the bar has no room for a word beside
-   the section links at any width. Below 412 px the bar has no room for the glyph either (the product name would be
+/* the mark that Decentralized only mode is on. In the bar it is a glyph alone: the bar's room belongs to search, the
+   tip and the network. Below 412 px the bar has no room for the glyph either (the product name would be
    cut), so a strip under the bar stands in, and there the word fits. */
 .rx-srcmode {
   display: inline-flex;

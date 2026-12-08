@@ -7,7 +7,16 @@ export interface FamilyApi {
 export const familyApi = (): FamilyApi | undefined =>
   (window as unknown as { dashhq?: FamilyApi }).dashhq
 
-export const FAMILY_HOME = 'https://dashhq.org'
+const FAMILY_HOME = 'https://dashhq.org'
+
+/** The family's front page: dashhq.org, or the local lab when Radar runs in it. */
+export function homeHref(): string {
+  try {
+    return familyApi()?.href?.('home') ?? FAMILY_HOME
+  } catch {
+    return FAMILY_HOME
+  }
+}
 
 /** The directory of every Dash project, on dashhq.org. */
 export function directoryHref(): string {

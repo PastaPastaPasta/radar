@@ -2,7 +2,7 @@ import { useLingui } from '@lingui/react/macro'
 import { PageLink, findPage, pageTitle, sectionLabel } from '@/features/search'
 import { LanguageSelect } from '@/i18n/LanguageSelect'
 import { Icon } from '@/ui'
-import { FAMILY_HOME } from './family'
+import { homeHref } from './family'
 import { RateNote } from './RateNote'
 import { useShortcuts } from './shortcuts'
 
@@ -23,7 +23,7 @@ export function ShellFooter({ pages = false }: { pages?: boolean }) {
       <div className="dh-container rx-footer__in">
         <RateNote />
         <div className="rx-foot">
-          <a href={FAMILY_HOME} className="rx-foot__wm">
+          <a href={homeHref()} className="rx-foot__wm">
             dashhq
           </a>
           <div className="rx-foot__links">

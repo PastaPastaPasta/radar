@@ -35,9 +35,9 @@ const GROUPS: { section: SiteSection; icon: () => ReactNode }[] = [
 const LAYERED = new Set<SiteSection>(['core', 'network', 'platform'])
 
 /** Radar's name and mark, linking home. */
-export function Brand() {
+export function Brand({ onNavigate }: { onNavigate?: (() => void) | undefined }) {
   return (
-    <PageLink to="/" className="rx-brand">
+    <PageLink to="/" className="rx-brand" onClick={onNavigate}>
       <RadarMark />
       <span className="rx-brand__name">Radar</span>
     </PageLink>
@@ -67,7 +67,7 @@ export function Sidebar({ prefs, onPrefs, onNavigate }: SidebarProps) {
   // down the list. Only the column moves, never the page.
   useEffect(() => {
     const nav = navRef.current
-    const here = nav?.querySelector<HTMLElement>('[aria-current="page"]')
+    const here = nav?.querySelector<HTMLElement>('.rx-navlink[aria-current="page"]')
     if (!nav || !here) return
     const box = nav.getBoundingClientRect()
     const at = here.getBoundingClientRect()
@@ -83,7 +83,7 @@ export function Sidebar({ prefs, onPrefs, onNavigate }: SidebarProps) {
   return (
     <div className="rx-side__in">
       <div className="rx-side__head">
-        <Brand />
+        <Brand onNavigate={onNavigate} />
       </div>
       <nav ref={navRef} className="rx-side__nav" aria-label={t`Radar`} data-site-nav>
         <PageLink
@@ -93,7 +93,7 @@ export function Sidebar({ prefs, onPrefs, onNavigate }: SidebarProps) {
           onClick={onNavigate}
         >
           <HomeIcon />
-          {t`Home`}
+          {sectionLabel('home')}
         </PageLink>
         {GROUPS.map(({ section: s, icon: GroupIcon }) => {
           const here = s === section
@@ -113,7 +113,12 @@ export function Sidebar({ prefs, onPrefs, onNavigate }: SidebarProps) {
               data-section-nav={here ? s : undefined}
             >
               <div className="rx-navgroup__head">
-                <PageLink to={SECTION_ENTRY[s]} className="rx-navgroup__link" onClick={onNavigate}>
+                <PageLink
+                  to={SECTION_ENTRY[s]}
+                  className="rx-navgroup__link"
+                  activeOptions={{ exact: true, includeSearch: false }}
+                  onClick={onNavigate}
+                >
                   <GroupIcon />
                   <span>{sectionLabel(s)}</span>
                 </PageLink>

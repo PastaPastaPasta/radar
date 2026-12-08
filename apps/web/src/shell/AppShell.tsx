@@ -55,7 +55,13 @@ export function AppShell({ children }: { children?: ReactNode }) {
   useLiveTip()
   const wide = useMediaQuery(WIDE_QUERY)
   const [prefs, setPrefs] = useNavPrefs()
-  const [drawer, setDrawer] = useState(false)
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  // The drawer belongs to the page it was opened on: following any link, or Back, closes it. A screen wide enough for
+  // the column forgets it, so narrowing the window again does not open it unasked.
+  const [drawerAt, setDrawerAt] = useState<string | null>(null)
+  if (wide && drawerAt !== null) setDrawerAt(null)
+  const drawer = drawerAt === pathname && !wide
+  const closeDrawer = () => setDrawerAt(null)
   const sideShown = wide && prefs.side
   return (
     <I18nProvider i18n={i18n}>
@@ -81,7 +87,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
                   wide={wide}
                   onMenu={() => {
                     if (wide) setPrefs({ side: !prefs.side })
-                    else setDrawer(true)
+                    else setDrawerAt(pathname)
                   }}
                 />
                 <SourceModeMark place="strip" />
@@ -96,10 +102,17 @@ export function AppShell({ children }: { children?: ReactNode }) {
               </div>
             </div>
             <PhoneTabs />
-            {drawer && !wide ? (
-              <NavDrawer open onOpenChange={setDrawer}>
-                <Sidebar prefs={prefs} onPrefs={setPrefs} onNavigate={() => setDrawer(false)} />
-              </NavDrawer>
+            {drawer ? (
+              <ErrorBoundary fallback={() => null}>
+                <NavDrawer
+                  open
+                  onOpenChange={(open) => {
+                    if (!open) closeDrawer()
+                  }}
+                >
+                  <Sidebar prefs={prefs} onPrefs={setPrefs} onNavigate={closeDrawer} />
+                </NavDrawer>
+              </ErrorBoundary>
             ) : null}
             <ErrorBoundary fallback={() => null}>
               <CommandPalette />

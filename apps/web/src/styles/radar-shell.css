@@ -36,7 +36,6 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  box-sizing: border-box;
   height: 100dvh;
   border-right: 1px solid var(--dh-line);
   background: var(--rx-side);
@@ -101,11 +100,6 @@
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--dh-line) transparent;
-}
-.rx-side__nav ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 .rx-navlink {
   position: relative;
@@ -230,7 +224,9 @@
   padding: 10px 14px;
   border-top: 1px solid var(--dh-line);
 }
+/* The row anchors its controls' menus, so a panel never runs past the column or the drawer. */
 .rx-side__tools {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 2px;
@@ -289,7 +285,6 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  box-sizing: border-box;
   height: var(--dh-bar-h);
   padding-inline: var(--dh-gutter);
 }
@@ -319,7 +314,6 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  box-sizing: border-box;
   height: 36px;
   padding: 0 8px 0 36px;
   border: 1px solid var(--dh-line);
@@ -405,7 +399,6 @@
   color: var(--dh-ink-2);
 }
 .rx-netdot {
-  box-sizing: border-box;
   flex: none;
   width: 8px;
   height: 8px;
@@ -502,10 +495,12 @@
   position: relative;
   display: inline-flex;
 }
+.rx-side__tools .rx-pop {
+  position: static;
+}
 .rx-menu {
   position: absolute;
   z-index: 120;
-  box-sizing: border-box;
   width: max-content;
   min-width: 200px;
   max-width: min(320px, calc(100vw - 16px));
@@ -526,25 +521,15 @@
   bottom: calc(100% + 6px);
   right: 0;
 }
-.rx-menu[data-place='above-start'] {
-  bottom: calc(100% + 6px);
-  left: 0;
-}
 @media (prefers-reduced-motion: no-preference) {
   .rx-menu {
-    animation: rx-menu-in 140ms var(--rx-ease-out);
-  }
-}
-@keyframes rx-menu-in {
-  from {
-    opacity: 0;
+    animation: rx-fade-in 140ms var(--rx-ease-out);
   }
 }
 .rx-menu__item {
   display: flex;
   align-items: center;
   gap: 8px;
-  box-sizing: border-box;
   width: 100%;
   min-height: 34px;
   padding: 0 10px 0 6px;
@@ -775,7 +760,6 @@ a.rx-menu__item:not(:has(.rx-menu__tick)) {
     z-index: 50;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    box-sizing: border-box;
     height: var(--dh-tabs-h);
     padding-bottom: env(safe-area-inset-bottom, 0px);
     border-top: 1px solid var(--dh-line);
@@ -939,7 +923,6 @@ a.rx-menu__item:not(:has(.rx-menu__tick)) {
   z-index: 101;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
   width: min(680px, calc(100vw - 32px));
   max-height: min(640px, 82vh);
   overflow: hidden;
@@ -958,7 +941,6 @@ a.rx-menu__item:not(:has(.rx-menu__tick)) {
 }
 .rx-cmd__input {
   flex: none;
-  box-sizing: border-box;
   width: 100%;
   height: 56px;
   padding: 0 18px 0 48px;
@@ -1089,7 +1071,6 @@ a.rx-menu__item:not(:has(.rx-menu__tick)) {
   top: 12vh;
   left: 50%;
   z-index: 101;
-  box-sizing: border-box;
   width: min(460px, calc(100vw - 32px));
   max-height: 76vh;
   padding: 20px 22px;

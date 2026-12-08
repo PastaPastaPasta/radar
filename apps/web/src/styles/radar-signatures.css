@@ -1051,36 +1051,6 @@
   }
 }
 
-/* on a phone the header's search is an icon: the label stays for screen readers, and the tab bar has Search too */
-@media (max-width: 640px) {
-  .rx-hdr-search {
-    display: inline-grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border-radius: var(--dh-r2);
-    color: var(--dh-ink);
-  }
-  .rx-hdr-search > span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .rx-hdr-search > kbd {
-    display: none;
-  }
-  .rx-hdr-search::before {
-    content: '';
-    width: 22px;
-    height: 22px;
-    background: currentColor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E")
-      center / contain no-repeat;
-  }
-}
 .rx-lockmark {
   display: inline-flex;
   align-items: center;

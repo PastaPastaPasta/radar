@@ -6,7 +6,7 @@ import { PageLink, sectionLabel, findPage, railEntries, sectionOfPath } from '@/
 import { Icon } from '@/ui'
 import { UnitSwitch } from './UnitSwitch'
 
-/** Matches `--cut-start` / `--cut-end` (22px) in `radar-kit.css`. */
+/** Matches `--cut-start` / `--cut-end` (22px) in `radar-shell.css`. */
 const CUT_PX = 22
 
 /** Marks which edges of the rail have more links beyond them and hides edge-clipped partial labels. */

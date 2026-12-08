@@ -21,7 +21,7 @@ export function PlatformTab({
   const { t } = useLingui()
   const { d, radar } = ctx
   return (
-    <div className="grid gap-5" data-grounds>
+    <div className="grid gap-5">
       {ctx.off ? (
         <Unavailable
           title={t`Reward estimates, endpoint health, and Platform Explorer’s record and activity lists need indexers`}

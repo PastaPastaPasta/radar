@@ -18,6 +18,7 @@ import { directoryHref } from './family'
 import { FAMILY_DOORS, familyHref, networkHref } from './family-doors'
 import { GridIcon, ThemeIcon } from './icons'
 import { MonitorIcon, MoonIcon, SunIcon } from './menu-icons'
+import { networkKind } from './menus.lazy'
 import { switchTarget } from './network-switch'
 import { routerLocation } from './spa-links'
 import { setThemePreference, useThemePreference, type ThemePreference } from './theme'
@@ -43,7 +44,7 @@ function Popup({
   children,
 }: {
   label: string
-  place: 'below-end' | 'above-end' | 'above-start'
+  place: 'below-end' | 'above-end'
   as?: 'nav' | 'div'
   trigger: (props: TriggerProps) => ReactNode
   children: (close: () => void) => ReactNode
@@ -57,16 +58,19 @@ function Popup({
     const onDown = (e: PointerEvent) => {
       if (!ref.current?.contains(e.target as Node)) close()
     }
+    // On the window, in the capture phase: a dialog around the menu (the navigation drawer) listens on the document and
+    // would close itself on the same key. Marking the key handled tells it the key was the menu's.
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
+      e.preventDefault()
       close()
       ref.current?.querySelector('button')?.focus()
     }
     document.addEventListener('pointerdown', onDown)
-    document.addEventListener('keydown', onKey)
+    window.addEventListener('keydown', onKey, true)
     return () => {
       document.removeEventListener('pointerdown', onDown)
-      document.removeEventListener('keydown', onKey)
+      window.removeEventListener('keydown', onKey, true)
     }
   }, [open, close])
   return (
@@ -96,8 +100,6 @@ function Popup({
     </span>
   )
 }
-
-const kindOf = (net: NetworkId) => (net === 'mainnet' ? 'main' : isDevnet(net) ? 'dev' : 'test')
 
 /** The network the reader is on, and the way to another: the same page where it exists there, a search for the record where it cannot. */
 export function NetworkMenu() {
@@ -142,11 +144,12 @@ export function NetworkMenu() {
           close()
           if (!plainClick(e)) return
           e.preventDefault()
-          void navigate(routerLocation(target(to)))
+          // The network the reader is on: there is nothing to switch, and a record must not turn into a search for itself.
+          if (to !== net) void navigate(routerLocation(target(to)))
         }}
       >
         <span className="rx-menu__tick">{to === net ? <Icon name="check" size="sm" /> : null}</span>
-        <span className="rx-netdot" data-kind={kindOf(to)} aria-hidden="true" />
+        <span className="rx-netdot" data-kind={networkKind(to)} aria-hidden="true" />
         {networkName(to)}
       </a>
     )
@@ -160,13 +163,13 @@ export function NetworkMenu() {
         <button
           type="button"
           className="rx-netbtn"
-          data-kind={kindOf(net)}
+          data-kind={networkKind(net)}
           data-network-switch
           aria-label={t`Network: ${network}`}
           title={t`Network: ${network}`}
           {...props}
         >
-          <span className="rx-netdot" data-kind={kindOf(net)} aria-hidden="true" />
+          <span className="rx-netdot" data-kind={networkKind(net)} aria-hidden="true" />
           <span className="rx-netbtn__name">{network}</span>
           <Icon name="chevron" size="sm" />
         </button>
@@ -200,7 +203,7 @@ export function ThemeMenu() {
   return (
     <Popup
       label={t`Theme`}
-      place="above-start"
+      place="above-end"
       as="div"
       trigger={(props) => (
         <button
@@ -268,7 +271,7 @@ export function FamilyMenu() {
               key={door.key}
               className="rx-menu__item"
               href={familyHref(door, net)}
-              data-family={door.key}
+              data-door={door.key}
             >
               {door.name}
             </a>
