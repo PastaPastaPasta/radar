@@ -32,6 +32,9 @@ msgstr "64 caracteres hexadecimais"
 msgid "A batch type shows batches only."
 msgstr "Um tipo de lote mostra apenas lotes."
 
+msgid "A node confirms it"
+msgstr "Um nó confirma"
+
 msgid "A node reports whether a transition executed, and its error if it failed."
 msgstr "Um nó informa se uma transição foi executada e, se falhou, o erro."
 
@@ -131,6 +134,9 @@ msgstr "Versão do bloco"
 msgid "BLS12-381"
 msgstr "BLS12-381"
 
+msgid "Broadcast"
+msgstr "Transmitido"
+
 msgid "ChainLock"
 msgstr "ChainLock"
 
@@ -143,6 +149,9 @@ msgstr "Escolha"
 msgid "Clear"
 msgstr "Limpar"
 
+msgid "Complete"
+msgstr "Concluído"
+
 msgid "Contract"
 msgstr "Contrato"
 
@@ -152,11 +161,17 @@ msgstr "Contrato como enviado"
 msgid "Contract nonce"
 msgstr "Nonce do contrato"
 
+msgid "Core block"
+msgstr "Bloco Core"
+
 msgid "Core block hash"
 msgstr "Hash do bloco Core"
 
 msgid "Core fee per byte"
 msgstr "Taxa Core por byte"
+
+msgid "Core transaction"
+msgstr "Transação Core"
 
 msgid "Created at Core block"
 msgstr "Criado no bloco Core"
@@ -237,6 +252,9 @@ msgstr "Evonode"
 
 msgid "Executed"
 msgstr "Executada"
+
+msgid "Expired (refunded)"
+msgstr "Expirado (reembolsado)"
 
 msgid "Failed"
 msgstr "Falhou"
@@ -344,6 +362,9 @@ msgstr "Procurar"
 msgid "Look up a block by its height"
 msgstr "Procurar um bloco pela sua altura"
 
+msgid "Looking for it on Core…"
+msgstr "Procurando no Core…"
+
 msgid "Master"
 msgstr "Mestre"
 
@@ -378,11 +399,22 @@ msgstr "Nenhuma transição de estado corresponde a estes filtros"
 msgid "Nonce"
 msgstr "Nonce"
 
+msgid "None: Core never mined it, and the credits went back to the identity."
+msgstr "Nenhuma: o Core nunca a minerou e os créditos voltaram para a identidade."
+
 msgid "None: direct purchase is turned off"
 msgstr "Nenhum: a compra direta está desligada"
 
+#. placeholder {0}: formatInt(BLOCKS_SEARCHED)
+#. placeholder {1}: formatInt(signed)
+msgid "Not found in the {0} Core blocks after block {1}, where it was signed."
+msgstr "Não encontrada nos {0} blocos do Core após o bloco {1}, onde foi assinada."
+
 msgid "Not in Platform Explorer's index"
 msgstr "Não consta do índice do Platform Explorer"
+
+msgid "Not sent to Core yet"
+msgstr "Ainda não enviada ao Core"
 
 msgid "Not valid"
 msgstr "Inválido"
@@ -393,6 +425,9 @@ msgstr "Nota"
 msgctxt "list of blocks"
 msgid "Oldest first"
 msgstr "Mais antigos primeiro"
+
+msgid "On Core"
+msgstr "No Core"
 
 msgid "Only an index knows which block holds a height."
 msgstr "Só um índice sabe qual bloco tem uma determinada altura."
@@ -431,6 +466,9 @@ msgstr "Saldo do proprietário depois"
 #. placeholder {0}: search.owner.slice(0, 8)
 msgid "Owner: {0}…"
 msgstr "Proprietário: {0}…"
+
+msgid "Paid to"
+msgstr "Pago a"
 
 msgid "Pays out to"
 msgstr "Paga para"
@@ -487,6 +525,9 @@ msgstr "Transições de estado da Platform"
 msgid "Poll"
 msgstr "Votação"
 
+msgid "Pooled"
+msgstr "Em pool"
+
 msgctxt "withdrawal pooling"
 msgid "Pooling"
 msgstr "Agrupamento"
@@ -516,6 +557,10 @@ msgstr "Chave pública"
 
 msgid "Purpose"
 msgstr "Finalidade"
+
+msgctxt "withdrawal status"
+msgid "Queued"
+msgstr "Em fila"
 
 msgid "Quorum"
 msgstr "Quórum"
@@ -619,6 +664,9 @@ msgstr "Isso não é um hash de transição de estado."
 msgid "That isn’t an identity ID: it is 43 or 44 base58 characters."
 msgstr "Isto não é um ID de identidade: tem 43 ou 44 caracteres base58."
 
+msgid "The Core transaction that pays this withdrawal out."
+msgstr "A transação do Core que paga este saque."
+
 msgid "The identity's withdrawal address"
 msgstr "O endereço de levantamento da identidade"
 
@@ -695,6 +743,15 @@ msgstr "O que um nó ainda pode responder"
 
 msgid "What it does"
 msgstr "O que faz"
+
+msgid "Withdrawal"
+msgstr "Saque"
+
+msgid "Withdrawal document"
+msgstr "Documento de saque"
+
+msgid "Withdrawal index"
+msgstr "Índice de levantamento"
 
 msgid "Yes"
 msgstr "Sim"

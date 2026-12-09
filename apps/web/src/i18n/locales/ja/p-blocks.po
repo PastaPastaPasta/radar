@@ -32,6 +32,9 @@ msgstr "16進数64文字"
 msgid "A batch type shows batches only."
 msgstr "バッチの種類を選ぶとバッチのみ表示されます。"
 
+msgid "A node confirms it"
+msgstr "ノードが確認済み"
+
 msgid "A node reports whether a transition executed, and its error if it failed."
 msgstr "ノードは、トランジションが実行されたかどうかと、失敗した場合はそのエラーを返します。"
 
@@ -131,6 +134,9 @@ msgstr "ブロックのバージョン"
 msgid "BLS12-381"
 msgstr "BLS12-381"
 
+msgid "Broadcast"
+msgstr "ブロードキャスト"
+
 msgid "ChainLock"
 msgstr "ChainLock"
 
@@ -143,6 +149,9 @@ msgstr "選択"
 msgid "Clear"
 msgstr "クリア"
 
+msgid "Complete"
+msgstr "完了"
+
 msgid "Contract"
 msgstr "コントラクト"
 
@@ -152,11 +161,17 @@ msgstr "送信されたコントラクト"
 msgid "Contract nonce"
 msgstr "コントラクトのノンス"
 
+msgid "Core block"
+msgstr "Core ブロック"
+
 msgid "Core block hash"
 msgstr "Core ブロックハッシュ"
 
 msgid "Core fee per byte"
 msgstr "1バイトあたりの Core 手数料"
+
+msgid "Core transaction"
+msgstr "Core トランザクション"
 
 msgid "Created at Core block"
 msgstr "作成された Core ブロック"
@@ -237,6 +252,9 @@ msgstr "エボノード"
 
 msgid "Executed"
 msgstr "実行済み"
+
+msgid "Expired (refunded)"
+msgstr "期限切れ（返金済み）"
 
 msgid "Failed"
 msgstr "失敗"
@@ -344,6 +362,9 @@ msgstr "検索"
 msgid "Look up a block by its height"
 msgstr "高さでブロックを検索"
 
+msgid "Looking for it on Core…"
+msgstr "Core で検索中…"
+
 msgid "Master"
 msgstr "マスター"
 
@@ -378,11 +399,22 @@ msgstr "これらのフィルターに一致するステートトランジショ
 msgid "Nonce"
 msgstr "ノンス"
 
+msgid "None: Core never mined it, and the credits went back to the identity."
+msgstr "なし: Core でマイニングされず、クレジットはアイデンティティに戻りました。"
+
 msgid "None: direct purchase is turned off"
 msgstr "なし：直接購入はオフです"
 
+#. placeholder {0}: formatInt(BLOCKS_SEARCHED)
+#. placeholder {1}: formatInt(signed)
+msgid "Not found in the {0} Core blocks after block {1}, where it was signed."
+msgstr "署名されたブロック {1} 以降の Core の {0} ブロックには見つかりません。"
+
 msgid "Not in Platform Explorer's index"
 msgstr "Platform Explorer のインデックスにありません"
+
+msgid "Not sent to Core yet"
+msgstr "まだ Core に送信されていません"
 
 msgid "Not valid"
 msgstr "無効"
@@ -393,6 +425,9 @@ msgstr "メモ"
 msgctxt "list of blocks"
 msgid "Oldest first"
 msgstr "古い順"
+
+msgid "On Core"
+msgstr "Core 側"
 
 msgid "Only an index knows which block holds a height."
 msgstr "どのブロックがその高さかを知っているのはインデックスだけです。"
@@ -431,6 +466,9 @@ msgstr "実行後のオーナー残高"
 #. placeholder {0}: search.owner.slice(0, 8)
 msgid "Owner: {0}…"
 msgstr "オーナー: {0}…"
+
+msgid "Paid to"
+msgstr "支払先"
 
 msgid "Pays out to"
 msgstr "支払先"
@@ -487,6 +525,9 @@ msgstr "Platform のステートトランジション"
 msgid "Poll"
 msgstr "投票"
 
+msgid "Pooled"
+msgstr "合算"
+
 msgctxt "withdrawal pooling"
 msgid "Pooling"
 msgstr "プーリング"
@@ -516,6 +557,10 @@ msgstr "公開鍵"
 
 msgid "Purpose"
 msgstr "用途"
+
+msgctxt "withdrawal status"
+msgid "Queued"
+msgstr "待機中"
 
 msgid "Quorum"
 msgstr "クォーラム"
@@ -619,6 +664,9 @@ msgstr "ステートトランジションのハッシュではありません。
 msgid "That isn’t an identity ID: it is 43 or 44 base58 characters."
 msgstr "アイデンティティ ID ではありません。base58 の 43 または 44 文字です。"
 
+msgid "The Core transaction that pays this withdrawal out."
+msgstr "この出金を支払う Core トランザクション。"
+
 msgid "The identity's withdrawal address"
 msgstr "アイデンティティの出金アドレス"
 
@@ -695,6 +743,15 @@ msgstr "ノードがまだ答えられること"
 
 msgid "What it does"
 msgstr "その内容"
+
+msgid "Withdrawal"
+msgstr "出金"
+
+msgid "Withdrawal document"
+msgstr "出金ドキュメント"
+
+msgid "Withdrawal index"
+msgstr "出金インデックス"
 
 msgid "Yes"
 msgstr "はい"

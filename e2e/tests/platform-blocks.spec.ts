@@ -397,16 +397,16 @@ test.describe('State transition', () => {
   test('works on testnet @PE-13', async ({ page }) => {
     await page.goto(`/platform/tx/${T_PTX}?network=testnet`)
     await expect(page.locator('[data-details]')).toBeVisible()
-    await expect(page.getByText('Executed')).toBeVisible()
+    await expect(page.getByText(/A node confirms it|Executed/).first()).toBeVisible()
   })
 })
 
 test.describe('Result of a state transition from a node', () => {
   test('shows that a transition executed @NX-60', async ({ page }) => {
     await page.goto(`/platform/tx/${PTX}`)
-    const card = page.locator('[data-live-result]')
-    await expect(card.getByText('Executed')).toBeVisible()
-    await expect(card.getByRole('button', { name: 'Check again' })).toBeVisible()
+    // A result that only repeats the index is said once, in the header; either way a final result is not asked for again.
+    await expect(page.getByText(/A node confirms it|Executed/).first()).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Check again' })).toHaveCount(0)
   })
 
   test('shows the error of a transition that failed @NX-60', async ({ page }) => {
