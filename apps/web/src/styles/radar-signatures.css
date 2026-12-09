@@ -1126,3 +1126,57 @@
   background: var(--dh-warn-soft);
   color: var(--dh-warn);
 }
+
+/* a record's actions are one row of controls of one height */
+.rx-rec__actions {
+  align-items: center;
+}
+.rx-rec__actions > :is(.dh-btn, .rx-out) {
+  height: var(--dh-ctl-h);
+  font-size: var(--dh-fs-ui);
+}
+.rx-rec__actions > .dh-btn {
+  min-width: var(--dh-ctl-h);
+  padding-inline: 12px;
+}
+
+/* One or two headline figures do not earn a strip of their own: on a wide screen they stand at the header's right,
+   under the actions, and the header is one block. Three or more keep the strip. */
+@media (min-width: 1024px) {
+  .rx-page__band > .dh-container:has(> .rx-kpis):not(:has(> .rx-kpis > :nth-child(3))) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: repeat(4, auto) 1fr;
+    gap: 6px 18px;
+    align-items: start;
+  }
+  .rx-page__band > .dh-container:has(> .rx-kpis):not(:has(> .rx-kpis > :nth-child(3))) > .rx-rec {
+    display: contents;
+  }
+  .rx-page__band
+    > .dh-container:has(> .rx-kpis):not(:has(> .rx-kpis > :nth-child(3)))
+    :is(.rx-rec__meta, .rx-rec__also, .rx-rec__src) {
+    grid-column: 2;
+  }
+  .rx-page__band > .dh-container:not(:has(> .rx-kpis > :nth-child(3))) > .rx-kpis {
+    grid-column: 3;
+    grid-row: 3 / -1;
+    align-self: start;
+    justify-self: end;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0 28px;
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+  }
+  .rx-page__band > .dh-container:not(:has(> .rx-kpis > :nth-child(3))) > .rx-kpis > .rx-stat {
+    min-width: 120px;
+    padding-right: 0;
+  }
+  .rx-page__band
+    > .dh-container:not(:has(> .rx-kpis > :nth-child(3)))
+    > .rx-kpis
+    :is(.rx-stat__value, .rx-stat__note) {
+    white-space: nowrap;
+  }
+}
