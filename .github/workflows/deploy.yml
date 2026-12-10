@@ -40,7 +40,31 @@ jobs:
     timeout-minutes: 20
     environment: ${{ inputs.target || 'production' }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Verify commit is still tip of main
+        id: check-tip
+        if: github.event_name == 'workflow_run'
+        env:
+          DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          line="$(git ls-remote origin refs/heads/main)"
+          tip="${line%%[[:space:]]*}"
+          if [ -z "$tip" ]; then
+            echo "::error::Could not resolve refs/heads/main from origin"
+            exit 1
+          fi
+          if [ "$DEPLOY_SHA" != "$tip" ]; then
+            echo "::notice::Skipping deploy: ${DEPLOY_SHA} is no longer the tip of main (${tip})"
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Verify Cloudflare deploy secrets
+        if: steps.check-tip.outputs.stale != 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -53,25 +77,30 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
-
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: steps.check-tip.outputs.stale != 'true'
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.check-tip.outputs.stale != 'true'
         with:
           node-version-file: .nvmrc
           cache: pnpm
 
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @radar/edge typecheck
-      - run: pnpm --filter @radar/edge test
-      - run: pnpm build
-      - run: pnpm size
-      - run: pnpm check:bundle
+      - if: steps.check-tip.outputs.stale != 'true'
+        run: pnpm install --frozen-lockfile
+      - if: steps.check-tip.outputs.stale != 'true'
+        run: pnpm --filter @radar/edge typecheck
+      - if: steps.check-tip.outputs.stale != 'true'
+        run: pnpm --filter @radar/edge test
+      - if: steps.check-tip.outputs.stale != 'true'
+        run: pnpm build
+      - if: steps.check-tip.outputs.stale != 'true'
+        run: pnpm size
+      - if: steps.check-tip.outputs.stale != 'true'
+        run: pnpm check:bundle
 
       - name: Deploy radar-web to Cloudflare Workers
+        if: steps.check-tip.outputs.stale != 'true'
         working-directory: workers/edge
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -86,6 +115,7 @@ jobs:
           fi
 
       - name: Verify deployed build is live
+        if: steps.check-tip.outputs.stale != 'true'
         env:
           DEPLOY_TARGET: ${{ inputs.target || 'production' }}
         run: |
