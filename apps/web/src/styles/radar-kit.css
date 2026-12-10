@@ -1041,6 +1041,7 @@ button.rx-srcline:hover {
 
 /* Infinite lists: the sentinel loads more as it nears the viewport and says so in a live region. */
 .rx-sentinel {
+  position: relative;
   display: flex;
   flex: 1 1 auto;
   align-items: center;
