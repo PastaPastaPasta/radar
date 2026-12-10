@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react/macro'
 import { useQuery } from '@tanstack/react-query'
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { stampOf } from '@/data/envelope'
 import { useDecentralizedOnly } from '@/data/health'
 import { radarQueries } from '@/data/radar/queries'
@@ -9,9 +9,14 @@ import { useNetwork } from '@/features/entity'
 import { formatInt } from '@/lib/format'
 import { isDevnet } from '@/lib/network'
 import { SourceLine } from '@/ui'
+import { deferred } from '@/ui/deferred'
 import { projectWorld as project, useWorldLand as useLand, WORLD_FOCUS } from '@/ui/world-map'
 
 type Point = RadarGeo['points'][number]
+
+const HomePings = deferred(() => import('./HomePings').then((m) => m.HomePings))
+/** The pings read Radar's whole masternode list: they wait until the page's own reads are under way. */
+const PINGS_AFTER_MS = 2500
 
 function radius(n: number): number {
   return 1.6 + Math.sqrt(n) * 0.9
@@ -23,13 +28,25 @@ function place(p: Point): string {
   return [p.city, p.country].filter(Boolean).join(', ')
 }
 
-/** The home hero's world map: one disc per city the crawl found masternodes in, sized by how many. */
+/**
+ * The home hero's world map: one disc per city the crawl found masternodes in, sized by how many, and a ping at the
+ * city of the masternode each new block pays.
+ */
 export function HomeMap() {
   const { t } = useLingui()
   const net = useNetwork()
   const off = useDecentralizedOnly()
   const geo = useQuery({ ...radarQueries.geo(net), enabled: !isDevnet(net) && !off })
   const land = useLand()
+  const [pings, setPings] = useState(false)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setPings(true)
+    }, PINGS_AFTER_MS)
+    return () => {
+      clearTimeout(timer)
+    }
+  }, [])
   const points = useMemo(
     () =>
       (geo.data?.data.points ?? []).filter((p) => p.nodes > 0).sort((a, b) => b.nodes - a.nodes),
@@ -90,6 +107,7 @@ export function HomeMap() {
             )
           })}
         </g>
+        {pings && points.length > 0 ? <HomePings /> : null}
       </svg>
       {points.length > 0 ? (
         <>

@@ -312,6 +312,38 @@
   stroke-opacity: 0.45;
   stroke-width: 0.9;
 }
+/* a block was just mined: two rings leave the city of the masternode it paid, and fade */
+.rx-map__ping circle {
+  fill: none;
+  stroke: color-mix(in srgb, var(--rx-core-line) 70%, var(--dh-ink));
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+  transform-origin: 0 0;
+  opacity: 0;
+  animation: rx-map-ping 2.4s cubic-bezier(0.15, 0.6, 0.3, 1) forwards;
+  pointer-events: none;
+}
+.rx-map__ping circle + circle {
+  animation-delay: 0.6s;
+}
+@keyframes rx-map-ping {
+  from {
+    transform: scale(4);
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(50);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rx-map__ping {
+    display: none;
+  }
+}
 .rx-maplegend {
   position: relative;
   display: flex;
