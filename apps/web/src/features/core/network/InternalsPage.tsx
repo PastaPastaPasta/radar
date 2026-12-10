@@ -1,9 +1,10 @@
 import { useLingui } from '@lingui/react/macro'
 import { PageFrame } from '@/features/entity'
 import { HyphenGate, StaleIndexNotice } from '../hy-shared/HyphenGate'
+import type { Range } from '../charts/ranges'
 import { NetworkInternals } from './NetworkInternals'
 
-export function InternalsPage() {
+export function InternalsPage({ range }: { range?: Range | undefined }) {
   const { t } = useLingui()
   return (
     <PageFrame
@@ -13,7 +14,7 @@ export function InternalsPage() {
     >
       <HyphenGate unavailable={t`Network internals need an indexer`}>
         <StaleIndexNotice />
-        <NetworkInternals />
+        <NetworkInternals range={range} />
       </HyphenGate>
     </PageFrame>
   )
