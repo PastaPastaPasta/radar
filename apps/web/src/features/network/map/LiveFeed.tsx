@@ -123,7 +123,9 @@ function FeedRow({
       >
         <span className="rx-feed__where">
           {f ? <span aria-hidden="true">{f} </span> : null}
-          {sameCity ? (where ?? t`No location`) : t`Several cities`}
+          <span className="rx-feed__place">
+            {sameCity ? (where ?? t`No location`) : t`Several cities`}
+          </span>
           {row.type === 'evo' && p.kind === 'one' ? <Badge tone="info">{t`Evo`}</Badge> : null}
         </span>
         <span className="rx-feed__who">

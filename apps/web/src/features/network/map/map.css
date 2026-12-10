@@ -600,6 +600,13 @@
   min-width: 0;
   font-weight: 560;
   white-space: nowrap;
+}
+.rx-feed__where > * {
+  flex: none;
+}
+.rx-feed__where > .rx-feed__place {
+  flex: 0 1 auto;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
