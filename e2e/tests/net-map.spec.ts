@@ -221,6 +221,11 @@ test.describe('The map', () => {
     await page.mouse.wheel(0, 400)
     await expect.poll(() => rows.count(), { timeout: 15_000 }).toBeGreaterThan(first)
     await expect(page.getByRole('button', { name: /Show all/ })).toHaveCount(0)
+    const pastTheFrame = await page.evaluate(() => {
+      const frame = document.querySelector('.rx-app')?.getBoundingClientRect().height ?? 0
+      return Math.round(document.documentElement.scrollHeight - frame)
+    })
+    expect(pastTheFrame, 'page height past the end of the frame, in px').toBeLessThanOrEqual(1)
   })
 
   test('fits a phone: one column, no sheet and no sideways scroll @RA-52', async ({
