@@ -108,7 +108,7 @@ describe('Status page', () => {
     )
     const card = document.querySelector<HTMLElement>('#core')!
     expect(card.querySelector('[data-claim]')).toBeNull()
-    expect(within(card).getByText('ChainLocked block hash')).toBeInTheDocument()
+    expect(within(card).getByText('Best ChainLock block hash')).toBeInTheDocument()
   })
 
   it("names the Core summary's source once, not once per figure @IN-09", async () => {

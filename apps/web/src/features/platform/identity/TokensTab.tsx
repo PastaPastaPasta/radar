@@ -177,9 +177,14 @@ export function TokensTab({ id, tokens }: IdentityTabProps & { tokens: string[] 
   )
 
   const indexedRows = indexed.data?.data.items ?? []
-  // A well-known token is listed once its balance is known and is not zero; one the reader named is always listed.
+  // A well-known token is listed once its balance is known and is not zero, or when its balance could not be read;
+  // one the reader named is always listed.
   const held = rows.filter(
-    (r, i) => r.added || tokens.includes(r.id) || (balances[i]?.data?.data ?? 0n) > 0n,
+    (r, i) =>
+      r.added ||
+      tokens.includes(r.id) ||
+      balances[i]?.isError === true ||
+      (balances[i]?.data?.data ?? 0n) > 0n,
   )
   const checking = held.length === 0 && balances.some((b) => b.isPending)
   return (

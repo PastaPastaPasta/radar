@@ -651,7 +651,7 @@ msgstr "Подробиці"
 msgid "Difficulty"
 msgstr "Складність"
 
-#. placeholder {0}: formatInt(HISTORY.blocks)
+#. placeholder {0}: formatInt(span.blocks)
 msgid "Difficulty over the last {0} blocks"
 msgstr "Складність за останні {0} блоків"
 
@@ -841,7 +841,7 @@ msgstr "Група"
 msgid "Hash rate"
 msgstr "Хешрейт"
 
-#. placeholder {0}: formatInt(HISTORY.blocks)
+#. placeholder {0}: formatInt(span.blocks)
 msgid "Hash rate over the last {0} blocks"
 msgstr "Хешрейт за останні {0} блоків"
 
@@ -984,7 +984,7 @@ msgstr "Найбільші баланси"
 msgid "Last"
 msgstr "Остання"
 
-#. placeholder {0}: formatInt(HISTORY.blocks)
+#. placeholder {0}: formatInt(span.blocks)
 msgid "Last {0} blocks"
 msgstr "Останні {0} блоків"
 
@@ -1548,7 +1548,7 @@ msgstr "Джерела"
 msgid "Spendable outputs"
 msgstr "Виходи, доступні для витрат"
 
-#. placeholder {0}: formatInt(HISTORY.blocks)
+#. placeholder {0}: formatInt(span.blocks)
 msgid "Spendable outputs over the last {0} blocks"
 msgstr "Виходи, доступні для витрат, за останні {0} блоків"
 
@@ -1837,9 +1837,9 @@ msgstr "Транзакція"
 msgid "Transaction velocity"
 msgstr "Швидкість транзакцій"
 
-#. placeholder {0}: formatInt(HISTORY.blocks)
+#. placeholder {0}: formatInt(span.blocks)
 msgid "Transaction velocity and metrics history cover the last {0} blocks."
-msgstr "Швидкість транзакцій та історія метрик охоплюють останні {0} блоків."
+msgstr "Швидкість транзакцій та історія метрик охоплюють останні блоки ({0})."
 
 msgid "Transactions"
 msgstr "Транзакції"
@@ -1850,7 +1850,7 @@ msgstr "Транзакції цієї адреси, спочатку нові"
 msgid "Transactions per block"
 msgstr "Транзакцій на блок"
 
-#. placeholder {0}: formatInt(HISTORY.blocks)
+#. placeholder {0}: formatInt(span.blocks)
 msgid "Transactions per bucket over the last {0} blocks"
 msgstr "Транзакцій на інтервал за останні {0} блоків"
 

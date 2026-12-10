@@ -79,7 +79,7 @@ export function CoreCard({ tip, chainLock, chain }: CoreCardProps) {
             value: tip.data ? <Hash value={tip.data.data.hash} /> : missing(tip),
           },
           {
-            label: t`ChainLocked block hash`,
+            label: t`Best ChainLock block hash`,
             value: chainLock.data ? <Hash value={chainLock.data.data.hash} /> : missing(chainLock),
           },
           {

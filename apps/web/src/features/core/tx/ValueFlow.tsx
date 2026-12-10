@@ -136,14 +136,16 @@ export function ValueFlow({
           {outs.map((n) => (
             <li key={n.key}>
               <span className="rx-sw" style={{ ['--c' as string]: swatch(n.kind) }} />
-              {n.address ? (
-                <span>
+              <span>
+                {n.address ? (
                   <Entity kind="address" id={n.address} label={shortAddress(n.address)} />
-                  {n.kind === 'change' ? ` · ${t`change`}` : null}
-                </span>
-              ) : (
-                <span>{n.kind === 'fee' ? t`Fee` : n.label}</span>
-              )}
+                ) : n.kind === 'fee' ? (
+                  t`Fee`
+                ) : (
+                  n.label
+                )}
+                {n.kind === 'change' ? ` · ${t`change`}` : null}
+              </span>
               <b>{n.kind === 'fee' ? t`${formatInt(n.value)} duffs` : text(n.value)}</b>
             </li>
           ))}
