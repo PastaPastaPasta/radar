@@ -640,6 +640,9 @@ export function PlaceMap({
                   onPointerEnter={() => {
                     setHover(c.id)
                   }}
+                  onPointerLeave={() => {
+                    setHover((was) => (was === c.id ? undefined : was))
+                  }}
                   onClick={() => {
                     if (single) onSelect(c.id)
                     else splitUp(c)

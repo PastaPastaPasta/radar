@@ -373,6 +373,26 @@ test.describe('The map', () => {
     await expect(page.locator('.rx-pmap__names text').first()).toBeVisible()
   })
 
+  test('names a marker under the pointer, and stops when the pointer leaves it @RA-50', async ({
+    page,
+  }, info) => {
+    test.skip(isPhone(info), 'desktop only')
+    await openMap(page)
+    await page.getByRole('button', { name: 'Hide the panel' }).click()
+    const disc = page.locator('[data-cluster]:not([data-place])').first().locator('.rx-pmap__disc')
+    const tip = page.locator('.rx-pmap__tip')
+    // The map glides to its new fit when the panel folds: the marker is found again until it holds still.
+    await expect(async () => {
+      const box = (await disc.boundingBox())!
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+      await expect(tip).toContainText(/\d+ masternodes in \d+ cities/, { timeout: 1_000 })
+    }).toPass({ timeout: 15_000 })
+    await expect(tip).toContainText('Largest: ')
+    const box = (await disc.boundingBox())!
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height + 60)
+    await expect(tip).toHaveCount(0)
+  })
+
   test('rings nothing for the newest block: the pings are the home map’s @RA-50', async ({
     page,
   }) => {
