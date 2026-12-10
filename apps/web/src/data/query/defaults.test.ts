@@ -33,14 +33,19 @@ describe('retry policy', () => {
     expect(retryDelay(0, err('network'))).toBe(1000)
     expect(retryDelay(1, err('network'))).toBe(2000)
     expect(retryDelay(2, err('network'))).toBe(4000)
+    expect(retryDelay(0, err('rate-limited'))).toBe(2000)
+    expect(retryDelay(1, err('rate-limited'))).toBe(4000)
+    expect(retryDelay(2, err('rate-limited'))).toBe(8000)
     expect(retryDelay(0, err('rate-limited', { retryAfterMs: 7000 }))).toBe(7000)
   })
 
-  it('stops after two retries', () => {
+  it('stops after two retries (three for rate limits)', () => {
     const retry = queryDefaults.queries?.retry as (n: number, e: unknown) => boolean
     expect(retry(0, err('network'))).toBe(true)
     expect(retry(1, err('network'))).toBe(true)
     expect(retry(2, err('network'))).toBe(false)
+    expect(retry(2, err('rate-limited'))).toBe(true)
+    expect(retry(3, err('rate-limited'))).toBe(false)
   })
 
   it('turns focus refetching off globally and never polls hidden tabs', () => {

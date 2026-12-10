@@ -59,7 +59,7 @@ before(async () => {
     ],
     compatibilityDate: '2026-08-01',
     // The production budget (300 ms) is shorter than one Miniflare round trip on a loaded machine.
-    bindings: { FIRST_DATA_BUDGET_MS: String(BUDGET_MS) },
+    bindings: { FIRST_DATA_BUDGET_MS: String(BUDGET_MS), PE_RATE_LIMIT_RETRY_MS: '25' },
     assets: {
       directory: path.join(root, 'test/site'),
       binding: 'ASSETS',
@@ -945,6 +945,62 @@ describe('sources batch', () => {
     assert.equal((await get('/x/batch')).status, 400)
     assert.equal((await batch(Array.from({ length: 17 }, () => 'radar/status'))).status, 400)
     assert.equal((await get('/x/batch?r=radar%2Fstatus', { method: 'POST' })).status, 405)
+  })
+
+  it('paces Platform Explorer reads per network without throttling other sources', async () => {
+    let peInFlight = 0
+    let pePeak = 0
+    reset(async (req) => {
+      const u = new URL(req.url)
+      if (u.host === 'api.pe.dashhq.org') {
+        peInFlight++
+        pePeak = Math.max(pePeak, peInFlight)
+        await new Promise((r) => setTimeout(r, 20))
+        peInFlight--
+      }
+      return Response.json({ path: u.pathname + u.search })
+    })
+    const reads = [
+      ...Array.from({ length: 8 }, (_, i) => `pe/mainnet/validators?page=${i + 1}&limit=1`),
+      'pe/testnet/status',
+      'radar/status',
+    ]
+    const out = await results(await batch(reads))
+    assert.equal(out.length, reads.length)
+    assert.ok(out.every((r) => r.status === 200))
+    assert.ok(pePeak <= 3, `expected at most 3 concurrent PE mainnet reads, saw ${pePeak}`)
+    assert.equal(pePeak, 3)
+  })
+
+  it('retries a rate-limited Platform Explorer batch read once after backing off', async () => {
+    const attempts = new Map()
+    reset((req) => {
+      const u = new URL(req.url)
+      const n = (attempts.get(u.pathname + u.search) ?? 0) + 1
+      attempts.set(u.pathname + u.search, n)
+      if (u.pathname === '/validators' && n === 1) {
+        return Response.json({ error: 'rate limited' }, { status: 500 })
+      }
+      if (u.pathname === '/identities' && n <= 2) {
+        return Response.json({ error: 'rate limited' }, { status: 500 })
+      }
+      if (u.pathname === '/blocks') {
+        return Response.json({ error: 'boom' }, { status: 500 })
+      }
+      return Response.json({ ok: true, attempt: n })
+    })
+    const [val, ids, blk] = await results(
+      await batch([
+        'pe/mainnet/validators?isActive=true&limit=100',
+        'pe/mainnet/identities?limit=10',
+        'pe/mainnet/blocks?limit=5',
+      ]),
+    )
+    assert.deepEqual(val, { status: 200, body: { ok: true, attempt: 2 }, headers: {} })
+    assert.deepEqual(ids, { status: 500, body: { error: 'rate limited' }, headers: {} })
+    assert.equal(attempts.get('/identities?limit=10'), 2)
+    assert.deepEqual(blk, { status: 500, body: { error: 'boom' }, headers: {} })
+    assert.equal(attempts.get('/blocks?limit=5'), 1)
   })
 })
 

@@ -6,6 +6,9 @@ import { formatInt } from '@/lib/format'
 import { Card, KeyValue, Stat, Stats, queryView, stampsOf } from '@/ui'
 
 const ONE = { limit: 1 } as const
+/** Same query as `Leaderboards`'s current validator set, so `/platform` reads active validators once. */
+const ACTIVE_SET = { isActive: true, limit: 100 } as const
+const SETTLED_MS = 5 * 60_000
 
 /**
  * PE-06: how many validators there are in each state, and the newest block Platform Explorer has indexed: who
@@ -14,15 +17,10 @@ const ONE = { limit: 1 } as const
 export function Validators({ active }: { active: boolean }) {
   const { t } = useLingui()
   const net = useNetwork()
-  const total = useQuery({ ...peQueries.validators(net, ONE), enabled: active })
-  const live = useQuery({
-    ...peQueries.validators(net, { ...ONE, isActive: true }),
-    enabled: active,
-  })
-  const banned = useQuery({
-    ...peQueries.validators(net, { ...ONE, isBanned: true }),
-    enabled: active,
-  })
+  const settled = { enabled: active, staleTime: SETTLED_MS, refetchOnWindowFocus: false }
+  const total = useQuery({ ...peQueries.validators(net, ONE), ...settled })
+  const live = useQuery({ ...peQueries.validators(net, ACTIVE_SET), ...settled })
+  const banned = useQuery({ ...peQueries.validators(net, { ...ONE, isBanned: true }), ...settled })
   const latest = useQuery({ ...peQueries.latestBlocks(net, 5), enabled: active })
 
   const all = total.data?.data.total

@@ -79,6 +79,14 @@ describe('fetchSourced', () => {
     expect(e).toMatchObject({ kind: 'rate-limited', status: 429, retryAfterMs: 7000 })
   })
 
+  it('maps 5xx with a rate-limit body (Platform Explorer) to rate-limited', async () => {
+    server.use(http.get(URL_, () => HttpResponse.json({ error: 'rate limited' }, { status: 500 })))
+    const e = await failure(call())
+    expect(e).toMatchObject({ kind: 'rate-limited', status: 500 })
+    expect(e.message).toContain('rate limited')
+    expect(healthRegistry.get('mainnet', 'pe').lastError).toMatchObject({ kind: 'rate-limited' })
+  })
+
   it('maps 5xx to http with the server message and records the failure', async () => {
     server.use(
       http.get(URL_, () =>
