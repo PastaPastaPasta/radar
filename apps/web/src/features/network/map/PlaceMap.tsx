@@ -1,9 +1,8 @@
+import { plural } from '@lingui/core/macro'
 import { useLingui } from '@lingui/react/macro'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { formatInt } from '@/lib/format'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { SegFilter } from '@/ui'
 import {
-  fitBox,
   projectWorld,
   useWorldLand,
   WORLD_FOCUS,
@@ -11,18 +10,34 @@ import {
   WORLD_WIDTH,
   type ViewBox,
 } from '@/ui/world-map'
-import { discPx, placeLabels, smallestToScale, type Place } from './map-model'
-import { inBox, regionBox, REGIONS, type Region } from './regions'
+import {
+  clusterPlaces,
+  levelScale,
+  markerCount,
+  markerPx,
+  splitScale,
+  zoomLevel,
+  type Cluster,
+} from './clusters'
+import { graticule } from './graticule'
+import { placeLabels, type Place } from './map-model'
+import { regionBounds, REGIONS, type Region } from './regions'
+
+/** How much of each edge of the frame something else covers, in pixels. */
+export interface Insets {
+  top: number
+  right: number
+  bottom: number
+  left: number
+}
 
 export interface PlaceMapProps {
   places: readonly Place[]
   region: Region
   onRegion: (region: Region) => void
   selected: string | undefined
-  /** Where the masternode the address names is, ringed: on its city's disc when it is counted, or on its own spot. */
+  /** Where the masternode the address names is, ringed: on its city's marker when it is counted, or on its own spot. */
   marked: { lon: number; lat: number; place: string | undefined } | undefined
-  /** The masternode the newest block paid: a ring that pulses once on its city (or its own spot), per block. */
-  flash?: { lon: number; lat: number; place: string | undefined; key: number } | undefined
   onSelect: (id: string) => void
   placeName: (p: Place) => string
   /** "671 masternodes". */
@@ -30,30 +45,40 @@ export interface PlaceMapProps {
   share: (n: number) => string
   /** One sentence for screen readers: what the map shows. */
   summary: string
-  /** Most labels to draw on a wide map. */
+  /** Most names to set beside markers when the whole world shows; more are set as the map comes closer. */
   labels: number
+  /** What lies over the frame's edges: the world is fitted into what is left. */
+  insets: Insets
+  /** The same with every panel counted, for bringing a picked place into the open. */
+  clear?: Insets
+  /** A plain wheel zooms, as it does when the map is the page; otherwise it takes Ctrl or ⌘ and the page scrolls. */
+  wheelZooms: boolean
 }
 
 /** Before the map is measured, as large as it is on a desktop. */
-const GUESS = { w: 900, h: 560 }
+const GUESS = { w: 1200, h: 800 }
 
-/** The ring round a masternode that no counted disc stands for: its own spot. */
 const MIN_RING_PX = 3
-
-/** How far in the map goes: this many times the whole world's width. */
-const MAX_ZOOM = 16
-
-/** Discs grow with the zoom, but slower than the land, so cities part as the map comes closer. */
-const DISC_GROWTH = 0.38
-
+const HALO_PX = 3
+const GAP_PX = 3
 const DRAG_PX = 5
+const COUNT_FROM_PX = 10
 
-/** The size key shows three counts, the largest one whose disc still fits the key. */
-const KEY_STEPS = [500, 100, 10, 5, 2, 1]
-const KEY_MAX_PX = 17
+/** Dots take names once the map is this many times closer than the whole world; circles take them at any zoom. */
+const DOT_NAMES_FROM = 3
+/** With a panel over the left edge, the empty Pacific west of the Americas may lie under it. */
+const PANEL_FROM_PX = 200
+const WORLD_PAST_PACIFIC: ViewBox = {
+  ...WORLD_FOCUS,
+  x: 118,
+  w: WORLD_FOCUS.x + WORLD_FOCUS.w - 118,
+}
+/** The closest the map comes when no two places need more: this many times the whole world's scale. */
+const MIN_DEPTH = 16
+/** Past the scale that parts the last two places, so its zoom level parts them too. */
+const SPLIT_MARGIN = 1.2
 
-/** The region tabs lie over the map's top edge: no label is set under them. */
-const TOOLS_PX = 52
+const outerPx = (n: number): number => markerPx(n) + (n > 1 ? HALO_PX : 1)
 
 interface Size {
   w: number
@@ -62,9 +87,8 @@ interface Size {
 
 function useSize(ref: React.RefObject<Element | null>): Size {
   const [size, setSize] = useState<Size>(() => {
-    if (typeof window === 'undefined' || window.innerWidth > 640) return GUESS
-    const w = Math.max(280, window.innerWidth - 32)
-    return { w, h: Math.max(300, w * 0.78) }
+    if (typeof window === 'undefined' || window.innerWidth >= 860) return GUESS
+    return { w: Math.max(280, window.innerWidth), h: Math.max(300, window.innerHeight * 0.46) }
   })
   useEffect(() => {
     const el = ref.current
@@ -91,14 +115,41 @@ function useSize(ref: React.RefObject<Element | null>): Size {
 const reducedMotion = (): boolean =>
   typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** A view the map allows: no further out than the world, no closer than the deepest zoom, its centre on the world. */
-function allowed(view: ViewBox, aspect: number): ViewBox {
-  const widest = fitBox(WORLD_FOCUS, aspect).w
-  const w = Math.min(Math.max(view.w, WORLD_WIDTH / MAX_ZOOM), widest)
-  const h = w / aspect
-  const cx = Math.min(Math.max(view.x + view.w / 2, 0), WORLD_WIDTH)
-  const cy = Math.min(Math.max(view.y + view.h / 2, 0), WORLD_HEIGHT)
-  return { x: cx - w / 2, y: cy - h / 2, w, h }
+const open = (size: Size, pad: Insets): Size => ({
+  w: Math.max(80, size.w - pad.left - pad.right),
+  h: Math.max(80, size.h - pad.top - pad.bottom),
+})
+
+/** The view of the whole frame that shows `box` as large as the uncovered part of the frame allows, centred in it. */
+function fitInto(box: ViewBox, size: Size, pad: Insets): ViewBox {
+  const free = open(size, pad)
+  const scale = Math.min(free.w / box.w, free.h / box.h)
+  return {
+    x: box.x + box.w / 2 - (pad.left + free.w / 2) / scale,
+    y: box.y + box.h / 2 - (pad.top + free.h / 2) / scale,
+    w: size.w / scale,
+    h: size.h / scale,
+  }
+}
+
+interface Frame {
+  size: Size
+  pad: Insets
+  /** The deepest zoom, in pixels per map unit. */
+  maxScale: number
+}
+
+/** A view the map allows: no further out than the world, no closer than the deepest zoom, the open part on the world. */
+function allowed(view: ViewBox, { size, pad, maxScale }: Frame): ViewBox {
+  const widest = fitInto(WORLD_FOCUS, size, pad).w
+  const w = Math.min(Math.max(view.w, size.w / maxScale), widest)
+  const h = (w * size.h) / size.w
+  const free = open(size, pad)
+  const fx = (pad.left + free.w / 2) / size.w
+  const fy = (pad.top + free.h / 2) / size.h
+  const cx = Math.min(Math.max(view.x + fx * view.w, 0), WORLD_WIDTH)
+  const cy = Math.min(Math.max(view.y + fy * view.h, 0), WORLD_HEIGHT)
+  return { x: cx - fx * w, y: cy - fy * h, w, h }
 }
 
 interface Gesture {
@@ -111,9 +162,26 @@ interface Gesture {
   moved: boolean
 }
 
+function labelWidth(text: string, font: number): number {
+  let units = 0
+  for (const ch of text) {
+    if (ch === ' ' || ch === '.' || ch === ',' || ch === 'i' || ch === 'l' || ch === '1') {
+      units += 0.36
+    } else if (ch === 'W' || ch === 'M' || ch === 'm' || ch === 'w') {
+      units += 0.88
+    } else if (ch >= 'A' && ch <= 'Z') {
+      units += 0.72
+    } else {
+      units += 0.62
+    }
+  }
+  return units * font + font * 0.9
+}
+
 /**
- * The world with one disc per city, its area by how many nodes run there. It can be dragged and zoomed, but nothing on
- * it can be reached only by pointer: the list beside it holds every place, and the discs repeat what it says.
+ * The world with a marker per city: a dot for one node, a circle with its count for more. Cities whose markers would
+ * touch share one marker and part as the map comes closer. It can be dragged and zoomed, but nothing on it can be
+ * reached only by pointer: the rankings hold every place, and the markers repeat what they say.
  */
 export function PlaceMap({
   places,
@@ -121,63 +189,88 @@ export function PlaceMap({
   onRegion,
   selected,
   marked,
-  flash,
   onSelect,
   placeName,
   count,
   share,
   summary,
   labels,
+  insets,
+  clear = insets,
+  wheelZooms,
 }: PlaceMapProps) {
   const { t } = useLingui()
   const land = useWorldLand()
   const frame = useRef<HTMLDivElement>(null)
   const size = useSize(frame)
-  const aspect = size.w / size.h
   const narrow = size.w < 520
-  const base = useMemo(
-    () => fitBox(region === 'world' ? WORLD_FOCUS : regionBox(region), aspect),
-    [region, aspect],
+  const pad = useMemo(
+    () => insets,
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the insets by value, whatever object carries them
+    [insets.top, insets.right, insets.bottom, insets.left],
   )
+
+  const points = useMemo(
+    () =>
+      places.map((p) => {
+        const [x, y] = projectWorld(p.lon, p.lat)
+        return { id: p.id, x, y, n: p.n, p }
+      }),
+    [places],
+  )
+  const byId = useMemo(() => new Map(points.map((p) => [p.id, p])), [points])
+
+  const worldScale = size.w / fitInto(WORLD_FOCUS, size, pad).w
+  const maxScale = useMemo(
+    () => Math.max(worldScale * MIN_DEPTH, splitScale(points, outerPx, GAP_PX) * SPLIT_MARGIN),
+    [worldScale, points],
+  )
+  const bounds = useMemo<Frame>(() => ({ size, pad, maxScale }), [size, pad, maxScale])
+  const base = useMemo(() => {
+    const world = pad.left >= PANEL_FROM_PX ? WORLD_PAST_PACIFIC : WORLD_FOCUS
+    return fitInto(region === 'world' ? world : regionBounds(region), size, pad)
+  }, [region, size, pad])
   /** Where the reader moved the map to; the region's own view until they do. */
   const [moved, setMoved] = useState<ViewBox>()
-  const view = useMemo(() => (moved ? allowed(moved, aspect) : base), [moved, base, aspect])
-  const live = useRef({ view, base, aspect, size })
+  const view = useMemo(() => (moved ? allowed(moved, bounds) : base), [moved, base, bounds])
+  const live = useRef({ view, base, bounds, clear, wheelZooms })
   useEffect(() => {
-    live.current = { view, base, aspect, size }
+    live.current = { view, base, bounds, clear, wheelZooms }
   })
   /** Moves the map now, and keeps the handlers' view current before the next render does. */
   const place = (next: ViewBox | undefined) => {
     const now = live.current
-    live.current = { ...now, view: next ? allowed(next, now.aspect) : now.base }
+    live.current = { ...now, view: next ? allowed(next, now.bounds) : now.base }
     setMoved(next)
   }
   const tween = useRef(0)
   const gesture = useRef<Gesture>(undefined)
   const dragged = useRef(false)
   const [grabbing, setGrabbing] = useState(false)
+  const [hover, setHover] = useState<string>()
 
-  const flyTo = (target: ViewBox | undefined) => {
+  const flyTo = (target: ViewBox | undefined, from: ViewBox = live.current.view) => {
     cancelAnimationFrame(tween.current)
-    const from = live.current.view
-    const to = target ?? live.current.base
+    const to = target ? allowed(target, live.current.bounds) : live.current.base
     if (reducedMotion() || typeof requestAnimationFrame !== 'function') {
       place(target)
       return
     }
+    const far = Math.abs(Math.log2(from.w / to.w))
+    const ms = 240 + Math.min(260, far * 70)
     const t0 = performance.now()
     const step = (now: number) => {
-      const p = Math.min(1, (now - t0) / 260)
-      const e = 1 - (1 - p) ** 3
+      const p = Math.min(1, (now - t0) / ms)
       if (p >= 1) {
         place(target)
         return
       }
-      const w = from.w + (to.w - from.w) * e
-      const h = from.h + (to.h - from.h) * e
-      const cx = from.x + from.w / 2 + (to.x + to.w / 2 - from.x - from.w / 2) * e
-      const cy = from.y + from.h / 2 + (to.y + to.h / 2 - from.y - from.h / 2) * e
-      place({ x: cx - w / 2, y: cy - h / 2, w, h })
+      const e = 1 - (1 - p) ** 3
+      const w = from.w * (to.w / from.w) ** e
+      const h = (w * from.h) / from.w
+      // The point that stays still between the two views moves the land in a straight line on screen.
+      const k = to.w === from.w ? e : (w - from.w) / (to.w - from.w)
+      place({ x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k, w, h })
       tween.current = requestAnimationFrame(step)
     }
     tween.current = requestAnimationFrame(step)
@@ -189,15 +282,17 @@ export function PlaceMap({
     [],
   )
 
-  /** Zoom by a factor round a point of the frame, in pixels; its middle when none is given. */
+  /** Zoom by a factor round a point of the frame, in pixels; the middle of its open part when none is given. */
   const zoomBy = (factor: number, at?: { x: number; y: number }, smooth = false) => {
     const now = live.current
+    const { size: s, pad: p } = now.bounds
     const v = now.view
-    const fx = at ? at.x / now.size.w : 0.5
-    const fy = at ? at.y / now.size.h : 0.5
+    const free = open(s, p)
+    const fx = (at ? at.x : p.left + free.w / 2) / s.w
+    const fy = (at ? at.y : p.top + free.h / 2) / s.h
     const w = v.w / factor
     const h = v.h / factor
-    const next = allowed({ x: v.x + fx * (v.w - w), y: v.y + fy * (v.h - h), w, h }, now.aspect)
+    const next = allowed({ x: v.x + fx * (v.w - w), y: v.y + fy * (v.h - h), w, h }, now.bounds)
     if (smooth) flyTo(next)
     else place(next)
   }
@@ -210,33 +305,131 @@ export function PlaceMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `flyTo` reads the live view through a ref
   }, [region])
 
-  const discs = useMemo(
-    () =>
-      places.map((p) => {
-        const [x, y] = projectWorld(p.lon, p.lat)
-        return { p, x, y }
-      }),
-    [places],
-  )
+  // A panel opening or closing over the map changes the region's own view: the land glides to it from where it was.
+  const drawn = useRef({ pad, base })
+  useLayoutEffect(() => {
+    const was = drawn.current
+    if (was.pad === pad || moved !== undefined) return
+    live.current = { ...live.current, base, bounds }
+    place(was.base)
+    flyTo(undefined)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a change of the insets starts the glide
+  }, [pad])
+  useEffect(() => {
+    drawn.current = { pad, base }
+  })
 
-  const selectedDisc = selected ? discs.find((d) => d.p.id === selected) : undefined
-  const [shownSelected, setShownSelected] = useState(selected)
-  if (shownSelected !== selected) {
-    setShownSelected(selected)
-    if (selectedDisc && !inBox(view, selectedDisc.x, selectedDisc.y)) {
-      setMoved({ ...view, x: selectedDisc.x - view.w / 2, y: selectedDisc.y - view.h / 2 })
+  const scale = size.w / view.w
+  /** Map units per screen pixel. */
+  const unit = 1 / scale
+  const level = zoomLevel(scale)
+  const clusters = useMemo(
+    () => clusterPlaces(points, 1 / levelScale(level), outerPx, GAP_PX),
+    [points, level],
+  )
+  const clusterOf = useMemo(() => {
+    const m = new Map<string, Cluster>()
+    for (const c of clusters) for (const id of c.members) m.set(id, c)
+    return m
+  }, [clusters])
+
+  /**
+   * The view that shows a place on its own marker, in the open: closer only as far as that takes. A masternode the
+   * page does not count has no marker, so its spot is only brought into the open.
+   */
+  const viewOf = (id: string, spot?: readonly [number, number]): ViewBox | undefined => {
+    const p = spot ? { x: spot[0], y: spot[1] } : byId.get(id)
+    if (!p) return undefined
+    const now = live.current
+    const { size: s } = now.bounds
+    const alone = (l: number) =>
+      clusterPlaces(points, 1 / levelScale(l), outerPx, GAP_PX).some(
+        (c) => c.id === id && c.members.length === 1,
+      )
+    let lo = zoomLevel(s.w / now.view.w)
+    let target = now.view.w
+    if (!spot && !alone(lo)) {
+      let hi = zoomLevel(now.bounds.maxScale)
+      while (hi - lo > 1) {
+        const mid = Math.floor((lo + hi) / 2)
+        if (alone(mid)) hi = mid
+        else lo = mid
+      }
+      target = s.w / (levelScale(hi) * 1.01)
     }
+    const free = open(s, now.clear)
+    const px = (p.x - now.view.x) * (s.w / now.view.w)
+    const py = (p.y - now.view.y) * (s.w / now.view.w)
+    const edge = 28
+    const inOpen =
+      px >= now.clear.left + edge &&
+      px <= s.w - now.clear.right - edge &&
+      py >= now.clear.top + edge &&
+      py <= s.h - now.clear.bottom - edge
+    if (target === now.view.w && inOpen) return now.view
+    const per = target / s.w
+    return {
+      x: p.x - (now.clear.left + free.w / 2) * per,
+      y: p.y - (now.clear.top + free.h / 2) * per,
+      w: target,
+      h: (target * s.h) / s.w,
+    }
+  }
+
+  // A place picked anywhere (the rankings, the address, the map) is brought into the open, on a marker of its own.
+  const spot = marked && !marked.place ? projectWorld(marked.lon, marked.lat) : undefined
+  const target = spot ? `@${spot.join()}` : (marked?.place ?? selected)
+  const shown = useRef<string>(undefined)
+  const sized = size !== GUESS
+  useEffect(() => {
+    if (!target) {
+      shown.current = undefined
+      return
+    }
+    if (shown.current === target || !sized || !(spot || byId.has(target))) return
+    const first = shown.current === undefined && moved === undefined
+    shown.current = target
+    const next = viewOf(target, spot)
+    if (!next || next === live.current.view) return
+    if (first) place(next)
+    else flyTo(next)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the picked place changes or first has data
+  }, [target, sized, byId])
+
+  const splitUp = (c: Cluster) => {
+    const now = live.current
+    const { size: s } = now.bounds
+    const xs = c.members.map((id) => byId.get(id)!.x)
+    const ys = c.members.map((id) => byId.get(id)!.y)
+    const x = Math.min(...xs)
+    const y = Math.min(...ys)
+    const room = 56
+    const box = { x, y, w: Math.max(...xs) - x || 1e-6, h: Math.max(...ys) - y || 1e-6 }
+    flyTo(
+      fitInto(box, s, {
+        top: now.clear.top + room,
+        right: now.clear.right + room,
+        bottom: now.clear.bottom + room,
+        left: now.clear.left + room,
+      }),
+    )
   }
 
   useEffect(() => {
     const el = frame.current
     if (!el) return
     const wheel = (e: WheelEvent) => {
-      if (!e.ctrlKey && !e.metaKey) return
+      const pinch = e.ctrlKey
+      if (!pinch && !e.metaKey && !live.current.wheelZooms) return
       e.preventDefault()
+      cancelAnimationFrame(tween.current)
       const box = el.getBoundingClientRect()
-      const turn = Math.max(-60, Math.min(60, e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY))
-      zoomBy(Math.exp(-turn * 0.01), { x: e.clientX - box.left, y: e.clientY - box.top })
+      const lines = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 100 : 1
+      const turn = Math.max(-120, Math.min(120, e.deltaY * lines))
+      zoomBy(Math.exp(-turn * (pinch ? 0.01 : 0.0035)), {
+        x: e.clientX - box.left,
+        y: e.clientY - box.top,
+      })
     }
     el.addEventListener('wheel', wheel, { passive: false })
     return () => {
@@ -256,6 +449,7 @@ export function PlaceMap({
   }
   const down = (e: React.PointerEvent) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return
+    if ((e.target as Element).closest('button')) return
     cancelAnimationFrame(tween.current)
     const at = local(e)
     const g = gesture.current ?? {
@@ -285,22 +479,18 @@ export function PlaceMap({
     const at = local(e)
     g.pointers.set(e.pointerId, at)
     const now = live.current
+    const s = now.bounds.size
     const pinch = pinchOf(g)
     if (pinch) {
       const factor = pinch.span / g.span
       const w = g.start.w / factor
       const h = g.start.h / factor
-      place(
-        allowed(
-          {
-            x: g.start.x + (g.x / now.size.w) * g.start.w - (pinch.x / now.size.w) * w,
-            y: g.start.y + (g.y / now.size.h) * g.start.h - (pinch.y / now.size.h) * h,
-            w,
-            h,
-          },
-          now.aspect,
-        ),
-      )
+      place({
+        x: g.start.x + (g.x / s.w) * g.start.w - (pinch.x / s.w) * w,
+        y: g.start.y + (g.y / s.h) * g.start.h - (pinch.y / s.h) * h,
+        w,
+        h,
+      })
       return
     }
     const dx = at.x - g.x
@@ -310,10 +500,11 @@ export function PlaceMap({
       g.moved = true
       dragged.current = true
       setGrabbing(true)
+      setHover(undefined)
       frame.current?.setPointerCapture(e.pointerId)
     }
-    const unit = g.start.w / now.size.w
-    place(allowed({ ...g.start, x: g.start.x - dx * unit, y: g.start.y - dy * unit }, now.aspect))
+    const per = g.start.w / s.w
+    place({ ...g.start, x: g.start.x - dx * per, y: g.start.y - dy * per })
   }
   const up = (e: React.PointerEvent) => {
     const g = gesture.current
@@ -330,103 +521,64 @@ export function PlaceMap({
 
   const close = view.w < base.w * 0.98
   const zoomed = close || moved !== undefined
-  /** Map units per screen pixel. */
-  const unit = view.w / size.w
-  const scale = (view.w / WORLD_WIDTH) ** (1 - DISC_GROWTH)
-  /** A disc's radius in map units: its area follows the count, down to the smallest size that stays visible. */
-  const radius = (n: number) => discPx(n, unit, scale) * unit
-  const smallest = smallestToScale(unit, scale)
-  const [hover, setHover] = useState<string>()
 
-  const font = (narrow ? 10.5 : 12.5) * unit
-  const placed = useMemo(() => {
-    const labelWidth = (text: string): number => {
-      let units = 0
-      for (const ch of text) {
-        if (ch === ' ' || ch === '.' || ch === ',' || ch === 'i' || ch === 'l' || ch === '1') {
-          units += 0.36
-        } else if (ch === 'W' || ch === 'M' || ch === 'm' || ch === 'w') {
-          units += 0.88
-        } else if (ch >= 'A' && ch <= 'Z') {
-          units += 0.72
-        } else {
-          units += 0.62
-        }
+  const font = narrow ? 10.5 : 12
+  const names = useMemo(() => {
+    const out = new Map<string, { x: number; y: number; anchor: 'start' | 'middle' | 'end' }>()
+    if (labels <= 0) return out
+    const at = levelScale(level)
+    const boxes = clusters.map((c) => {
+      const p = byId.get(c.id)!.p
+      const single = c.members.length === 1
+      return {
+        id: c.id,
+        x: c.x * at,
+        y: c.y * at,
+        r: outerPx(c.n),
+        w: single ? labelWidth(p.city ?? p.country ?? '', font) : 0,
+        h: font * 1.4,
+        mute: !single || !(p.city ?? p.country) || (c.n === 1 && at < worldScale * DOT_NAMES_FROM),
       }
-      return units * font + font * 0.9
-    }
-    const boxes = discs
-      .filter((d) => inBox(view, d.x, d.y))
-      .map((d) => {
-        const text = `${d.p.city ?? d.p.country ?? ''} ${formatInt(d.p.n)}`
-        return {
-          id: d.p.id,
-          x: d.x,
-          y: d.y,
-          r: discPx(d.p.n, unit, scale) * unit,
-          w: labelWidth(text),
-          h: font * 1.45,
-        }
+    })
+    const everywhere = { x: -1e9, y: -1e9, w: 2e9, h: 2e9 }
+    const most = Math.round(labels * Math.max(1, at / worldScale) ** 1.5)
+    for (const l of placeLabels(boxes, everywhere, most)) {
+      const c = clusterOf.get(l.id)!
+      const w = boxes.find((b) => b.id === l.id)!.w
+      const left = l.x - c.x * at
+      out.set(l.id, {
+        x: l.anchor === 'end' ? left + w : l.anchor === 'middle' ? left + w / 2 : left,
+        y: l.y - c.y * at + font * 1.02,
+        anchor: l.anchor,
       })
-    const widthById = new Map(boxes.map((b) => [b.id, b.w]))
-    const pad = font * 0.6
-    const head = TOOLS_PX * unit
-    const inset = {
-      x: view.x + pad,
-      y: view.y + head,
-      w: Math.max(0, view.w - 2 * pad),
-      h: Math.max(0, view.h - head - pad),
     }
-    const max = narrow ? Math.min(labels, zoomed ? 4 : 3) : labels
-    /** A disc wide enough carries its own name, unless a larger one lies over it. */
-    const inside = boxes.filter(
-      (b) =>
-        labels > 0 &&
-        b.w <= 2 * b.r - font * 0.6 &&
-        b.y - b.h / 2 >= inset.y &&
-        !boxes.some(
-          (o) => o.id !== b.id && o.r >= b.r && Math.hypot(o.x - b.x, o.y - b.y) < o.r + b.w / 2,
-        ),
-    )
-    const own = new Set(inside.map((b) => b.id))
-    return new Map<string, { x: number; y: number; w: number; anchor: 'start' | 'middle' | 'end' }>(
-      [
-        ...inside.map(
-          (b) => [b.id, { x: b.x - b.w / 2, y: b.y - b.h / 2, w: b.w, anchor: 'middle' }] as const,
-        ),
-        ...placeLabels(
-          boxes.filter((b) => !own.has(b.id)),
-          inset,
-          Math.max(0, max - inside.length),
-          { strictDiscs: narrow && !zoomed },
-        ).map((l) => [l.id, { ...l, w: widthById.get(l.id) ?? 0 }] as const),
-      ],
-    )
-  }, [discs, view, unit, scale, font, labels, narrow, zoomed])
+    return out
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `worldScale` only sets how many names a level takes
+  }, [clusters, clusterOf, byId, level, font, labels])
 
-  const tip = hover && !grabbing ? discs.find((d) => d.p.id === hover) : undefined
-  const ringOf = (node: { lon: number; lat: number; place: string | undefined } | undefined) => {
-    if (!node) return undefined
-    const disc = node.place ? discs.find((d) => d.p.id === node.place) : undefined
-    if (disc) return { x: disc.x, y: disc.y, r: radius(disc.p.n) }
-    const [x, y] = projectWorld(node.lon, node.lat)
-    return { x, y, r: MIN_RING_PX * unit }
-  }
-  const mark = ringOf(marked)
-  const pulse = ringOf(flash)
+  const tip = hover && !grabbing ? clusters.find((c) => c.id === hover) : undefined
+  const tipPlace = tip ? byId.get(tip.id)?.p : undefined
+  const picked = selected ? clusterOf.get(selected) : undefined
+  const markedIn = marked?.place ? clusterOf.get(marked.place) : undefined
+  const mark = !marked
+    ? undefined
+    : markedIn
+      ? { x: markedIn.x, y: markedIn.y, r: markerPx(markedIn.n) }
+      : (([x, y]) => ({ x, y, r: MIN_RING_PX }))(projectWorld(marked.lon, marked.lat))
   const regionLabels: Record<Region, string> = {
     world: t`World`,
     europe: t`Europe`,
     americas: t`Americas`,
     asia: t`Asia and Oceania`,
   }
-  const fits = KEY_STEPS.findIndex((n) => discPx(n, unit, scale) <= KEY_MAX_PX)
-  const top = fits < 0 ? KEY_STEPS.length - 3 : fits
-  const keySizes = KEY_STEPS.slice(top, top + 3)
-    .filter((n, i) => i === 0 || n >= smallest)
-    .reverse()
-  const closest = view.w <= WORLD_WIDTH / MAX_ZOOM + 0.01
-  const widest = view.w >= fitBox(WORLD_FOCUS, aspect).w - 0.01
+  const closest = scale >= maxScale * 0.999
+  const widest = view.w >= fitInto(WORLD_FOCUS, size, pad).w - 0.01
+  const lines = graticule()
+  const pin = (x: number, y: number) =>
+    `translate(${String(x)} ${String(y)}) scale(${String(unit)})`
+  const tipCities = tip ? tip.members.length : 0
+  const tipCount = tip ? count(tip.n) : ''
+  const tipLargest = tipPlace ? placeName(tipPlace) : ''
 
   return (
     <figure className="rx-pmap" data-map-figure data-region={region}>
@@ -438,6 +590,7 @@ export function PlaceMap({
         data-zoomed={zoomed ? '' : undefined}
         data-close={close ? '' : undefined}
         data-grabbing={grabbing ? '' : undefined}
+        data-zoom={level}
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}
@@ -458,95 +611,88 @@ export function PlaceMap({
       >
         <svg
           className="rx-pmap__svg"
-          viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
+          viewBox={`${String(view.x)} ${String(view.y)} ${String(view.w)} ${String(view.h)}`}
           role="img"
           aria-label={`${regionLabels[region]}. ${summary}`}
         >
-          <defs>
-            <radialGradient id="rx-pmap-disc">
-              <stop offset="0" stopOpacity="0.62" />
-              <stop offset="1" stopOpacity="0.3" />
-            </radialGradient>
-          </defs>
+          <path className="rx-pmap__sphere" d={lines.sphere} />
+          <path className="rx-pmap__grid" d={lines.grid} style={{ strokeWidth: unit }} />
           {land ? (
             <>
               <path className="rx-pmap__land" d={land.land} style={{ strokeWidth: unit }} />
               <path className="rx-pmap__border" d={land.border} style={{ strokeWidth: unit }} />
             </>
           ) : null}
-          <g className="rx-pmap__discs">
-            {discs.map(({ p, x, y }) => (
-              <circle
-                key={p.id}
-                className="rx-pmap__disc"
-                data-place={p.id}
-                data-on={p.id === selected || p.id === hover ? '' : undefined}
-                cx={x}
-                cy={y}
-                r={radius(p.n)}
-                style={{ strokeWidth: 1.25 * unit }}
-                onPointerEnter={() => {
-                  setHover(p.id)
-                }}
-                onClick={() => {
-                  onSelect(p.id)
-                }}
-              />
-            ))}
+          <g className="rx-pmap__markers">
+            {clusters.map((c) => {
+              const r = markerPx(c.n)
+              const single = c.members.length === 1
+              return (
+                <g
+                  key={c.id}
+                  className="rx-pmap__marker"
+                  data-cluster={c.id}
+                  data-place={single ? c.id : undefined}
+                  data-cities={c.members.length}
+                  data-n={c.n}
+                  data-on={c.id === hover || c === picked ? '' : undefined}
+                  transform={pin(c.x, c.y)}
+                  onPointerEnter={() => {
+                    setHover(c.id)
+                  }}
+                  onClick={() => {
+                    if (single) onSelect(c.id)
+                    else splitUp(c)
+                  }}
+                >
+                  <g className="rx-pmap__pop">
+                    <circle className="rx-pmap__hit" r={Math.max(r + HALO_PX, 11)} />
+                    {c.n > 1 ? <circle className="rx-pmap__halo" r={r + HALO_PX} /> : null}
+                    <circle className="rx-pmap__disc" r={r} />
+                    {r >= COUNT_FROM_PX ? (
+                      <text
+                        className="rx-pmap__count"
+                        textAnchor="middle"
+                        dy="0.36em"
+                        fontSize={r < 13 ? 10.5 : r < 20 ? 11.5 : 12.5}
+                      >
+                        {markerCount(c.n)}
+                      </text>
+                    ) : null}
+                  </g>
+                </g>
+              )
+            })}
           </g>
-          {selectedDisc ? (
-            <circle
-              className="rx-pmap__ring"
-              data-selected=""
-              cx={selectedDisc.x}
-              cy={selectedDisc.y}
-              r={radius(selectedDisc.p.n) + 3 * unit}
-              style={{ strokeWidth: 2 * unit }}
-            />
-          ) : null}
-          {mark ? (
-            <circle
-              className="rx-pmap__ring rx-pmap__ring--node"
-              data-marked={marked?.place ? 'place' : 'spot'}
-              cx={mark.x}
-              cy={mark.y}
-              r={mark.r + 6 * unit}
-              style={{ strokeWidth: 2 * unit }}
-            />
-          ) : null}
-          {pulse && flash ? (
-            <g key={flash.key} className="rx-pmap__flash" data-flash={flash.place ?? 'spot'}>
+          {picked ? (
+            <g transform={pin(picked.x, picked.y)}>
               <circle
-                cx={pulse.x}
-                cy={pulse.y}
-                r={pulse.r + 4 * unit}
-                style={{ strokeWidth: 2.5 * unit }}
-              />
-              <circle
-                className="rx-pmap__flash-wave"
-                cx={pulse.x}
-                cy={pulse.y}
-                r={pulse.r + 4 * unit}
-                style={{ strokeWidth: 2 * unit }}
+                className="rx-pmap__ring"
+                data-selected=""
+                r={markerPx(picked.n) + (picked.n > 1 ? HALO_PX : 1) + 3}
               />
             </g>
           ) : null}
-          <g className="rx-pmap__labels" aria-hidden="true" style={{ fontSize: font }}>
-            {discs.map(({ p }) => {
-              const l = placed.get(p.id)
-              if (!l) return null
-              const tx =
-                l.anchor === 'end' ? l.x + l.w : l.anchor === 'middle' ? l.x + l.w / 2 : l.x
+          {mark ? (
+            <g transform={pin(mark.x, mark.y)}>
+              <circle
+                className="rx-pmap__ring rx-pmap__ring--node"
+                data-marked={markedIn ? 'place' : 'spot'}
+                r={mark.r + HALO_PX + 6}
+              />
+            </g>
+          ) : null}
+          <g className="rx-pmap__names" aria-hidden="true" style={{ fontSize: font }}>
+            {clusters.map((c) => {
+              const l = names.get(c.id)
+              const p = byId.get(c.id)?.p
+              if (!l || !p) return null
               return (
-                <text
-                  key={p.id}
-                  x={tx}
-                  y={l.y + font * 1.05}
-                  textAnchor={l.anchor}
-                  style={{ strokeWidth: 3.5 * unit }}
-                >
-                  {p.city ?? p.country} <tspan className="rx-pmap__n">{formatInt(p.n)}</tspan>
-                </text>
+                <g key={c.id} transform={pin(c.x, c.y)}>
+                  <text x={l.x} y={l.y} textAnchor={l.anchor}>
+                    {p.city ?? p.country}
+                  </text>
+                </g>
               )
             })}
           </g>
@@ -572,7 +718,7 @@ export function PlaceMap({
             aria-label={t`Zoom in`}
             aria-disabled={closest}
             onClick={() => {
-              if (!closest) zoomBy(1.8, undefined, true)
+              if (!closest) zoomBy(2, undefined, true)
             }}
           >
             <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -584,7 +730,7 @@ export function PlaceMap({
             aria-label={t`Zoom out`}
             aria-disabled={widest}
             onClick={() => {
-              if (!widest) zoomBy(1 / 1.8, undefined, true)
+              if (!widest) zoomBy(1 / 2, undefined, true)
             }}
           >
             <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -604,20 +750,7 @@ export function PlaceMap({
             </svg>
           </button>
         </div>
-        <span className="rx-pmap__sizes" aria-hidden="true">
-          {keySizes.map((n) => {
-            const r = discPx(n, unit, scale)
-            return (
-              <span key={n} data-key-n={n}>
-                <svg width={2 * r + 2} height={2 * r + 2}>
-                  <circle className="rx-pmap__disc" cx={r + 1} cy={r + 1} r={r} />
-                </svg>
-                {formatInt(n)}
-              </span>
-            )
-          })}
-        </span>
-        {tip && inBox(view, tip.x, tip.y) ? (
+        {tip && tipPlace ? (
           <p
             className="rx-pmap__tip"
             role="presentation"
@@ -625,28 +758,35 @@ export function PlaceMap({
             style={{
               left: `${String(((tip.x - view.x) / view.w) * 100)}%`,
               top: `${String(((tip.y - view.y) / view.h) * 100)}%`,
+              ['--rx-tip-gap' as string]: `${String(markerPx(tip.n) + HALO_PX + 8)}px`,
             }}
           >
-            <b>{placeName(tip.p)}</b>
-            <span>
-              {count(tip.p.n)} · {share(tip.p.n)}
-            </span>
+            {tipCities === 1 ? (
+              <>
+                <b>{placeName(tipPlace)}</b>
+                <span>
+                  {count(tip.n)} · {share(tip.n)}
+                </span>
+              </>
+            ) : (
+              <>
+                <b>
+                  {plural(tipCities, {
+                    one: `${tipCount} in # city`,
+                    other: `${tipCount} in # cities`,
+                  })}
+                </b>
+                <span>
+                  {share(tip.n)} · {t`Largest: ${tipLargest}`}
+                </span>
+                <span className="rx-pmap__tip-do">{t`Click to zoom in`}</span>
+              </>
+            )}
           </p>
         ) : null}
       </div>
-      <figcaption className="rx-pmap__key">
-        <span>
-          {t`One disc per city; its area is the count. A city is where the node's IP address is registered, so it marks a data centre's region, not a building.`}
-          {smallest > 1 ? (
-            <>
-              {' '}
-              {t`At this size, cities with fewer than ${formatInt(smallest)} are drawn at the smallest size.`}
-            </>
-          ) : null}
-        </span>
-        <span className="rx-pmap__credit">
-          {t`Locations: DB-IP (CC BY 4.0). Land: Natural Earth.`}
-        </span>
+      <figcaption className="rx-pmap__credit">
+        {t`Locations: DB-IP (CC BY 4.0). Land: Natural Earth.`}
       </figcaption>
     </figure>
   )

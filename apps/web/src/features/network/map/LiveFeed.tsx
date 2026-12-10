@@ -16,10 +16,7 @@ function whereOf(row: MnRow): string | undefined {
   return [city, country !== city ? country : undefined].filter(Boolean).join(', ') || undefined
 }
 
-/**
- * The newest blocks as they arrive, each with the masternode it paid and where that masternode runs. A row opens the
- * masternode on the map; the newest one's city is ringed there.
- */
+/** The newest blocks as they arrive, each with the masternode it paid and where that masternode runs. A row opens the masternode on the map. */
 export function LiveFeed({
   tip,
   blocks,
@@ -49,18 +46,7 @@ export function LiveFeed({
           </span>
         ) : null}
       </header>
-      <p className="rx-feed__lede">
-        {t`Each block pays one masternode. The newest one’s city is ringed on the map.`}
-        {since !== undefined && since > 0 ? (
-          <>
-            {' '}
-            {plural(since, {
-              one: 'Radar’s list is # block behind the chain.',
-              other: 'Radar’s list is # blocks behind the chain.',
-            })}
-          </>
-        ) : null}
-      </p>
+      <p className="rx-feed__lede">{t`Each block pays one masternode.`}</p>
       {listError ? (
         <p className="rx-feed__wait rx-dim" data-feed-no-list>
           {t`Radar’s masternode list couldn’t be read, so the payees aren’t named.`}
@@ -82,6 +68,14 @@ export function LiveFeed({
           ))}
         </ol>
       )}
+      {since !== undefined && since > 0 ? (
+        <p className="rx-feed__behind" data-feed-behind>
+          {plural(since, {
+            one: 'Radar’s list is # block behind the chain.',
+            other: 'Radar’s list is # blocks behind the chain.',
+          })}
+        </p>
+      ) : null}
     </section>
   )
 }

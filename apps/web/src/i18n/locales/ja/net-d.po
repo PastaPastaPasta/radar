@@ -27,18 +27,6 @@ msgstr "{0, plural, other {PoSe で停止中の Evonode # 台は数えていま�
 msgid "{0, plural, one {# PoSe-banned masternode is not counted: it serves nothing until it is revived.} other {# PoSe-banned masternodes are not counted: they serve nothing until they are revived.}}"
 msgstr "{0, plural, other {PoSe で停止中のマスターノード # 台は数えていません。復帰するまで何も提供しないためです。}}"
 
-#. placeholder {0}: f.k
-msgid "{0, plural, one {Half in # city} other {Half in # cities}}"
-msgstr "{0, plural, other {半数が # 都市}}"
-
-#. placeholder {0}: f.k
-msgid "{0, plural, one {Half in # country} other {Half in # countries}}"
-msgstr "{0, plural, other {半数が # か国}}"
-
-#. placeholder {0}: f.k
-msgid "{0, plural, one {Half with # provider} other {Half with # providers}}"
-msgstr "{0, plural, other {半数が # 社のプロバイダー}}"
-
 #. placeholder {0}: p.rows.length
 msgid "{0, plural, one {One of # masternodes paid at this address} other {One of # masternodes paid at this address}}"
 msgstr "{0, plural, other {このアドレスで支払いを受ける # 台のマスターノードの 1 台}}"
@@ -117,6 +105,9 @@ msgstr "これら{tot}のうち {pct} が 1 つの都市（{where}）で稼働"
 msgid "{since, plural, one {Radar’s list is # block behind the chain.} other {Radar’s list is # blocks behind the chain.}}"
 msgstr "{since, plural, other {Radar のリストはチェーンより # ブロック遅れています。}}"
 
+msgid "{tipCities, plural, one {{tipCount} in # city} other {{tipCount} in # cities}}"
+msgstr "{tipCities, plural, other {# 都市に{tipCount}}}"
+
 msgid "{title} (opens in a new tab)"
 msgstr "{title} (新しいタブで開きます)"
 
@@ -134,6 +125,18 @@ msgstr "<0.1%"
 
 msgid "200 while every network's data is fresh and saved, 503 with what is wrong otherwise. For uptime checks."
 msgstr "すべてのネットワークのデータが新しく保存されている間は 200、そうでなければ問題点を添えた 503 を返します。稼働監視用です。"
+
+msgid "A city is where the address is registered, a data centre's region."
+msgstr "都市はアドレスの登録地で、データセンターの地域を示します。"
+
+msgid "A dot is one evonode. A circle is a city, or cities close together, with its count."
+msgstr "点は Evonode 1 台です。円は 1 つの都市、または近接する複数の都市で、台数を表示します。"
+
+msgid "A dot is one masternode. A circle is a city, or cities close together, with its count."
+msgstr "点はマスターノード 1 台です。円は 1 つの都市、または近接する複数の都市で、台数を表示します。"
+
+msgid "A dot is one reachable address. A circle is a city, or cities close together, with its count."
+msgstr "点は到達可能なアドレス 1 件です。円は 1 つの都市、または近接する複数の都市で、件数を表示します。"
 
 msgid "A node reachable on both IPv4 and IPv6 counts at each address."
 msgstr "IPv4 と IPv6 の両方で到達可能なノードは、それぞれのアドレスで数えられます。"
@@ -174,10 +177,6 @@ msgstr "前回のクロールに応答"
 
 msgid "Asia and Oceania"
 msgstr "アジア・オセアニア"
-
-#. placeholder {0}: formatInt(smallest)
-msgid "At this size, cities with fewer than {0} are drawn at the smallest size."
-msgstr "この縮尺では、{0} 未満の都市は最小サイズで描かれます。"
 
 msgid "Back in the list"
 msgstr "リストに復帰"
@@ -241,6 +240,9 @@ msgstr "フィルターを解除"
 
 msgid "Clear them"
 msgstr "解除する"
+
+msgid "Click to zoom in"
+msgstr "クリックで拡大"
 
 msgid "Close"
 msgstr "閉じる"
@@ -322,8 +324,8 @@ msgstr "DKG: {d}"
 msgid "Documents"
 msgstr "ドキュメント"
 
-msgid "Each block pays one masternode. The newest one’s city is ringed on the map."
-msgstr "各ブロックは 1 台のマスターノードに支払います。最新の支払先の都市がマップ上でリングで示されます。"
+msgid "Each block pays one masternode."
+msgstr "各ブロックは 1 台のマスターノードに支払います。"
 
 msgid "Enabled"
 msgstr "有効"
@@ -388,6 +390,9 @@ msgstr "ここまでで全体の半数"
 msgid "Half of these {tot} run in {cities}"
 msgstr "これら{tot}の半数が{cities}で稼働"
 
+msgid "Hide the panel"
+msgstr "パネルを隠す"
+
 msgid "Hosting"
 msgstr "ホスティング"
 
@@ -434,6 +439,9 @@ msgstr "変更の種類"
 msgid "Known issue:"
 msgstr "既知の問題:"
 
+msgid "Largest: {tipLargest}"
+msgstr "最大: {tipLargest}"
+
 msgid "Last paid"
 msgstr "最終支払い"
 
@@ -473,14 +481,14 @@ msgstr "位置: DB-IP (CC BY 4.0)。陸地: Natural Earth。"
 msgid "Map"
 msgstr "マップ"
 
-msgid "Map of the land. No city is drawn."
-msgstr "陸地の地図。都市は描かれていません。"
+msgid "Map of the land. No city is marked."
+msgstr "陸地の地図。都市は示されていません。"
 
 msgid "Map of the world. Radar's crawl places the nodes on it, and it is not read in this mode."
 msgstr "世界地図。ノードの配置は Radar のクロールによるもので、このモードでは読み込みません。"
 
-msgid "Map with a disc for each city, sized by how many nodes run there: {all}. Largest: {largest}."
-msgstr "都市ごとに、そこで稼働するノード数に応じた円を置いた地図: {all}。最大: {largest}。"
+msgid "Map with a circle for each city, or for cities close together, with its count: {all}. Largest: {largest}."
+msgstr "都市ごと、または近接する都市ごとに、数を記した円を置いた地図: {all}。最大: {largest}。"
 
 msgid "Masternode"
 msgstr "マスターノード"
@@ -500,9 +508,6 @@ msgstr "マスターノードの登録と支払いは、当社の Dash ノード
 
 msgid "Masternodes"
 msgstr "マスターノード"
-
-msgid "More than half in one"
-msgstr "1 つで半数以上"
 
 msgid "Needs an index such as Platform Explorer"
 msgstr "Platform Explorer などのインデックスが必要"
@@ -558,9 +563,6 @@ msgstr "未確認"
 msgid "Older payments of one masternode, newest first. Page with before set to the last height you got."
 msgstr "あるマスターノードの過去の支払いを新しい順に返します。最後に受け取った高さを before に指定してページを送ります。"
 
-msgid "One disc per city; its area is the count. A city is where the node's IP address is registered, so it marks a data centre's region, not a building."
-msgstr "都市ごとに 1 つの円で、面積が台数を表します。都市はノードの IP アドレスの登録地なので、建物ではなくデータセンターの地域を示します。"
-
 msgid "One masternode: its list entry, collateral, keys, addresses, version history, uptime, payments, returns, changes and, for an evonode, Platform rewards."
 msgstr "1 つのマスターノードについて、リストのエントリ、担保、キー、アドレス、バージョン履歴、稼働率、支払い、利回り、変更、Evonode の場合は Platform 報酬を返します。"
 
@@ -602,6 +604,15 @@ msgstr "支払いとキーの変更"
 
 msgid "Per network"
 msgstr "ネットワークごと"
+
+msgid "Pick a city to ring it on the map."
+msgstr "都市を選ぶとマップ上でリングで示します。"
+
+msgid "Pick a country to count only its masternodes."
+msgstr "国を選ぶとそのマスターノードだけを数えます。"
+
+msgid "Pick a provider to count only its masternodes."
+msgstr "プロバイダーを選ぶとそのマスターノードだけを数えます。"
 
 msgid "Platform address balances and the shielded pool"
 msgstr "Platform アドレスの残高とシールドプール"
@@ -754,6 +765,9 @@ msgstr "シールドプール"
 msgid "Show more"
 msgstr "もっと見る"
 
+msgid "Show the panel"
+msgstr "パネルを表示"
+
 #. placeholder {0}: formatInt(n)
 #. placeholder {1}: formatInt(all)
 msgid "Showing {0} of {1} cities"
@@ -826,6 +840,9 @@ msgstr "アドレスのマスターノードは Radar の一覧にありませ�
 msgid "The masternode list’s filters can’t leave out what the old map link hid. Remove that filter to open these in the list."
 msgstr "マスターノード一覧のフィルターでは、古い地図リンクが隠していたものを除外できません。一覧で開くには、そのフィルターを外してください。"
 
+msgid "The network by city, country and hosting provider"
+msgstr "都市、国、ホスティングプロバイダー別のネットワーク"
+
 msgid "The only evonode counted runs in {where}"
 msgstr "数えている Evonode は 1 台だけで、{where} で稼働"
 
@@ -841,11 +858,11 @@ msgstr "その他"
 msgid "The site and the API are served from documents the crawler publishes after each crawl, so they stay up when the crawler doesn't."
 msgstr "サイトと API は、クローラーが各クロール後に公開するドキュメントから配信されるため、クローラーが停止していても稼働し続けます。"
 
-msgid "The tick on each bar marks half of every reachable address."
-msgstr "各バーの目盛りは、到達可能な全アドレスの半数を示します。"
+msgid "The tick marks half of every reachable address."
+msgstr "目盛りは、到達可能な全アドレスの半数を示します。"
 
-msgid "The tick on each bar marks half. Pick a city to ring it on the map, or a country or a provider to count only its masternodes."
-msgstr "各バーの目盛りは半数を示します。都市を選ぶとマップ上でリングで示し、国やプロバイダーを選ぶとそのマスターノードだけを数えます。"
+msgid "The tick marks half."
+msgstr "目盛りは半数を示します。"
 
 msgid "This block couldn’t be read."
 msgstr "このブロックを読み取れませんでした。"
