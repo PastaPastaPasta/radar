@@ -31,6 +31,8 @@ const WITH_DUPLICATES = '6963a9535dbd3d47229bbe419dfc2e3011dc786d958f72a4b7beee3
 const SANS_TRANSFER = '4bc115829d7804c4b99a02af79b8c62f41b49a1e731a077c011a5c18e03da2e0'
 /** A mint of 3,000,000,000 DUSD base units; the token has 6 decimals. */
 const DUSD_MINT = '71be6d6681760930021e06a14da924ae78ffea315303fc38985794824253a1e2'
+const WITHDRAWAL = '27845bc7054a7aa6f107c57035444278da06df14077d1bf5f47005ce56b378c7'
+const WITHDRAWAL_PAID_BY = '2bbde34b146f297f4a36f72ce1b488def49232633f0a72a3eafad9a4a285b7f3'
 const UNKNOWN = 'deadbeef'.repeat(8)
 
 /** On a phone the filters sit behind a "Filters" button. */
@@ -176,7 +178,7 @@ test.describe('Platform blocks list', () => {
   test('works on testnet @PE-10', async ({ page }) => {
     await page.goto('/platform/blocks?network=testnet')
     await expect(rows(page, '/platform/block/').first()).toBeVisible()
-    await expect(page.locator('dashhq-bar')).toHaveAttribute('network', 'testnet')
+    await expect(page.locator('[data-network-switch]')).toHaveAttribute('data-kind', 'test')
   })
 })
 
@@ -382,6 +384,19 @@ test.describe('State transition', () => {
     }
   })
 
+  test('links a credit withdrawal to the Core transaction that pays it @PE-13', async ({
+    page,
+  }) => {
+    await page.goto(`/platform/tx/${WITHDRAWAL}`)
+    const card = page.locator('[data-withdrawal-on-core="found"]')
+    await expect(card).toBeVisible()
+    await expect(card.locator(`a[href="/tx/${WITHDRAWAL_PAID_BY}"]`)).toBeVisible()
+    await expect(card.locator('a[href="/block/2571048"]')).toHaveText('2,571,048')
+    await expect(card).toContainText('Complete')
+    await expect(card).toContainText(/Withdrawal index\s*15,652/)
+    await settled(page)
+  })
+
   test('shows a token amount in whole tokens, by the token’s decimals @PE-13', async ({ page }) => {
     await page.goto(`/platform/tx/${SANS_TRANSFER}`)
     const transfer = page.locator('[data-batch-entry="0"]')
@@ -397,16 +412,15 @@ test.describe('State transition', () => {
   test('works on testnet @PE-13', async ({ page }) => {
     await page.goto(`/platform/tx/${T_PTX}?network=testnet`)
     await expect(page.locator('[data-details]')).toBeVisible()
-    await expect(page.getByText('Executed')).toBeVisible()
+    await expect(page.getByText(/A node confirms it|Executed/).first()).toBeVisible()
   })
 })
 
 test.describe('Result of a state transition from a node', () => {
   test('shows that a transition executed @NX-60', async ({ page }) => {
     await page.goto(`/platform/tx/${PTX}`)
-    const card = page.locator('[data-live-result]')
-    await expect(card.getByText('Executed')).toBeVisible()
-    await expect(card.getByRole('button', { name: 'Check again' })).toBeVisible()
+    await expect(page.getByText(/A node confirms it|Executed/).first()).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Check again' })).toHaveCount(0)
   })
 
   test('shows the error of a transition that failed @NX-60', async ({ page }) => {

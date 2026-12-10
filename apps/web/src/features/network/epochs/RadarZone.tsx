@@ -38,7 +38,7 @@ export function RadarZone() {
   const crawlOn = !off && !devnet
   const query = useQuery({ ...radarQueries.platform(net), enabled: crawlOn })
   return (
-    <Section id="radar-zone" layer="network" title={t`Rewards and schedule`}>
+    <Section id="radar-zone" layer="platform" title={t`Rewards and schedule`}>
       <LiveZone
         key={`${net}:${off ? 'decentralized' : 'all'}`}
         net={net}
@@ -141,7 +141,7 @@ function Rewards({
   return (
     <Card
       id="rewards"
-      layer="network"
+      layer="platform"
       title={t`Epoch rewards`}
       subtitle={t`What the evonodes are paid from, and what that comes to.`}
       source={stamps}
@@ -167,7 +167,7 @@ function Rewards({
           }
           source={pool?.stamp ?? crawlStamp}
           loading={poolValue === undefined && (waiting || (connecting && !live.epoch))}
-          layer="network"
+          layer="platform"
         />
         <Stat
           label={t`Per block`}
@@ -189,7 +189,7 @@ function Rewards({
           }
           source={pool?.stamp ?? crawlStamp}
           loading={perBlock === undefined && (waiting || (connecting && !live.epoch))}
-          layer="network"
+          layer="platform"
         />
         {crawlOn
           ? [
@@ -200,7 +200,7 @@ function Rewards({
                 note={last ? t`Epoch ${formatInt(last.epoch)}` : undefined}
                 source={crawlStamp}
                 loading={waiting}
-                layer="network"
+                layer="platform"
               />,
               <Stat
                 key="monthly"
@@ -215,7 +215,7 @@ function Rewards({
                 }
                 source={crawlStamp}
                 loading={waiting}
-                layer="network"
+                layer="platform"
               />,
               <Stat
                 key="yield"
@@ -228,7 +228,7 @@ function Rewards({
                 note={t`A year, on the collateral`}
                 source={crawlStamp}
                 loading={waiting}
-                layer="network"
+                layer="platform"
               />,
             ]
           : null}
@@ -297,7 +297,7 @@ function History({ query }: { query: PlatformQuery }) {
   return (
     <Card
       id="history"
-      layer="network"
+      layer="platform"
       title={t`Epoch history`}
       subtitle={t`What an evonode earned per epoch: the middle 80% of evonodes and the median, over the last ${epochs.length} epochs.`}
       source={stampsOf(query.data)}

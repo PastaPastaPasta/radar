@@ -28,7 +28,11 @@ const PROTX = '[0-9a-fA-F]{64}'
 const RADAR_READ = new RegExp(
   `^(?:status|health|releases|(?:mainnet|testnet)/(?:summary|history|geo|bench|platform|activation|changes|masternodes(?:/${PROTX}(?:/(?:payments|bench))?)?))$`,
 )
-/** Platform Explorer's GET reads, by their first segment, as `apps/web/src/data/pe/client.ts` makes them. */
+/**
+ * Platform Explorer's GET reads, by their first segment, as `apps/web/src/data/pe/client.ts` makes them. `epoch` is
+ * left out: Platform Explorer recounts an epoch on every read and can take longer than a batched read is given here,
+ * so the page sends it alone and waits 12 s for it.
+ */
 const PE_ROOTS = new Set([
   'status',
   'rate',
@@ -39,7 +43,6 @@ const PE_ROOTS = new Set([
   'dataContracts',
   'dataContract',
   'document',
-  'epoch',
   'identities',
   'identity',
   'masternodes',
@@ -165,10 +168,10 @@ function readOne(env: BatchEnv, origin: URL, read: string, accept: Headers): Pro
 /**
  * Up to 16 reads from Hyphen, Radar and Platform Explorer in one request (`?r=<read>&r=<read>…`). The answer is
  * NDJSON, one `{ i, status, body, headers }` line per read as soon as that read is done, so a slow source holds up
- * only its own reads, and each read keeps its own status and timeout (6 s for Hyphen, 9 s for Radar/PE): a source
- * that is down answers only its own reads with an error. A read the batch does not carry (another source, a path its
- * client never asks for) answers `not_batched` and goes out on its own. A page's first reads cost the zone's rate
- * limit one request.
+ * only its own reads, and each read keeps its own status and limit (9 s for Radar and Platform Explorer, the
+ * pass-through's 6 s for Hyphen): a source that is down answers only its own reads with an error. A read the batch
+ * does not carry (another source, a path its client never asks for, a read that may take longer than the limit)
+ * answers `not_batched` and goes out on its own. A page's first reads cost the zone's rate limit one request.
  */
 export function handleSourcesBatch(request: Request, url: URL, env: BatchEnv): Response {
   if (request.method !== 'GET') {

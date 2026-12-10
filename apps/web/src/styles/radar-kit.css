@@ -234,37 +234,8 @@
 .rx-hdrtip[data-connection='stopped'] .rx-hdrtip__short {
   color: var(--dh-bad);
 }
-@media (min-width: 641px) {
-  dashhq-bar > [slot='actions'] {
-    gap: 10px;
-  }
-  dashhq-bar .rx-hdr-search {
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    height: 32px;
-    padding: 0 7px 0 10px;
-    border: 1px solid var(--dh-line-2);
-    border-radius: var(--dh-r2);
-    background: var(--dh-sunken);
-    color: var(--dh-ink-2);
-    font: var(--dh-w-ui) var(--dh-fs-sm) / 1 var(--dh-font);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  dashhq-bar .rx-hdr-search:hover {
-    border-color: var(--dh-ink-2);
-    background: var(--dh-surface);
-    color: var(--dh-ink);
-  }
-  dashhq-bar .rx-hdr-search:focus-visible {
-    outline: var(--dh-ring-w) solid var(--dh-focus);
-    outline-offset: 1px;
-  }
-}
-/* the mark that Decentralized only mode is on. In the bar it is a glyph alone: the bar has no room for a word beside
-   the section links at any width. Below 412 px the bar has no room for the glyph either (the product name would be
+/* the mark that Decentralized only mode is on. In the bar it is a glyph alone: the bar's room belongs to search, the
+   tip and the network. Below 412 px the bar has no room for the glyph either (the product name would be
    cut), so a strip under the bar stands in, and there the word fits. */
 .rx-srcmode {
   display: inline-flex;
@@ -302,7 +273,7 @@
   }
 }
 @media (max-width: 411px) {
-  dashhq-bar .rx-srcmode {
+  .rx-topbar .rx-srcmode {
     display: none;
   }
   .rx-srcmode--strip {
@@ -316,11 +287,6 @@
     border-radius: 0;
     background: var(--dh-sunken);
     font-size: var(--dh-fs-sm);
-  }
-}
-@media (max-width: 599px) {
-  dashhq-bar .rx-hdr-search {
-    display: none;
   }
 }
 @media (max-width: 379px) {
@@ -371,7 +337,7 @@
   }
 }
 
-dashhq-footer .rx-ratenote {
+.rx-footer .rx-ratenote {
   display: block;
   margin: 0 0 8px;
 }
@@ -606,7 +572,7 @@ dashhq-footer .rx-ratenote {
 .rx-kvgrid {
   display: grid;
   grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
-  gap: 0 24px;
+  gap: 0 40px;
 }
 .rx-kvgrid[data-columns='2'] {
   --cols: 2;
@@ -615,11 +581,23 @@ dashhq-footer .rx-ratenote {
   --cols: 3;
 }
 .rx-kvgrid .rx-kv {
-  grid-template-columns: minmax(0, 120px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+  align-content: start;
+}
+.rx-kv.dh-kv--ruled dt {
+  padding-right: 28px;
 }
 @media (max-width: 860px) {
   .rx-kvgrid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .rx-kvgrid .rx-kv {
+    grid-template-columns: minmax(0, 120px) minmax(0, 1fr);
+  }
+  .rx-kv.dh-kv--ruled dt {
+    padding-right: 12px;
   }
 }
 
@@ -751,8 +729,10 @@ dashhq-footer .rx-ratenote {
   background: var(--dh-select-soft);
   box-shadow: inset 3px 0 0 var(--dh-select);
 }
-.rx-cellbtn:hover::after,
-.rx-cellbtn:focus-visible::after {
+/* The filter glyph belongs to a cell that filters. An action set in a cell (Remove) keeps its width, so pointing at it
+   moves nothing. */
+.rx-cellbtn:not(.dh-btn):hover::after,
+.rx-cellbtn:not(.dh-btn):focus-visible::after {
   content: '';
   display: inline-block;
   width: 11px;
@@ -1020,275 +1000,6 @@ button.rx-srcline {
 }
 button.rx-srcline:hover {
   text-decoration: underline;
-}
-
-/* the footer: the shell's slot flattens what it holds, so the controls sit inside one block it leaves alone */
-.rx-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 24px;
-  width: max-content;
-  max-width: 100%;
-  font-size: var(--dh-fs-sm);
-}
-.rx-foot__links,
-.rx-foot__tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 4px;
-}
-.rx-foot__links {
-  margin-inline: -10px;
-}
-.rx-foot__tools > button {
-  margin-inline-start: -10px;
-}
-.rx-foot a,
-.rx-foot button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  padding: 0 10px;
-  border-radius: var(--dh-r2);
-  color: var(--dh-ink-2);
-  font: var(--dh-w-ui) var(--dh-fs-sm) / 1 var(--dh-font);
-  text-decoration: none;
-  cursor: pointer;
-}
-.rx-foot a:hover,
-.rx-foot button:hover {
-  background: var(--dh-hover);
-  color: var(--dh-ink);
-}
-.rx-foot a[aria-current='page'] {
-  background: var(--dh-chip);
-  color: var(--dh-ink);
-}
-.rx-foot a:focus-visible,
-.rx-foot button:focus-visible {
-  outline: var(--dh-ring-w) solid var(--dh-focus);
-  outline-offset: 1px;
-}
-.rx-foot__lang {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid var(--dh-line-2);
-  border-radius: var(--dh-r2);
-  color: var(--dh-ink-2);
-}
-.rx-foot__lang:hover {
-  border-color: var(--dh-ink-2);
-}
-.rx-foot__lang:focus-within {
-  outline: var(--dh-ring-w) solid var(--dh-focus);
-  outline-offset: 1px;
-}
-.rx-foot__lang > .rx-ico {
-  position: absolute;
-  left: 10px;
-  pointer-events: none;
-}
-.rx-foot__lang > .rx-ico:last-child {
-  left: auto;
-  right: 8px;
-}
-.rx-foot__lang select {
-  appearance: none;
-  height: 30px;
-  min-width: 8.5rem;
-  padding: 0 28px 0 32px;
-  border: 0;
-  border-radius: inherit;
-  background: transparent;
-  color: var(--dh-ink);
-  font: var(--dh-w-ui) var(--dh-fs-sm) / 1 var(--dh-font);
-  cursor: pointer;
-  outline: none;
-}
-.rx-foot__lang option {
-  background: var(--dh-surface);
-  color: var(--dh-ink);
-}
-@media (pointer: coarse) {
-  .rx-foot a,
-  .rx-foot button {
-    min-height: 40px;
-  }
-  .rx-foot__lang select {
-    height: 38px;
-    font-size: 16px;
-  }
-}
-
-/* The unit switch, plain text until hovered. It sits where amounts are read, not in the header: at the end of the section rail from 641 px, and on its own line under the rail below that, where the rail needs its full width */
-.rx-unit {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-}
-.rx-unit select {
-  appearance: none;
-  height: 32px;
-  padding: 0 22px 0 8px;
-  border: 1px solid transparent;
-  border-radius: var(--dh-r2);
-  background: transparent
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23778' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E")
-    right 6px center / 12px no-repeat;
-  color: var(--dh-ink-2);
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-.rx-unit select:hover {
-  background-color: var(--dh-hover);
-  color: var(--dh-ink);
-}
-.rx-unit select:focus-visible {
-  outline: 2px solid var(--dh-brand);
-  outline-offset: 2px;
-}
-.rx-unit--rail select {
-  height: 28px;
-}
-.rx-secbar {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-.rx-secrail {
-  position: relative;
-  display: flex;
-  flex: 1 1 auto;
-  min-width: 0;
-  align-items: center;
-  gap: 8px;
-}
-.rx-secrail > nav {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scroll-padding-inline: var(--cut-start) var(--cut-end);
-  scrollbar-width: none;
-  /* Where the rail has more beyond an edge, the first --cut px are fully hidden: the chevron sits there on the page
-     ground, beside the links, and a link is never drawn under it. The fade follows the cut. */
-  --cut-start: 0px;
-  --cut-end: 0px;
-  mask-image: linear-gradient(
-    to right,
-    transparent var(--cut-start),
-    #000 calc(var(--cut-start) + var(--fade-start, 0px)),
-    #000 calc(100% - var(--cut-end) - var(--fade-end, 0px)),
-    transparent calc(100% - var(--cut-end))
-  );
-}
-.rx-secrail li {
-  scroll-snap-align: start;
-}
-.rx-secrail li[data-clipped='true'] {
-  clip-path: inset(100%);
-  pointer-events: none;
-}
-.rx-secrail li[data-clipped='true']:focus-within {
-  clip-path: none;
-  pointer-events: auto;
-}
-.rx-secrail > nav::-webkit-scrollbar {
-  display: none;
-}
-.rx-secrail > nav[data-more-start='true'] {
-  --cut-start: 22px;
-  --fade-start: 16px;
-}
-.rx-secrail > nav[data-more-end='true'] {
-  --cut-end: 22px;
-  --fade-end: 16px;
-}
-/* The page you are on: ink, a little heavier, on a rule in the layer's hue. The others stay links. */
-.rx-secrail a {
-  border-bottom: 2px solid transparent;
-  text-decoration: none;
-}
-.rx-secrail a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.rx-secrail a[aria-current='page'] {
-  color: var(--dh-ink);
-  font-weight: var(--dh-w-strong, 620);
-  border-bottom-color: var(--rx-l, var(--dh-brand));
-  text-decoration: none;
-}
-/* A chevron on each edge that has more links says the rail scrolls. It fills the cut, so it never lies over a link. */
-.rx-secrail__hint {
-  position: absolute;
-  inset-block: 0;
-  display: none;
-  align-items: center;
-  width: 18px;
-  color: var(--dh-brand-ink);
-  pointer-events: none;
-}
-.rx-secrail__hint--start {
-  inset-inline-start: 0;
-  justify-content: flex-start;
-}
-.rx-secrail__hint--start .rx-ico {
-  transform: rotate(90deg);
-}
-.rx-secrail__hint--end {
-  inset-inline-end: 0;
-  justify-content: flex-end;
-}
-.rx-secrail__hint--end .rx-ico {
-  transform: rotate(-90deg);
-}
-.rx-secrail > nav[data-more-start='true'] ~ .rx-secrail__hint--start,
-.rx-secrail > nav[data-more-end='true'] ~ .rx-secrail__hint--end {
-  display: flex;
-}
-@media (max-width: 640px) {
-  .rx-secbar {
-    display: block;
-    margin-bottom: 0;
-  }
-  .rx-secrail {
-    margin-bottom: 24px;
-  }
-  /* The select is 44 px tall for the thumb and its lower 18 px lie over the empty top padding of the page below; the 26 px box behind its top part carries the focus ring. */
-  .rx-unit--rail {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    width: max-content;
-    margin: -24px 0 -16px auto;
-  }
-  .rx-unit--rail::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 18px;
-    border-radius: var(--dh-r2);
-    pointer-events: none;
-  }
-  .rx-unit--rail:has(select:focus-visible)::before {
-    outline: 2px solid var(--dh-brand);
-    outline-offset: 2px;
-  }
-  .rx-unit--rail select {
-    position: relative;
-    height: 44px;
-    padding-bottom: 18px;
-    background-position: right 6px top 7px;
-  }
-  .rx-unit--rail select:focus-visible {
-    outline: none;
-  }
 }
 
 /* Block page: copy controls stay out of the way until the row or value is hovered or focused; touch screens keep them. The hero's hash is the page's own identifier and keeps its control. */

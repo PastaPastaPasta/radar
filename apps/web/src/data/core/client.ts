@@ -23,7 +23,7 @@ import type { NetworkId } from '@/lib/network'
 import { isDevnet } from '@/lib/network'
 import { bytesToHex, hexToBytes, isHex } from '@/lib/hex'
 import { parseChainLock } from '@/lib/core/chainlock'
-import { instantLockFields, instantLockKeepDepth } from './lock-state'
+import { instantLockFields, instantLockKeepDepth } from './lock-fields'
 import { parseHeader } from '@/lib/core/header'
 import { poolOfCoinbase } from '@/lib/core/pools'
 import { merkleRootOf, meetsProofOfWork, txidOfBytes } from '@/lib/core/verify'
@@ -1101,6 +1101,24 @@ export function createCoreClient(deps: CoreDeps = defaultDeps): CoreClient & Cor
         return hostedTxResult(found)
       }
       if (!raw) return dapi(null)
+      // Like a ChainLock, an InstantSend lock is one node's claim until a second source reports it too. The check is
+      // loaded when a lock first needs it; if it cannot load, the lock stays a claim.
+      const seconded =
+        raw.lock === 'none' &&
+        raw.isInstantLocked &&
+        (await import('./instant-lock').then(
+          (m) =>
+            m.instantLockSeconded(
+              rpc(),
+              hostedOk(net, 'insight') && insightApi,
+              net,
+              id,
+              raw.node,
+              signal,
+              opts.priority,
+            ),
+          () => false,
+        ))
       const data: DecodedTx = {
         ...raw.tx,
         ...(raw.blockHash ? { blockHash: raw.blockHash } : {}),
@@ -1108,7 +1126,7 @@ export function createCoreClient(deps: CoreDeps = defaultDeps): CoreClient & Cor
         ...(raw.time !== undefined ? { time: raw.time } : {}),
         ...(raw.height !== undefined ? { confirmations: raw.confirmations } : {}),
         // Once the block is ChainLocked the InstantSend lock no longer matters, so it is not carried.
-        ...(raw.lock === 'none' ? instantLockFields(raw.isInstantLocked) : {}),
+        ...(raw.lock === 'none' ? instantLockFields(raw.isInstantLocked, 'dapi', seconded) : {}),
         ...(raw.keepDepth !== undefined ? { instantLockKeepDepth: raw.keepDepth } : {}),
         isChainLocked: raw.lock === 'locked',
         ...(raw.lock === 'claimed' ? { chainLockClaim: 'one-node' as const } : {}),

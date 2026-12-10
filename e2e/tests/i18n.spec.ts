@@ -55,10 +55,10 @@ test.describe('language', () => {
     page,
   }) => {
     await page.goto('/blocks')
-    const footer = page.locator('dashhq-footer').getByLabel('Language', { exact: true })
+    const footer = page.locator('[data-shell-footer]').getByLabel('Language', { exact: true })
     await expect(footer.locator('option')).toHaveText(LANGUAGES)
     await expect(page.getByRole('heading', { level: 1, name: CLAIM.blocks })).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Settings' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Keyboard shortcuts' })).toBeVisible()
 
     await footer.selectOption('de')
 
@@ -66,8 +66,8 @@ test.describe('language', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: /^Der neueste Block wurde .+ gefunden$/ }),
     ).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Einstellungen' })).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Settings' })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Tastenkürzel' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Keyboard shortcuts' })).toHaveCount(0)
     await expect(page.locator('[data-section-nav]')).toBeVisible()
   })
 

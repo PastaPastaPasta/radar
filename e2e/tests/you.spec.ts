@@ -152,7 +152,7 @@ test.describe('saved items', () => {
     await settled(page)
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0)
     const nav = page.getByRole('navigation', { name: 'Radar' })
-    await expect(nav.getByRole('link', { name: 'Core' })).toBeVisible()
+    await expect(nav.getByRole('link', { name: 'Core', exact: true })).toBeVisible()
   })
 
   test('shows a name of your own for a saved item @NX-06 @NX-74', async ({ page }) => {
@@ -629,7 +629,7 @@ test.describe('about', () => {
       'href',
       'https://bridge.dashhq.org/?network=mainnet',
     )
-    await expect(page.getByRole('link', { name: 'Governance' })).toHaveAttribute(
+    await expect(page.getByRole('main').getByRole('link', { name: 'Governance' })).toHaveAttribute(
       'href',
       'https://gov.dashhq.org/',
     )

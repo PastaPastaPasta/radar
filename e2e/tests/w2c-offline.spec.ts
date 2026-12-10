@@ -13,7 +13,7 @@ test.describe('going offline @NX-77', () => {
     await expect(page.locator('[data-header-tip]')).toHaveAttribute('data-connection', 'stopped')
     await page
       .getByRole('navigation', { name: 'Radar' })
-      .getByRole('link', { name: 'Platform' })
+      .getByRole('link', { name: 'Platform', exact: true })
       .click()
 
     const notice = page.locator('[data-offline-notice]')

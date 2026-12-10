@@ -3,7 +3,7 @@ import { useLingui } from '@lingui/react/macro'
 import { Link } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
-import { instantLockView } from '@/data/core/lock-state'
+import { awaitsInstantLock, instantLockView } from '@/data/core/lock-state'
 import { coreQueries } from '@/data/core/queries'
 import type { DecodedTx } from '@/data/core/types'
 import { stampOf, type SourceStamp } from '@/data/envelope'
@@ -16,7 +16,6 @@ import { IndexDiffered } from '../IndexDiffered'
 import { useIndexedFirst } from '../indexed-first'
 import {
   Amount,
-  Badge,
   Card,
   ErrorState,
   Hash,
@@ -65,13 +64,28 @@ const TXID = /^[0-9a-f]{64}$/i
 /** Above this many inputs the page loads previous outputs for the first few and asks before loading the rest. */
 const PREVOUT_EAGER = 50
 const PREVOUT_FIRST = 10
+/**
+ * The masternodes lock a transaction a few seconds after it is broadcast. While one is unmined and not locked, the
+ * page reads it again this often, this many times (about half a minute); after that a new block brings the next read.
+ */
+const LOCK_REREAD_MS = 2_500
+const LOCK_REREADS = 12
 
 export function TxPage({ txid }: { txid: string }) {
   const { t } = useLingui()
   const net = useNetwork()
   const valid = TXID.test(txid)
   useDocumentTitle(t`Transaction ${txid.slice(0, 8)}…`)
-  const dapiTx = useQuery({ ...coreQueries.tx(net, txid), enabled: valid })
+  const dapiTx = useQuery({
+    ...coreQueries.tx(net, txid),
+    enabled: valid,
+    refetchInterval: ({ state }) =>
+      state.data?.data &&
+      awaitsInstantLock(state.data.data) &&
+      state.dataUpdateCount + state.errorUpdateCount <= LOCK_REREADS
+        ? LOCK_REREAD_MS
+        : false,
+  })
   const { query: tx, differed } = useIndexedFirst(dapiTx, coreQueries.indexedTx(net, txid), {
     enabled: valid,
     net,
@@ -170,6 +184,14 @@ function TxView({
   const hyFee = hy.data?.data?.fee ?? undefined
   const lockFacts = useMemo(() => ({ ...tx, confirmations }), [tx, confirmations])
   const instant = instantLockView(lockFacts)
+  const instantChip =
+    instant.state === 'corroborated'
+      ? 'locked'
+      : instant.state === 'claimed'
+        ? 'claimed'
+        : instant.state === 'none' && !mined
+          ? 'waiting'
+          : undefined
   const fee = sums.fee ?? hyFee
   const outTotal = sumOutputs(tx)
   const toOthers = tx.outputs.reduce(
@@ -329,14 +351,10 @@ function TxView({
                 <Hash value={tx.txid} display="full" />
               </div>
               <div className="rx-rec__meta">
-                {instant.state === 'claimed' || instant.state === 'corroborated' ? (
-                  <InstantSendBadge
-                    claim={instant.state === 'claimed' ? 'one-node' : undefined}
-                    source={instant.source}
-                  />
+                {instantChip ? (
+                  <InstantSendBadge state={instantChip} source={instant.source} steady={!mined} />
                 ) : null}
                 <ChainLockBadge locked={tx.isChainLocked === true} claim={tx.chainLockClaim} />
-                {mined ? null : <Badge tone="warning">{t`Unconfirmed`}</Badge>}
                 {confirmations === undefined || !mined ? null : (
                   <span>
                     {plural(confirmations, { one: '# confirmation', other: '# confirmations' })}
@@ -376,7 +394,7 @@ function TxView({
             label={t`Size`}
             value={formatInt(tx.size)}
             unit={t`bytes`}
-            note={formatBytes(tx.size)}
+            note={tx.size < 1000 ? undefined : formatBytes(tx.size)}
           />
           <Stat
             label={mined ? t`Mined` : t`Status`}
@@ -405,7 +423,7 @@ function TxView({
         {coinjoin ? <CoinJoinNote /> : null}
       </CoreBand>
 
-      <div style={{ paddingBlock: '28px 64px' }}>
+      <div className="rx-pile">
         <SectionIndex
           sections={[
             ...(info && payload ? [{ id: 'payload', label: t`Payload` }] : []),

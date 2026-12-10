@@ -91,11 +91,15 @@ export function RangeTable({ from, to }: { from?: number | undefined; to?: numbe
   const shownIndexes = useMemo(() => {
     if (!range) return []
     const out: number[] = []
-    for (const c of shownChunks) for (let n = c.first; n < c.first + c.shown; n++) out.push(n)
+    // Newest first, as the rows are shown: Platform Explorer is asked for a few at a time, in this order.
+    for (const c of shownChunks) for (let n = c.first + c.shown - 1; n >= c.first; n--) out.push(n)
     return out
   }, [range, shownChunks])
   const details = useQueries({
-    queries: shownIndexes.map((n) => ({ ...peQueries.epoch(net, n), enabled: ready && indexed })),
+    queries: shownIndexes.map((n) => ({
+      ...peQueries.epoch(net, n, current !== undefined && n < current),
+      enabled: ready && indexed,
+    })),
   })
   const rows = useMemo<Row[]>(() => {
     if (!range) return []
@@ -218,7 +222,7 @@ export function RangeTable({ from, to }: { from?: number | undefined; to?: numbe
     <Card
       level="section"
       id="range"
-      layer="network"
+      layer="platform"
       title={t`Epochs`}
       subtitle={
         range

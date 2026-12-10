@@ -29,7 +29,6 @@ export interface SitePage {
   rail?: boolean
   /** The rail page a page without its own entry sits under (a record under its list), so the rail still marks where you are. */
   under?: string
-  keywords?: string[]
   /** The thing a record page shows, for titles and the other-network notice: "block", "masternode". */
   record?: MessageDescriptor
   /** Named URLs under a route with params, each findable in the palette and search's page list. */
@@ -39,7 +38,6 @@ export interface SitePage {
 export interface SiteEntry {
   href: string
   title: MessageDescriptor
-  keywords?: string[]
 }
 
 export const SOURCE_LABELS: Record<SourceId, MessageDescriptor> = {
@@ -88,7 +86,6 @@ export const SITE_MAP: SitePage[] = [
     layer: 'neutral',
     summary: msg`Full results for any height, hash, address, ProTx, IP, identity, contract, token, name or epoch, grouped by what each one is.`,
     sources: ['local', 'dapi', 'sdk', 'pe', 'hyphen'],
-    keywords: ['find', 'lookup'],
   }),
 
   page({
@@ -99,7 +96,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Recent Core blocks with height, size, transactions, miner and ChainLock state, and a date picker that lists a day’s blocks.`,
     sources: ['dapi', 'hyphen'],
     nav: true,
-    keywords: ['chain', 'height', 'date'],
   }),
   page({
     path: '/block/$id',
@@ -139,7 +135,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Unconfirmed transactions as they arrive, with size, fee rate and InstantSend locks.`,
     sources: ['hyphen', 'dapi'],
     nav: true,
-    keywords: ['unconfirmed', 'pending'],
   }),
   page({
     path: '/rich-list',
@@ -149,7 +144,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`The largest Core balances, with share of supply and the labels Radar knows.`,
     sources: ['hyphen'],
     nav: true,
-    keywords: ['richest', 'balances', 'holders'],
   }),
   page({
     path: '/charts',
@@ -159,7 +153,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Core network metrics over time: transactions, fees, difficulty, supply and mining.`,
     sources: ['hyphen'],
     nav: true,
-    keywords: ['metrics', 'supply', 'difficulty'],
   }),
   page({
     path: '/governance',
@@ -169,7 +162,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Budget proposals with vote counts, status and the next superblock.`,
     sources: ['hyphen', 'insight', 'dapi'],
     nav: true,
-    keywords: ['proposals', 'budget', 'superblock'],
   }),
   page({
     path: '/governance/$hash',
@@ -189,7 +181,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Chain size, mempool pressure, transaction velocity, node versions, masternode counts and the peers Hyphen reads from.`,
     sources: ['hyphen'],
     nav: true,
-    keywords: ['network', 'peers', 'utxo', 'versions'],
   }),
 
   page({
@@ -200,7 +191,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`The census: how many masternodes answered the last crawl, versions, hosting, countries and reachability.`,
     sources: ['radar', 'dapi'],
     nav: true,
-    keywords: ['census', 'versions', 'hosting', 'countries'],
   }),
   page({
     path: '/masternodes',
@@ -210,7 +200,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Every masternode and evonode with status, version, location, uptime and payments. Filters, sorting and paging live in the link.`,
     sources: ['radar', 'dapi', 'pe', 'sdk'],
     nav: true,
-    keywords: ['evonodes', 'protx', 'operators'],
   }),
   page({
     path: '/mn/$protx',
@@ -230,37 +219,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Where the masternodes run and how concentrated they are: by city on a world map, by country and by hosting provider.`,
     sources: ['radar'],
     nav: true,
-    keywords: ['world', 'geography', 'concentration', 'hosting', 'decentralization'],
-  }),
-  page({
-    path: '/epochs',
-    title: msg`Epochs`,
-    section: 'network',
-    layer: 'network',
-    summary: msg`The current Platform epoch, who proposes next and what evonodes earned in past epochs.`,
-    sources: ['sdk', 'dapi', 'radar', 'pe'],
-    nav: true,
-    keywords: ['rewards', 'proposers'],
-  }),
-  page({
-    path: '/epoch/$n',
-    under: '/epochs',
-    title: msg`Epoch`,
-    section: 'network',
-    layer: 'network',
-    summary: msg`One finalized Platform epoch: totals, proposers and the neighbouring epochs.`,
-    sources: ['sdk', 'pe'],
-    record: msg`epoch`,
-  }),
-  page({
-    path: '/protocol',
-    title: msg`Protocol`,
-    section: 'network',
-    layer: 'network',
-    summary: msg`Platform protocol version voting: the current and next version and each evonode’s vote.`,
-    sources: ['sdk', 'radar'],
-    nav: true,
-    keywords: ['upgrade', 'version', 'vote'],
   }),
   page({
     path: '/v24',
@@ -270,7 +228,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Where the Core 24 activation stands: threshold, miner signalling window by window and masternode readiness.`,
     sources: ['radar'],
     nav: true,
-    keywords: ['activation', 'v24', 'signalling'],
     railTitle: msg`Core 24`,
   }),
   page({
@@ -281,7 +238,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Registrations, updates, bans and removals across the masternode list, newest first.`,
     sources: ['radar'],
     nav: true,
-    keywords: ['registrations', 'bans', 'removed'],
   }),
   page({
     path: '/validators',
@@ -292,7 +248,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`The Platform validator set: evonodes with their Platform record, shown on the masternode list.`,
     sources: ['radar', 'pe', 'dapi', 'sdk'],
     nav: true,
-    keywords: ['validators', 'evonodes', 'platform'],
     rail: false,
   }),
 
@@ -304,7 +259,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Platform’s pulse: height, epoch, activity charts, leaders and the newest blocks and state transitions.`,
     sources: ['sdk', 'pe', 'radar'],
     nav: true,
-    keywords: ['pulse', 'height', 'leaders'],
     railTitle: msg`Overview`,
   }),
   page({
@@ -335,7 +289,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Every state transition with type, status, block, gas and owner, filterable.`,
     sources: ['pe'],
     nav: true,
-    keywords: ['transitions', 'transactions'],
     railTitle: msg`Transitions`,
   }),
   page({
@@ -347,6 +300,34 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`One state transition: status, fees, signature, raw bytes and a panel for its type.`,
     sources: ['pe', 'sdk'],
     record: msg`state transition`,
+  }),
+  page({
+    path: '/epochs',
+    title: msg`Epochs`,
+    section: 'platform',
+    layer: 'platform',
+    summary: msg`The current Platform epoch, who proposes next and what evonodes earned in past epochs.`,
+    sources: ['sdk', 'dapi', 'radar', 'pe'],
+    nav: true,
+  }),
+  page({
+    path: '/epoch/$n',
+    under: '/epochs',
+    title: msg`Epoch`,
+    section: 'platform',
+    layer: 'platform',
+    summary: msg`One finalized Platform epoch: totals, proposers and the neighbouring epochs.`,
+    sources: ['sdk', 'pe'],
+    record: msg`epoch`,
+  }),
+  page({
+    path: '/protocol',
+    title: msg`Protocol`,
+    section: 'platform',
+    layer: 'platform',
+    summary: msg`Platform protocol version voting: the current and next version and each evonode’s vote.`,
+    sources: ['sdk', 'radar'],
+    nav: true,
   }),
   page({
     path: '/identities',
@@ -365,7 +346,6 @@ export const SITE_MAP: SitePage[] = [
     layer: 'platform',
     summary: msg`Find the identity that holds a public key, from its 40-character key hash.`,
     sources: ['sdk'],
-    keywords: ['pkh', 'public key hash'],
   }),
   page({
     path: '/identity/$id',
@@ -385,7 +365,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Featured and indexed data contracts with owner, documents and tokens.`,
     sources: ['pe', 'sdk'],
     nav: true,
-    keywords: ['data contracts'],
   }),
   page({
     path: '/contracts/new',
@@ -397,7 +376,6 @@ export const SITE_MAP: SitePage[] = [
     sources: ['local', 'sdk'],
     nav: true,
     rail: false,
-    keywords: ['new contract', 'register contract', 'deploy contract', 'data contract template'],
   }),
   page({
     path: '/contract/$id',
@@ -458,7 +436,6 @@ export const SITE_MAP: SitePage[] = [
     sources: ['local', 'sdk'],
     nav: true,
     rail: false,
-    keywords: ['new token', 'register token', 'deploy token', 'token template'],
   }),
   page({
     path: '/token/$id',
@@ -488,7 +465,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Search DPNS names by prefix, or browse all of them alphabetically.`,
     sources: ['sdk'],
     nav: true,
-    keywords: ['dpns', 'usernames', 'domains'],
   }),
   page({
     path: '/name/$label',
@@ -508,7 +484,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Active contested names with end time, votes and status.`,
     sources: ['sdk', 'pe'],
     nav: true,
-    keywords: ['vote', 'dpns'],
     group: 'voting',
   }),
   page({
@@ -589,7 +564,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`The shielded pool’s state, anchors, encrypted notes and a nullifier lookup.`,
     sources: ['sdk', 'pe'],
     nav: true,
-    keywords: ['privacy', 'orchard'],
     group: 'chain',
   }),
   page({
@@ -611,7 +585,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Run read-only SQL over a contract’s documents, with presets, saved queries and shareable links.`,
     sources: ['sdk'],
     nav: true,
-    keywords: ['sql', 'documents'],
   }),
   page({
     path: '/tools/transition',
@@ -621,7 +594,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Paste a state transition as hex or base64 to decode it. Nothing is signed or broadcast; the optional check sends the transition to Platform Explorer for a dry run.`,
     sources: ['local', 'sdk', 'pe'],
     nav: true,
-    keywords: ['decode', 'dry-run'],
     railTitle: msg`Transition`,
   }),
   page({
@@ -634,34 +606,13 @@ export const SITE_MAP: SitePage[] = [
     record: msg`decoder`,
     navHref: '/tools/decoders',
     railTitle: msg`Decoders`,
-    keywords: ['decode', 'bytes', 'hex'],
     entries: [
-      { href: '/tools/decoders', title: msg`Decoders`, keywords: ['decode', 'bytes', 'hex'] },
-      {
-        href: '/tools/contract',
-        title: msg`Contract decoder`,
-        keywords: ['decode', 'data contract', 'bytes'],
-      },
-      {
-        href: '/tools/identity',
-        title: msg`Identity decoder`,
-        keywords: ['decode', 'keys', 'bytes'],
-      },
-      {
-        href: '/tools/document',
-        title: msg`Document decoder`,
-        keywords: ['decode', 'fields', 'bytes'],
-      },
-      {
-        href: '/tools/proof',
-        title: msg`Proof decoder`,
-        keywords: ['decode', 'grovedb', 'proof', 'layers'],
-      },
-      {
-        href: '/tools/path',
-        title: msg`Path decoder`,
-        keywords: ['decode', 'grovedb', 'path', 'elements'],
-      },
+      { href: '/tools/decoders', title: msg`Decoders` },
+      { href: '/tools/contract', title: msg`Contract decoder` },
+      { href: '/tools/identity', title: msg`Identity decoder` },
+      { href: '/tools/document', title: msg`Document decoder` },
+      { href: '/tools/proof', title: msg`Proof decoder` },
+      { href: '/tools/path', title: msg`Path decoder` },
     ],
   }),
   page({
@@ -672,7 +623,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Check a signed message against a Core address, in your browser.`,
     sources: ['local'],
     nav: true,
-    keywords: ['signature'],
   }),
   page({
     path: '/tools/qr',
@@ -682,7 +632,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Scan or upload a QR code and open what it holds: an address, a payment link or a key hash.`,
     sources: ['local'],
     nav: true,
-    keywords: ['scan'],
   }),
   page({
     path: '/sdk-reference',
@@ -702,7 +651,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`The public API behind the node census and masternode pages, with examples.`,
     sources: ['radar'],
     nav: true,
-    keywords: ['docs', 'endpoints'],
   }),
   page({
     path: '/api/platform',
@@ -713,7 +661,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Platform Explorer's REST API for indexed Platform data: every endpoint with a ready-to-run example, and what the SDK reads without it.`,
     sources: ['local'],
     nav: true,
-    keywords: ['docs', 'endpoints', 'rest', 'curl', 'explorer'],
   }),
   page({
     path: '/status',
@@ -723,7 +670,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Every data source Radar reads, its health and freshness on this network, and the DAPI request budget.`,
     sources: ['radar', 'pe', 'hyphen', 'dapi', 'sdk', 'insight'],
     nav: true,
-    keywords: ['health', 'sources', 'budget'],
   }),
   page({
     path: '/sources',
@@ -733,7 +679,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Every backend Radar can contact, who runs it, and the switch for Decentralized only mode.`,
     sources: ['local'],
     nav: true,
-    keywords: ['provenance', 'trust', 'decentralized', 'backends', 'hosts', 'privacy'],
   }),
 
   page({
@@ -744,7 +689,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Identities, contracts, tokens and masternodes you saved. They stay in this browser.`,
     sources: ['local'],
     nav: true,
-    keywords: ['bookmarks', 'favourites'],
   }),
   page({
     path: '/settings',
@@ -754,7 +698,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Language, units, time zone, connection options and custom devnets.`,
     sources: ['local', 'rate'],
     nav: true,
-    keywords: ['language', 'units', 'devnet'],
   }),
   page({
     path: '/offline',
@@ -765,7 +708,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`Says Radar can’t reach the network and lists what still works without it.`,
     sources: ['local'],
     rail: false,
-    keywords: ['connection', 'network'],
   }),
   page({
     path: '/about',
@@ -775,7 +717,6 @@ export const SITE_MAP: SitePage[] = [
     summary: msg`What Radar can and can’t prove, where to act on what you see, and what it remembers.`,
     sources: ['local'],
     nav: true,
-    keywords: ['privacy', 'proofs'],
   }),
 ]
 
@@ -875,9 +816,9 @@ const SECTION_OF_SEGMENT: Record<string, SiteSection> = {
   masternodes: 'network',
   mn: 'network',
   map: 'network',
-  epochs: 'network',
-  epoch: 'network',
-  protocol: 'network',
+  epochs: 'platform',
+  epoch: 'platform',
+  protocol: 'platform',
   v24: 'network',
   changes: 'network',
   validators: 'network',

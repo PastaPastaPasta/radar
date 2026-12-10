@@ -73,7 +73,7 @@ describe('Governance page', () => {
       renderAt('/governance')
       const alert = await waitFor(
         () => {
-          const el = document.querySelector(`#proposals [role="alert"][data-source="${source}"]`)
+          const el = document.querySelector(`#proposals .rx-errrow[data-source="${source}"]`)
           expect(el).not.toBeNull()
           return el!
         },
@@ -666,9 +666,7 @@ describe('Governance cycle', () => {
     renderAt('/governance')
     await waitFor(
       () =>
-        expect(
-          document.querySelector('#cycle [role="alert"][data-source="insight"]'),
-        ).not.toBeNull(),
+        expect(document.querySelector('#cycle .rx-errrow[data-source="insight"]')).not.toBeNull(),
       { timeout: 10_000 },
     )
   })

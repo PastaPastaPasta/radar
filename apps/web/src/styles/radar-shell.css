@@ -1,0 +1,1213 @@
+/* The frame of every page: a navigation column, a bar that leads with search, the page, and a quiet footer. On a
+   narrow screen the column is a drawer and a phone gets five tabs at the bottom. */
+
+/* ============================================================ the frame */
+.rx-app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100dvh;
+}
+.rx-app[data-side='shown'] {
+  grid-template-columns: var(--rx-side-w) minmax(0, 1fr);
+}
+.rx-app__col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100dvh;
+}
+.rx-app__main {
+  flex: 1 0 auto;
+  padding-top: 24px;
+  padding-bottom: calc(40px + var(--dh-tabs-h, 0px));
+}
+@media (max-width: 640px) {
+  :root {
+    --dh-tabs-h: calc(57px + env(safe-area-inset-bottom, 0px));
+  }
+  .rx-app__main {
+    padding-top: 12px;
+    padding-bottom: calc(24px + var(--dh-tabs-h));
+  }
+}
+
+/* ============================================================ the navigation column */
+.rx-side {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 100dvh;
+  border-right: 1px solid var(--dh-line);
+  background: var(--rx-side);
+}
+.rx-side__in {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.rx-side__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: var(--dh-bar-h);
+  padding: 0 14px;
+}
+.rx-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 4px 4px;
+  border-radius: var(--dh-r2);
+  color: var(--dh-ink);
+  text-decoration: none;
+}
+.rx-brand:focus-visible {
+  outline: var(--dh-ring-w) solid var(--dh-focus);
+  outline-offset: 1px;
+}
+.rx-brand__name {
+  font: 700 19px/1 var(--dh-font);
+  letter-spacing: -0.01em;
+}
+.rx-mark {
+  flex: none;
+}
+.rx-mark__tile {
+  fill: var(--dh-brand-fill);
+}
+.rx-mark__ring {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  opacity: 0.55;
+}
+.rx-mark__sweep {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+.rx-mark__dot {
+  fill: #fff;
+}
+
+.rx-side__nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 6px 10px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dh-line) transparent;
+}
+.rx-navlink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  padding: 0 10px 0 36px;
+  border-radius: var(--dh-r2);
+  color: var(--dh-ink-2);
+  font: var(--dh-w-ui) 13.5px/1.2 var(--dh-font);
+  text-decoration: none;
+}
+.rx-navlink--top {
+  min-height: 34px;
+  padding-left: 10px;
+  color: var(--dh-ink);
+  font-weight: var(--dh-w-strong);
+}
+.rx-navlink:hover {
+  background: var(--dh-hover);
+  color: var(--dh-ink);
+}
+.rx-navlink:focus-visible,
+.rx-navgroup__link:focus-visible,
+.rx-navgroup__toggle:focus-visible {
+  outline: var(--dh-ring-w) solid var(--dh-focus);
+  outline-offset: -2px;
+}
+/* The page you are on: ink on a raised ground, with a mark in its layer's hue. */
+.rx-navlink[aria-current='page'] {
+  background: var(--dh-surface);
+  box-shadow: inset 0 0 0 1px var(--dh-line);
+  color: var(--dh-ink);
+  font-weight: var(--dh-w-strong);
+}
+.rx-navlink[aria-current='page']:not(.rx-navlink--top)::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--rx-l, var(--dh-brand));
+}
+.rx-navlink .dh-nav-icon,
+.rx-navgroup__link .rx-shell-ico,
+.rx-navgroup__link .dh-nav-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--dh-ink-3);
+}
+/* A layer's mark wears its hue, so the column teaches the colours the pages use. */
+.rx-navgroup[data-layer] .rx-navgroup__link .dh-nav-icon {
+  color: var(--rx-l);
+}
+.rx-navlink--top[aria-current='page'] .dh-nav-icon {
+  color: var(--dh-brand);
+}
+.rx-navgroup[data-here] .rx-navgroup__link .rx-shell-ico {
+  color: var(--dh-ink);
+}
+.rx-navgroup {
+  margin-top: 8px;
+}
+.rx-navgroup__head {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.rx-navgroup__link {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 30px;
+  padding: 0 8px 0 10px;
+  border-radius: var(--dh-r2);
+  color: var(--dh-ink);
+  font: var(--dh-w-strong) var(--dh-fs-sm) / 1.2 var(--dh-font);
+  text-decoration: none;
+}
+.rx-navgroup__toggle {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--dh-r2);
+  cursor: pointer;
+}
+.rx-navgroup__link:hover,
+.rx-navgroup__toggle:hover {
+  background: var(--dh-hover);
+}
+.rx-navgroup__chev {
+  color: var(--dh-ink-3);
+  transition: transform var(--dh-dur-2) var(--dh-ease);
+}
+.rx-navgroup[data-open='false'] .rx-navgroup__chev {
+  transform: rotate(-90deg);
+}
+.rx-navgroup ul {
+  display: grid;
+  gap: 1px;
+  margin-top: 2px;
+}
+.rx-navgroup ul[hidden] {
+  display: none;
+}
+
+.rx-side__foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--dh-line);
+}
+/* The row anchors its controls' menus, so a panel never runs past the column or the drawer. */
+.rx-side__tools {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+/* the column as a drawer */
+.rx-drawer__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(6, 14, 22, 0.5);
+}
+.rx-drawer.rx-side {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 111;
+  width: min(300px, calc(100vw - 48px));
+  box-shadow: 12px 0 40px -18px rgba(6, 14, 22, 0.5);
+}
+.rx-drawer__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rx-drawer[data-state='open'] {
+    animation: rx-drawer-in 180ms var(--rx-ease-out);
+  }
+  .rx-drawer__scrim[data-state='open'] {
+    animation: rx-fade-in 180ms ease-out;
+  }
+}
+@keyframes rx-drawer-in {
+  from {
+    transform: translateX(-16px);
+    opacity: 0;
+  }
+}
+@keyframes rx-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ============================================================ the bar */
+.rx-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  flex: none;
+  border-bottom: 1px solid var(--dh-line);
+  background: var(--rx-bar);
+  backdrop-filter: saturate(1.4) blur(12px);
+}
+.rx-topbar__in {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--dh-bar-h);
+  padding-inline: var(--dh-gutter);
+}
+.rx-app[data-side='shown'] .rx-topbar__in {
+  padding-left: 12px;
+}
+.rx-topbar .rx-brand {
+  flex: none;
+  margin-left: -4px;
+}
+.rx-topbar__search {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 620px;
+}
+.rx-topbar__searchico {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  margin-top: -8px;
+  color: var(--dh-ink-2);
+  pointer-events: none;
+}
+/* The search box is a link that opens the palette: it looks like the field it leads to. */
+.rx-searchbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 8px 0 36px;
+  border: 1px solid var(--dh-line);
+  border-radius: 10px;
+  background: var(--dh-surface);
+  box-shadow: var(--rx-panel-shadow);
+  color: var(--rx-placeholder);
+  font: var(--dh-w-body) var(--dh-fs-ui) / 1 var(--dh-font);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.rx-searchbox > span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rx-searchbox:hover {
+  border-color: var(--dh-line-2);
+  color: var(--dh-ink);
+}
+.rx-searchbox:focus-visible {
+  outline: var(--dh-ring-w) solid var(--dh-focus);
+  outline-offset: 1px;
+}
+.rx-topbar__end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.rx-iconbtn {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--dh-r2);
+  color: var(--dh-ink-2);
+  cursor: pointer;
+}
+.rx-iconbtn:hover,
+.rx-iconbtn[aria-expanded='true'] {
+  background: var(--dh-hover);
+  color: var(--dh-ink);
+}
+.rx-iconbtn:focus-visible {
+  outline: var(--dh-ring-w) solid var(--dh-focus);
+  outline-offset: 1px;
+}
+
+/* the network: a word and a dot, and on any network but Mainnet a ground that cannot be missed */
+.rx-netbtn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 8px 0 10px;
+  border: 1px solid var(--dh-line);
+  border-radius: var(--dh-r2);
+  background: var(--dh-surface);
+  color: var(--dh-ink);
+  font: var(--dh-w-ui) var(--dh-fs-sm) / 1 var(--dh-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.rx-netbtn:hover,
+.rx-netbtn[aria-expanded='true'] {
+  border-color: var(--dh-line-2);
+}
+.rx-netbtn:focus-visible {
+  outline: var(--dh-ring-w) solid var(--dh-focus);
+  outline-offset: 1px;
+}
+.rx-netbtn:not([data-kind='main']) {
+  border-color: var(--rx-testnet);
+  background: var(--rx-testnet-soft);
+}
+.rx-netbtn > .rx-ico {
+  color: var(--dh-ink-2);
+}
+.rx-netdot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dh-good);
+}
+.rx-netdot:not([data-kind='main']) {
+  border: 2px solid var(--dh-ink);
+  background: transparent;
+}
+.rx-netdot[data-kind='dev'] {
+  border-style: dotted;
+}
+
+/* the unit, in the bar: plain until pointed at */
+.rx-unit {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.rx-unit select {
+  appearance: none;
+  height: 32px;
+  padding: 0 22px 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--dh-r2);
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23778' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E")
+    right 6px center / 12px no-repeat;
+  color: var(--dh-ink-2);
+  font: var(--dh-w-ui) var(--dh-fs-sm) / 1 var(--dh-font);
+  cursor: pointer;
+}
+.rx-unit select:hover {
+  background-color: var(--dh-hover);
+  color: var(--dh-ink);
+}
+.rx-unit select:focus-visible {
+  outline: var(--dh-ring-w) solid var(--dh-focus);
+  outline-offset: 1px;
+}
+.rx-unit option {
+  background: var(--dh-surface);
+  color: var(--dh-ink);
+}
+/* The unit sits in the bar where the bar has room. Below that it is at the end of the page rail, and on a phone on
+   its own line under the rail, where the rail needs its full width. */
+.rx-unit.rx-unit--rail {
+  display: none;
+}
+.rx-unit--rail select {
+  height: 28px;
+}
+@media (max-width: 899px) {
+  .rx-unit.rx-unit--rail {
+    display: inline-flex;
+  }
+  .rx-unit.rx-unit--bar {
+    display: none;
+  }
+}
+@media (max-width: 899px) {
+  .rx-topbar__in {
+    gap: 8px;
+  }
+  .rx-topbar .rx-brand__name {
+    display: none;
+  }
+}
+/* A phone has Search among its tabs, so the bar keeps the brand, the tip and the network. */
+@media (max-width: 640px) {
+  .rx-topbar__search {
+    display: none;
+  }
+  .rx-topbar .rx-brand__name {
+    display: inline;
+    font-size: 17px;
+  }
+  .rx-topbar__in {
+    padding-inline: 8px 12px;
+  }
+  .rx-netbtn {
+    padding: 0 6px 0 8px;
+  }
+}
+@media (max-width: 379px) {
+  .rx-topbar .rx-brand__name {
+    display: none;
+  }
+}
+
+/* ============================================================ menus (network, theme, dashhq tools) */
+.rx-pop {
+  position: relative;
+  display: inline-flex;
+}
+.rx-side__tools .rx-pop {
+  position: static;
+}
+.rx-menu {
+  position: absolute;
+  z-index: 120;
+  width: max-content;
+  min-width: 200px;
+  max-width: min(320px, calc(100vw - 16px));
+  max-height: min(70vh, 520px);
+  padding: 6px;
+  overflow-y: auto;
+  border-radius: var(--dh-r3);
+  background: var(--dh-raised);
+  box-shadow: var(--dh-shadow-pop);
+  color: var(--dh-ink);
+  font: var(--dh-w-ui) var(--dh-fs-ui) / 1.2 var(--dh-font);
+}
+.rx-menu[data-place='below-end'] {
+  top: calc(100% + 6px);
+  right: 0;
+}
+.rx-menu[data-place='above-end'] {
+  bottom: calc(100% + 6px);
+  right: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rx-menu {
+    animation: rx-fade-in 140ms var(--rx-ease-out);
+  }
+}
+.rx-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 10px 0 6px;
+  border-radius: 6px;
+  color: var(--dh-ink);
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+}
+a.rx-menu__item:not(:has(.rx-menu__tick)) {
+  padding-left: 10px;
+}
+.rx-menu__item:hover {
+  background: var(--dh-hover);
+}
+.rx-menu__item:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--dh-focus);
+}
+.rx-menu__item[aria-current='true'],
+.rx-menu__item[aria-pressed='true'] {
+  font-weight: var(--dh-w-strong);
+}
+.rx-menu__tick {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  color: var(--dh-brand-ink);
+}
+.rx-menu__item .rx-shell-ico {
+  color: var(--dh-ink-2);
+}
+.rx-menu__end {
+  margin-left: auto;
+  color: var(--dh-ink-2);
+}
+.rx-menu__label {
+  margin: 0;
+  padding: 8px 10px 4px;
+  color: var(--dh-ink-2);
+  font-size: var(--dh-fs-xs);
+}
+.rx-menu__sep {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--dh-line);
+}
+.rx-menu__note {
+  max-width: 240px;
+  margin: 6px 4px 0;
+  padding: 8px 6px 4px;
+  border-top: 1px solid var(--dh-line);
+  color: var(--dh-ink-2);
+  font-size: var(--dh-fs-sm);
+  font-weight: var(--dh-w-body);
+  line-height: 1.4;
+}
+@media (pointer: coarse) {
+  .rx-menu__item {
+    min-height: 42px;
+  }
+  .rx-iconbtn {
+    width: 40px;
+    height: 40px;
+  }
+  .rx-navlink {
+    min-height: 40px;
+  }
+  .rx-navgroup__link {
+    min-height: 40px;
+  }
+  .rx-navgroup__toggle {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ============================================================ the page rail: a section's pages, where the column is not showing */
+.rx-secbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--dh-line);
+}
+.rx-secrail {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+.rx-secrail > nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--cut-start) var(--cut-end);
+  scrollbar-width: none;
+  /* Where the rail has more beyond an edge, the first --cut px are fully hidden: the chevron sits there on the page
+     ground, beside the links, and a link is never drawn under it. The fade follows the cut. */
+  --cut-start: 0px;
+  --cut-end: 0px;
+  mask-image: linear-gradient(
+    to right,
+    transparent var(--cut-start),
+    #000 calc(var(--cut-start) + var(--fade-start, 0px)),
+    #000 calc(100% - var(--cut-end) - var(--fade-end, 0px)),
+    transparent calc(100% - var(--cut-end))
+  );
+}
+.rx-secrail li {
+  scroll-snap-align: start;
+}
+.rx-secrail li[data-clipped='true'] {
+  clip-path: inset(100%);
+  pointer-events: none;
+}
+.rx-secrail li[data-clipped='true']:focus-within {
+  clip-path: none;
+  pointer-events: auto;
+}
+.rx-secrail > nav::-webkit-scrollbar {
+  display: none;
+}
+.rx-secrail > nav[data-more-start='true'] {
+  --cut-start: 22px;
+  --fade-start: 16px;
+}
+.rx-secrail > nav[data-more-end='true'] {
+  --cut-end: 22px;
+  --fade-end: 16px;
+}
+.rx-secrail a {
+  border-bottom: 2px solid transparent;
+  color: var(--dh-ink-2);
+  font: var(--dh-w-ui) var(--dh-fs-ui) / 1.3 var(--dh-font);
+  text-decoration: none;
+}
+.rx-secrail a:hover {
+  color: var(--dh-ink);
+}
+.rx-secrail a[aria-current='page'] {
+  color: var(--dh-ink);
+  font-weight: var(--dh-w-strong);
+  border-bottom-color: var(--rx-l, var(--dh-brand));
+}
+/* A chevron on each edge that has more links says the rail scrolls. It fills the cut, so it never lies over a link. */
+.rx-secrail__hint {
+  position: absolute;
+  inset-block: 0;
+  display: none;
+  align-items: center;
+  width: 18px;
+  color: var(--dh-ink-2);
+  pointer-events: none;
+}
+.rx-secrail__hint--start {
+  inset-inline-start: 0;
+  justify-content: flex-start;
+}
+.rx-secrail__hint--start .rx-ico {
+  transform: rotate(90deg);
+}
+.rx-secrail__hint--end {
+  inset-inline-end: 0;
+  justify-content: flex-end;
+}
+.rx-secrail__hint--end .rx-ico {
+  transform: rotate(-90deg);
+}
+.rx-secrail > nav[data-more-start='true'] ~ .rx-secrail__hint--start,
+.rx-secrail > nav[data-more-end='true'] ~ .rx-secrail__hint--end {
+  display: flex;
+}
+
+/* On a phone the rail takes the row, and the unit switch its own line under it. */
+@media (max-width: 640px) {
+  .rx-secbar {
+    display: block;
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
+  .rx-secrail {
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--dh-line);
+  }
+  /* The select is 44 px tall for the thumb and its lower 18 px lie over the empty top padding of the page below; the
+     26 px box behind its top part carries the focus ring. */
+  .rx-unit.rx-unit--rail {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: max-content;
+    margin: -24px 0 -16px auto;
+  }
+  .rx-unit--rail::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 18px;
+    border-radius: var(--dh-r2);
+    pointer-events: none;
+  }
+  .rx-unit--rail:has(select:focus-visible)::before {
+    outline: 2px solid var(--dh-brand);
+    outline-offset: 2px;
+  }
+  .rx-unit--rail select {
+    position: relative;
+    height: 44px;
+    padding-bottom: 18px;
+    background-position: right 6px top 7px;
+  }
+  .rx-unit--rail select:focus-visible {
+    outline: none;
+  }
+}
+
+/* ============================================================ a phone's tabs */
+.rx-tabbar-phone {
+  display: none;
+}
+@media (max-width: 640px) {
+  .rx-tabbar-phone {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: var(--dh-tabs-h);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-top: 1px solid var(--dh-line);
+    background: var(--dh-surface);
+  }
+  .rx-tabbar-phone a {
+    position: relative;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 3px;
+    min-width: 0;
+    color: var(--dh-ink-2);
+    font: var(--dh-w-ui) 11px/1 var(--dh-font);
+    text-decoration: none;
+  }
+  .rx-tabbar-phone a > span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .rx-tabbar-phone a[aria-current='page'] {
+    color: var(--dh-ink);
+    font-weight: var(--dh-w-strong);
+  }
+  .rx-tabbar-phone a[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 22%;
+    right: 22%;
+    height: 2px;
+    border-radius: 0 0 2px 2px;
+    background: var(--dh-brand);
+  }
+  .rx-tabbar-phone a[aria-current='page'] .dh-nav-icon {
+    color: var(--dh-brand-ink);
+  }
+  .rx-tabbar-phone a:focus-visible {
+    outline: var(--dh-ring-w) solid var(--dh-focus);
+    outline-offset: -3px;
+  }
+}
+
+/* ============================================================ the footer */
+.rx-footer {
+  flex: none;
+  padding-block: 18px calc(22px + var(--dh-tabs-h, 0px));
+  border-top: 1px solid var(--dh-line);
+  color: var(--dh-ink-2);
+  font-size: var(--dh-fs-sm);
+}
+.rx-footer--room {
+  min-height: 34px;
+}
+.rx-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+}
+.rx-foot a.rx-foot__wm {
+  margin-right: auto;
+  padding: 0 10px 0 0;
+  color: var(--dh-ink);
+  font: 700 15px/1 var(--dh-font);
+  letter-spacing: -0.01em;
+}
+.rx-foot__links,
+.rx-foot__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+}
+.rx-foot a,
+.rx-foot button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: var(--dh-r2);
+  color: var(--dh-ink-2);
+  font: var(--dh-w-ui) var(--dh-fs-sm) / 1 var(--dh-font);
+  text-decoration: none;
+  cursor: pointer;
+}
+.rx-foot a:hover,
+.rx-foot button:hover {
+  background: var(--dh-hover);
+  color: var(--dh-ink);
+}
+.rx-foot a:focus-visible,
+.rx-foot button:focus-visible {
+  outline: var(--dh-ring-w) solid var(--dh-focus);
+  outline-offset: 1px;
+}
+.rx-foot__lang {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--dh-line);
+  border-radius: var(--dh-r2);
+  background: var(--dh-surface);
+  color: var(--dh-ink-2);
+}
+.rx-foot__lang:hover {
+  border-color: var(--dh-line-2);
+}
+.rx-foot__lang:focus-within {
+  outline: var(--dh-ring-w) solid var(--dh-focus);
+  outline-offset: 1px;
+}
+.rx-foot__lang > .rx-ico {
+  position: absolute;
+  left: 10px;
+  pointer-events: none;
+}
+.rx-foot__lang > .rx-ico:last-child {
+  left: auto;
+  right: 8px;
+}
+.rx-foot__lang select {
+  appearance: none;
+  height: 30px;
+  min-width: 8.5rem;
+  padding: 0 28px 0 32px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--dh-ink);
+  font: var(--dh-w-ui) var(--dh-fs-sm) / 1 var(--dh-font);
+  cursor: pointer;
+  outline: none;
+}
+.rx-foot__lang option {
+  background: var(--dh-surface);
+  color: var(--dh-ink);
+}
+@media (pointer: coarse) {
+  .rx-foot a,
+  .rx-foot button {
+    min-height: 40px;
+  }
+  .rx-foot__lang select {
+    height: 38px;
+    font-size: 16px;
+  }
+}
+
+/* ============================================================ search: the palette the bar's search box opens */
+.rx-cmd__scrim,
+.rx-dialog__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(6, 14, 22, 0.5);
+}
+.rx-cmd {
+  position: fixed;
+  top: 9vh;
+  left: 50%;
+  z-index: 101;
+  display: flex;
+  flex-direction: column;
+  width: min(680px, calc(100vw - 32px));
+  max-height: min(640px, 82vh);
+  overflow: hidden;
+  transform: translateX(-50%);
+  border-radius: 14px;
+  background: var(--dh-raised);
+  box-shadow:
+    0 30px 80px -24px rgba(6, 14, 22, 0.6),
+    0 0 0 1px var(--dh-line);
+  color: var(--dh-ink);
+}
+.rx-cmd [cmdk-root] {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.rx-cmd__input {
+  flex: none;
+  width: 100%;
+  height: 56px;
+  padding: 0 18px 0 48px;
+  border: 0;
+  border-bottom: 1px solid var(--dh-line);
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237b8a99' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E")
+    16px center / 20px no-repeat;
+  color: var(--dh-ink);
+  font: var(--dh-w-body) 17px/1.2 var(--dh-font);
+  outline: none;
+  caret-color: var(--dh-brand);
+}
+.rx-cmd__input::placeholder {
+  color: var(--rx-placeholder);
+  opacity: 1;
+}
+.rx-cmd__status:empty {
+  display: none;
+}
+.rx-cmd__status {
+  flex: none;
+  padding: 6px 0 2px;
+}
+.rx-cmd__note {
+  margin: 0;
+  padding: 3px 18px;
+  color: var(--dh-ink-2);
+  font-size: var(--dh-fs-sm);
+}
+.rx-cmd__note--lead {
+  padding-block: 8px;
+  color: var(--dh-ink);
+  font-size: var(--dh-fs-ui);
+}
+.rx-cmd__list {
+  min-height: 0;
+  padding: 6px 8px 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.rx-cmd [cmdk-group-heading] {
+  padding: 10px 10px 4px;
+  color: var(--dh-ink-2);
+  font: var(--dh-w-strong) var(--dh-fs-xs) / 1.2 var(--dh-font);
+}
+.rx-cmd__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: var(--dh-fs-ui);
+  cursor: pointer;
+}
+.rx-cmd__item[data-selected='true'] {
+  background: var(--dh-select-soft);
+  box-shadow: inset 2px 0 0 var(--dh-select);
+}
+.rx-cmd__item--guess {
+  outline: 1px dashed var(--dh-line-2);
+  outline-offset: -1px;
+}
+.rx-cmd__item--all {
+  color: var(--dh-brand-ink);
+  font-weight: var(--dh-w-ui);
+}
+.rx-cmd__main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.rx-cmd__text {
+  min-width: 0;
+}
+.rx-cmd__title,
+.rx-cmd__text > .rx-cmd__sub {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rx-cmd__sub {
+  color: var(--dh-ink-2);
+  font-size: var(--dh-fs-xs);
+}
+.rx-cmd__end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rx-cmd[data-state='open'],
+  .rx-dialog[data-state='open'] {
+    animation: rx-cmd-in 160ms var(--rx-ease-out);
+  }
+  .rx-cmd__scrim[data-state='open'],
+  .rx-dialog__scrim[data-state='open'] {
+    animation: rx-fade-in 160ms ease-out;
+  }
+}
+@keyframes rx-cmd-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+/* A phone gives the search the screen: the keyboard takes the lower half. */
+@media (max-width: 640px) {
+  .rx-cmd {
+    top: 8px;
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .rx-cmd__item {
+    min-height: 44px;
+  }
+}
+
+/* ============================================================ a small dialog (keyboard shortcuts) */
+.rx-dialog {
+  position: fixed;
+  top: 12vh;
+  left: 50%;
+  z-index: 101;
+  width: min(460px, calc(100vw - 32px));
+  max-height: 76vh;
+  padding: 20px 22px;
+  overflow-y: auto;
+  transform: translateX(-50%);
+  border-radius: 14px;
+  background: var(--dh-raised);
+  box-shadow: var(--dh-shadow-pop);
+  color: var(--dh-ink);
+}
+.rx-dialog__title {
+  margin: 0 0 14px;
+  font: var(--dh-w-head) var(--dh-fs-h2) / 1.25 var(--dh-font);
+}
+.rx-keys {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 16px;
+  margin: 0 0 18px;
+  font-size: var(--dh-fs-ui);
+}
+.rx-keys > div {
+  display: contents;
+}
+.rx-keys dt {
+  display: flex;
+  gap: 4px;
+}
+.rx-keys dd {
+  margin: 0;
+  color: var(--dh-ink-2);
+}
+/* a guess on the search page: set apart by a dashed edge, never as a result */
+.rx-guess {
+  border: 1px dashed var(--dh-line-2);
+  border-radius: var(--dh-r3);
+}
+
+/* ============================================================ a source that keeps the page waiting (SourceNotice)
+   One notice in a corner, over the page and never in its flow, so nothing moves when it comes or goes. It stays clear
+   of the bar (it is at the foot) and of a phone's tabs, and steps above the update notice when both show. */
+.rx-notice {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + var(--dh-tabs-h, 0px));
+  z-index: 60;
+  display: flex;
+  justify-content: flex-end;
+  width: min(440px, calc(100vw - 32px));
+  pointer-events: none;
+}
+body:has([data-update-notice]) .rx-notice {
+  bottom: calc(96px + var(--dh-tabs-h, 0px));
+}
+.rx-notice__box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 8px 10px 14px;
+  border-radius: var(--dh-r3);
+  background: var(--dh-raised);
+  box-shadow: var(--dh-shadow-pop);
+  color: var(--dh-ink);
+  font-size: var(--dh-fs-ui);
+  line-height: 1.35;
+  pointer-events: auto;
+}
+.rx-notice__box > .rx-ico {
+  flex: none;
+  color: var(--dh-warn);
+}
+.rx-notice__text {
+  flex: 1;
+  min-width: 0;
+}
+.rx-notice__text p {
+  margin: 0;
+}
+.rx-notice__text p + p {
+  margin-top: 6px;
+}
+.rx-notice__text strong {
+  display: block;
+  font-weight: var(--dh-w-strong);
+}
+.rx-notice__text span {
+  display: block;
+  color: var(--dh-ink-2);
+}
+.rx-notice__box .dh-btn {
+  flex: none;
+}
+@media (max-width: 640px) {
+  .rx-notice {
+    right: 12px;
+    bottom: calc(10px + var(--dh-tabs-h, 0px));
+    width: calc(100vw - 24px);
+  }
+  body:has([data-update-notice]) .rx-notice {
+    bottom: calc(176px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rx-notice__box {
+    animation: rx-notice-in 180ms ease-out;
+  }
+  @keyframes rx-notice-in {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+}
+/* A card whose source the notice names: its failure is one quiet line, in the room its loading rows held. */
+.rx-card__failed {
+  display: grid;
+}
+.rx-card__failed > * {
+  grid-area: 1 / 1;
+}
+.rx-card__failed > [data-room] {
+  visibility: hidden;
+}
+.rx-card__failed > [data-room] > .rx-skel {
+  animation: none;
+}
+.rx-card__failed > .rx-errrow {
+  align-self: start;
+}
+.rx-errrow[data-quiet] {
+  color: var(--dh-ink-2);
+}
+.rx-errrow[data-quiet] .rx-ico {
+  color: var(--dh-ink-3);
+}

@@ -126,7 +126,7 @@ test.describe('Blocks list', () => {
     })
     await page
       .getByRole('navigation', { name: 'Radar' })
-      .getByRole('link', { name: 'Core' })
+      .getByRole('link', { name: 'Core', exact: true })
       .click()
     await expect(page.locator(`a[href="/block/${TIP}"]`).first()).toBeVisible()
     await expect(rows).toHaveCount(20)
@@ -289,7 +289,7 @@ test.describe('Blocks list', () => {
   test('works on testnet @IN-16 @HY-19', async ({ page }) => {
     await page.goto('/blocks?network=testnet')
     await expect(page.locator(`a[href^="/block/${TESTNET_TIP}"]`).first()).toBeVisible()
-    await expect(page.locator('dashhq-bar')).toHaveAttribute('network', 'testnet')
+    await expect(page.locator('[data-network-switch]')).toHaveAttribute('data-kind', 'test')
   })
 
   test('shows a page of 50 that crosses UTC midnight whole, with no block missing @IN-02 @IN-16', async ({

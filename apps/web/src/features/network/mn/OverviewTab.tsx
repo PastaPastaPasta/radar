@@ -136,16 +136,14 @@ function RegistrationCard({ ctx }: { ctx: MnContext }) {
   const diff: Differing | null = d && f ? crawlDiffers(d, f) : null
   const stamps = [dapi, radar].filter((s): s is SourceStamp => s !== null)
 
-  /** The hint on a row DAPI answered: it says so, and what Radar's last crawl held where it differs. */
+  /** The hint on a row DAPI answered, only where Radar's last crawl held something else: what it held. */
   const dapiHint = (differs: boolean, crawl?: ReactNode): ReactNode =>
     differs ? (
       <>
-        {t`Listed by DAPI`} · {t`Radar’s last crawl differs`}
+        {t`Radar’s last crawl differs`}
         {crawl ? <> ({crawl})</> : null}
       </>
-    ) : (
-      t`Listed by DAPI`
-    )
+    ) : undefined
   const short = (v: string) => <Hash value={v} display="short" head={10} tail={6} copy={false} />
   const quantumItem = (q: RadarQuantum): Item => {
     const why: Record<string, string> = {
@@ -219,7 +217,6 @@ function RegistrationCard({ ctx }: { ctx: MnContext }) {
       items.push({
         label: t`Platform ports`,
         value: [https, p2p].filter(Boolean).join(' · ') || '—',
-        hint: t`Listed by DAPI`,
       })
       if (f.platformNodeId) {
         items.push({

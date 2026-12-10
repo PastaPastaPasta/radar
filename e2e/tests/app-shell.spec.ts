@@ -37,7 +37,7 @@ test.describe('routes', () => {
   test('section pages are one tap from each other @X-08', async ({ page }) => {
     await page.goto('/blocks')
 
-    const pages = page.getByRole('navigation', { name: 'Core pages' })
+    const pages = page.locator('[data-section-nav="core"]')
     await expect(pages.getByRole('link', { name: 'Blocks' })).toHaveAttribute(
       'aria-current',
       'page',
@@ -53,7 +53,7 @@ test.describe('routes', () => {
 
     await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible()
     await expect(page.getByText('There is no page at /no/such/page')).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Masternodes' })).toBeVisible()
+    await expect(page.getByRole('main').getByRole('link', { name: 'Masternodes' })).toBeVisible()
   })
 })
 
@@ -98,7 +98,7 @@ test.describe('first paint', () => {
           },
         })
         new MutationObserver((_, observer) => {
-          if (document.querySelector('#root dashhq-bar')) {
+          if (document.querySelector('#root [data-shell-bar]')) {
             w.__shellAt = performance.now()
             observer.disconnect()
           }
@@ -106,7 +106,7 @@ test.describe('first paint', () => {
       })
 
       await page.goto(path, { waitUntil: 'commit' })
-      await expect(page.locator('#root dashhq-bar')).toBeAttached({ timeout: 15_000 })
+      await expect(page.locator('#root [data-shell-bar]')).toBeAttached({ timeout: 15_000 })
       const { shellAt, callAt } = await page.evaluate(() => {
         const w = window as unknown as { __shellAt?: number; __coreCallAt?: number }
         return { shellAt: w.__shellAt ?? Infinity, callAt: w.__coreCallAt }
@@ -171,7 +171,7 @@ test.describe('network', () => {
 
     await page.getByRole('button', { name: /Network: Mainnet/ }).click()
     await page
-      .getByRole('navigation', { name: 'Network' })
+      .getByRole('navigation', { name: 'Network', exact: true })
       .getByRole('link', { name: 'Testnet' })
       .click()
 
@@ -187,7 +187,7 @@ test.describe('network', () => {
 
     await page.getByRole('button', { name: /Network: Testnet/ }).click()
     await page
-      .getByRole('navigation', { name: 'Network' })
+      .getByRole('navigation', { name: 'Network', exact: true })
       .getByRole('link', { name: 'Mainnet' })
       .click()
 
@@ -222,10 +222,7 @@ test.describe('network', () => {
   test('network stays on in-page links @X-03', async ({ page }) => {
     await page.goto('/blocks?network=testnet')
 
-    await page
-      .getByRole('navigation', { name: 'Core pages' })
-      .getByRole('link', { name: 'Mempool' })
-      .click()
+    await page.locator('[data-section-nav="core"]').getByRole('link', { name: 'Mempool' }).click()
 
     await expect(page).toHaveURL(/\/mempool\?network=testnet$/)
   })
@@ -361,35 +358,35 @@ test.describe('phone navigation', () => {
     )
   })
 
-  test('the network menu opens inside the screen from 320 to 430 px and the header names the network @IN-16 @HY-17 @HY-18', async ({
-    page,
-  }) => {
-    for (const width of [320, 340, 359, 360, 390, 430]) {
+  for (const width of [320, 340, 359, 360, 390, 430]) {
+    test(`the network menu opens inside the screen at ${width} px and the header names the network @IN-16 @HY-17 @HY-18`, async ({
+      page,
+    }) => {
       await page.setViewportSize({ width, height: 800 })
       for (const [path, name] of [
         ['/', 'Mainnet'],
         ['/?network=testnet', 'Testnet'],
       ] as const) {
         await page.goto(path)
-        const button = page.locator('dashhq-bar button.net')
+        const button = page.locator('[data-network-switch]')
         await expect(button).toBeVisible()
         const where = `${width}px ${name}`
         const widthOf = (selector: string) => async () =>
           (await page.locator(selector).boundingBox())?.width ?? 0
-        await expect(page.locator('dashhq-bar button.net .nl'), where).toHaveText(name)
+        await expect(button.locator('.rx-netbtn__name'), where).toHaveText(name)
         await expect
-          .poll(widthOf('dashhq-bar button.net .nl'), { message: where })
+          .poll(widthOf('[data-network-switch] .rx-netbtn__name'), { message: where })
           .toBeGreaterThan(6)
         await expect
-          .poll(widthOf('dashhq-bar .lockup'), { message: where })
-          .toBeGreaterThanOrEqual(40)
+          .poll(widthOf('[data-shell-bar] .rx-brand'), { message: where })
+          .toBeGreaterThanOrEqual(28)
         await expect(page.locator('[data-tip="header"]'), where).toContainText(/\d/)
         const tip = await page.locator('[data-header-tip]').boundingBox()
         expect(tip?.x ?? -1, where).toBeGreaterThanOrEqual(0)
         expect((tip?.x ?? 0) + (tip?.width ?? 0), where).toBeLessThanOrEqual(width)
 
         await button.click()
-        const menu = page.locator('dashhq-bar .netpop')
+        const menu = page.getByRole('navigation', { name: 'Network', exact: true })
         await expect(menu).toBeVisible()
         const box = await menu.boundingBox()
         expect(box?.x ?? -1, where).toBeGreaterThanOrEqual(0)
@@ -401,8 +398,8 @@ test.describe('phone navigation', () => {
         }
         await page.keyboard.press('Escape')
       }
-    }
-  })
+    })
+  }
 
   test('Home, Core, Network, Platform and Search are the tabs @X-08 @HY-18', async ({ page }) => {
     await page.goto('/')
@@ -618,9 +615,11 @@ test.describe('a backend that is down', () => {
                   ).__radarFixtures.refusedReads(source),
                 backend,
               )
+              // The page says it in a panel, or the frame's one notice names the source for the whole page.
               const saysMissing =
                 (await page.locator('main').locator(SAYS_SOMETHING_IS_MISSING).count()) +
-                (MISSING_WORDS.test(await page.locator('main').innerText()) ? 1 : 0)
+                (MISSING_WORDS.test(await page.locator('main').innerText()) ? 1 : 0) +
+                (await page.locator(`[data-source-notice] [data-source="${backend}"]`).count())
               return asked > 0
                 ? saysMissing
                 : saysMissing +

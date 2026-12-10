@@ -1,7 +1,7 @@
 import { t } from '@lingui/core/macro'
 import { useId, useMemo, type ReactNode } from 'react'
 import type { SourceStamp } from '@/data/envelope'
-import { useAllSourceHealth } from '@/data/health'
+import { useAllSourceHealth, useNoticedSources } from '@/data/health'
 import { clampSkew, formatRelative } from '@/lib/format'
 import { announce } from './announce'
 import { copyText } from './clipboard'
@@ -20,7 +20,7 @@ import {
   type SourceInput,
 } from './section-source'
 import { SourceScope, sourceKey, useCovered, useCoveredSource } from './source-scope'
-import { Empty, ErrorState, Skeleton, SourceLine } from './states'
+import { Empty, ErrorState, Skeleton, SourceLine, unanswered } from './states'
 import type { Layer, LoadState } from './types'
 
 function AnchorLink({ id }: { id: string }) {
@@ -64,9 +64,9 @@ export interface CardProps {
 }
 
 /**
- * The ground a block of a page stands on. Blocks of a page alternate between the page ground and a raised band on
- * their own; `band` and `page` fix one, and `layer` puts a block about another layer than its page on that layer's
- * ground.
+ * The ground a block of a page stands on. An outermost block is a panel on its own; `page` keeps it off a panel (a
+ * note, a row of controls), `layer` puts a block about another layer than its page on that layer's ground, and `band`
+ * is the panel, kept for callers that name it.
  */
 export type Ground = 'page' | 'band' | 'layer'
 
@@ -108,7 +108,12 @@ export function Card({
   const { all, stamps, down, reports } = useCardSource(source, title)
   const keys = all.map(sourceKey).join(',')
   const covered = useMemo(() => new Set(keys.split(',')), [keys])
-  const now = useNow(down !== undefined)
+  const noticed = useNoticedSources()
+  const failed = state === 'error' ? unanswered(error, all[0]?.source) : undefined
+  // The page's one notice names the source (`shell/SourceNotice.tsx`), so the card does not say it again in full.
+  const quiet = failed !== undefined && noticed.has(failed)
+  const banner = down !== undefined && !noticed.has(down.source)
+  const now = useNow(banner)
   const hasHead = [title, actions, subtitle].some(present) || stamps.length > 0
   const attr = layerAttr(layer)
   const head = isSection ? (
@@ -153,7 +158,7 @@ export function Card({
       aria-busy={state === 'loading' || busy || undefined}
     >
       {head}
-      {down ? (
+      {down && banner ? (
         <p className="rx-down__msg" role="status">
           <Icon name="alert" />
           <span>
@@ -169,6 +174,11 @@ export function Card({
       {state === 'loading' ? (
         <div className="rx-card__body">
           <Skeleton shape="line" count={5} />
+        </div>
+      ) : state === 'error' && quiet ? (
+        <div className="rx-card__body rx-card__failed">
+          <Skeleton shape="line" count={5} room />
+          <ErrorState error={error} source={all[0]?.source} onRetry={onRetry} />
         </div>
       ) : state === 'error' ? (
         <ErrorState error={error} source={all[0]?.source} onRetry={onRetry} />

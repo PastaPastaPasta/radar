@@ -61,7 +61,7 @@ test.describe('Record header', () => {
 test.describe('Section rail', () => {
   test('marks the list a record belongs to as the current page @W2-44', async ({ page }) => {
     await open(page, `/identity/${IDENTITY}`)
-    const rail = page.locator('.rx-secrail nav')
+    const rail = page.locator('[data-section-nav="platform"]')
     const current = rail.locator('a[aria-current="page"]')
     await expect(current).toHaveCount(1)
     await expect(current).toHaveText('Identities')
@@ -83,17 +83,31 @@ test.describe('Section rail', () => {
   })
 })
 
-test.describe('Section grounds', () => {
-  test('raise every second section of a long page on a band, with no sideways scroll @W2-42', async ({
+test.describe('Section panels', () => {
+  test('draw every section of a long page as a panel on the canvas, with no sideways scroll @W2-42', async ({
     page,
   }) => {
     await open(page, '/platform')
     await expect(page.locator('.rx-page > .rx-sec--ruled').nth(2)).toBeVisible()
-    const grounds = await page
-      .locator('.rx-page > .rx-sec--ruled')
-      .evaluateAll((els) => els.map((el) => getComputedStyle(el).borderImageSource !== 'none'))
-    expect(grounds.length).toBeGreaterThanOrEqual(3)
-    expect(grounds.slice(0, 3)).toEqual([false, true, false])
+    const panels = await page.locator('.rx-page > .rx-sec--ruled').evaluateAll((els) => {
+      const canvas = getComputedStyle(document.body).backgroundColor
+      return els.map((el) => {
+        const s = getComputedStyle(el)
+        return {
+          raised: s.backgroundColor !== canvas && s.backgroundColor !== 'rgba(0, 0, 0, 0)',
+          edged: s.borderTopWidth === '1px' && s.borderTopStyle === 'solid',
+          rounded: parseFloat(s.borderTopLeftRadius) >= 8,
+        }
+      })
+    })
+    expect(panels.length).toBeGreaterThanOrEqual(3)
+    for (const panel of panels) expect(panel).toEqual({ raised: true, edged: true, rounded: true })
+    // A card inside a section is part of its panel and draws no box of its own.
+    const nested = await page
+      .locator('.rx-page > .rx-sec--ruled .rx-card')
+      .first()
+      .evaluate((el) => getComputedStyle(el).borderTopWidth)
+    expect(nested).toBe('0px')
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1)
   })
 })

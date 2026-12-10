@@ -55,6 +55,7 @@ msgstr "{0} заблокировано в кредиты Platform"
 msgid "{0} of {1}"
 msgstr "{0} из {1}"
 
+#. placeholder {0}: sectionLabel(s)
 #. placeholder {0}: sectionLabel(section)
 msgid "{0} pages"
 msgstr "Страницы раздела «{0}»"
@@ -98,6 +99,12 @@ msgstr "Ещё выходов: {n}"
 
 msgid "{name} (reason {reason})"
 msgstr "{name} (причина {reason})"
+
+msgid "{name} is slow to answer"
+msgstr "{name} отвечает медленно"
+
+msgid "{name} isn't answering"
+msgstr "{name} не отвечает"
 
 msgid "{outCount, plural, one {# output} other {# outputs}}"
 msgstr "{outCount, plural, one {# выход} few {# выхода} many {# выходов} other {# выхода}}"
@@ -383,8 +390,14 @@ msgstr "DAPI"
 msgid "DAPI is busy. Open this page to load them."
 msgstr "DAPI занят. Откройте эту страницу, чтобы загрузить их."
 
+msgid "Dark"
+msgstr "Тёмная"
+
 msgid "Dash Core relays a mix without a fee, so its inputs add up to exactly its outputs. Radar calls a transaction CoinJoin by that shape, the way Dash Core checks one: as many inputs as outputs, and every output a standard denomination paid to a plain address."
 msgstr "Dash Core передаёт микс без комиссии, поэтому сумма входов в точности равна сумме выходов. Radar называет транзакцию CoinJoin по этой форме, как её проверяет Dash Core: входов столько же, сколько выходов, и каждый выход — стандартный номинал на обычный адрес."
+
+msgid "dashhq tools"
+msgstr "Инструменты dashhq"
 
 msgid "data"
 msgstr "данные"
@@ -418,6 +431,9 @@ msgstr "Декодеры"
 
 msgid "Details"
 msgstr "Подробности"
+
+msgid "Dismiss"
+msgstr "Скрыть"
 
 msgid "document"
 msgstr "документ"
@@ -639,6 +655,9 @@ msgstr "Последний раз замечено"
 msgid "Leading"
 msgstr "Лидирует"
 
+msgid "Light"
+msgstr "Светлая"
+
 msgid "Link copied"
 msgstr "Ссылка скопирована"
 
@@ -699,6 +718,9 @@ msgstr "Мастерноды"
 msgid "masternodes locked its inputs; final from here"
 msgstr "Мастерноды заблокировали его входы; с этого момента окончательно"
 
+msgid "Match device"
+msgstr "Как на устройстве"
+
 msgid "Mempool"
 msgstr "Мемпул"
 
@@ -738,6 +760,9 @@ msgstr "Имена"
 msgid "Names follow Dash Core’s definitions of the revocation reason codes."
 msgstr "Названия соответствуют определениям Dash Core для кодов причин отзыва."
 
+msgid "Navigation"
+msgstr "Навигация"
+
 msgid "Needs an indexer: off in Decentralized only mode"
 msgstr "Нужен индексатор: отключено в режиме «Только децентрализованно»"
 
@@ -749,6 +774,9 @@ msgstr "Внутреннее устройство сети"
 
 msgid "Network pulse"
 msgstr "Пульс сети"
+
+msgid "Network: {network}"
+msgstr "Сеть: {network}"
 
 msgid "New operator key"
 msgstr "Новый ключ оператора"
@@ -1084,6 +1112,9 @@ msgstr "Radar"
 msgid "Radar API"
 msgstr "API Radar"
 
+msgid "Radar on GitHub"
+msgstr "Radar на GitHub"
+
 msgid "Radar shows this payload type as raw data."
 msgstr "Radar показывает этот тип полезной нагрузки как необработанные данные."
 
@@ -1138,6 +1169,9 @@ msgstr "Запрошено на высоте"
 msgid "Result"
 msgstr "Результат"
 
+msgid "Retry"
+msgstr "Повторить"
+
 msgid "Revision"
 msgstr "Ревизия"
 
@@ -1167,6 +1201,9 @@ msgstr "Справочник SDK"
 
 msgid "Search"
 msgstr "Поиск"
+
+msgid "Search blocks, transactions, masternodes, names…"
+msgstr "Поиск блоков, транзакций, мастернод, имён…"
 
 msgid "Search DPNS names by prefix, or browse all of them alphabetically."
 msgstr "Ищите имена DPNS по префиксу или просматривайте все по алфавиту."
@@ -1254,6 +1291,9 @@ msgstr "Малые суммы рисуются с минимальной выс�
 
 msgid "Some amounts could not be loaded."
 msgstr "Некоторые суммы не удалось загрузить."
+
+msgid "Some panels are waiting for it."
+msgstr "Некоторые панели ждут ответа."
 
 msgid "Special transaction payload"
 msgstr "Полезная нагрузка специальной транзакции"
@@ -1353,6 +1393,9 @@ msgstr "Транзакция в том виде, в каком Radar декод�
 
 msgid "The transaction is not in a block yet."
 msgstr "Транзакция ещё не в блоке."
+
+msgid "Theme"
+msgstr "Тема"
 
 msgid "There is no page at {pathname}"
 msgstr "По адресу {pathname} нет страницы"

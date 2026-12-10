@@ -145,8 +145,6 @@ function IdentityWithdrawalPanel({ body, net }: PanelProps) {
     <>
       <Facts
         items={[
-          { label: t`Identity`, value: <Who id={body.identityId} /> },
-          { label: t`Amount`, value: <Credits value={body.amount} /> },
           {
             label: t`Pays out to`,
             value:

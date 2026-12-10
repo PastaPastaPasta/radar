@@ -1015,6 +1015,91 @@
       {
         "id": "41jfTtvL4jV5WW7CxLv2Ftn7zjkESL1mxmokQSKwG7bw"
       }
+    ],
+    [
+      "documents.query",
+      {
+        "contractId": "4fJLR2GYTPFdomuTVvNy3VRrvWgvkKPzqehEBpNf2nk6",
+        "type": "withdrawal",
+        "where": [
+          ["$ownerId", "==", "3iZvjU5pqRUb3Wmb652mAt8AumK7vbVThknxhVc4extn"],
+          ["status", "==", 0],
+          ["$createdAt", "==", 1794487422514]
+        ],
+        "orderBy": [
+          ["status", "asc"],
+          ["$createdAt", "asc"]
+        ],
+        "limit": 10
+      }
+    ],
+    [
+      "documents.query",
+      {
+        "contractId": "4fJLR2GYTPFdomuTVvNy3VRrvWgvkKPzqehEBpNf2nk6",
+        "type": "withdrawal",
+        "where": [
+          ["$ownerId", "==", "3iZvjU5pqRUb3Wmb652mAt8AumK7vbVThknxhVc4extn"],
+          ["status", "==", 1],
+          ["$createdAt", "==", 1794487422514]
+        ],
+        "orderBy": [
+          ["status", "asc"],
+          ["$createdAt", "asc"]
+        ],
+        "limit": 10
+      }
+    ],
+    [
+      "documents.query",
+      {
+        "contractId": "4fJLR2GYTPFdomuTVvNy3VRrvWgvkKPzqehEBpNf2nk6",
+        "type": "withdrawal",
+        "where": [
+          ["$ownerId", "==", "3iZvjU5pqRUb3Wmb652mAt8AumK7vbVThknxhVc4extn"],
+          ["status", "==", 2],
+          ["$createdAt", "==", 1794487422514]
+        ],
+        "orderBy": [
+          ["status", "asc"],
+          ["$createdAt", "asc"]
+        ],
+        "limit": 10
+      }
+    ],
+    [
+      "documents.query",
+      {
+        "contractId": "4fJLR2GYTPFdomuTVvNy3VRrvWgvkKPzqehEBpNf2nk6",
+        "type": "withdrawal",
+        "where": [
+          ["$ownerId", "==", "3iZvjU5pqRUb3Wmb652mAt8AumK7vbVThknxhVc4extn"],
+          ["status", "==", 3],
+          ["$createdAt", "==", 1794487422514]
+        ],
+        "orderBy": [
+          ["status", "asc"],
+          ["$createdAt", "asc"]
+        ],
+        "limit": 10
+      }
+    ],
+    [
+      "documents.query",
+      {
+        "contractId": "4fJLR2GYTPFdomuTVvNy3VRrvWgvkKPzqehEBpNf2nk6",
+        "type": "withdrawal",
+        "where": [
+          ["$ownerId", "==", "3iZvjU5pqRUb3Wmb652mAt8AumK7vbVThknxhVc4extn"],
+          ["status", "==", 4],
+          ["$createdAt", "==", 1794487422514]
+        ],
+        "orderBy": [
+          ["status", "asc"],
+          ["$createdAt", "asc"]
+        ],
+        "limit": 10
+      }
     ]
   ],
   "testnet": [

@@ -55,6 +55,7 @@ msgstr "{0} が Platform クレジットとしてロックされました"
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
+#. placeholder {0}: sectionLabel(s)
 #. placeholder {0}: sectionLabel(section)
 msgid "{0} pages"
 msgstr "{0}のページ"
@@ -98,6 +99,12 @@ msgstr "ほか {n} 件の出力"
 
 msgid "{name} (reason {reason})"
 msgstr "{name}（理由 {reason}）"
+
+msgid "{name} is slow to answer"
+msgstr "{name} の応答が遅れています"
+
+msgid "{name} isn't answering"
+msgstr "{name} が応答しません"
 
 msgid "{outCount, plural, one {# output} other {# outputs}}"
 msgstr "{outCount, plural, other {出力 #件}}"
@@ -383,8 +390,14 @@ msgstr "DAPI"
 msgid "DAPI is busy. Open this page to load them."
 msgstr "DAPI が混み合っています。読み込むにはこのページを開いてください。"
 
+msgid "Dark"
+msgstr "ダーク"
+
 msgid "Dash Core relays a mix without a fee, so its inputs add up to exactly its outputs. Radar calls a transaction CoinJoin by that shape, the way Dash Core checks one: as many inputs as outputs, and every output a standard denomination paid to a plain address."
 msgstr "Dash Core はミックスを手数料なしで中継するため、入力の合計は出力の合計とちょうど一致します。Radar はこの形で CoinJoin と判定します。Dash Core と同じく、入力と出力が同数で、すべての出力が通常のアドレスへの標準額面であることを確認します。"
+
+msgid "dashhq tools"
+msgstr "dashhq ツール"
 
 msgid "data"
 msgstr "データ"
@@ -418,6 +431,9 @@ msgstr "デコーダー"
 
 msgid "Details"
 msgstr "詳細"
+
+msgid "Dismiss"
+msgstr "閉じる"
 
 msgid "document"
 msgstr "ドキュメント"
@@ -639,6 +655,9 @@ msgstr "最終確認"
 msgid "Leading"
 msgstr "リード中"
 
+msgid "Light"
+msgstr "ライト"
+
 msgid "Link copied"
 msgstr "リンクをコピーしました"
 
@@ -699,6 +718,9 @@ msgstr "マスターノード"
 msgid "masternodes locked its inputs; final from here"
 msgstr "マスターノードが入力をロックしました。ここから確定です"
 
+msgid "Match device"
+msgstr "デバイスに合わせる"
+
 msgid "Mempool"
 msgstr "メモリプール"
 
@@ -738,6 +760,9 @@ msgstr "名前"
 msgid "Names follow Dash Core’s definitions of the revocation reason codes."
 msgstr "名称は、失効理由コードに関する Dash Core の定義に従っています。"
 
+msgid "Navigation"
+msgstr "ナビゲーション"
+
 msgid "Needs an indexer: off in Decentralized only mode"
 msgstr "インデクサーが必要: 「分散型のみ」モードではオフ"
 
@@ -749,6 +774,9 @@ msgstr "ネットワークの内部情報"
 
 msgid "Network pulse"
 msgstr "ネットワークの鼓動"
+
+msgid "Network: {network}"
+msgstr "ネットワーク: {network}"
 
 msgid "New operator key"
 msgstr "新しいオペレーターキー"
@@ -1084,6 +1112,9 @@ msgstr "Radar"
 msgid "Radar API"
 msgstr "Radar API"
 
+msgid "Radar on GitHub"
+msgstr "GitHub の Radar"
+
 msgid "Radar shows this payload type as raw data."
 msgstr "Radar はこの種類のペイロードを生データで表示します。"
 
@@ -1138,6 +1169,9 @@ msgstr "リクエスト時の高さ"
 msgid "Result"
 msgstr "結果"
 
+msgid "Retry"
+msgstr "再試行"
+
 msgid "Revision"
 msgstr "リビジョン"
 
@@ -1167,6 +1201,9 @@ msgstr "SDK リファレンス"
 
 msgid "Search"
 msgstr "検索"
+
+msgid "Search blocks, transactions, masternodes, names…"
+msgstr "ブロック、トランザクション、マスターノード、名前を検索…"
 
 msgid "Search DPNS names by prefix, or browse all of them alphabetically."
 msgstr "DPNS 名を接頭辞で検索するか、アルファベット順にすべて閲覧します。"
@@ -1254,6 +1291,9 @@ msgstr "小さな金額は最小の高さで描画されます。"
 
 msgid "Some amounts could not be loaded."
 msgstr "一部の金額を読み込めませんでした。"
+
+msgid "Some panels are waiting for it."
+msgstr "一部のパネルが応答を待っています。"
 
 msgid "Special transaction payload"
 msgstr "特殊トランザクションのペイロード"
@@ -1353,6 +1393,9 @@ msgstr "Radar が生のバイトからデコードし、ID と照合したトラ
 
 msgid "The transaction is not in a block yet."
 msgstr "このトランザクションはまだブロックに含まれていません。"
+
+msgid "Theme"
+msgstr "テーマ"
 
 msgid "There is no page at {pathname}"
 msgstr "{pathname} にページはありません"

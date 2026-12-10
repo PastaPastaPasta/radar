@@ -32,6 +32,9 @@ msgstr "64 шістнадцяткові символи"
 msgid "A batch type shows batches only."
 msgstr "Тип пакета показує лише пакети."
 
+msgid "A node confirms it"
+msgstr "Вузол підтверджує"
+
 msgid "A node reports whether a transition executed, and its error if it failed."
 msgstr "Вузол повідомляє, чи виконано перехід, а в разі збою — його помилку."
 
@@ -131,6 +134,9 @@ msgstr "Версія блока"
 msgid "BLS12-381"
 msgstr "BLS12-381"
 
+msgid "Broadcast"
+msgstr "Розсилання"
+
 msgid "ChainLock"
 msgstr "ChainLock"
 
@@ -143,6 +149,9 @@ msgstr "Вибір"
 msgid "Clear"
 msgstr "Очистити"
 
+msgid "Complete"
+msgstr "Завершено"
+
 msgid "Contract"
 msgstr "Контракт"
 
@@ -152,11 +161,17 @@ msgstr "Контракт у тому вигляді, як надіслано"
 msgid "Contract nonce"
 msgstr "Nonce контракту"
 
+msgid "Core block"
+msgstr "Блок Core"
+
 msgid "Core block hash"
 msgstr "Хеш блока Core"
 
 msgid "Core fee per byte"
 msgstr "Комісія Core за байт"
+
+msgid "Core transaction"
+msgstr "Транзакція Core"
 
 msgid "Created at Core block"
 msgstr "Створено в блоці Core"
@@ -237,6 +252,9 @@ msgstr "Евонода"
 
 msgid "Executed"
 msgstr "Виконано"
+
+msgid "Expired"
+msgstr "Минув термін"
 
 msgid "Failed"
 msgstr "Помилка"
@@ -344,6 +362,9 @@ msgstr "Знайти"
 msgid "Look up a block by its height"
 msgstr "Знайти блок за висотою"
 
+msgid "Looking for it on Core…"
+msgstr "Шукаємо в Core…"
+
 msgid "Master"
 msgstr "Майстер"
 
@@ -378,11 +399,25 @@ msgstr "Жоден перехід стану не відповідає цим ф
 msgid "Nonce"
 msgstr "Nonce"
 
+msgid "None yet: Core did not mine it in time, and Platform signs it again."
+msgstr "Поки немає: Core не включив її в блок вчасно, і Platform підписує її знову."
+
 msgid "None: direct purchase is turned off"
 msgstr "Немає: пряму купівлю вимкнено"
 
+#. placeholder {0}: formatInt(BLOCKS_SEARCHED)
+#. placeholder {1}: formatInt(signed)
+msgid "Not found in the {0} Core blocks after block {1}, where it was signed."
+msgstr "Не знайдено в {0} блоках Core після блоку {1}, де її було підписано."
+
 msgid "Not in Platform Explorer's index"
 msgstr "Немає в індексі Platform Explorer"
+
+msgid "Not mined yet"
+msgstr "Ще не видобуто"
+
+msgid "Not sent to Core yet"
+msgstr "Ще не надіслано до Core"
 
 msgid "Not valid"
 msgstr "Недійсно"
@@ -393,6 +428,9 @@ msgstr "Примітка"
 msgctxt "list of blocks"
 msgid "Oldest first"
 msgstr "Спочатку старі"
+
+msgid "On Core"
+msgstr "У Core"
 
 msgid "Only an index knows which block holds a height."
 msgstr "Лише індекс знає, який блок має певну висоту."
@@ -431,6 +469,9 @@ msgstr "Баланс власника після"
 #. placeholder {0}: search.owner.slice(0, 8)
 msgid "Owner: {0}…"
 msgstr "Власник: {0}…"
+
+msgid "Paid to"
+msgstr "Виплачено"
 
 msgid "Pays out to"
 msgstr "Виплата на"
@@ -487,6 +528,9 @@ msgstr "Переходи стану Platform"
 msgid "Poll"
 msgstr "Голосування"
 
+msgid "Pooled"
+msgstr "Об’єднано"
+
 msgctxt "withdrawal pooling"
 msgid "Pooling"
 msgstr "Пулінг"
@@ -516,6 +560,10 @@ msgstr "Відкритий ключ"
 
 msgid "Purpose"
 msgstr "Призначення"
+
+msgctxt "withdrawal status"
+msgid "Queued"
+msgstr "У черзі"
 
 msgid "Quorum"
 msgstr "Кворум"
@@ -619,6 +667,9 @@ msgstr "Це не хеш переходу стану."
 msgid "That isn’t an identity ID: it is 43 or 44 base58 characters."
 msgstr "Це не ID ідентичності: він складається з 43 або 44 символів base58."
 
+msgid "The Core transaction that pays this withdrawal out."
+msgstr "Транзакція Core, яка виплачує це виведення."
+
 msgid "The identity's withdrawal address"
 msgstr "Адреса виведення ідентичності"
 
@@ -695,6 +746,15 @@ msgstr "На що вузол усе ще може відповісти"
 
 msgid "What it does"
 msgstr "Що він робить"
+
+msgid "Withdrawal"
+msgstr "Виведення"
+
+msgid "Withdrawal document"
+msgstr "Документ виведення"
+
+msgid "Withdrawal index"
+msgstr "Індекс виведення"
 
 msgid "Yes"
 msgstr "Так"

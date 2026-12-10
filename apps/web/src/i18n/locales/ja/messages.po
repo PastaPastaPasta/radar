@@ -960,11 +960,11 @@ msgstr "Insight が遅れています:DAPI のチップはすでにブロック 
 msgid "Insight’s {name} index is behind too: {lag}."
 msgstr "Insight の {name} インデックスも遅れています: {lag}。"
 
-msgid "InstantSend lock recorded by Hyphen"
-msgstr "Hyphen が InstantSend ロックを記録"
+msgid "InstantSend"
+msgstr "InstantSend"
 
-msgid "InstantSend lock reported by one node"
-msgstr "1つのノードが報告した InstantSend ロック"
+msgid "InstantSend lock"
+msgstr "InstantSend ロック"
 
 msgid "InstantSend locked"
 msgstr "InstantSend ロック済み"
@@ -1394,6 +1394,9 @@ msgstr "受信"
 msgid "Reconnecting…"
 msgstr "再接続中…"
 
+msgid "recorded by Hyphen; no second source has confirmed it"
+msgstr "Hyphen が記録。2 つ目の情報源による確認はまだありません"
+
 msgid "Refreshes with each new block."
 msgstr "新しいブロックごとに更新されます。"
 
@@ -1403,6 +1406,9 @@ msgstr "通常のマスターノード"
 #. placeholder {0}: tok.label
 msgid "Remove filter {0}"
 msgstr "フィルター {0} を削除"
+
+msgid "reported by one node; no second source has confirmed it"
+msgstr "1つのノードが報告。2つ目のソースによる確認はありません"
 
 msgid "Requested"
 msgstr "リクエスト済み"
@@ -1948,6 +1954,9 @@ msgstr "投票期間"
 
 msgid "Waiting for the camera…"
 msgstr "カメラを待機中…"
+
+msgid "waiting for the masternodes to lock it"
+msgstr "マスターノードがロックするのを待機中"
 
 msgid "Watching DAPI's live feed for payments to this address. Without an indexer, a spend of coins it already held can't be recognized."
 msgstr "DAPI のライブフィードで、このアドレスへの支払いを監視しています。インデクサーがないと、すでに保有していたコインの使用は検知できません。"

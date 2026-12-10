@@ -160,6 +160,52 @@ describe('fetchSourced', () => {
     expect(e.kind).toBe('timeout')
   })
 
+  it('marks a failure that took seconds as slow, and a quick one not', async () => {
+    server.use(http.get(URL_, () => HttpResponse.json({ message: 'down' }, { status: 502 })))
+    expect((await failure(call())).slow).toBe(false)
+    const clock = vi.spyOn(performance, 'now')
+    let now = 1_000
+    clock.mockImplementation(() => (now += 3_000))
+    const e = await failure(call())
+    expect(e).toMatchObject({ kind: 'http', status: 502, slow: true })
+    clock.mockRestore()
+  })
+
+  it('names the endpoint of a failed read, so its burst counts once, but not a probe’s', async () => {
+    const report = vi.spyOn(healthRegistry, 'report')
+    server.use(
+      http.get('https://example.test/epoch/:n', () =>
+        HttpResponse.json({ message: 'down' }, { status: 502 }),
+      ),
+    )
+    await failure(call({ url: 'https://example.test/epoch/88?x=1' }))
+    await failure(call({ url: 'https://example.test/epoch/89' }))
+    expect(report.mock.calls.map((c) => c[2].endpoint)).toEqual([
+      'https://example.test/epoch/',
+      'https://example.test/epoch/',
+    ])
+    await failure(call({ url: 'https://example.test/epoch/90', probe: true }))
+    expect(report.mock.calls[2]![2].endpoint).toBeUndefined()
+  })
+
+  it('starts a read’s clock when it leaves Platform Explorer’s queue', async () => {
+    const PE = 'https://api.pe.dashhq.org'
+    let asked = 0
+    server.use(
+      http.get(`${PE}/epoch/:n`, async ({ params }) => {
+        asked++
+        await delay(params.n === '3' ? 20 : 150)
+        return HttpResponse.json({ n: Number(params.n) })
+      }),
+    )
+    const read = (n: number, timeoutMs: number) =>
+      fetchSourced({ source: 'pe', net: 'mainnet', url: `${PE}/epoch/${n}`, schema, timeoutMs })
+    const [a, b, queued] = await Promise.all([read(1, 1_000), read(2, 1_000), read(3, 100)])
+    expect([a.data.n, b.data.n, queued.data.n]).toEqual([1, 2, 3])
+    expect(asked).toBe(3)
+    expect(healthRegistry.get('mainnet', 'pe').p50LatencyMs).toBeLessThan(400)
+  })
+
   it('throws aborted when the caller aborts, and leaves health untouched', async () => {
     server.use(
       http.get(URL_, async () => {

@@ -41,6 +41,8 @@ export interface HealthRegistry {
       /** DAPI: the node a failure came from, and how many nodes the pool can use. `down` needs every one of them to have failed. */
       node?: string
       nodes?: number
+      /** The endpoint a hosted read asked: failures of one endpoint that come together count towards `down` once. */
+      endpoint?: string
     },
   ): void
   setLag(net: NetworkId, source: SourceId, lag: SourceHealth['lag']): void
@@ -56,12 +58,16 @@ interface Call {
   /** The failure came from one named node. */
   tagged?: boolean
   kind?: FailureKind
+  /** The failure named its endpoint, so it may be one of a burst. */
+  named?: boolean
 }
 
 interface Tally {
   calls: Call[]
   latencies: number[]
   consecutiveDownFailures: number
+  /** When each endpoint's failure last counted, since the last answer. */
+  bursts: Map<string, number>
   /** Nodes that failed since the last answer, with when. */
   failedNodes: Map<string, number>
   nodeCount?: number
@@ -77,6 +83,10 @@ const MIN = 60_000
 const CALL_WINDOW = 20
 const LATENCY_WINDOW = 10
 const DOWN_FAILURES = 3
+/** One endpoint failing again within this long is the same burst (a page's parallel reads, their first retries). */
+const BURST_MS = 15_000
+/** While a source is silent, one named endpoint's burst is not the whole source: it takes a second failure. */
+const SILENT_DOWN_FAILURES = 2
 /** DAPI is down when this many distinct nodes (the active set and its 8 replacements), or all it has, failed inside the window. */
 const DOWN_NODES = 16
 const DOWN_NODES_WINDOW_MS = 2 * 60_000
@@ -156,7 +166,10 @@ function compute(net: NetworkId, source: SourceId, rec: Tally | undefined, now: 
   }
   if (
     rec.consecutiveDownFailures >= DOWN_FAILURES ||
-    (isDownFailure(lastCall) && !lastCall?.tagged && silent)
+    (isDownFailure(lastCall) &&
+      !lastCall?.tagged &&
+      silent &&
+      (!lastCall?.named || rec.consecutiveDownFailures >= SILENT_DOWN_FAILURES))
   ) {
     health.state = 'down'
     return health
@@ -188,6 +201,8 @@ export function createHealthRegistry(now: () => number = () => Date.now()): Heal
   setBudget(net: NetworkId, snapshot: BudgetSnapshot | undefined): void
   reset(): void
   forget(sources: readonly SourceId[]): void
+  /** Tells every subscriber to read again. */
+  notify(): void
 } {
   const records = new Map<string, Tally>()
   const cache = new Map<string, SourceHealth>()
@@ -201,7 +216,13 @@ export function createHealthRegistry(now: () => number = () => Date.now()): Heal
     const key = keyOf(net, source)
     let rec = records.get(key)
     if (!rec) {
-      rec = { calls: [], latencies: [], consecutiveDownFailures: 0, failedNodes: new Map() }
+      rec = {
+        calls: [],
+        latencies: [],
+        consecutiveDownFailures: 0,
+        bursts: new Map(),
+        failedNodes: new Map(),
+      }
       records.set(key, rec)
     }
     return rec
@@ -237,6 +258,7 @@ export function createHealthRegistry(now: () => number = () => Date.now()): Heal
         at,
         kind: r.ok ? undefined : (kind as FailureKind),
         ...(tagged ? { tagged } : {}),
+        ...(!r.ok && r.endpoint !== undefined ? { named: true } : {}),
       })
       if (rec.calls.length > CALL_WINDOW) rec.calls.shift()
       if (r.latencyMs !== undefined) {
@@ -245,6 +267,7 @@ export function createHealthRegistry(now: () => number = () => Date.now()): Heal
       }
       if (r.ok) {
         rec.consecutiveDownFailures = 0
+        rec.bursts.clear()
         rec.failedNodes.clear()
         rec.lastOkAt = at
       } else {
@@ -253,8 +276,16 @@ export function createHealthRegistry(now: () => number = () => Date.now()): Heal
             rec.failedNodes.set(r.node!, at)
             rec.nodeCount = r.nodes
           }
-        } else if (DOWN_KINDS.has(kind)) rec.consecutiveDownFailures++
-        else rec.consecutiveDownFailures = 0
+        } else if (DOWN_KINDS.has(kind)) {
+          const counted = r.endpoint === undefined ? undefined : rec.bursts.get(r.endpoint)
+          if (counted === undefined || at - counted > BURST_MS) {
+            rec.consecutiveDownFailures++
+            if (r.endpoint !== undefined) rec.bursts.set(r.endpoint, at)
+          }
+        } else {
+          rec.consecutiveDownFailures = 0
+          rec.bursts.clear()
+        }
         if (kind === 'invalid-response') rec.lastInvalidAt = at
         rec.lastError = { kind, message: r.message ?? kind, at }
       }
@@ -289,6 +320,7 @@ export function createHealthRegistry(now: () => number = () => Date.now()): Heal
       cache.clear()
       changed()
     },
+    notify: changed,
     forget(sources: readonly SourceId[]) {
       for (const key of [...records.keys()]) {
         if (sources.some((s) => key.endsWith(`\u0000${s}`))) {
@@ -318,9 +350,29 @@ const registry = createHealthRegistry()
 export const healthRegistry: HealthRegistry = registry
 export const setBudgetSnapshot = (net: NetworkId, snapshot: BudgetSnapshot | undefined): void =>
   registry.setBudget(net, snapshot)
-export const resetHealthRegistry = (): void => registry.reset()
+export const resetHealthRegistry = (): void => {
+  noticed = new Set()
+  registry.reset()
+}
 /** Drops everything known about these sources on every network, so they read `unknown` again. */
 export const forgetSourceHealth = (sources: readonly SourceId[]): void => registry.forget(sources)
+
+let noticed: ReadonlySet<SourceId> = new Set()
+
+/**
+ * The sources the page's one notice is naming (`shell/SourceNotice.tsx`). While it names a source, that source's cards
+ * and rows keep a failure to one quiet line instead of each saying it again.
+ */
+export function setNoticedSources(sources: readonly SourceId[]): void {
+  if (sources.length === noticed.size && sources.every((s) => noticed.has(s))) return
+  noticed = new Set(sources)
+  registry.notify()
+}
+
+export function useNoticedSources(): ReadonlySet<SourceId> {
+  const snapshot = () => noticed
+  return useSyncExternalStore(subscribe, snapshot, snapshot)
+}
 
 /** An index's last decided state, so a route loader can pick the source to prefetch before any probe has run. */
 export const rememberedIndexState = (net: NetworkId) => registry.get(net, 'hyphen').index

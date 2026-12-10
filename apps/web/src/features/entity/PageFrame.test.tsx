@@ -41,7 +41,7 @@ describe('PageFrame', () => {
 
   it('draws no eyebrow for the section the rail already names', async () => {
     await renderInApp(
-      <PageFrame path="/epochs" title="Epochs" layer="network" eyebrow="Network">
+      <PageFrame path="/epochs" title="Epochs" layer="platform" eyebrow="Platform">
         <p>body</p>
       </PageFrame>,
       '/?network=testnet',

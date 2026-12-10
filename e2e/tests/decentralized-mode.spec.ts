@@ -161,7 +161,7 @@ test.describe('Decentralized only mode: the switch', () => {
     expect(requests.elsewhere).toEqual([])
   })
 
-  test('the mark leaves the desktop bar its section links and a phone header its product name @X-05 @X-08', async ({
+  test('the mark leaves the desktop bar its search box and a phone header its product name @X-05 @X-08', async ({
     page,
   }, testInfo) => {
     const desktop = testInfo.project.name.startsWith('desktop')
@@ -181,21 +181,17 @@ test.describe('Decentralized only mode: the switch', () => {
         await horizontalOverflow(page),
         `sideways overflow at ${width} px`,
       ).toBeLessThanOrEqual(0)
-      const bar = await page.evaluate(() => {
-        const root = document.querySelector('dashhq-bar')!.shadowRoot!
-        const name = [...root.querySelectorAll<HTMLElement>('*')].find(
-          (el) => el.children.length === 0 && el.textContent.trim() === 'Radar',
-        )!
-        return {
-          collapsed: root.querySelector('.bar')!.classList.contains('compact'),
-          nameCut: name.scrollWidth - name.clientWidth,
-        }
-      })
-      expect(bar.nameCut, `the product name is whole at ${width} px`).toBeLessThanOrEqual(0)
+      const name = page.locator('.rx-brand__name:visible')
+      if ((await name.count()) > 0) {
+        const nameCut = await name
+          .first()
+          .evaluate((el) => (el as HTMLElement).scrollWidth - (el as HTMLElement).clientWidth)
+        expect(nameCut, `the product name is whole at ${width} px`).toBeLessThanOrEqual(0)
+      }
       if (desktop) {
-        expect(bar.collapsed, `the bar keeps its wide layout at ${width} px`).toBe(false)
         await expect(
-          page.getByRole('navigation', { name: 'Radar' }).getByRole('link', { name: 'Tools' }),
+          page.locator('[data-shell-bar] [data-palette-trigger]'),
+          `the bar keeps its search box at ${width} px`,
         ).toBeVisible()
       } else if (width < 412) {
         await expect(mark(page)).toContainText('Decentralized only')

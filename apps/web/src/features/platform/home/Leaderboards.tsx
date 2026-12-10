@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react/macro'
 import { useQuery, type UseQueryResult } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
-import type { CSSProperties, ReactNode } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import type { Sourced } from '@/data/envelope'
 import { rangeWindow } from '@/data/pe/params'
 import { peQueries } from '@/data/pe/queries'
@@ -11,6 +11,7 @@ import { Amount, Card, SegFilter, Time, queryView, stampsOf } from '@/ui'
 import { arrangeBoards, type Placement } from './arrange'
 import { keepWithinNetwork, SPAN_FRESH_MS, VALIDATOR_SET_PAGE } from './queries'
 import { BOARD_PAGE, boardRows, newestFirst, topFloor, type Ranked } from './rank'
+import { Validators } from './Validators'
 
 const TOP = 10
 /** The span the activity boards count over, the one PE's own trend lists use. */
@@ -25,8 +26,13 @@ interface BoardRow {
   value: bigint | number
 }
 
+/** What a board ranks. The page shows one kind at a time, so it reads only that kind's lists. */
+const KINDS = ['identities', 'contracts', 'validators', 'tokens'] as const
+type Kind = (typeof KINDS)[number]
+
 interface Board {
   id: string
+  kind: Kind
   title: string
   unit: string
   query: UseQueryResult<Sourced<unknown>>
@@ -103,34 +109,47 @@ function BoardCard({
   )
 }
 
-/** PE-05: who and what is busiest on Platform. The richest list switches between balance and transition count. */
+/**
+ * PE-05: who and what is busiest on Platform, one kind at a time. The richest list switches between balance and
+ * transition count.
+ */
 export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active: boolean }) {
   const { t } = useLingui()
   const net = useNetwork()
   const navigate = useNavigate()
+  const [kind, setKind] = useState<Kind>('identities')
+  const on = (k: Kind) => active && kind === k
   const span = { ...BOARD_PAGE, ...rangeWindow(SPAN) }
-  const recent = {
-    enabled: active,
-    placeholderData: keepWithinNetwork(net),
-    staleTime: SPAN_FRESH_MS,
-    refetchOnWindowFocus: false,
-  }
-  const activeIds = useQuery({ ...peQueries.activeIdentities(net, span), ...recent })
-  const contracts = useQuery({ ...peQueries.contractActivity(net, span), ...recent })
-  const tokens = useQuery({ ...peQueries.tokenRating(net, span), ...recent })
+  const settled = { staleTime: SPAN_FRESH_MS, refetchOnWindowFocus: false }
+  const recent = { ...settled, placeholderData: keepWithinNetwork(net) }
+  const activeIds = useQuery({
+    ...peQueries.activeIdentities(net, span),
+    ...recent,
+    enabled: on('identities'),
+  })
+  const contracts = useQuery({
+    ...peQueries.contractActivity(net, span),
+    ...recent,
+    enabled: on('contracts'),
+  })
+  const tokens = useQuery({ ...peQueries.tokenRating(net, span), ...recent, enabled: on('tokens') })
   const richest = useQuery({
     ...peQueries.identities(net, {
       ...BOARD_PAGE,
       order_by: rich === 'txs' ? 'tx_count' : 'balance',
     }),
-    enabled: active,
+    enabled: on('identities'),
   })
-  const settled = { enabled: active, staleTime: SPAN_FRESH_MS, refetchOnWindowFocus: false }
   const documents = useQuery({
     ...peQueries.dataContracts(net, { limit: TOP, order: 'desc', order_by: 'documents_count' }),
     ...settled,
+    enabled: on('contracts'),
   })
-  const currentSet = useQuery({ ...peQueries.validators(net, VALIDATOR_SET_PAGE), ...settled })
+  const currentSet = useQuery({
+    ...peQueries.validators(net, VALIDATOR_SET_PAGE),
+    ...settled,
+    enabled: on('validators'),
+  })
   const floor = currentSet.data
     ? topFloor(
         currentSet.data.data.items.map((v) => v.proposedBlocksAmount ?? 0),
@@ -139,11 +158,10 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
     : undefined
   const mostBlocks = useQuery({
     ...peQueries.validatorsWithBlocks(net, floor ?? 1),
-    ...settled,
-    enabled: active && floor !== undefined,
-    placeholderData: keepWithinNetwork(net),
+    ...recent,
+    enabled: on('validators') && floor !== undefined,
   })
-  const newest = useQuery({ ...peQueries.blocks(net, NEWEST_BLOCKS), enabled: active })
+  const newest = useQuery({ ...peQueries.blocks(net, NEWEST_BLOCKS), enabled: on('validators') })
   const quiet = t`No activity in the last 30 days.`
   const evonodes = (
     <PageLink to="/masternodes" search={{ view: 'platform' }} className="rx-go">
@@ -159,6 +177,7 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
   const boards = [
     board({
       id: 'board-active-identities',
+      kind: 'identities',
       title: t`Most active identities`,
       unit: t`By transitions sent in the last 30 days`,
       query: activeIds,
@@ -178,6 +197,7 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
     }),
     board({
       id: 'board-richest',
+      kind: 'identities',
       title: rich === 'txs' ? t`Busiest identities` : t`Richest identities`,
       unit: rich === 'txs' ? t`By transition count` : t`By credit balance`,
       query: richest,
@@ -211,6 +231,7 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
     }),
     board({
       id: 'board-contracts',
+      kind: 'contracts',
       title: t`Busiest contracts`,
       unit: t`By document and token actions in the last 30 days`,
       query: contracts,
@@ -230,6 +251,7 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
     }),
     board({
       id: 'board-contract-documents',
+      kind: 'contracts',
       title: t`Most documents`,
       unit: t`By documents ever created, deleted ones included`,
       query: documents,
@@ -249,6 +271,7 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
     }),
     board({
       id: 'board-tokens',
+      kind: 'tokens',
       title: t`Trending tokens`,
       unit: t`By token actions in the last 30 days`,
       query: tokens,
@@ -268,6 +291,7 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
     }),
     board({
       id: 'board-validator-blocks',
+      kind: 'validators',
       title: t`Most blocks proposed`,
       unit: t`Every validator Platform Explorer has seen, by blocks proposed`,
       query: mostBlocks,
@@ -279,6 +303,7 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
     }),
     board({
       id: 'board-validator-set',
+      kind: 'validators',
       title: t`Current validator set`,
       unit: t`The validators active now, by blocks ever proposed`,
       query: currentSet,
@@ -289,6 +314,7 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
     }),
     board({
       id: 'board-validator-recent',
+      kind: 'validators',
       title: t`Recently active validators`,
       unit: t`By the newest block they proposed`,
       query: newest,
@@ -304,19 +330,37 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
     }),
   ]
 
+  const shown = boards.filter((b) => b.kind === kind)
   const places = arrangeBoards(
-    boards.map((b) => ({
+    shown.map((b) => ({
       ...b,
       rows: b.query.data === undefined ? undefined : b.ranked.length,
     })),
     TOP,
   )
+  const kinds: Record<Kind, string> = {
+    identities: t`Identities`,
+    contracts: t`Contracts`,
+    validators: t`Validators`,
+    tokens: t`Tokens`,
+  }
 
   return (
-    <div className="rx-boards" data-leaderboards>
-      {boards.map((b) => (
-        <BoardCard key={b.id} board={b} place={places.get(b.id)!} />
-      ))}
+    <div className="rx-pile" data-leaders={kind}>
+      <SegFilter
+        label={t`Leaders among`}
+        value={kind}
+        options={KINDS.map((k) => ({ id: k, label: kinds[k] }))}
+        onChange={(k) => {
+          setKind(k as Kind)
+        }}
+      />
+      <div className="rx-boards" data-leaderboards>
+        {shown.map((b) => (
+          <BoardCard key={b.id} board={b} place={places.get(b.id)!} />
+        ))}
+      </div>
+      {kind === 'validators' ? <Validators active={active} /> : null}
     </div>
   )
 }

@@ -55,6 +55,7 @@ msgstr "{0} Platform kredisine kilitlendi"
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
+#. placeholder {0}: sectionLabel(s)
 #. placeholder {0}: sectionLabel(section)
 msgid "{0} pages"
 msgstr "{0} sayfaları"
@@ -98,6 +99,12 @@ msgstr "{n} çıktı daha"
 
 msgid "{name} (reason {reason})"
 msgstr "{name} (neden {reason})"
+
+msgid "{name} is slow to answer"
+msgstr "{name} yavaş yanıt veriyor"
+
+msgid "{name} isn't answering"
+msgstr "{name} yanıt vermiyor"
 
 msgid "{outCount, plural, one {# output} other {# outputs}}"
 msgstr "{outCount, plural, one {# çıktı} other {# çıktı}}"
@@ -383,8 +390,14 @@ msgstr "DAPI"
 msgid "DAPI is busy. Open this page to load them."
 msgstr "DAPI meşgul. Yüklemek için bu sayfayı açın."
 
+msgid "Dark"
+msgstr "Koyu"
+
 msgid "Dash Core relays a mix without a fee, so its inputs add up to exactly its outputs. Radar calls a transaction CoinJoin by that shape, the way Dash Core checks one: as many inputs as outputs, and every output a standard denomination paid to a plain address."
 msgstr "Dash Core bir karışımı ücretsiz iletir, bu yüzden girdilerinin toplamı tam olarak çıktılarına eşittir. Radar bir işlemi bu biçime göre CoinJoin sayar, Dash Core’un denetlediği gibi: girdi kadar çıktı ve her çıktı düz bir adrese ödenen standart bir birim."
+
+msgid "dashhq tools"
+msgstr "dashhq araçları"
 
 msgid "data"
 msgstr "veri"
@@ -418,6 +431,9 @@ msgstr "Çözücüler"
 
 msgid "Details"
 msgstr "Ayrıntılar"
+
+msgid "Dismiss"
+msgstr "Kapat"
 
 msgid "document"
 msgstr "belge"
@@ -639,6 +655,9 @@ msgstr "Son görülme"
 msgid "Leading"
 msgstr "Önde"
 
+msgid "Light"
+msgstr "Açık"
+
 msgid "Link copied"
 msgstr "Bağlantı kopyalandı"
 
@@ -699,6 +718,9 @@ msgstr "Masternode’lar"
 msgid "masternodes locked its inputs; final from here"
 msgstr "Masternode’lar girdilerini kilitledi; buradan itibaren kesin"
 
+msgid "Match device"
+msgstr "Cihaza uy"
+
 msgid "Mempool"
 msgstr "Mempool"
 
@@ -738,6 +760,9 @@ msgstr "Adlar"
 msgid "Names follow Dash Core’s definitions of the revocation reason codes."
 msgstr "Adlar, iptal nedeni kodları için Dash Core’un tanımlarını izler."
 
+msgid "Navigation"
+msgstr "Gezinme"
+
 msgid "Needs an indexer: off in Decentralized only mode"
 msgstr "Dizinleyici gerekir: “Yalnızca merkeziyetsiz” modunda kapalı"
 
@@ -749,6 +774,9 @@ msgstr "Ağın iç işleyişi"
 
 msgid "Network pulse"
 msgstr "Ağ nabzı"
+
+msgid "Network: {network}"
+msgstr "Ağ: {network}"
 
 msgid "New operator key"
 msgstr "Yeni operatör anahtarı"
@@ -1084,6 +1112,9 @@ msgstr "Radar"
 msgid "Radar API"
 msgstr "Radar API"
 
+msgid "Radar on GitHub"
+msgstr "GitHub’da Radar"
+
 msgid "Radar shows this payload type as raw data."
 msgstr "Radar bu yük türünü ham veri olarak gösterir."
 
@@ -1138,6 +1169,9 @@ msgstr "İstendiği yükseklik"
 msgid "Result"
 msgstr "Sonuç"
 
+msgid "Retry"
+msgstr "Yeniden dene"
+
 msgid "Revision"
 msgstr "Revizyon"
 
@@ -1167,6 +1201,9 @@ msgstr "SDK başvurusu"
 
 msgid "Search"
 msgstr "Ara"
+
+msgid "Search blocks, transactions, masternodes, names…"
+msgstr "Blok, işlem, masternode, ad ara…"
 
 msgid "Search DPNS names by prefix, or browse all of them alphabetically."
 msgstr "DPNS adlarını önek ile arayın veya hepsine alfabetik sırayla göz atın."
@@ -1254,6 +1291,9 @@ msgstr "Küçük tutarlar en düşük yükseklikte çizilir."
 
 msgid "Some amounts could not be loaded."
 msgstr "Bazı tutarlar yüklenemedi."
+
+msgid "Some panels are waiting for it."
+msgstr "Bazı paneller yanıtını bekliyor."
 
 msgid "Special transaction payload"
 msgstr "Özel işlem yükü"
@@ -1353,6 +1393,9 @@ msgstr "İşlem, Radar'ın ham baytlarından çözdüğü ve kimliğiyle doğrul
 
 msgid "The transaction is not in a block yet."
 msgstr "İşlem henüz bir blokta değil."
+
+msgid "Theme"
+msgstr "Tema"
 
 msgid "There is no page at {pathname}"
 msgstr "{pathname} adresinde bir sayfa yok"

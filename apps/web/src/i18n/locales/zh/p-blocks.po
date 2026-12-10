@@ -32,6 +32,9 @@ msgstr "64 个十六进制字符"
 msgid "A batch type shows batches only."
 msgstr "选择批处理类型后只显示批处理。"
 
+msgid "A node confirms it"
+msgstr "节点已确认"
+
 msgid "A node reports whether a transition executed, and its error if it failed."
 msgstr "节点会报告状态转换是否已执行，失败时还会给出错误。"
 
@@ -131,6 +134,9 @@ msgstr "区块版本"
 msgid "BLS12-381"
 msgstr "BLS12-381"
 
+msgid "Broadcast"
+msgstr "广播"
+
 msgid "ChainLock"
 msgstr "ChainLock"
 
@@ -143,6 +149,9 @@ msgstr "选择"
 msgid "Clear"
 msgstr "清除"
 
+msgid "Complete"
+msgstr "完整"
+
 msgid "Contract"
 msgstr "合约"
 
@@ -152,11 +161,17 @@ msgstr "发送时的合约"
 msgid "Contract nonce"
 msgstr "合约 Nonce"
 
+msgid "Core block"
+msgstr "Core 区块"
+
 msgid "Core block hash"
 msgstr "Core 区块哈希"
 
 msgid "Core fee per byte"
 msgstr "每字节 Core 费用"
+
+msgid "Core transaction"
+msgstr "Core 交易"
 
 msgid "Created at Core block"
 msgstr "创建于 Core 区块"
@@ -237,6 +252,9 @@ msgstr "Evonode"
 
 msgid "Executed"
 msgstr "已执行"
+
+msgid "Expired"
+msgstr "已过期"
 
 msgid "Failed"
 msgstr "失败"
@@ -344,6 +362,9 @@ msgstr "查找"
 msgid "Look up a block by its height"
 msgstr "按高度查找区块"
 
+msgid "Looking for it on Core…"
+msgstr "正在 Core 上查找…"
+
 msgid "Master"
 msgstr "主密钥"
 
@@ -378,11 +399,25 @@ msgstr "没有状态转换符合这些筛选条件"
 msgid "Nonce"
 msgstr "Nonce"
 
+msgid "None yet: Core did not mine it in time, and Platform signs it again."
+msgstr "暂无：Core 未及时将其打包，Platform 会重新签名。"
+
 msgid "None: direct purchase is turned off"
 msgstr "无：直接购买已关闭"
 
+#. placeholder {0}: formatInt(BLOCKS_SEARCHED)
+#. placeholder {1}: formatInt(signed)
+msgid "Not found in the {0} Core blocks after block {1}, where it was signed."
+msgstr "在签名所在区块 {1} 之后的 {0} 个 Core 区块中未找到。"
+
 msgid "Not in Platform Explorer's index"
 msgstr "不在 Platform Explorer 的索引中"
+
+msgid "Not mined yet"
+msgstr "尚未被挖出"
+
+msgid "Not sent to Core yet"
+msgstr "尚未发送到 Core"
 
 msgid "Not valid"
 msgstr "无效"
@@ -393,6 +428,9 @@ msgstr "备注"
 msgctxt "list of blocks"
 msgid "Oldest first"
 msgstr "最早优先"
+
+msgid "On Core"
+msgstr "在 Core 上"
 
 msgid "Only an index knows which block holds a height."
 msgstr "只有索引才知道哪个区块对应某个高度。"
@@ -431,6 +469,9 @@ msgstr "执行后所有者余额"
 #. placeholder {0}: search.owner.slice(0, 8)
 msgid "Owner: {0}…"
 msgstr "所有者：{0}…"
+
+msgid "Paid to"
+msgstr "支付给"
 
 msgid "Pays out to"
 msgstr "支付至"
@@ -487,6 +528,9 @@ msgstr "Platform 状态转换"
 msgid "Poll"
 msgstr "投票"
 
+msgid "Pooled"
+msgstr "合并"
+
 msgctxt "withdrawal pooling"
 msgid "Pooling"
 msgstr "池化"
@@ -516,6 +560,10 @@ msgstr "公钥"
 
 msgid "Purpose"
 msgstr "用途"
+
+msgctxt "withdrawal status"
+msgid "Queued"
+msgstr "排队中"
 
 msgid "Quorum"
 msgstr "Quorum"
@@ -619,6 +667,9 @@ msgstr "这不是状态转换哈希。"
 msgid "That isn’t an identity ID: it is 43 or 44 base58 characters."
 msgstr "这不是身份 ID:它是 43 或 44 个 base58 字符。"
 
+msgid "The Core transaction that pays this withdrawal out."
+msgstr "支付这笔提现的 Core 交易。"
+
 msgid "The identity's withdrawal address"
 msgstr "该身份的提现地址"
 
@@ -695,6 +746,15 @@ msgstr "节点仍能回答的内容"
 
 msgid "What it does"
 msgstr "它的作用"
+
+msgid "Withdrawal"
+msgstr "提现"
+
+msgid "Withdrawal document"
+msgstr "提现文档"
+
+msgid "Withdrawal index"
+msgstr "提现索引"
 
 msgid "Yes"
 msgstr "是"

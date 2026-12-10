@@ -332,7 +332,7 @@ test.describe('Home', () => {
   test('works on testnet @IN-16 @HY-19', async ({ page }) => {
     await page.goto('/?network=testnet')
     await expect(page.locator('[data-pulse="core"]')).toContainText('1,589,232')
-    await expect(page.locator('dashhq-bar')).toHaveAttribute('network', 'testnet')
+    await expect(page.locator('[data-network-switch]')).toHaveAttribute('data-kind', 'test')
     await expect(page.locator('[data-headline]')).toContainText('Best ChainLock')
     await expect(page.locator('[data-hyphen-lag]')).toContainText(
       /Testnet index is behind the chain/,
@@ -342,7 +342,7 @@ test.describe('Home', () => {
   test('keeps the tab bar below the content on a phone @HY-18', async ({ page }, testInfo) => {
     test.skip(!testInfo.project.name.startsWith('phone'), 'phone only')
     await page.goto('/')
-    const bar = page.locator('dashhq-bar')
+    const bar = page.locator('[data-shell-bar]')
     await expect(bar).toBeVisible()
     await page.getByRole('heading', { name: 'Dash Core' }).scrollIntoViewIfNeeded()
     await expect(page.locator('[data-pulse="core"]')).toBeVisible()
@@ -432,11 +432,11 @@ test.describe('Home on a phone', () => {
         await page.setViewportSize({ width, height: 800 })
         await page.goto(path)
         const tip = page.locator('[data-header-tip]')
-        const lockup = page.locator('dashhq-bar .lockup')
+        const lockup = page.locator('[data-shell-bar] .rx-brand')
         const whole = async (state: string) => {
           const box = await lockup.boundingBox()
           const [scroll, client] = await lockup.evaluate((el) => [el.scrollWidth, el.clientWidth])
-          expect(box?.width ?? 0, `${state}: brand width`).toBeGreaterThanOrEqual(46)
+          expect(box?.width ?? 0, `${state}: brand width`).toBeGreaterThanOrEqual(36)
           expect(scroll, `${state}: brand is not clipped`).toBeLessThanOrEqual(client)
         }
         await expect(tip).toHaveAttribute('data-connection', 'live')

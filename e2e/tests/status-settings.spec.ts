@@ -266,7 +266,7 @@ test.describe('phone', () => {
       )
       expect(overflow, path).toBeLessThanOrEqual(0)
       const nav = page.getByRole('navigation', { name: 'Radar' })
-      await expect(nav.getByRole('link', { name: 'Core' })).toBeVisible()
+      await expect(nav.getByRole('link', { name: 'Core', exact: true })).toBeVisible()
     }
   })
 })

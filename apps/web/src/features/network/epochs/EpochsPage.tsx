@@ -14,8 +14,8 @@ export function EpochsPage() {
     <PageFrame
       path="/epochs"
       title={t`Epochs`}
-      eyebrow={t`Network`}
-      layer="network"
+      eyebrow={t`Platform`}
+      layer="platform"
       lede={t`Where the current Platform epoch stands, who proposes blocks in it, and the epochs before it.`}
     >
       <CurrentEpoch />

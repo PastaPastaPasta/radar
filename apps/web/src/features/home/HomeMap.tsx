@@ -9,24 +9,21 @@ import { useNetwork } from '@/features/entity'
 import { formatInt } from '@/lib/format'
 import { isDevnet } from '@/lib/network'
 import { SourceLine } from '@/ui'
-import {
-  projectWorld as project,
-  useWorldLand as useLand,
-  WORLD_HEIGHT as HEIGHT,
-  WORLD_WIDTH as WIDTH,
-} from '@/ui/world-map'
+import { projectWorld as project, useWorldLand as useLand, WORLD_FOCUS } from '@/ui/world-map'
 
 type Point = RadarGeo['points'][number]
 
 function radius(n: number): number {
-  return 2 + Math.sqrt(n) * 0.85
+  return 1.6 + Math.sqrt(n) * 0.9
 }
+
+const VIEW = `${String(WORLD_FOCUS.x)} ${String(WORLD_FOCUS.y)} ${String(WORLD_FOCUS.w)} ${String(WORLD_FOCUS.h)}`
 
 function place(p: Point): string {
   return [p.city, p.country].filter(Boolean).join(', ')
 }
 
-/** The home hero's dot-matrix world map: one disc per city the crawl found masternodes in, sized by how many. */
+/** The home hero's world map: one disc per city the crawl found masternodes in, sized by how many. */
 export function HomeMap() {
   const { t } = useLingui()
   const net = useNetwork()
@@ -55,7 +52,7 @@ export function HomeMap() {
     <div className="rx-hero__map" data-map={points.length > 0 ? 'nodes' : 'land'}>
       <svg
         className="rx-map"
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        viewBox={VIEW}
         role="img"
         aria-label={
           points.length > 0
@@ -63,28 +60,31 @@ export function HomeMap() {
             : t`Map of the world with a disc for each place Radar found masternodes. ${summary}.`
         }
       >
-        {land ? <path className="land" d={land} /> : null}
+        <defs>
+          <radialGradient id="rx-map-disc">
+            <stop offset="0" stopOpacity="0.62" />
+            <stop offset="1" stopOpacity="0.3" />
+          </radialGradient>
+        </defs>
+        {land ? (
+          <>
+            <path className="land" d={land.land} />
+            <path className="border" d={land.border} />
+          </>
+        ) : null}
         <g>
           {[...points].reverse().map((p) => {
             const [x, y] = project(p.lon, p.lat)
+            const cx = x.toFixed(1)
+            const cy = y.toFixed(1)
             return (
               <g key={`${p.lat},${p.lon}`}>
                 <title>
                   {place(p)}: {t`${formatInt(p.masternodes)} masternodes`}
                 </title>
-                <circle
-                  className="mn mn--all"
-                  cx={x.toFixed(1)}
-                  cy={y.toFixed(1)}
-                  r={radius(p.nodes).toFixed(2)}
-                />
+                <circle className="mn mn--all" cx={cx} cy={cy} r={radius(p.nodes).toFixed(2)} />
                 {p.masternodes > 0 ? (
-                  <circle
-                    className="mn"
-                    cx={x.toFixed(1)}
-                    cy={y.toFixed(1)}
-                    r={radius(p.masternodes).toFixed(2)}
-                  />
+                  <circle className="mn" cx={cx} cy={cy} r={radius(p.masternodes).toFixed(2)} />
                 ) : null}
               </g>
             )

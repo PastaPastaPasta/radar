@@ -48,6 +48,14 @@ export function TxHoverCard({ id }: { id: string }) {
   const total = tx.outputs.reduce((sum, o) => sum + o.value, 0n)
   const confirmations = tx.confirmations ?? 0
   const instant = instantLockView(tx)
+  const instantBadge =
+    instant.state === 'claimed' || instant.state === 'corroborated' ? (
+      <InstantSendBadge
+        state={instant.state === 'claimed' ? 'claimed' : 'locked'}
+        source={instant.source}
+        size="sm"
+      />
+    ) : null
   return (
     <div data-hover-card="tx">
       <HoverCardLayout
@@ -60,9 +68,12 @@ export function TxHoverCard({ id }: { id: string }) {
             label: t`Status`,
             value:
               tx.height === undefined ? (
-                <Badge tone="warning" size="sm">
-                  {t`In the mempool`}
-                </Badge>
+                <span className="inline-flex flex-wrap items-center gap-1">
+                  <Badge tone="warning" size="sm">
+                    {t`In the mempool`}
+                  </Badge>
+                  {instantBadge}
+                </span>
               ) : (
                 <span className="inline-flex flex-wrap items-center gap-1">
                   {t`In block ${formatInt(tx.height)}`}
@@ -72,14 +83,8 @@ export function TxHoverCard({ id }: { id: string }) {
                       claim={tx.chainLockClaim}
                       size="sm"
                     />
-                  ) : instant.state === 'claimed' || instant.state === 'corroborated' ? (
-                    <InstantSendBadge
-                      claim={instant.state === 'claimed' ? 'one-node' : undefined}
-                      source={instant.source}
-                      size="sm"
-                    />
                   ) : (
-                    <span>{confirmationsText(confirmations)}</span>
+                    (instantBadge ?? <span>{confirmationsText(confirmations)}</span>)
                   )}
                 </span>
               ),

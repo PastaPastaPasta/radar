@@ -1,7 +1,7 @@
 import { t } from '@lingui/core/macro'
 import type { ReactNode } from 'react'
 import type { SourceId, SourceStamp } from '@/data/envelope'
-import { useSourceHealth, type HealthState } from '@/data/health'
+import { useNoticedSources, useSourceHealth, type HealthState } from '@/data/health'
 import { cx } from './cx'
 import { Icon, type IconName } from './icon'
 import { useNow } from './hooks'
@@ -289,7 +289,22 @@ export interface ErrorStateProps {
 interface ErrorShape {
   source?: SourceId
   kind?: string
+  status?: number
   message?: string
+}
+
+/**
+ * The source of a failure that says it could not answer (the network, a timeout, a rate limit, a 5xx), as opposed to
+ * an answer Radar would not take. These are the failures the page's one notice speaks for (`shell/SourceNotice.tsx`).
+ */
+export function unanswered(error: unknown, source?: SourceId): SourceId | undefined {
+  const e: ErrorShape = typeof error === 'object' && error !== null ? error : {}
+  const failing =
+    e.kind === 'network' ||
+    e.kind === 'timeout' ||
+    e.kind === 'rate-limited' ||
+    (e.kind === 'http' && (e.status ?? 500) >= 500)
+  return failing ? (e.source ?? source) : undefined
 }
 
 function describeError(error: unknown, source?: SourceId): { title: string; body: string } {
@@ -337,6 +352,7 @@ function describeError(error: unknown, source?: SourceId): { title: string; body
 
 export function ErrorState({ error, source, onRetry, compact }: ErrorStateProps) {
   const shape: ErrorShape = typeof error === 'object' && error !== null ? error : {}
+  const noticed = useNoticedSources()
   if (shape.kind === 'disabled-by-mode') {
     return <Unavailable source={shape.source ?? source} compact={compact} />
   }
@@ -347,9 +363,19 @@ export function ErrorState({ error, source, onRetry, compact }: ErrorStateProps)
       {t`Retry`}
     </button>
   ) : null
-  if (compact) {
+  // The page's one notice names this source (`shell/SourceNotice.tsx`), so the failure is one quiet line here, not a
+  // block in every panel, and it does not interrupt a screen reader again.
+  const from = unanswered(error, source)
+  const quiet = from !== undefined && noticed.has(from)
+  if (compact || quiet) {
     return (
-      <div className="rx-errrow" role="alert" data-compact="1" data-source={source}>
+      <div
+        className="rx-errrow"
+        role={quiet ? undefined : 'alert'}
+        data-compact="1"
+        data-quiet={quiet || undefined}
+        data-source={source}
+      >
         <Icon name="alert" />
         <span title={detail}>{title}</span>
         {retry}
@@ -375,6 +401,8 @@ export interface SkeletonProps {
   count?: number
   width?: string
   height?: number
+  /** Only holds the room the loading rows took, for what stands in their place: nothing here says it is loading. */
+  room?: boolean
 }
 
 const LINE_WIDTHS = ['70%', '90%', '55%', '80%', '62%']
@@ -429,9 +457,13 @@ function SkeletonOne({ shape, index, width, height }: SkeletonProps & { index: n
   }
 }
 
-export function Skeleton({ shape, count = 1, width, height }: SkeletonProps) {
+export function Skeleton({ shape, count = 1, width, height, room }: SkeletonProps) {
   return (
-    <span className={cx('rx-skels', `rx-skels--${shape}`)} aria-hidden="true" data-skeleton={shape}>
+    <span
+      className={cx('rx-skels', `rx-skels--${shape}`)}
+      aria-hidden="true"
+      {...(room ? { 'data-room': '' } : { 'data-skeleton': shape })}
+    >
       {Array.from({ length: count }, (_, i) => (
         <SkeletonOne key={i} shape={shape} index={i} width={width} height={height} />
       ))}

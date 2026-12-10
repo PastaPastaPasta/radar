@@ -9,6 +9,13 @@
 /** As many as the edge answers in one batch (`HYPHEN_BATCH_MAX` in `workers/edge/src/proxy.ts`). */
 export const HYPHEN_BATCH_MAX = 16
 const BATCH_WINDOW_MS = 4
+/**
+ * Platform Explorer works on about ten reads at a time and goes on with one its caller has given up, so asking for more
+ * makes every read slower. Its reads wait here for room: this many at a time to one of its hosts, and of those only a
+ * few for an epoch's activity, which it recounts on every read (2 to 3 s when idle).
+ */
+const PE_ROOM = 6
+const PE_EPOCH_ROOM = 2
 /** Well under Cloudflare's 16 KB URL limit; a longer batch goes out early. */
 const BATCH_MAX_QUERY = 6_000
 /** Ends a read that every caller has stopped watching without cancelling it; callers' own timers are far shorter. */
@@ -43,6 +50,8 @@ interface Shared {
   read: Promise<Response>
   controller: AbortController
   waiting: number
+  /** Calls back when the read leaves the queue: at once when it already has. */
+  whenStarted: (cb: () => void) => void
 }
 
 const inflight = new Map<string, Shared>()
@@ -67,6 +76,69 @@ interface Queue {
 const queues = new Map<string, Queue>()
 
 const cancelled = () => new DOMException('The read was cancelled', 'AbortError')
+
+type Lane = readonly [name: string, room: number]
+
+interface Waiter {
+  lanes: Lane[]
+  go: () => void
+}
+
+const busy = new Map<string, number>()
+const waiters: Waiter[] = []
+
+function lanesOf(url: string): Lane[] {
+  const pe = PE_READ.exec(url)
+  if (!pe) return []
+  const host = `pe${pe[1] ?? ''}`
+  return /^epoch(?:[/?]|$)/.test(pe[2]!)
+    ? [
+        [host, PE_ROOM],
+        [`${host}epoch`, PE_EPOCH_ROOM],
+      ]
+    : [[host, PE_ROOM]]
+}
+
+/** Starts every waiting read there is room for, oldest first; one held back by a full lane lets the next go by. */
+function admit(): void {
+  for (let n = 0; n < waiters.length;) {
+    const waiter = waiters[n]!
+    if (waiter.lanes.some(([lane, room]) => (busy.get(lane) ?? 0) >= room)) n++
+    else {
+      waiters.splice(n, 1)
+      for (const [lane] of waiter.lanes) busy.set(lane, (busy.get(lane) ?? 0) + 1)
+      waiter.go()
+    }
+  }
+}
+
+/** Runs a read when its source has room for it. A read given up while it waits never goes out. */
+function inTurn(url: string, signal: AbortSignal, run: () => Promise<Response>): Promise<Response> {
+  const lanes = lanesOf(url)
+  if (lanes.length === 0) return run()
+  return new Promise((resolve, reject) => {
+    const leave = () => {
+      for (const [lane] of lanes) busy.set(lane, busy.get(lane)! - 1)
+      admit()
+    }
+    const quit = () => {
+      waiters.splice(waiters.indexOf(waiter), 1)
+      reject(cancelled())
+    }
+    const waiter: Waiter = {
+      lanes,
+      go: () => {
+        signal.removeEventListener('abort', quit)
+        const read = run()
+        read.then(leave, leave)
+        resolve(read)
+      },
+    }
+    signal.addEventListener('abort', quit, { once: true })
+    waiters.push(waiter)
+    admit()
+  })
+}
 
 /** A fetch that `signal` cancels, body included, and that ends on its own after `SHARED_CAP_MS`. */
 async function single(url: string, signal: AbortSignal): Promise<Response> {
@@ -219,8 +291,8 @@ function batchRead(url: string): { base: string; path: string } | null {
   return null
 }
 
-function start(url: string, fragment: string, signal: AbortSignal) {
-  const read = batching ? batchRead(url) : null
+function start(url: string, fragment: string, signal: AbortSignal, alone: boolean) {
+  const read = batching && !alone ? batchRead(url) : null
   if (read && !unbatched.has(read.base)) {
     return batched(read.base, { path: read.path, url, fragment, signal })
   }
@@ -231,18 +303,36 @@ function start(url: string, fragment: string, signal: AbortSignal) {
  * A GET of `url` (absolute), shared with any other caller reading it right now. `fragment` tags the request for the
  * fixture layer (a health probe's `#radar-probe`) and is never sent; a probe still shares a read already in flight
  * and goes in a batch with the page's first reads, since either is a live answer from the source too. The read, body included, is cancelled once every caller
- * waiting on it has given up.
+ * waiting on it has given up. A Platform Explorer read may wait for room first (`inTurn`): `onStart` is called when it
+ * goes out, so a caller's clock does not run while it queues. `alone` keeps a read out of a batch, for one that may
+ * take longer than the edge waits (9 s).
  */
 export function sharedGet(
   url: string,
-  { signal, fragment = '' }: { signal: AbortSignal; fragment?: string },
+  {
+    signal,
+    fragment = '',
+    onStart,
+    alone = false,
+  }: { signal: AbortSignal; fragment?: string; onStart?: () => void; alone?: boolean },
 ): Promise<Response> {
   if (signal.aborted) return Promise.reject(cancelled())
   let shared = inflight.get(url)
   if (!shared) {
     const controller = new AbortController()
-    const read = start(url, fragment, controller.signal)
-    const entry: Shared = { read, controller, waiting: 0 }
+    let starts: (() => void)[] | undefined = []
+    const read = inTurn(url, controller.signal, () => {
+      const told = starts ?? []
+      starts = undefined
+      for (const cb of told) cb()
+      return start(url, fragment, controller.signal, alone)
+    })
+    const entry: Shared = {
+      read,
+      controller,
+      waiting: 0,
+      whenStarted: (cb) => (starts ? void starts.push(cb) : cb()),
+    }
     inflight.set(url, entry)
     const forget = () => {
       if (inflight.get(url) === entry) inflight.delete(url)
@@ -252,6 +342,7 @@ export function sharedGet(
   }
   const entry = shared
   entry.waiting++
+  if (onStart) entry.whenStarted(onStart)
   return new Promise<Response>((resolve, reject) => {
     // Kept past the headers: a caller that gives up while its body is still arriving lets go of the read too.
     signal.addEventListener(
@@ -299,5 +390,7 @@ export function resetSharedGetForTests(): void {
   for (const q of queues.values()) clearTimeout(q.timer)
   queues.clear()
   unbatched.clear()
+  busy.clear()
+  waiters.length = 0
   batching = false
 }

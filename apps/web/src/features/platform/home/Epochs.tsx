@@ -36,10 +36,13 @@ export function RecentEpochs({ active }: { active: boolean }) {
     enabled: active && first !== undefined,
   })
   const details = useQueries({
-    queries: Array.from({ length: RECENT }, (_, i) => ({
-      ...peQueries.epoch(net, (first ?? 0) + i),
-      enabled: active && indexed && first !== undefined,
-    })),
+    queries: Array.from({ length: RECENT }, (_, i) => {
+      const n = (first ?? 0) + i
+      return {
+        ...peQueries.epoch(net, n, current !== undefined && n < current),
+        enabled: active && indexed && first !== undefined,
+      }
+    }),
   })
   const rows = useMemo<Row[]>(() => {
     const list = [...(infos.data?.data ?? [])].sort((a, b) => a.index - b.index)

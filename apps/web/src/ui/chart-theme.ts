@@ -77,7 +77,11 @@ export const radarChartTheme = (t: ChartTokens) => {
     // list only catches a series the option left unnamed.
     color: [t['rx-l'], ...seriesColors(t).slice(1)],
     backgroundColor: 'transparent',
-    textStyle: { fontFamily: 'Archivo, system-ui, sans-serif', fontSize: 12, color: t['dh-ink-2'] },
+    textStyle: {
+      fontFamily: "'Sofia Sans Variable', 'Sofia Sans', system-ui, sans-serif",
+      fontSize: 12,
+      color: t['dh-ink-2'],
+    },
     grid: { left: 8, right: 8, top: 16, bottom: 24, containLabel: true },
     categoryAxis: category,
     valueAxis: {

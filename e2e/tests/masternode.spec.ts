@@ -370,23 +370,23 @@ test.describe('masternode page', () => {
     await expect(
       sourceLineOf(live).locator('[data-source="sdk"][data-proved="true"]'),
     ).toBeVisible()
-    await expect(live.locator('[data-combined]')).toContainText('Combined from')
     await expect(live.locator('[data-epoch-comparison]')).toBeVisible()
     await expect(live.locator('[data-withdrawals]')).toBeVisible()
     await expect(live.locator('[data-withdrawals]')).not.toContainText('Unknown')
   })
 
-  test('picks an epoch and turns a base58 ProTx into hex @NX-53', async ({ page }) => {
+  test('lists each epoch’s blocks, rank and payout in one table, and gives the ProTx in base58 @NX-53', async ({
+    page,
+  }) => {
     await openTab(page, MAINNET.listedEvo, 'platform')
-    const record = page.locator('#epoch-record')
-    await expect(record).toBeVisible()
-    await expect(record).toContainText(MAINNET.listedEvo)
-
-    const links = record.locator('[data-epoch-select] a')
+    const live = page.locator('#platform-live')
+    const epochs = live.locator('[data-epoch-comparison]')
+    await expect(epochs).toBeVisible()
+    const links = epochs.locator('a[href*="/epoch/"]')
     await expect.poll(() => links.count()).toBeGreaterThan(1)
-    await links.nth(1).click()
-    await expect(page).toHaveURL(/epoch=\d+/)
-    await expect(record).toBeVisible()
+    await expect(epochs).toContainText(/\d+ of \d+/)
+    await expect(page.locator('#epoch-record')).toHaveCount(0)
+    await expect(live).toContainText('ProTx (base58, its identity)')
   })
 
   test('opens a base58 ProTx at its hex address @NX-53', async ({ page }) => {

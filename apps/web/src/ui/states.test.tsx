@@ -1,7 +1,7 @@
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { healthRegistry } from '@/data/health'
+import { healthRegistry, resetHealthRegistry, setNoticedSources } from '@/data/health'
 import { Card } from './layout'
 import { resetLiveConnection, setLiveConnection } from './live-connection'
 import { registerProofInspector } from './proof'
@@ -15,6 +15,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers()
   registerProofInspector(undefined)
+  setNoticedSources([])
 })
 
 function failSource(source: 'dapi' | 'pe' | 'rate') {
@@ -211,6 +212,59 @@ describe('Card', () => {
     )
     expect(screen.getByRole('alert')).toHaveTextContent(/Platform Explorer isn't answering/)
   })
+
+  it('keeps a failure to one quiet line, in the room of its loading rows, while the page’s notice names the source', () => {
+    const onRetry = vi.fn()
+    const view = (state: 'loading' | 'error') => (
+      <Card title="T" state={state} error={{ kind: 'timeout', source: 'pe' }} onRetry={onRetry}>
+        body
+      </Card>
+    )
+    const { rerender, container } = render(view('error'))
+    expect(container.querySelector('.rx-empty--error')).not.toBeNull()
+    expect(container.querySelector('[data-compact]')).toBeNull()
+
+    act(() => setNoticedSources(['pe']))
+    const row = container.querySelector('.rx-card__failed > .rx-errrow')
+    expect(row).toHaveTextContent("Platform Explorer isn't answering")
+    expect(row).toHaveAttribute('data-quiet')
+    expect(container.querySelector('.rx-empty--error')).toBeNull()
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(screen.queryByText('The rest of this page still works.')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument()
+    // The same five rows the card held while it loaded, kept out of sight, so it is no taller or shorter than then;
+    // nothing about them says the card is still loading.
+    const held = [...container.querySelectorAll('.rx-card__failed > [data-room] > .rx-skel')]
+    expect(held).toHaveLength(5)
+    expect(container.querySelector('[data-skeleton]')).toBeNull()
+    expect(container.querySelector('section')).not.toHaveAttribute('aria-busy')
+    const widths = (rows: Element[]) => rows.map((r) => (r as HTMLElement).style.width)
+    rerender(view('loading'))
+    expect(widths([...container.querySelectorAll('[data-skeleton="line"] > .rx-skel')])).toEqual(
+      widths(held),
+    )
+
+    rerender(view('error'))
+    act(() => setNoticedSources(['hyphen']))
+    expect(container.querySelector('.rx-empty--error')).not.toBeNull()
+    expect(screen.getByRole('alert')).toBeInTheDocument()
+  })
+
+  it('leaves the down message to the page’s notice while it names the source, and keeps the stale body', () => {
+    failSource('pe')
+    const { container } = render(
+      <Card title="Blocks" source={stamp({ source: 'pe', fetchedAt: NOW - 4 * 60_000 })}>
+        stale body
+      </Card>,
+    )
+    expect(container.querySelector('.rx-down__msg')).not.toBeNull()
+    act(() => setNoticedSources(['pe']))
+    expect(container.querySelector('.rx-down__msg')).toBeNull()
+    expect(container.querySelector('.rx-down')).not.toBeNull()
+    expect(screen.getByText('stale body')).toBeInTheDocument()
+    act(() => resetHealthRegistry())
+    expect(container.querySelector('.rx-down')).toBeNull()
+  })
 })
 
 describe('Empty, ErrorState, Skeleton', () => {
@@ -256,6 +310,30 @@ describe('Empty, ErrorState, Skeleton', () => {
     expect(container.querySelector('[data-compact="1"]')).not.toBeNull()
     await user.click(screen.getByRole('button', { name: 'Retry' }))
     expect(onRetry).toHaveBeenCalled()
+  })
+
+  it('is one quiet line, in full or compact, while the page’s notice names its source', () => {
+    const { container } = render(
+      <>
+        <ErrorState error={{ kind: 'http', source: 'pe' }} compact />
+        <ErrorState error={{ kind: 'timeout' }} source="pe" />
+        <ErrorState error={{ kind: 'timeout', source: 'hyphen' }} />
+        <ErrorState error={{ kind: 'invalid-response', source: 'pe' }} />
+        <ErrorState error={{ kind: 'http', status: 400, source: 'pe' }} />
+      </>,
+    )
+    expect(screen.getAllByRole('alert')).toHaveLength(5)
+    expect(container.querySelectorAll('.rx-empty--error')).toHaveLength(4)
+    act(() => setNoticedSources(['pe']))
+    const rows = container.querySelectorAll('.rx-errrow[data-quiet]')
+    expect(rows).toHaveLength(2)
+    for (const row of rows) expect(row).toHaveTextContent("Platform Explorer isn't answering")
+    // Another source's failure, and an answer Radar could not take, are still said in full where they happened.
+    const loud = screen.getAllByRole('alert')
+    expect(loud).toHaveLength(3)
+    expect(loud[0]).toHaveTextContent("Hyphen isn't answering")
+    expect(loud[1]).toHaveTextContent(/Radar bug/)
+    expect(container.querySelectorAll('.rx-empty--error')).toHaveLength(3)
   })
 
   it('hides skeletons from assistive technology', () => {

@@ -301,7 +301,7 @@ function BlockView({
         </div>
       </CoreBand>
 
-      <div style={{ paddingBlock: '28px 64px' }}>
+      <div className="rx-pile">
         <SectionIndex
           sections={[
             { id: 'header', label: t`Header` },

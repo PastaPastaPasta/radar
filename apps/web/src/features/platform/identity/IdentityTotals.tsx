@@ -128,7 +128,6 @@ export function IdentityTotals({
       source={indexed.data ? stampOf(indexed.data) : undefined}
     >
       <KeyValue
-        columns={2}
         items={[
           row(t`Total credits received`, 'received', received[0], received[1]),
           row(t`Total withdrawals`, 'withdrawals', withdrawals[0], withdrawals[1]),

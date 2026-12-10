@@ -3,7 +3,7 @@ import { expect, test } from '../helpers/test'
 
 const onPhone = (page: Page) => (page.viewportSize()?.width ?? 1440) < 700
 
-/** The decoder chooser, reached by clicking from the header: the rail's Tools on a wide screen, search's pages on a phone. */
+/** The decoder chooser, reached by clicking from the navigation: its Tools section on a wide screen, search's pages on a phone. */
 async function openDecoders(page: Page): Promise<void> {
   if (onPhone(page)) {
     await page
@@ -18,13 +18,10 @@ async function openDecoders(page: Page): Promise<void> {
   } else {
     await page
       .getByRole('navigation', { name: 'Radar' })
-      .getByRole('link', { name: 'Tools' })
+      .getByRole('link', { name: 'Tools', exact: true })
       .click()
     await expect(page).toHaveURL(/\/query/)
-    await page
-      .getByRole('navigation', { name: /Tools pages/ })
-      .getByRole('link', { name: 'Decoders' })
-      .click()
+    await page.locator('[data-section-nav="tools"]').getByRole('link', { name: 'Decoders' }).click()
   }
 }
 

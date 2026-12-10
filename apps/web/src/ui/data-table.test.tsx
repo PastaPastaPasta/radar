@@ -2,7 +2,8 @@ import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ColumnDef } from '@tanstack/react-table'
 import { useState } from 'react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
+import { setNoticedSources } from '@/data/health'
 import { resetAnnouncer } from './announce'
 import { DataTable, NewRowsPill, parseSort, stringifySort, type DataTableProps } from './data-table'
 import { renderInRouter, stamp } from './test-utils'
@@ -212,6 +213,19 @@ describe('DataTable states', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(/Platform Explorer isn't answering/)
     await user.click(screen.getByRole('button', { name: 'Retry' }))
     expect(onRetry).toHaveBeenCalled()
+  })
+
+  it('keeps the error row but does not sound it again while the page’s notice names its source', async () => {
+    onTestFinished(() => setNoticedSources([]))
+    await renderInRouter(
+      <DataTable {...base} state="error" error={{ kind: 'timeout', source: 'pe' }} />,
+    )
+    expect(screen.getByRole('alert')).toBeInTheDocument()
+    act(() => setNoticedSources(['pe']))
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(document.querySelector('td > .rx-errrow[data-quiet]')).toHaveTextContent(
+      "Platform Explorer isn't answering",
+    )
   })
 
   it('shows custom empty content', async () => {

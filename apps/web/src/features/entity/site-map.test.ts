@@ -8,6 +8,7 @@ import {
   normalizeRoutePath,
   type SiteSection,
 } from './site-map'
+import { PAGE_KEYWORDS } from './site-keywords'
 import { PAGE_STORIES } from './site-map-stories'
 
 const labels = (section: SiteSection) =>
@@ -19,8 +20,6 @@ describe('section rails', () => {
       '/nodes',
       '/masternodes',
       '/map',
-      '/epochs',
-      '/protocol',
       '/v24',
       '/changes',
     ])
@@ -32,6 +31,8 @@ describe('section rails', () => {
       { to: '/platform', title: 'Overview' },
       { to: '/platform/blocks', title: 'Blocks' },
       { to: '/platform/txs', title: 'Transitions' },
+      { to: '/epochs', title: 'Epochs' },
+      { to: '/protocol', title: 'Protocol' },
       { to: '/identities', title: 'Identities' },
       { to: '/contracts', title: 'Contracts' },
       { to: '/tokens', title: 'Tokens' },
@@ -61,7 +62,14 @@ describe('section rails', () => {
     expect(labels('network').some((e) => e.to === '/validators')).toBe(false)
     const validators = findPage('/validators')
     expect(validators?.nav).toBe(true)
-    expect(validators?.keywords).toEqual(expect.arrayContaining(['validators', 'evonodes']))
+    expect(PAGE_KEYWORDS['/validators']).toEqual(expect.arrayContaining(['validators', 'evonodes']))
+  })
+
+  it('files every keyword under a page or a named entry', () => {
+    const known = new Set(
+      SITE_MAP.flatMap((p) => [p.path, ...(p.entries ?? []).map((e) => e.href)]),
+    )
+    expect(Object.keys(PAGE_KEYWORDS).filter((k) => !known.has(k))).toEqual([])
   })
 
   it('keeps pages with params out of the palette', () => {

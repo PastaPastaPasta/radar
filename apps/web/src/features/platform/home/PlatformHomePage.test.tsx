@@ -1,5 +1,5 @@
 import { createMemoryHistory } from '@tanstack/react-router'
-import { act, render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import type * as ClientModule from '@/data/core/client'
@@ -25,8 +25,28 @@ function renderAt(url: string) {
   render(<App history={createMemoryHistory({ initialEntries: [url] })} />)
 }
 
+/** The leaderboards show one kind at a time: the kind each card is listed under. */
+const KIND: Record<string, string> = {
+  'board-active-identities': 'Identities',
+  'board-richest': 'Identities',
+  'board-contracts': 'Contracts',
+  'board-contract-documents': 'Contracts',
+  'board-tokens': 'Tokens',
+  'board-validator-blocks': 'Validators',
+  'board-validator-set': 'Validators',
+  'board-validator-recent': 'Validators',
+  validators: 'Validators',
+  'latest-block': 'Validators',
+}
+
 const card = (id: string) =>
   waitFor(() => {
+    const kind = KIND[id]
+    if (kind && !document.getElementById(id)) {
+      const kinds = document.querySelector<HTMLElement>('[aria-label="Leaders among"]')
+      expect(kinds).not.toBeNull()
+      fireEvent.click(within(kinds!).getByRole('button', { name: kind }))
+    }
     const el = document.getElementById(id)
     expect(el).not.toBeNull()
     return el!
@@ -404,6 +424,7 @@ describe('Platform overview', () => {
         rank: li.querySelector('.rx-board__rank')?.textContent,
         figure: li.querySelector('.rx-board__fig')?.textContent,
       }))
+    await card('board-contracts')
     await waitFor(() =>
       expect(rows('board-contracts')).toEqual([
         { rank: '1', figure: '271' },
@@ -412,6 +433,7 @@ describe('Platform overview', () => {
       ]),
     )
     expect(Date.now() - Date.parse(windows[0]!)).toBeGreaterThan(29 * 86_400_000)
+    await card('board-active-identities')
     await waitFor(() =>
       expect(rows('board-active-identities')).toEqual([
         { rank: '1', figure: '4' },

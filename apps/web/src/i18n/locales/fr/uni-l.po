@@ -55,6 +55,7 @@ msgstr "{0} verrouillés en crédits Platform"
 msgid "{0} of {1}"
 msgstr "{0} sur {1}"
 
+#. placeholder {0}: sectionLabel(s)
 #. placeholder {0}: sectionLabel(section)
 msgid "{0} pages"
 msgstr "Pages : {0}"
@@ -98,6 +99,12 @@ msgstr "{n} autres sorties"
 
 msgid "{name} (reason {reason})"
 msgstr "{name} (motif {reason})"
+
+msgid "{name} is slow to answer"
+msgstr "{name} tarde à répondre"
+
+msgid "{name} isn't answering"
+msgstr "{name} ne répond pas"
 
 msgid "{outCount, plural, one {# output} other {# outputs}}"
 msgstr "{outCount, plural, one {# sortie} many {# de sorties} other {# sorties}}"
@@ -383,8 +390,14 @@ msgstr "DAPI"
 msgid "DAPI is busy. Open this page to load them."
 msgstr "DAPI est occupé. Ouvrez cette page pour les charger."
 
+msgid "Dark"
+msgstr "Sombre"
+
 msgid "Dash Core relays a mix without a fee, so its inputs add up to exactly its outputs. Radar calls a transaction CoinJoin by that shape, the way Dash Core checks one: as many inputs as outputs, and every output a standard denomination paid to a plain address."
 msgstr "Dash Core relaie un mixage sans frais, donc ses entrées totalisent exactement ses sorties. Radar appelle une transaction CoinJoin d’après cette forme, comme Dash Core la vérifie : autant d’entrées que de sorties, et chaque sortie une dénomination standard versée à une adresse simple."
+
+msgid "dashhq tools"
+msgstr "Outils dashhq"
 
 msgid "data"
 msgstr "données"
@@ -418,6 +431,9 @@ msgstr "Décodeurs"
 
 msgid "Details"
 msgstr "Détails"
+
+msgid "Dismiss"
+msgstr "Fermer"
 
 msgid "document"
 msgstr "document"
@@ -639,6 +655,9 @@ msgstr "Dernière apparition"
 msgid "Leading"
 msgstr "En tête"
 
+msgid "Light"
+msgstr "Clair"
+
 msgid "Link copied"
 msgstr "Lien copié"
 
@@ -699,6 +718,9 @@ msgstr "Masternodes"
 msgid "masternodes locked its inputs; final from here"
 msgstr "Les masternodes ont verrouillé ses entrées ; définitif à partir de là"
 
+msgid "Match device"
+msgstr "Suivre l’appareil"
+
 msgid "Mempool"
 msgstr "Mempool"
 
@@ -738,6 +760,9 @@ msgstr "Noms"
 msgid "Names follow Dash Core’s definitions of the revocation reason codes."
 msgstr "Les noms suivent les définitions de Dash Core pour les codes de motif de révocation."
 
+msgid "Navigation"
+msgstr "Navigation"
+
 msgid "Needs an indexer: off in Decentralized only mode"
 msgstr "Nécessite un indexeur : désactivé en mode « Décentralisé uniquement »"
 
@@ -749,6 +774,9 @@ msgstr "Fonctionnement interne du réseau"
 
 msgid "Network pulse"
 msgstr "Pouls du réseau"
+
+msgid "Network: {network}"
+msgstr "Réseau : {network}"
 
 msgid "New operator key"
 msgstr "Nouvelle clé d’opérateur"
@@ -1084,6 +1112,9 @@ msgstr "Radar"
 msgid "Radar API"
 msgstr "API de Radar"
 
+msgid "Radar on GitHub"
+msgstr "Radar sur GitHub"
+
 msgid "Radar shows this payload type as raw data."
 msgstr "Radar affiche ce type de charge utile en données brutes."
 
@@ -1138,6 +1169,9 @@ msgstr "Demandé à la hauteur"
 msgid "Result"
 msgstr "Résultat"
 
+msgid "Retry"
+msgstr "Réessayer"
+
 msgid "Revision"
 msgstr "Révision"
 
@@ -1167,6 +1201,9 @@ msgstr "Référence du SDK"
 
 msgid "Search"
 msgstr "Recherche"
+
+msgid "Search blocks, transactions, masternodes, names…"
+msgstr "Rechercher des blocs, transactions, masternodes, noms…"
 
 msgid "Search DPNS names by prefix, or browse all of them alphabetically."
 msgstr "Recherchez des noms DPNS par préfixe ou parcourez-les tous par ordre alphabétique."
@@ -1254,6 +1291,9 @@ msgstr "Les petits montants sont dessinés avec une hauteur minimale."
 
 msgid "Some amounts could not be loaded."
 msgstr "Certains montants n’ont pas pu être chargés."
+
+msgid "Some panels are waiting for it."
+msgstr "Certains panneaux attendent sa réponse."
 
 msgid "Special transaction payload"
 msgstr "Charge utile d’une transaction spéciale"
@@ -1353,6 +1393,9 @@ msgstr "La transaction telle que Radar l’a décodée à partir de ses octets b
 
 msgid "The transaction is not in a block yet."
 msgstr "La transaction n’est pas encore dans un bloc."
+
+msgid "Theme"
+msgstr "Thème"
 
 msgid "There is no page at {pathname}"
 msgstr "Il n’y a aucune page à {pathname}"

@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { instantLockFields } from '@/data/core/lock-state'
+import { instantLockFields } from '@/data/core/lock-fields'
 import type { DecodedTx } from '@/data/core/types'
 import { I18nProvider, i18n } from '@/i18n'
 import { NOW, renderInRouter, stamp } from '@/ui/test-utils'
@@ -92,6 +92,15 @@ describe('Settlement step states @HY-07', () => {
     expect(state('chainlocked')).toBe('pending')
   })
 
+  it('says plainly that a lock a second source confirmed is locked @IN-05', async () => {
+    await renderSettlement(tx(instantLockFields(true, 'dapi', true)))
+    expect(state('instantsend')).toBe('done')
+    const step = document.querySelector('[data-step="instantsend"]')!
+    expect(step).toHaveTextContent('InstantSend locked')
+    expect(step).toHaveTextContent('masternodes locked its inputs; final from here')
+    expect(screen.queryByText(/reported by one node/)).toBeNull()
+  })
+
   it('marks a ChainLock one node reports as a claim', async () => {
     await renderSettlement(tx({ chainLockClaim: 'one-node' }))
     expect(state('chainlocked')).toBe('claimed')
@@ -102,6 +111,76 @@ describe('Settlement step states @HY-07', () => {
     expect(state('instantsend')).toBe('pending')
     expect(state('mined')).toBe('future')
     expect(state('chainlocked')).toBe('future')
+  })
+})
+
+describe('Settlement keeps its footprint while a pending transaction is locked @IN-05', () => {
+  const PENDING = { height: undefined, time: undefined }
+  const step = () => document.querySelector<HTMLElement>('[data-step="instantsend"]')!
+  const shown = () =>
+    [...step().querySelectorAll<HTMLElement>('b, li > span')].map((el) => {
+      const clone = el.cloneNode(true) as HTMLElement
+      for (const hidden of clone.querySelectorAll('[data-reserve]')) hidden.remove()
+      return clone.textContent
+    })
+  const footprint = () =>
+    [...step().querySelectorAll<HTMLElement>('b, li > span')].map((el) =>
+      [...el.querySelectorAll('span')]
+        .filter((s) => s.children.length === 0)
+        .map((s) => s.textContent)
+        .sort(),
+    )
+
+  it('shows one wording and holds the room of the others, hidden from readers', async () => {
+    await renderSettlement(tx({ ...PENDING, ...instantLockFields(false) }))
+    expect(shown()).toEqual(['InstantSend', 'waiting for the masternodes to lock it'])
+    const reserved = [...step().querySelectorAll<HTMLElement>('[data-reserve]')]
+    expect(reserved.map((el) => el.textContent).sort()).toEqual([
+      'InstantSend lock',
+      'InstantSend locked',
+      'masternodes locked its inputs; final from here',
+      'reported by one node; no second source has confirmed it',
+    ])
+    for (const el of reserved) {
+      expect(el).toHaveAttribute('aria-hidden', 'true')
+      expect(el).not.toBeVisible()
+    }
+  })
+
+  it('holds the same room waiting, claimed and locked, so the lock moves nothing', async () => {
+    const seen: { state: string | undefined; shown: (string | null)[]; footprint: string }[] = []
+    for (const fields of [
+      instantLockFields(false),
+      instantLockFields(true),
+      instantLockFields(true, 'dapi', true),
+    ]) {
+      const { unmount } = await renderInRouter(
+        <I18nProvider i18n={i18n}>
+          <Settlement tx={tx({ ...PENDING, ...fields })} coinbase={false} />
+        </I18nProvider>,
+      )
+      seen.push({
+        state: step().dataset.state,
+        shown: shown(),
+        footprint: JSON.stringify(footprint()),
+      })
+      unmount()
+    }
+    expect(seen.map((s) => s.state)).toEqual(['pending', 'claimed', 'done'])
+    expect(seen.map((s) => s.shown)).toEqual([
+      ['InstantSend', 'waiting for the masternodes to lock it'],
+      ['InstantSend lock', 'reported by one node; no second source has confirmed it'],
+      ['InstantSend locked', 'masternodes locked its inputs; final from here'],
+    ])
+    expect(new Set(seen.map((s) => s.footprint)).size).toBe(1)
+  })
+
+  it.each([
+    ['a mined transaction', instantLockFields(true, 'dapi', true)],
+    ['Hyphen’s answer for a pending one', { ...PENDING, ...instantLockFields(false, 'hyphen') }],
+  ])('holds no room for %s, whose state does not change on screen', async (_name, over) => {
+    await renderSettlement(tx(over))
+    expect(step().querySelector('[data-reserve]')).toBeNull()
   })
 })
 

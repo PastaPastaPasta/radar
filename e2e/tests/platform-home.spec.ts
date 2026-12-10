@@ -8,6 +8,17 @@ import { CLAIM, H1 } from '../routes/claims'
 
 const card = (page: Page, id: string) => page.locator(`#${id}`)
 
+/** The leaderboards show one kind at a time. */
+async function leaders(
+  page: Page,
+  kind: 'Identities' | 'Contracts' | 'Validators' | 'Tokens',
+): Promise<void> {
+  const kinds = page.getByRole('group', { name: 'Leaders among' })
+  await kinds.scrollIntoViewIfNeeded()
+  await kinds.getByRole('button', { name: kind, exact: true }).click()
+  await settled(page)
+}
+
 const heading = (page: Page) => page.getByRole('heading', { level: 1, name: H1.platform })
 
 async function open(
@@ -342,7 +353,7 @@ test.describe('Platform overview', () => {
     await open(page)
     const boards = page.locator('[data-leaderboards]')
     await boards.scrollIntoViewIfNeeded()
-    await settled(page)
+    await leaders(page, 'Contracts')
     const docs = card(page, 'board-contract-documents')
     await expect(docs.locator('[data-board] li:visible')).toHaveCount(isPhone(page) ? 5 : 10)
     await expect(docs.locator('[data-board] li').first()).toContainText('DPNS')
@@ -350,6 +361,7 @@ test.describe('Platform overview', () => {
       'href',
       '/contracts?sort=-docs',
     )
+    await leaders(page, 'Validators')
     for (const id of ['board-validator-blocks', 'board-validator-set', 'board-validator-recent']) {
       const board = card(page, id)
       await board.scrollIntoViewIfNeeded()
@@ -372,6 +384,7 @@ test.describe('Platform overview', () => {
 
   test('counts validators, linking to the platform masternode view @PE-06', async ({ page }) => {
     await open(page)
+    await leaders(page, 'Validators')
     const validators = card(page, 'validators')
     await validators.scrollIntoViewIfNeeded()
     await expect(validators).toContainText('681')
@@ -383,6 +396,7 @@ test.describe('Platform overview', () => {
     page,
   }) => {
     await open(page)
+    await leaders(page, 'Validators')
     const block = card(page, 'latest-block')
     await block.scrollIntoViewIfNeeded()
     await expect(block).toHaveAttribute('data-state', 'ready')
@@ -400,6 +414,7 @@ test.describe('Platform overview', () => {
       test.skip(isPhone(page), 'walks the widths from the desktop project')
       await open(page, net === 'mainnet' ? '/platform' : '/platform?network=testnet')
       const boards = page.locator('[data-leaderboards]')
+      await leaders(page, 'Validators')
       for (const width of [1440, 1024, 768, 390]) {
         await page.setViewportSize({ width, height: 900 })
         await boards.scrollIntoViewIfNeeded()
@@ -470,13 +485,15 @@ test.describe('Platform overview', () => {
     await open(page)
     const boards = page.locator('[data-leaderboards]')
     await boards.scrollIntoViewIfNeeded()
-    await settled(page)
+    await leaders(page, 'Tokens')
     await expect(page.locator('[data-group="short"] #board-tokens')).toBeVisible()
     await expect(page.locator('#board-tokens li')).toHaveCount(2)
+    await leaders(page, 'Contracts')
     await expect(page.locator('[data-board="board-contracts"]')).toHaveAttribute(
       'data-layout',
       'half',
     )
+    await leaders(page, 'Validators')
     await expect(page.locator('[data-board="board-validator-recent"]')).toHaveAttribute(
       'data-layout',
       'wide',
@@ -563,6 +580,7 @@ test.describe('Platform overview with Platform Explorer down', () => {
     test.skip(isPhone(page), 'the 1024–1279 px widths')
     await page.addInitScript(() => sessionStorage.setItem('radar.fixture.down', '["pe"]'))
     await open(page)
+    await leaders(page, 'Validators')
     for (const width of [1024, 1279]) {
       await page.setViewportSize({ width, height: 900 })
       const panels = page.locator('[data-validators]')

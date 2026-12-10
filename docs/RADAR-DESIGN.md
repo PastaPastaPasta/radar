@@ -2,9 +2,9 @@
 
 Radar is the read-only explorer for the whole Dash network: Core blocks and transactions, the masternode network, and Dash Platform. It ships first at explorer.dashhq.org. This document sets how Radar looks and moves. `docs/ARCHITECTURE.md` owns component names, props and data flow; this document uses the same names and owns what they look like.
 
-Radar is a dashhq product. It sits on shell 1.9.3 (`dashhq-tokens.css`, `dashhq-shell.css`, `dashhq-components.css`) and follows `dashhq-lab/design/DESIGN.md`: Archivo, sentence case, one amber primary per view, blue for wayfinding, status green/orange/red always with a word, sources beside figures. Everything below adds to that; nothing here overrides a family rule without saying so (§15).
+Radar is a dashhq product with its own frame. It loads the family tokens and components (`dashhq-tokens.css`, `dashhq-components.css`, shell 1.9.3) and the family script for the shared theme choice and the links to the other tools, but it draws its own navigation, bar and footer (§2), sets its own type (§3) and gives the family tokens its own values (`apps/web/src/styles/radar-theme.css`). What it keeps from `dashhq-lab/design/DESIGN.md`: sentence case, one amber primary per view, blue for wayfinding, status green/orange/red always with a word, sources beside figures. §15 lists every departure.
 
-Mockups: `docs/mockups/index.html` (static HTML, live data captured 10 Nov 2026). Screenshots: `docs/mockups/shots/`. The CSS in `docs/mockups/assets/radar.css` is the reference implementation of every value in this file.
+Mockups: `docs/mockups/index.html` (static HTML, live data captured 10 Nov 2026) show the first design, before the frame of §2; they are kept for the components' states. The stylesheets under `apps/web/src/styles/` are the reference implementation of every value in this file.
 
 ---
 
@@ -15,36 +15,38 @@ An instrument, not a document. A visitor should see the network moving within a 
 Five ideas carry that:
 
 1. **Three layers, three hues.** Core is Dash blue, Platform is teal, the masternode network is plate navy. Every page, badge, keyline, chart series and map disc says which layer it belongs to by colour before the words do.
-2. **The plate.** Network pages open on a deep navy ground with a faint dot grid: a dark island in both themes. It is Radar's signature surface for the masternode network. The home page does not use it: it opens on the page ground (§1.1), so the first thing a visitor meets is one calm statement, not an instrument panel.
+2. **The frame.** A navigation column lists every page of Radar, grouped by layer, and a bar over the page leads with search. Nothing is more than one click away and nothing is hidden in a footer. The page itself is a canvas with panels on it: each panel is one subject (§5).
 3. **Entities have faces.** Identities get identicons, masternodes get nodeprints, blocks and transactions get layer tiles. Chips carry them everywhere, with copy and a hover card.
 4. **Sources are said once, where they apply.** Every figure's source and age can be found, but a page does not repeat them. A section says where its figures came from in **one source line** (`SourceLine`: Proof-checked, Served by DAPI, Indexed by Platform Explorer or Hyphen, Crawled by Radar, plus age) that names every source the section uses. A single figure's own source and age appear when it is hovered or focused, and a proved figure's mark opens the proof inspector. A source mark looks like an alarm only when something is wrong (§6.9).
 5. **Live means visibly live.** New blocks slide in, rows flash once, the freshness dot pulses on update. Every live feed can be paused. Reduced motion keeps the information and drops the movement.
 
-### 1.1 Home: one claim, then the layers in sequence
+### 1.1 Home: the claim, its readouts and the map in one panel, then the layers
 
-The home page says one thing first and lets the rest follow down the page. It is built to be read, not scanned: a visitor who stops after the first screen knows the size and health of the network; one who scrolls meets Core, then Platform, each in its own quiet section. Nothing on the home page is a dashboard tile.
+The home page says one thing first and lets the rest follow down the page. A visitor who stops after the first screen knows the size and health of the network; one who scrolls meets Core, then Platform, each in its own panel.
 
-**The hero** sits on the page ground (no plate, no panel, no border around it) and ends in a 1 px rule.
+**The hero** is one panel (`.rx-hero`): the words on the left, the map filling the rest of the panel to its top, right and bottom edges, and the readouts in a strip across the panel under both. The page's order is the order it is drawn in and the order the keyboard follows: words, map, readouts, source line.
 
-- **Left column (max 540 px):**
+- **Words (a column of 340 to 450 px, centred on the map's height):**
   - a kicker: the live dot, the live word and the network name. Nothing else.
-  - **the claim**, built from the last crawl: "2,190 masternodes answered the last crawl" (48 px, weight 680, stretch 118%, balanced over two or three lines; `clamp(30px, 4.2vw, 48px)`). The number is the only part that changes.
-  - one plain paragraph (17 px, `--dh-ink-2`): "That is 99.2% of the 2,207 enabled masternodes, each counted once. That’s 32 fewer than a day ago. In all 2,581 addresses answered; a node reachable on several networks counts at each."
-  - **six figures** in a 3 × 2 grid (2 × 3 on a phone), each a label (13 px, `--dh-ink-2`), a value (24 px, weight 650, stretch 110%) and at most one note (12.5 px, `--dh-ink-2`), with a 2 px `--dh-line` rule on its left and no box. Row one is the three layers: masternodes answering (a 4 px rule and the value in the status colour: good from 98%, warn from 90%, bad below), Core block height (ChainLocked, or "reported by one node", and the block's age), Platform block height (epoch and blocks in). Row two is the census: evonodes, countries, PoSe-banned. Every figure is a link to the list or page behind it.
-  - **one source line** for the whole hero (Crawled by Radar · 3 min ago, Served by DAPI, Proof-checked).
+  - **the claim**, built from the last crawl: "2,190 masternodes answered the last crawl" (`clamp(28px, 2.7vw, 38px)`, weight 700, balanced over two lines). The number is the only part that changes.
+  - one plain paragraph (15 px, `--dh-ink-2`): "That is 99.2% of the 2,207 enabled masternodes, each counted once. That’s 32 fewer than a day ago. In all 2,581 addresses answered; a node reachable on several networks counts at each."
   - the page's one amber button, "Open the map", and one secondary button, "Search Radar" with its `/` key hint. While a Core upgrade is activating, a text link to its tracker follows them.
-- **Right, bleeding past the container toward the viewport edge:** the Equal Earth **dot-matrix world map** (land dots at 6 px pitch; the dots are a separate lazy chunk), up to 920 px wide, on the page ground. One disc per place in Radar's geo data: a brand-blue disc at 55% for masternodes and a ring for other reachable nodes, radius `2 + √n × 0.85` (map units). **Nothing floats over the map**: no callout, no panel. A place's name and count are in the disc's tooltip, a text list of the top places stands in for the map for screen readers, and a one-line key (the disc with the masternode and place counts, the ring for other reachable nodes) sits under the map in 12.5 px `--dh-ink-2`. From 1023 px down the map follows the column instead of sitting beside it.
+- **Map:** the world in Equal Earth, drawn as land with its country borders (Natural Earth, simplified; the paths are a separate lazy chunk) on a sea of `--dh-sunken` that fades into the panel's ground under the words. It is at least 380 px tall and as wide as the panel leaves it, so on a desktop it is the largest thing on the first screen. One disc per place in Radar's geo data: a brand-blue disc for masternodes and a ring for other reachable nodes, radius `1.6 + √n × 0.9` (map units). **Nothing floats over the map**: a place's name and count are in the disc's tooltip, a text list of the top places stands in for the map for screen readers, and a one-line key sits under the map in 12.5 px `--dh-ink-2`.
+- **Readouts:** under a 1 px rule, **six readouts** in one row across the panel (3 × 2 from 1023 px down, 2 × 3 on a phone). Each is a label (13 px, `--dh-ink-2`), a value (23 px, weight 650) and at most one note (12.5 px), with a 1 px `--dh-line` rule on its left. The first three are the layers: masternodes answering (a 3 px rule and the value in the status colour: good from 98%, warn from 90%, bad below), Core block height (ChainLocked, or "reported by one node", and the block's age), Platform block height (epoch and blocks in). The next three are the census: evonodes, countries, PoSe-banned. Every readout is a link to the list or page behind it.
+- **One source line** for the whole hero, under the readouts.
 
-**When the census is not available** (Decentralized only mode, a devnet, or Radar not answering) the hero keeps its shape: the claim becomes "The Dash network, now", the paragraph says in one sentence why the node count and map are missing, the grid holds the two chain figures (which DAPI and the SDK still answer), and the map shows the land with no discs. In Decentralized only mode the one compact `Unavailable` row (§6.13a) follows the figures. No cell is ever drawn empty.
+From 1023 px down the map follows the words at the panel's full width, and the readouts follow the map.
 
-**Below the hero the page continues in two layer sections**, on the page ground, each closed by a 1 px rule (34 px above the head, 38 px below the content):
+**When the census is not available** (Decentralized only mode, a devnet, or Radar not answering) the hero keeps its shape: the claim becomes "The Dash network, now", the paragraph says in one sentence why the node count and map are missing, the grid holds the two chain readouts (which DAPI and the SDK still answer), and the map shows the land with no discs. In Decentralized only mode the one compact `Unavailable` row (§6.13a) follows the buttons. No cell is ever drawn empty.
 
-1. **Dash Core.** A 21 px ruled head with the Live/Pause control at its right; a row of figures in the hero's figure style (difficulty, circulating supply, blockchain size; or difficulty and best ChainLock while Hyphen is behind or off); then two lists side by side: the latest 12 Core blocks and the 8 pending transactions. One source line under the head.
+**Below the hero come two panels**, each a kit `Section`:
+
+1. **Dash Core.** The section head with the Live/Pause control at its right; a row of figures (difficulty, hash rate, circulating supply, blockchain size; or difficulty and best ChainLock while Hyphen is behind or off); then two lists side by side: the latest 12 Core blocks and the 8 pending transactions. One source line under the head.
 2. **Dash Platform.** The same head; two lists side by side: the latest transitions and the latest Platform blocks, each block with the Core block it is locked to. One source line under the head.
 
 Lists stack in the page's order on a phone; nothing is reordered by CSS.
 
-**No figure appears twice.** The Core height is the hero's Core figure (and the newest row of the block list, which is a list, not a figure). It is not repeated as a section figure, and the shell's header pill is the only other place it shows.
+**No figure appears twice.** The Core height is the hero's Core readout (and the newest row of the block list, which is a list, not a figure). It is not repeated as a section figure, and the bar's tip is the only other place it shows.
 
 ### 1.2 Per-page signatures
 
@@ -63,53 +65,65 @@ Each record type gets one visual that only it has. They earn their place by answ
 
 ## 2. Layout
 
-### 2.1 Grid
+### 2.1 The frame
 
-| Token | Value | Use |
-|---|---|---|
-| `--dh-max` | 1200 px | container (family) |
-| `--dh-gutter` | `clamp(16px, 4vw, 40px)` | side gutter (family); 16 px at 390 px wide |
-| grid | 12 columns, 16 px gap (`.rx-grid`, `.rx-c3…c12`) | zones, card rows |
-| split | `minmax(0, 1fr) 360px`, 24 px gap (`.rx-split`) | record pages: main column + facts aside |
-| bar | 52 px (`--dh-bar-h`), sticky | family shell |
-| tab bar | 44 px, sticky under the bar | record pages |
+| Part                            | Size                                                            | What it holds                                                                                                                                                                                                          |
+| ------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Navigation column (`.rx-side`)  | 232 px (`--rx-side-w`), the height of the window, sticky        | Radar's mark and name; Home; one group a section (Core, Network, Platform, Tools, You) with every page of the site map (`railEntries`); at its foot Settings, the theme menu and the dashhq tools menu                 |
+| Bar (`.rx-topbar`)              | 56 px (`--dh-bar-h`; 52 px on a phone), sticky                  | the button that shows or hides the column; the search box (620 px at most), which opens the palette; the Decentralized only mark; the live Core tip; the unit; the network                                             |
+| Page (`#main`, `.dh-container`) | 1400 px at most (`--dh-max`), gutter `clamp(16px, 2.6vw, 32px)` | the page rail where the column is not showing, then the page                                                                                                                                                           |
+| Footer (`.rx-footer`)           | one line                                                        | the dashhq wordmark, Radar on GitHub, the USD rate's note, the keyboard shortcuts and the language; where the column is not on screen, also links to Tools, Data sources, Status, Radar API, Saved, Settings and About |
 
-Radar keeps the family 1200 px container. Two things break out on purpose: the home map bleeds past the container's right edge toward the viewport edge (`margin-right: calc(-1 * var(--rx-bleed))`, where `--rx-bleed` is the space beside the container less 12 px, so a classic scrollbar never causes a sideways scroll), and bands and zones run full width with their content in the container.
+- **The column.** The whole column is one `nav` named "Radar". Each section is a group named for it ("Core pages"): its head is a link to the section's first page, and a separate control beside it folds the group. The section the reader is in cannot be folded, and Tools and You start folded. The reader's choices, and whether the column is shown at all, are kept in this browser (`radar.nav`). The page the reader is on is ink on a raised ground with a dot in its layer's hue, and the column scrolls by itself to keep it in sight. A layer's glyph wears its hue.
+- **Below 1180 px the column is a drawer** the bar's button opens (a dialog: focus is trapped, Esc and the scrim close it, following a link closes it). The pages of the reader's section then also run across the top of the page as the **page rail** (`SectionNav`), which scrolls sideways with a chevron on each edge that has more.
+- **On a phone (640 px and below)** the bar keeps the drawer's button, the mark and name, the Core tip and the network; search is one of five tabs fixed to the bottom (§11).
+- **The unit** is in the bar from 900 px, at the end of the page rail below that, and on its own line under the rail on a phone.
+- **Menus.** The network, the theme and the dashhq tools are disclosures: a button with `aria-expanded` and a small panel beside it, closed by Escape, a press outside or focus leaving. The network and the dashhq tools panels are navigation (`nav`), because what they hold are places to go; the theme panel is a group of three buttons. No positioning library is used: a panel is anchored to its button with CSS. The menus and the drawer load after first paint (`menus.lazy.tsx`), and until then each control is drawn at its final size. The footer loads after first paint too, in a line kept for it; so does the source notice (§6.13), which has nothing to say until a source is slow. The page nobody links to (not found) and an evonode's Platform tab load when they are opened, and the words the palette finds a page by (`site-keywords.ts`) load with the palette, not with the frame.
 
-### 2.2 Breakpoints
+### 2.2 Grid
 
-| Width | Changes |
-|---|---|
-| ≥ 1024 | full layout; 12-col grid; split with 360 px aside |
-| 1023 – 861 | grid items fall to 6 columns (wide ones full); split stacks (aside under main); the home map moves under the hero column |
-| 1099 – 641 | inputs/outputs stack with a rotated arrow; record actions wrap under the title |
-| ≤ 640 (phone) | single column; stat rows 2-up; tables become cards (§6.7); bottom tab bar (§11); the ⌘K palette goes full screen; card padding 14 px |
+| Token   | Value                                                     | Use                                     |
+| ------- | --------------------------------------------------------- | --------------------------------------- |
+| grid    | 12 columns, 16 px gap (`.rx-grid`, `.rx-c3…c12`)          | zones, card rows                        |
+| split   | `minmax(0, 1fr) 360px`, 24 px gap (`.rx-split`)           | record pages: main column + facts aside |
+| page    | one column, 16 px between panels (`.rx-page`, `.rx-pile`) | every page                              |
+| tab bar | 44 px, sticky under the bar                               | record pages                            |
 
-Page rhythm: band padding 28/32 px; zone padding 40 px top; section gap 56 px (40 px on phone); card gap 16–20 px; inside cards 20 px sides (14 px phone).
+### 2.3 Breakpoints
+
+| Width         | Changes                                                                                                                                    |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| ≥ 1180        | the navigation column beside the page (unless the reader hid it); no page rail                                                             |
+| 1179 – 641    | the column is a drawer; the page rail runs across the top of the page                                                                      |
+| ≥ 1024        | 12-col grid; split with 360 px aside; the home map beside the claim                                                                        |
+| 1023 – 861    | grid items fall to 6 columns (wide ones full); split stacks (aside under main); the home hero is one column                                |
+| 1099 – 641    | inputs/outputs stack with a rotated arrow; record actions wrap under the title                                                             |
+| ≤ 899         | the unit moves from the bar to the page rail                                                                                               |
+| ≤ 640 (phone) | single column; stat rows 2-up; tables become cards (§6.7); bottom tab bar (§11); the palette takes the screen's width; panel padding 14 px |
+
+Page rhythm: 24 px above the page (12 px on a phone); 16 px between panels; inside a panel 20 px sides (`--rx-panel-pad`; 14 px on a phone and in the masternode list, whose dozen columns need the room), 18 px above its head and 20 px under its content.
 
 ---
 
 ## 3. Type
 
-Archivo variable (family), system mono for hashes, addresses, versions and keys. All numbers use tabular figures.
+Sofia Sans (variable weight, `@fontsource-variable/sofia-sans`) for everything that is read, JetBrains Mono (`@fontsource-variable/jetbrains-mono`) for hashes, addresses, versions and keys. Both ship Latin, Latin Extended and Cyrillic as separate files the browser fetches by `unicode-range`. Sofia Sans has no width axis: the family's stretch tokens rest at 100%, and a dense table gets its room from the face's own narrowness. All numbers use tabular figures.
 
-| Role | Size / line | Weight / stretch | Token |
-|---|---|---|---|
-| Home claim | `clamp(30px, 4.2vw, 48px)` / 1.06 | 680 / 118% | — |
-| Home lede | 17 px / 1.5 (16 px phone) | 400 | — |
-| Home figure value | 24 px / 1.2 (22 px phone) | 650 / 110% | — |
-| Home figure label, note | 13 px, 12.5 px | 400–450 | — |
-| Hero number (one per page, optional) | 62 px | 660 / 108% | `--rx-fs-hero` |
-| Page title (`h1`, record header) | 30 px (24 px phone) | 660 / 110% | `--dh-fs-h1` |
-| Section title (`h2`, ruled) | 21 px | 660 / 110% | `--dh-fs-h2` |
-| Card title | 17 px | 620 | `--dh-fs-h3` |
-| Band KPI value | 34 px | 660 / 108% | `--rx-fs-big` |
-| Stat value | 26 px | 660 / 108% | `--dh-fs-stat` |
-| Body | 15 px / 1.5 | 400 | `--dh-fs-body` |
-| UI (tabs, buttons, table) | 14 px | 520 | `--dh-fs-ui` |
-| Small (labels, notes, sources) | 13 px; notes 12.5 px | 400–520 | `--dh-fs-sm` |
-| Mono chip | 13 px; mono small 12.5 px | 400 | `--rx-fs-mono-sm` |
-| Badge / count | 11–12 px | 600–650 | — |
+| Role                             | Size / line                             | Weight  | Token             |
+| -------------------------------- | --------------------------------------- | ------- | ----------------- |
+| Home claim                       | `clamp(28px, 2.7vw, 38px)` / 1.08       | 700     | —                 |
+| Home lede                        | 15 px / 1.5 (14 px phone)               | 400     | —                 |
+| Home readout value               | 23 px / 1.2 (19 px phone)               | 650     | —                 |
+| Page title (`h1`, record header) | 26 px (22 px phone)                     | 650     | `--dh-fs-h1`      |
+| Section title (`h2`)             | 17 px                                   | 650     | `--dh-fs-h2`      |
+| Card title                       | 15 px                                   | 600     | `--dh-fs-h3`      |
+| Stat value                       | 23 px                                   | 650     | —                 |
+| Body                             | 15 px / 1.5                             | 400     | `--dh-fs-body`    |
+| UI (tabs, buttons, table)        | 14 px                                   | 500     | `--dh-fs-ui`      |
+| Navigation column                | 13.5 px (group heads 13 px, weight 600) | 500     | —                 |
+| Small (labels, notes, sources)   | 13 px; notes 12.5 px                    | 400–500 | `--dh-fs-sm`      |
+| Mono chip                        | 13 px; mono small 12.5 px               | 400     | `--rx-fs-mono-sm` |
+| Badge / count                    | 11–12 px                                | 600–650 | —                 |
 
 Rules:
 
@@ -122,6 +136,24 @@ Rules:
 ---
 
 ## 4. Colour
+
+### 4.0 Grounds
+
+Radar gives the family's ground tokens its own values (`radar-theme.css`): a cool canvas with white panels in light, and stepped slate grounds in dark, where the canvas, a panel and a well are three distinct steps and none is black.
+
+| Token                     | Light                 | Dark                  | Use                                                                        |
+| ------------------------- | --------------------- | --------------------- | -------------------------------------------------------------------------- |
+| `--dh-page`               | `#F2F5F8`             | `#0C131B`             | the canvas, and the bar over it (86%, blurred)                             |
+| `--rx-side`               | `#F9FAFC`             | `#0F1720`             | the navigation column                                                      |
+| `--dh-surface`            | `#FFFFFF`             | `#131C26`             | panels, fields, the current page in the column                             |
+| `--dh-sunken`             | `#E9EEF2`             | `#090F15`             | wells: code, segmented-control tracks                                      |
+| `--dh-raised`             | `#FFFFFF`             | `#1B2733`             | buttons, menus, the palette                                                |
+| `--dh-line`               | `#DBE2E9`             | `#212E3B`             | panel edges, table rules                                                   |
+| `--dh-line-2`             | `#7B8A99`             | `#5A6D7F`             | field edges (3:1 or more on canvas and panel)                              |
+| `--dh-raised-line`        | `#C6D0DA`             | `#35475A`             | a button's edge: quiet, because its ground and its word say it is a button |
+| `--dh-ink` / `--dh-ink-2` | `#0D1B2A` / `#4A5A6A` | `#E4ECF3` / `#B0C6D4` | text; secondary text (AA on canvas, panel and well)                        |
+
+Radii: 4 px pills and `kbd`, 8 px controls, 12 px panels, 14 px the palette and dialogs. A panel has a 1 px edge and, in light only, a 1 px shadow; nothing else on a page casts one except what floats (menus, hover cards, the palette).
 
 ### 4.1 Layer hues
 
@@ -147,20 +179,22 @@ A **type badge takes the layer the type touches**, not the chain it is recorded 
 
 ### 4.2 The plate
 
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| `--rx-plate` | `#0A2A3D` | `#0D3149` | plate ground |
-| `--rx-plate-2` | `#103650` | `#123A52` | cards and callouts on the plate |
-| `--rx-plate-3` | `#16435F` | `#18475F` | raised, meter tracks, chips |
-| `--rx-plate-line` | `rgba(166,216,247,.16)` | same | rules and the 22 px dot grid |
-| `--rx-plate-dot` | `rgba(166,216,247,.36)` | same | map land dots |
-| `--rx-plate-0` | `#061E2D` | same | wells on the plate (`--dh-sunken` inside it) |
-| `--rx-plate-4` | `#1E5170` | same | hover on plate-3 |
-| `--rx-plate-edge` | `#2C5A78` | same | decorative edges (callouts, kbd) |
-| `--rx-plate-ctl` | `#7A9DB4` | same | control borders: 3:1 or more on every plate surface, both themes |
-| `--rx-callout` | `rgba(6,30,45,.92)` | same | map callouts |
-| `--rx-tip-core` / `-line` | `#123F5C` / `#3D7BA6` | same | newest Core block in the lane chain |
-| `--rx-tip-plat` / `-line` | `#0F4447` / `#2E9C8F` | same | newest Platform block in the lane chain |
+No page stands on the plate now: the frame of §2 took its place as what makes Radar recognisable, and a dark island inside a light page was the one thing that broke theme parity. The tokens and `.rx-plate` stay for the kit page and the components that were built to work on it.
+
+| Token                     | Light                   | Dark      | Use                                                              |
+| ------------------------- | ----------------------- | --------- | ---------------------------------------------------------------- |
+| `--rx-plate`              | `#0A2A3D`               | `#0D3149` | plate ground                                                     |
+| `--rx-plate-2`            | `#103650`               | `#123A52` | cards and callouts on the plate                                  |
+| `--rx-plate-3`            | `#16435F`               | `#18475F` | raised, meter tracks, chips                                      |
+| `--rx-plate-line`         | `rgba(166,216,247,.16)` | same      | rules and the 22 px dot grid                                     |
+| `--rx-plate-dot`          | `rgba(166,216,247,.36)` | same      | map land dots                                                    |
+| `--rx-plate-0`            | `#061E2D`               | same      | wells on the plate (`--dh-sunken` inside it)                     |
+| `--rx-plate-4`            | `#1E5170`               | same      | hover on plate-3                                                 |
+| `--rx-plate-edge`         | `#2C5A78`               | same      | decorative edges (callouts, kbd)                                 |
+| `--rx-plate-ctl`          | `#7A9DB4`               | same      | control borders: 3:1 or more on every plate surface, both themes |
+| `--rx-callout`            | `rgba(6,30,45,.92)`     | same      | map callouts                                                     |
+| `--rx-tip-core` / `-line` | `#123F5C` / `#3D7BA6`   | same      | newest Core block in the lane chain                              |
+| `--rx-tip-plat` / `-line` | `#0F4447` / `#2E9C8F`   | same      | newest Platform block in the lane chain                          |
 
 `.rx-plate` redeclares every `--dh-*` token to its dark value inside the element (ink `#E4F3FC`, ink-2 `#9BBDD2`, brand-ink `#8FD0FA`, line-2 `--rx-plate-ctl`, good `#4CC38A`, warn `#F29C5F`, bad `#FF8F86`, focus `#8FD0FA`), so family components (buttons, badges, kv lists, seg controls) work unchanged on the navy. The plate is the same navy in both themes and a step lighter in dark so it still reads as a distinct band against the dark page (`#06131B`).
 
@@ -249,26 +283,17 @@ The raw `--rx-*` values live in one stylesheet (`apps/web/src/styles/radar-token
 
 ---
 
-## 5. Bands, zones, sections and cards
+## 5. Record headers, panels, sections and cards
 
-### 5.1 Page band
+### 5.1 Record header
 
-Every page starts with one band directly under the bar. It holds the band nav (the layer's sub-pages), breadcrumbs, the record header and the page's KPI row.
+A page about one entity opens with a plain panel on `--dh-surface`: the layer shows in the glyph and the kicker, not in the ground. It holds breadcrumbs (Core pages), the record header and the page's KPI row. Every other page opens with a plain head on the canvas: a claim, one sentence and a source line (§5.2).
 
-| Page family | Band ground |
-|---|---|
-| Home | none: the hero sits on the page ground (§1.1) |
-| Network pages (`/masternodes`, `/mn/*`, `/map`, census) | the plate |
-| Core pages (`/block/*`, `/tx/*`, `/address/*`, mempool) | `--rx-core-soft` |
-| Platform pages (`/identity/*`, `/contract/*`, `/epoch/*`, names) | `--rx-plat-soft` |
-
-Band padding 28 px top, 32 px bottom; 1 px `--dh-line` bottom edge (none on the plate). Band nav: 30 px pill links (11 px side padding, 6 px radius), `--dh-ink-2`, current page on `--dh-surface` with ink text.
-
-**Record header** (`.rx-rec`): glyph (60–64 px identicon, nodeprint or tile) | kicker (type badge + context line) | title under the kicker, in the second column whether or not the header has actions (30 px; mono for hashes, the port of an IP:port in `--dh-ink-2`) | actions on the right (link-outs, copy link, save) | full ID with copy | status badges and `SourceLine`s. Then the KPI row: 5 stats (4 on tx), 12 px gap, the first one `--big` with the layer keyline.
+**Record header** (`.rx-rec`): glyph (60–64 px identicon, nodeprint or tile) | kicker (type badge + context line) | title under the kicker, in the second column whether or not the header has actions (30 px; mono for hashes, the port of an IP:port in `--dh-ink-2`) | actions on the right (link-outs, copy link, save) | full ID with copy | status badges and `SourceLine`s. Then, under a 1 px rule, the KPI row: 2 to 5 stats set from the left, each 180 to 250 px wide with its rule on its left, the first one `--big`. The row is not stretched across the panel, so two facts do not end up half a screen apart. Where a record has only one or two facts (an identity, a token), from 1024 px they stand at the header's right under the actions instead, level with the ID, and there is no strip. The actions are one row of controls of one height (`--dh-ctl-h`).
 
 **Every page about one entity opens with this header.** `PageFrame` takes `record={{ kind, id, name, noun, facts }}` and draws the band in place of the plain page head, so identity, contract, token, name, document and address pages belong to the block and transaction family:
 
-- **Ground:** the layer's soft colour, the width of the window, 1 px `--dh-line` under it. Its content keeps the page column.
+- **Ground:** the plain panel (above).
 - **Glyph:** an identity shows its identicon on a 60 px surface tile; every other kind shows the layer tile with the kind's glyph.
 - **Kicker:** the kind in the layer text colour ("Identity", "Data contract", "Token"), then the network off mainnet.
 - **`h1` and document title name the entity, never the kind alone and never empty.** In order: the name the reader gave it in Settings or a well-known label, the entity's own name (`pshenmic.dash`, a token's name, a contract's known name), then the kind with a short ID ("Identity BjixEUbq…MriiYqp", "Address XnT33zjr…3WVj14"). The `.dash` of a name is `--dh-ink-2`. A document has no name of its own, so its title is its type (`domain`) and the full ID appears once under it, not again as a short ID in the title.
@@ -278,22 +303,22 @@ Band padding 28 px top, 32 px bottom; 1 px `--dh-line` bottom edge (none on the 
 
 ### 5.2 Zones and sections
 
-A **`SectionBand`** is a full-width zone in its layer's soft ground (`--rx-l-soft`, 1 px rules top and bottom, 40 px top padding) with a ruled section head. Record pages and the home page use plain sections on the page ground instead; the home's two (Dash Core, Dash Platform) are separated by a 1 px rule (§1.1).
+A **`SectionBand`** is a zone in its layer's soft ground (`--rx-l-soft`) with a section head; only the kit page uses it.
 
-A **section head** is the family ruled head: 4 px rounded keyline in the layer line colour to the left of a 21 px title, actions ("All 2,997 masternodes →") right-aligned. A hidden copy-link icon appears on hover/focus of the head.
+A **section head** is a 17 px title with actions ("All 2,997 masternodes →") right-aligned. It carries no keyline: the panel is what sets a section apart, and the navigation column says which layer the page belongs to. A hidden copy-link icon appears on hover/focus of the head.
 
-**`Section`** (`ui/layout.tsx`) is how a page is divided. It is a 1 px rule across the page, 30 px of air, the section head, an optional lede (one or two sentences, 16 px `--dh-ink-2`, 760 px at most), **the section's one source line**, then the body 18 px below. The section collects the stamps of everything inside it (cards, stats, key-value rows, tables) and names each source once in that line; stamps passed as `source` speak for their sources ahead of what the parts report. `Card level="section"` gives a card the same ruled head and lede for a page whose sections are single cards; it does not start a line of its own, so a page whose sections all read one source says so once, under the page title.
+**`Section`** (`ui/layout.tsx`) is how a page is divided. It is a panel: the section head, an optional lede (one or two sentences, 14 px `--dh-ink-2`, 760 px at most), **the section's one source line**, then the body 16 px below. The section collects the stamps of everything inside it (cards, stats, key-value rows, tables) and names each source once in that line; stamps passed as `source` speak for their sources ahead of what the parts report. `Card level="section"` gives a card the same ruled head and lede for a page whose sections are single cards; it does not start a line of its own, so a page whose sections all read one source says so once, under the page title.
 
-**Section grounds.** A long page is not one column on one ground. The blocks directly under a `PageFrame` (kit `Section`s, `Card`s, or a row of section cards) alternate: the first stands on the page ground, the second on a raised band (`--dh-surface`), and so on down the page. A band runs the width of the window while its content keeps the page column; it has 28 px of air above and below (20 px on a phone), and no border, radius or shadow: the change of ground is the rule, so neither the band nor the section after it draws the 1 px rule. Sticky table cells and scroll fades inside a band read `--rx-ground`, which the band sets.
+**Panels.** A long page is a column of panels on the canvas. Every outermost block of a page (a kit `Section`, a `Card` that stands alone, a Core page's section, the masternode list) is a panel: `--dh-surface`, a 1 px `--dh-line` edge, a 12 px radius, 20 px of padding (`--rx-panel-pad`). A card inside a section is part of that section's panel and draws no box of its own, so a panel is never nested in a panel. Sticky table cells and scroll fades inside a panel read `--rx-ground`, which the panel sets.
 
-- `ground="band"` or `ground="page"` on `Card` or `Section` fixes a block's ground where the alternation would be wrong (a note or a control row that should not be raised).
+- `ground="page"` on `Card` or `Section` keeps a block off a panel where a box would be wrong (a note or a control row).
 - `ground="layer"` puts a block about another layer than its page on that layer's soft ground (an Evonode Platform block on a Network page).
-- A container that is not a `PageFrame` joins the rule with `data-grounds` (a tab panel that stacks cards).
-- Bands are grounds, never boxes: a block is never given a border or a card fill to set it apart (§5.3).
+- `ground="band"` is kept for callers and draws the same panel.
+- Nothing in a dialog, a hover card or a tooltip is a panel; `.rx-nopanel` on a block, or on an ancestor, switches the rule off.
 
-**Page head** (`PageFrame`, `.rx-page__head`): `h1`, a lede of at most 760 px, then the page's source line for everything outside a `Section`. Pages are a single column of sections with 12–20 px between blocks (`.rx-pile`); two blocks sit side by side from 1024 px with 48 px between them in place of borders (`.rx-cols`, `--3`, `--lead`).
+**Page head** (`PageFrame`, `.rx-page__head`): `h1`, a lede of at most 760 px, then the page's source line for everything outside a `Section`. Pages are a single column of panels with 16 px between them (`.rx-pile`); two blocks sit side by side from 1024 px (`.rx-cols`, `--3`, `--lead`), 16 px apart as panels and 40 px apart, in place of borders, when they share one panel.
 
-**A page opens with its claim, not its name.** The bar and the section rail already say where you are, so the `h1` says what the page found: one specific, live sentence, as the old radar.dashhq.org did ("2,593 Dash nodes answered our last crawl"). The description of the page goes into the lede under it.
+**A page opens with its claim, not its name.** The navigation column already says where you are, so the `h1` says what the page found: one specific, live sentence, as the old radar.dashhq.org did ("2,593 Dash nodes answered our last crawl"). The description of the page goes into the lede under it.
 
 | Page | Name (document title, site map, rail) | `h1` once the data is in |
 |---|---|---|
@@ -310,26 +335,26 @@ A **section head** is the family ruled head: 4 px rounded keyline in the layer l
 
 - `PageFrame` takes the sentence as `claim`, or the part of the page that reads the data hands it up with `usePageClaim(sentence)` (`@/features/entity`). The page's `title` still names the document and the site map.
 - **The name is the fallback.** Until the data arrives, when its source is down, and where Decentralized only mode leaves the data out, the `h1` is the page's name. Never an empty `h1`, a skeleton or a sentence with a blank in it. A claim is `undefined` until every number in it is known.
-- **No eyebrow where the rail shows the section.** `PageFrame` leaves out an `eyebrow` that only repeats the page's section ("Network", "Core", "Platform", "Tools"), because the section rail right above the head already says it. An eyebrow that says something else (a record's kind, "Search") is drawn. The network off mainnet is the testnet frame's job (§10).
+- **No eyebrow where the navigation shows the section.** `PageFrame` leaves out an `eyebrow` that only repeats the page's section ("Network", "Core", "Platform", "Tools"), because the navigation column (or the page rail) already says it. An eyebrow that says something else (a record's kind, "Search") is drawn. The network off mainnet is the testnet frame's job (§10).
 - **The figure in the headline is not repeated** in the stats or cards below (§5.4). The epoch clock under an epoch headline draws its track, dates and end only (`EpochClock bare`); `/mempool` has no "Transactions" stat; `/nodes` and `/blocks` do not print the Core height the bar already shows.
 - **Record pages keep the record header** (§5.1): one block, one identity, one masternode is named by what it is, and its `h1` is that name, not a claim.
 - A test that opens such a page matches either form (`e2e/routes/claims.ts`: `H1` for name-or-claim, `CLAIM` for the sentence alone).
 
 ### 5.3 Card
 
-`Card` is a titled block on the page ground: no border, no fill, no radius, no padding at the sides. What separates one block from the next is space and the section rules, as on the old radar.dashhq.org. Boxes are kept for things that are objects: the map, a chart's plot, a callout, a hover card, a dialog.
+`Card` is a titled block. Standing alone on a page it is a panel (§5.2); inside a section it is part of that section's panel and has no border, fill, radius or side padding of its own, so what separates one card from the next there is space.
 
-- Head: title 17 px with 10 px under it, `actions` right-aligned on the same baseline. No layer tile.
+- Head: title 15 px with 10 px under it, `actions` right-aligned on the same baseline. No layer tile.
 - Source: inside a `Section` or a `PageFrame` the card hands its stamps to that line and shows none. A card that stands alone (no section around it) keeps its `SourceLine` in the head.
 - Body: no padding. Tables and lists run the full width of the block.
 - Foot: 12 px above, no rule, 13 px `--dh-ink-2`; "All … →" link at the right.
 - `layer` sets `data-layer`, which tints the table flash and focus row.
-- `ground` (`band`, `page`, `layer`) names the ground the block stands on (§5.2); without it a block directly on a page takes its turn in the alternation.
+- `ground` (`page`, `layer`, `band`) names the ground the block stands on (§5.2); without it an outermost block is a panel on `--dh-surface`.
 - States: loading → `Skeleton` blocks in the body; empty → `Empty` in the body; error → `ErrorState` in the body; source down → body at 74% opacity and greyscale with the down message on top and the last-good age (§6.13).
 
 ### 5.4 Composition rules
 
-- One plate band per page at most. Never put the plate inside a card.
+- Never put a panel inside a panel.
 - One amber button per view, and no amber on record pages unless the page has a real primary action.
 - No more than two layer hues side by side in one card. A card is one layer.
 - Every figure in a stat, tile or KPI is covered by a `SourceLine`: the one line of its section, or of its page when it sits outside a section. A card or figure with neither around it carries its own. Never both.
@@ -349,10 +374,10 @@ See §5 (`Section`, `Card`, `Card level="section"`). `KeyValue` uses the family 
 
 ### 6.2 `Stat`
 
-A figure, not a box: no fill, no border, no radius. A 2 px rule in `--dh-line` runs down the left edge with 12 px between it and the text, as the old site's stat row had. When the figure itself is a status (`tone`), the rule is 4 px in `--dh-good/warn/bad` and the value takes the same colour; no other stat is coloured, and the layer does not tint it.
+A figure, not a box: no fill, no border, no radius. A 1 px rule in `--dh-line` runs down the left edge with 14 px between it and the text. When the figure itself is a status (`tone`), the rule is 3 px in `--dh-good/warn/bad` and the value takes the same colour; no other stat is coloured, and the layer does not tint it.
 
 - Label: 13 px `--dh-ink-2`. Inside a section or page line the stat's own `SourceLine` is not drawn at rest: it sits under the figure in a popover (`.rx-fig__src`) shown on hover, on keyboard focus and on a tap. A figure that is a link shows it on the link's focus; a plain figure takes focus itself (`role="group"`, `tabindex="0"`, named by its label), so the keyboard, a screen reader and a touch screen reach the mark as a pointer does. The popover is hidden by clipping, not `display: none`, and the figure is `aria-describedby` it, so its words are read with the figure. The proof inspector is also reachable from the section line, whose Proof-checked mark is a button. A stat with no line around it keeps the mark inline after the label. The stat carries `data-reports` (below, §6.9) naming what it handed to the line.
-- Value: 24 px, weight 650, stretch 110%, tabular. One size on the page: `size="lg"` no longer enlarges a figure, because a page states its lead figure in its head. It only keeps the first figure of a compact phone grid (`.rx-statgrid`, the address summary) a step larger.
+- Value: 23 px, weight 650, tabular. One size on the page: `size="lg"` no longer enlarges a figure, because a page states its lead figure in its head. It only keeps the first figure of a compact phone grid (`.rx-statgrid`, the address summary) a step larger.
 - Unit: 14 px `--dh-ink-2`, after a no-break space.
 - Note: 12.5 px `--dh-ink-2`, one or two lines.
 - `meter`: 6 px meter under the note. `spark`: 28 px high sparkline under the note.
@@ -411,8 +436,8 @@ Type → glyph → layer:
 
 Desktop:
 
-- The table sits on the page ground with rules, not in a bordered card: the first and last cells have no side padding, so the rules run the width of the block and line up with the text above.
-- Header: 13 px weight 520 `--dh-ink-2`, 9 px × 12 px, sticky under the bar on the page ground, 1 px bottom rule in `--dh-line-2`. Sortable headers are buttons; the sorted one is ink with ↓/↑ in brand blue and `aria-sort`.
+- The table sits in its panel with rules and no box of its own: the first and last cells have no side padding, so the rules run the width of the panel's content and line up with the text above.
+- Header: 13 px weight 520 `--dh-ink-2`, 9 px × 12 px, sticky under the bar on its panel's ground, 1 px bottom rule in `--dh-line`. Sortable headers are buttons; the sorted one is ink with ↓/↑ in brand blue and `aria-sort`.
 - Rows: 8 px × 12 px (feeds: 7 px), 1 px `--dh-line` rule, middle aligned, no zebra. Numeric columns right-aligned and tabular. Two-line cells (`.rx-2l`): primary 14 px, secondary 12.5 px `--dh-ink-2`.
 - Hover: `--dh-hover` ground. Focused row (`j`/`k` or keyboard): `--dh-select-soft` ground and a 3 px `--dh-select` inset keyline on the left. Whole-row links via `rowLink`; inner chips and filter buttons stay separately clickable.
 - Click-to-filter cells (country, version, host) are ghost buttons that show an underline and a filter glyph on hover.
@@ -437,7 +462,7 @@ Phone (`phone="cards"`, default) — each row becomes a 2-column block, 10 px ab
 
 Masternode card: nodeprint + IP:port + type tag | Answering; version | country + city; "Paid 2,569,990 · 5 min ago".
 
-**The masternode list at 1440 px** is one dense table of twelve columns, in the old page's order: ProTx, address, country, hosting, version, protocol, status, uptime 7d, uptime 30d, last paid (age, with the blocks since), registered (height and age) and PoSe. Above it sit one row with the status mix (legend and stack bar) and one row of filters (type, search, status, version, country, hosting, columns, export), so the first row is on the first screen. The page shows 100 rows a page. In Decentralized only mode the crawl's columns are left out, with one notice. The ProTx cell keeps 7.25 rem so the hash reads as `00ae93…0633`; city and hosting give way first (`.rx-clip`). At 1024 px the table scrolls inside its block. On a phone the head reads claim, paragraph, source line, and only then the view switch and the buttons.
+**The masternode list at 1440 px** is one dense table of twelve columns, in the old page's order: ProTx, address, country, hosting, version, protocol, status, uptime 7d, uptime 30d, last paid (age, with the blocks since), registered (height and age) and PoSe. Above it sit one row with the status mix (legend and stack bar) and one row of filters (type, search, status, version, country, hosting, columns, export), so the first row is on the first screen. The page shows 100 rows a page. In Decentralized only mode the crawl's columns are left out, with one notice. The ProTx cell keeps 8.5 rem so the hash reads as `00ae93…0633`; city and hosting give way first (`.rx-clip`). At 1024 px the table scrolls inside its block. On a phone the head reads claim, paragraph, source line, and only then the view switch and the buttons.
 
 **Proposals** (`/governance`, `.rx-proptable`): the name cell starts 14 px in from the status edge, so the 3 px edge never cuts the first letter. On a phone each proposal is a card: the name and its status on the first line, the amount and the end date on the second, the status edge down the left; the vote columns are left to the proposal's own page and nothing scrolls sideways.
 
@@ -447,7 +472,7 @@ A table that is wider than its box at desktop does the same (`data-wide` on the 
 
 ### 6.8 `Tabs`
 
-Links, not buttons. 44 px high, 22 px gap, 14 px weight 520 `--dh-ink-2`; current tab ink weight 620 with a 3 px layer keyline on the bottom edge (rounded top corners). Counts: 18 px pill, 11 px 600, `--dh-chip`. Scrolls horizontally on overflow with no visible scrollbar. The current tab is brought into view inside the bar only (the page does not move), and a side with more tabs fades out over 36 px (`data-more-start`, `data-more-end`), so a cut label reads as "more this way", not as a clipped word. A `disabled` tab is `--dh-ink-3`, not focusable, with its reason in a `title` ("No tokens on this identity"). Focus is a 2 px inset ring (the row clips outlines). The tab bar is sticky under the bar on record pages, on the page ground with a 1 px rule.
+Links, not buttons. 44 px high, 22 px gap, 14 px weight 520 `--dh-ink-2`; current tab ink weight 620 with a 3 px layer keyline on the bottom edge (rounded top corners). Counts: 18 px pill, 11 px 600, `--dh-chip`. Scrolls horizontally on overflow with no visible scrollbar. The current tab is brought into view inside the bar only (the page does not move), and a side with more tabs fades out over 36 px (`data-more-start`, `data-more-end`), so a cut label reads as "more this way", not as a clipped word. A `disabled` tab is `--dh-ink-3`, not focusable, with its reason in a `title` ("No tokens on this identity"). Focus is a 2 px inset ring (the row clips outlines). The tab bar is sticky under the bar on record pages, on the canvas with a 1 px rule.
 
 ### 6.9 `SourceLine` and `LiveDot`
 
@@ -514,7 +539,7 @@ Age follows after a middle dot ("· 12 s ago"). The mark turns `--dh-warn` with 
 ### 6.12 Value flow and settlement (tx page)
 
 - Flow: SVG 1060 × 270; inputs at x = 300, outputs at x = 760; nodes are 8 px bars in the layer fill (change `--dh-line-2`, fee `--dh-warn`); ribbons are cubic curves at 22% fill (change 14% ink-2, fee 35% warn). Amounts tiny relative to the largest get a 16 px minimum height and the caption says so. Labels: two lines beside each bar, the value (13.5 px weight 650) above the identity (address mono 12 px brand-ink, a pool, or "· change"), so neighbouring labels never share a row; no two label boxes may overlap. At 900 px and below: one 22 px stacked bar plus a ruled legend (address, change, fee with amounts).
-- Settlement: four steps in a row (stacked on phone), 14 px dots on a 2 px line. A step is green only if it happened. Done: `--dh-good` filled dot, and the line to the next step is good only when that step is done too. Claimed (a lock one node reports): `--dh-warn` ring on `--dh-warn-soft`. Pending (the step the transaction waits at): hollow dot with a `--dh-warn` ring. Skipped (mined with no InstantSend lock) and future: hollow dot with a `--dh-line-2` ring and a `--dh-line-2` line. The detail text and the marker always agree. Each step: glyph + 14 px weight 620 title, 13 px time and detail.
+- Settlement: four steps in a row (stacked on phone), 14 px dots on a 2 px line. A step is green only if it happened. Done: `--dh-good` filled dot, and the line to the next step is good only when that step is done too. An InstantSend lock is done once two sources report it ("InstantSend locked"). Claimed (a lock only one node reports, the rare fallback): `--dh-warn` ring on `--dh-warn-soft`. Pending (the step the transaction waits at): hollow dot with a `--dh-warn` ring. Skipped (mined with no InstantSend lock) and future: hollow dot with a `--dh-line-2` ring and a `--dh-line-2` line. The detail text and the marker always agree. Each step: glyph + 14 px weight 620 title, 13 px time and detail. While a transaction is unmined its InstantSend step and header chip hold the room of every wording they may take (waiting, claimed, locked), so the lock arriving changes colour and words and moves nothing.
 - Revocation reason: the label is Dash Core's name with its code ("Termination of service (reason 1)"), and a hint says the names follow Dash Core's definitions (`src/evo/providertx.h`): 0 not specified, 1 termination of service, 2 compromised keys, 3 change of keys.
 
 ### 6.13 Source down on a card
@@ -528,20 +553,18 @@ Not an error and not a warning: the viewer chose this, so the state is calm and 
 - **Full.** The `Empty` layout: a 32 px tile in `--dh-chip` with a shield glyph (never the alert glyph, never bad-soft or warn-soft), a 15 px weight 620 title that names what is missing and what it needs ("The rich list needs an indexer"), one line of 14 px `--dh-ink-2` body ("Decentralized only mode reads only DAPI nodes and the Platform SDK."), then a secondary button "Use all sources" and a text link "About sources" in one centred row that wraps (gap 6 × 14 px). Used once where a page's whole content is missing.
 - **Compact.** One row, 40 px minimum, 14 px `--dh-ink-2`: shield glyph, the title, and the same secondary button pushed to the right edge; it wraps under the title on a narrow screen. Used inside a page that still shows data, at most once per missing section.
 - **Never** a wall of them, never over a card as an overlay (§6.13 is for a source that is down), never with a Retry.
-- **Header mark.** A shield glyph in a 24 px square in the shell bar's actions, before the Core tip: 1 px `--dh-line-2` border from 1101 px (none below, where the header is tight), `--dh-r2` radius, `--dh-ink-2`. No fill and no status colour: it states a setting, not a problem. No word beside it, because the bar has no room for one next to the section links; "Decentralized only" is its accessible name and the tooltip says what the mode does. Hover is `--dh-hover`, focus the family ring. It links to Tools → Sources.
+- **Header mark.** A shield glyph in a 24 px square in the bar, before the Core tip: 1 px `--dh-line-2` border from 1101 px (none below, where the bar is tight), `--dh-r2` radius, `--dh-ink-2`. No fill and no status colour: it states a setting, not a problem. No word beside it, because the bar's room belongs to search; "Decentralized only" is its accessible name and the tooltip says what the mode does. Hover is `--dh-hover`, focus the family ring. It links to Tools → Sources.
 - **Phone strip.** Below 412 px the bar cannot take the glyph without cutting the product name, so a strip sits directly under the bar instead: full width, 28 px, `--dh-sunken` with a 1 px `--dh-line` bottom border, the shield glyph and "Decentralized only" in `--dh-fs-sm` `--dh-ink-2`, left-aligned at the page gutter. The whole strip is the link. It is not sticky.
 
-### 6.14 ⌘K palette (`CommandPalette`)
+### 6.14 Search palette (`CommandPalette`)
 
-- Opens with ⌘K / Ctrl+K or `/`, from the bar's search trigger (240 × 34 px, "Search Radar" with a `/` key hint) or the home omni search.
-- Scrim `rgba(4,16,24,.55)`. Panel 880 px wide (`min(880px, 100vw − 32px)`), top 9vh, max-height `min(640px, 82vh)`, 12 px radius, deep shadow plus a 1 px line ring. Opens with a 160 ms fade + 6 px rise; closes instantly.
-- Input row 60 px: 20 px search glyph, 19 px input, Esc hint.
-- **Classifier row** on `--dh-sunken`: a `TypeBadge` naming what the query looks like ("Name prefix", "Block height", "Txid or block hash", "Core address", "Identity ID", "IP address") and one sentence saying where Radar is looking ("Searching Mainnet names, identities and saved items").
-- Body: results list (left) and a 340 px **preview** (right, on the page ground). Groups have 12 px weight 620 headings with a glyph and count. Options: 28 px glyph | title (match underlined with a 2 px brand line, not highlighted) and 12.5 px detail line | end slot (`↵`, age, count). Selected option: `--dh-select-soft` ground and 3 px left keyline; the preview follows the selection and shows glyph 48 px, title, type badge, full ID, 4–5 kv rows, `SourceLine`, "Open … ↵" and Copy.
-- Groups, in order, only when non-empty: exact match; Usernames; Identities; Masternodes; Blocks / Transactions; Documents (text search); Go to (pages); Recent (on this device).
-- Foot: key hints (↑↓ move, ↵ open, ⇧↵ new tab, Esc close) and a cross-network hint ("Testnet · 1 match on Testnet · Show").
-- Phone: full screen, no preview, Cancel instead of Esc, 17 px input; results are 10 px-padded rows.
-- No-result state: "Nothing on Mainnet for 'xyz'" with suggestions ("Try a full txid, a block height, an IP or a username") and the Testnet hint if it matches there.
+- Opens with ⌘K / Ctrl+K or `/`, from the bar's search box or the home page's "Search Radar" button. A phone's Search tab opens the search page instead. The bar's search box is a link to `/search` drawn as the field it leads to (36 px, 10 px radius, a search glyph, "Search blocks, transactions, addresses, identities, names…" and a `/` key hint), so it works without scripts.
+- Scrim `rgba(6,14,22,.5)`. Panel 680 px wide (`min(680px, 100vw − 32px)`), top 9vh, max-height `min(640px, 82vh)`, 14 px radius, `--dh-raised`, deep shadow plus a 1 px line ring. Opens with a 160 ms fade and 6 px rise; closes instantly.
+- Input row 56 px: a 20 px search glyph and a 17 px input. Under it, in 13 px `--dh-ink-2`: what the query looks like ("Looks like a block height"), "Searching…" while lookups are out, and which lookups did not answer. A typed secret gets one plain sentence and no results.
+- Results: groups with 12 px weight 600 headings. A row is 38 px (44 px on a phone): the kind's glyph in its layer's hue, the title and a 12 px detail line, then at the end a Proof-checked mark when the hit was proved and the kind as a small badge. The selected row is on `--dh-select-soft` with a 2 px `--dh-select` edge. A guess is set apart by a dashed outline and the heading "A guess, not a result".
+- Groups, in order, only when non-empty: pages first for a word, results first for anything that is an ID, a hash, an address or a number; then "See all results for …", which opens `/search`.
+- With nothing typed the palette lists the pages a reader most often wants ("Go to"), each with its section at the end of the row.
+- Phone: the panel takes the screen's width 8 px from each edge.
 
 ### 6.15 `LinkOut` (Governance, Bridge, other explorers)
 
@@ -561,7 +584,11 @@ Charts read tokens at mount and on theme change (`getComputedStyle(document.docu
 export const radarChartTheme = (t /* resolved token values */) => ({
   color: [t['rx-series-1'], t['rx-series-2'], t['rx-series-3'], t['rx-series-4'], t['rx-series-5'], t['rx-series-6']], // §4.3; a single series is drawn in t['rx-l']
   backgroundColor: 'transparent',
-  textStyle: { fontFamily: 'Archivo, system-ui, sans-serif', fontSize: 12, color: t['dh-ink-2'] },
+  textStyle: {
+    fontFamily: "'Sofia Sans Variable', system-ui, sans-serif",
+    fontSize: 12,
+    color: t['dh-ink-2'],
+  },
   grid: { left: 8, right: 8, top: 16, bottom: 24, containLabel: true },
   categoryAxis: {
     axisLine: { lineStyle: { color: t['dh-line-2'] } }, axisTick: { show: false },
@@ -599,10 +626,13 @@ Rules:
 
 ## 8. Map (`/map`)
 
-`/map` answers "where does the network run, and how concentrated is it?" (the critique and design are in the map redesign notes, 18 Nov 2026). The locations are city centroids from DB-IP, so the page draws cities, not a zoomable street map: no MapLibre, no basemap, no tiles.
+`/map` answers "where does the network run, and how concentrated is it?". The locations are city centroids from DB-IP, so the page draws cities, not streets: the land is Radar's own vector outline, with no map library, basemap or tiles.
 
 - **Claim:** how few cities hold half of what the page counts ("Half of the 2,091 masternodes run in 3 cities"), or, when one city holds more than half, its share and name ("74% of the 109 masternodes run in one city, Mesa, United States"). The lede says the same by country and by hosting provider.
-- **Map:** the home page's dot-matrix Equal Earth land (§1.1) on `--dh-surface` in a 1 px `--dh-line` box with an 8 px radius; one disc per city in `--dh-brand` at 38% with a 1 px brand stroke, its area in proportion to the count (no constant added), down to a smallest disc of 2.5 px that the key names ("at this size, cities with fewer than 12 are drawn at the smallest size"); the key's sample discs are drawn at the map's current scale; the eight largest labelled ("Falkenstein 685", 12.5 px, weight 560, count in `--dh-ink-2`, a surface-coloured halo), placed beside their disc so no label touches another or covers another city's disc. A picked city gets a 2 px `--dh-ink` ring; the masternode in the address an amber ring, on its city's disc when it is counted and on its own spot when it is not (PoSe-banned, the other type, or filtered out), with a sentence saying why and a link to count it. Region crops (World, Europe, Americas, Asia and Oceania) are view boxes of the same SVG. Under it a key: three size samples, one sentence on what a place is, the DB-IP and Natural Earth credits.
+- **Map:** the map and the rail beside it are one panel across the whole column (the page's width cap is lifted on this page). The land is the home page's (§1.1): `--dh-surface` land with coast and border lines on a `--dh-sunken` sea, in a frame twice as wide as it is tall (no taller than the window leaves). One disc per city in `--dh-brand`, its area in proportion to the count (no constant added), down to a smallest disc of 2.5 px that the caption names ("at this size, cities with fewer than 12 are drawn at the smallest size"). The eight largest are labelled ("Falkenstein 685", 12.5 px, weight 600, count in `--dh-ink-2`, a sea-coloured halo), beside their disc so no label touches another or covers another city's disc, or inside it once the disc is wide enough.
+  - **The reader can move it.** Drag to pan; pinch, Ctrl/⌘ + scroll or the + and − buttons to zoom (up to 16 times the world's width); double-click zooms in; a third button puts the view back. A plain scroll moves the page, never the map. Discs grow with the zoom more slowly than the land, so cities part as the map comes closer. The region presets (World, Europe, Americas, Asia and Oceania) lie over the map's top-left corner and are kept in the address; the reader's own pan and zoom are not.
+  - Over the map's bottom-left corner a size key of three sample discs at the map's current scale; over its bottom-right the zoom buttons. Under the map one sentence on what a place is and the DB-IP and Natural Earth credits.
+  - A picked city gets a 2 px `--dh-ink` ring, and the map moves to it when it is out of view; the masternode in the address an amber ring, on its city's disc when it is counted and on its own spot when it is not (PoSe-banned, the other type, or filtered out), with a sentence saying why and a link to count it.
 - **Cities:** a 340 px column beside the map (under it from 1023 px down): rank, flag, city, country in `--dh-ink-2`, count, share and a 3 px share bar; a dashed rule with "Half of … run in the cities above" after the row that reaches half.
 - **Countries and hosting providers:** a ruled section with two stacked share bars (14 px, the five largest in `--rx-s1…5`, the rest `--dh-line-2`, the unknown hatched), a 2 px `--dh-ink` tick at half, and a legend that is the bar's text and its filter buttons.
 - **Scopes:** Masternodes (enabled), Evonodes, All reachable addresses, as a segmented control; filters show as removable chips.
@@ -639,8 +669,8 @@ Rules:
 
 Testnet must be impossible to mistake for mainnet, on every page, in both themes, including screenshots.
 
-- A fixed 4 px inset frame in `--rx-testnet` (`#F2C230`; dark `#F2C94C`) around the viewport, above content, pointer-events none.
-- The bar's network switch shows "Testnet" with a hollow dot (family shell `network="testnet"`).
+- A fixed 4 px inset frame in `--rx-testnet` (`#F2C230`; dark `#F2C94C`) around the viewport, above content, pointer-events none, with the network's name hanging from its top edge.
+- The bar's network control reads "Testnet" with a hollow dot, on `--rx-testnet-soft` with a `--rx-testnet` edge. A devnet's dot is dotted and the frame dashed.
 - Any "Mainnet" label in the page (home kicker, search classifier, empty states) becomes a `.rx-tnbadge`: 22 px, `--rx-testnet` ground, `--rx-testnet-ink` text, 12 px weight 650, "Testnet".
 - Fiat values are hidden on testnet.
 - The testnet yellow is not amber: it is lighter and greener, never used for buttons, and only appears with the word "Testnet".
@@ -651,14 +681,14 @@ Mockup: `home.html?testnet`, shot `shots/home-testnet--desk-light.png`.
 
 ## 11. Phone navigation
 
-- The family bar with `phone-nav="tabs"`: a fixed bottom tab bar, 56 px + safe area, five tabs with 22 px icons and 11 px labels: **Home, Core, Network, Platform, Search**. The current tab follows the shell's tab-bar look (selection keyline and ink text); others `--dh-ink-2`. "Search" opens the full-screen palette.
-- The top bar keeps the logo, network switch, theme toggle, the live Core height and the menu (Tools, other dashhq products, settings); the header search icon is hidden below 600 px because the tab bar has Search. The network menu opens against the bar row so it is fully visible from 320 px, and the pill keeps the network's name (its first letter below 360 px, with the dot and the Testnet keyline saying the rest). Below 380 px the Core height loses its connection dot.
-- Band navs and record tabs scroll horizontally; the current one scrolls into view.
-- **Section rail:** every page maps to one rail item, a record to the list it belongs to (`/identity/*` to Identities). That item carries `aria-current="page"` and a 2 px layer underline. Where the rail scrolls, the links fade out under an 18 px gutter that holds the chevron, so a chevron never sits on link text.
+- A fixed bottom tab bar (`PhoneTabs`), 57 px + safe area, five tabs with 22 px icons and 11 px labels: **Home, Core, Network, Platform, Search**. The current tab is ink with a 2 px brand rule over it and its icon in brand ink; others `--dh-ink-2`. "Search" opens the search page, whose field takes the keyboard. `--dh-tabs-h` is the bar's height, so the page, the footer and the scroll padding clear it.
+- The bar keeps the drawer's button, Radar's mark and name (the mark alone below 380 px), the live Core height and the network. The drawer holds every page, Settings, the theme and the dashhq tools.
+- The page rail and record tabs scroll horizontally; the current one scrolls into view.
+- **Page rail:** every page maps to one rail item, a record to the list it belongs to (`/identity/*` to Identities). That item carries `aria-current="page"` and a 2 px layer underline. Where the rail scrolls, the links fade out under an 18 px gutter that holds the chevron, so a chevron never sits on link text. The unit switch is on its own line under the rail.
 - Placeholders are dimmer than typed values in both themes (`--rx-placeholder`).
 - Tables become cards (§6.7). Filters collapse to a "Filters n" button that opens a bottom sheet.
 - Hover cards are off; chips navigate on tap and copy buttons are always visible (40 px targets via the family touch rules).
-- The home hero stacks: the claim, the paragraph, the six figures two per row, the source line, the buttons, then the whole map. The Core figure sits on the first screen.
+- The home hero stacks: the claim, the paragraph, the buttons, the six readouts two per row, the source line, then the whole map. The Core readout sits on the first screen.
 
 ---
 
@@ -684,16 +714,16 @@ Target: WCAG 2.2 AA in light and dark, on the plate and off it.
 
 ## 13. How a page is composed
 
-1. **Pick the layer** of the page subject: Core, Platform or Network. Set `data-layer` on the page root; every keyline, tile and tab underline follows.
-2. **Band** (§5.1): band nav for the layer; breadcrumbs; record header with glyph, type badge, title, full ID + copy, status badges with `SourceLine`s, actions (link-outs, copy link, save); KPI row of 4–5 `Stat`s, the first `size="lg"` and proof-checked if it can be.
+1. **Pick the layer** of the page subject: Core, Platform or Network. Set `data-layer` on the page root; every tile, tab underline and chart mark follows.
+2. **Record header** (§5.1): breadcrumbs; record header with glyph, type badge, title, full ID + copy, status badges with `SourceLine`s, actions (link-outs, copy link, save); KPI row of 4–5 `Stat`s, the first `size="lg"` and proof-checked if it can be.
 3. **Tabs** (record pages): Overview first, then one tab per list with counts. Sticky.
 4. **Overview** in a split: main column leads with the page **signature** (§1.2), then the most-asked list as a `DataTable` (8–22 rows, "All n →"). Aside: facts in `KeyValue` cards (registration, keys, usernames, location), each card with its own `SourceLine`.
 5. **Cross-layer links** go in their own card tinted with the other layer ("Funded from Core" on an identity, "Platform node" on an evonode).
 6. **Act elsewhere**: actions that need keys are `LinkOut`s in the header, never in-page forms.
 7. **States**: every query renders through `QueryView`/`DataTable` with loading, empty, error and down looks (§6.10, §6.13).
-8. **Phone check**: band stacks, KPIs 2-up, tables as cards, nothing scrolls sideways except band navs, tabs and the lane chain.
+8. **Phone check**: the header stacks, KPIs 2-up, tables as cards, nothing scrolls sideways except the page rail and tabs.
 
-List pages follow the same band, then one full-width card: tools row → active filters → `DataTable` → foot with sources and pager.
+List pages open with their claim (§5.2), then one panel: tools row → active filters → `DataTable` → foot with sources and pager.
 
 ---
 
@@ -717,12 +747,13 @@ Data in the mockups is real, captured from the Radar crawl API, Platform Explore
 
 ## 15. Departures from the family, to confirm
 
-- **Phone navigation uses tabs.** DESIGN.md keeps core tools on the short menu; Radar uses `phone-nav="tabs"` because it has four peer areas plus search and is used one-handed while checking a node or payment.
-- **The plate in light mode.** Network bands stay navy in the light theme (the home page no longer uses the plate, §1.1). It is the product's signature; the family allows it as a "layer ground" but not yet as a full-width dark band in light mode.
+- **Radar has its own frame.** The family's `dashhq-bar` and `dashhq-footer` are not used. An explorer has more than forty pages in five sections; the bar could show the sections, and the pages needed a second row that scrolled sideways. The navigation column shows all of them at once, and gives the bar's width to search. The family's theme choice (one cookie for every dashhq tool) and its links to the other tools are kept through the family script, in the theme and dashhq tools menus.
+- **Radar sets its own type and grounds.** Sofia Sans and JetBrains Mono in place of Archivo and the system mono; a cooler canvas, white panels, 8 and 12 px radii and quieter button edges (§4.0). The family's token names are unchanged, so family components follow.
+- **Phone navigation uses tabs.** DESIGN.md keeps core tools on the short menu; Radar has four peer areas plus search and is used one-handed while checking a node or payment.
 - **Layer hues as tokens.** `--rx-core/plat/net-*` live in Radar until the shell ships shared per-layer colour tokens for every product.
 - **Card source sits in the head.** ARCHITECTURE.md §7.2 says `Card.source` renders in the card foot; the look puts it at the right of the head, next to the figures it describes. The foot keeps navigation.
 - **Proof-checked is a button.** The family source tag is a label, never a link; Radar's Proof-checked mark opens the proof inspector, so it is a button with the same look and a hover ground.
-- **Tabs carry the layer.** The current tab's underline is 3 px in the layer line colour instead of the family's 2 px selection blue, so a record page's tabs match its band.
+- **Tabs carry the layer.** The current tab's underline is 3 px in the layer line colour instead of the family's 2 px selection blue, so a record page's tabs match its header.
 - **`Stat` needs a `tone`.** Status figures (answering %, quorum-ready, failures) colour their keyline and value; ARCHITECTURE.md's `Stat` has no prop for it yet.
 - **Stale is orange, not amber.** ARCHITECTURE.md §7.3 says the age "turns amber" when stale; the look is `--dh-warn`, because amber is reserved for the primary action.
 

@@ -447,6 +447,7 @@ describe('Transaction page', () => {
       })
     }
     const NODE = { isInstantLocked: true, instantLockClaim: 'one-node' as const }
+    const TWO_SOURCES = { isInstantLocked: true, instantLockSource: 'dapi' as const }
     const NO_NODE = { isInstantLocked: false }
     const CHAIN_LOCKED = { isChainLocked: true }
     const NOT_CHAIN_LOCKED = { isChainLocked: false }
@@ -477,13 +478,60 @@ describe('Transaction page', () => {
       vi.restoreAllMocks()
     })
 
-    it('shows a pending lock as one node’s claim', async () => {
+    const chip = () => document.querySelector<HTMLElement>('.rx-rec__meta [data-instant]')
+    /** What a reader sees in `el`: its text without the hidden copies that only hold room. */
+    const shownIn = (el: HTMLElement) => {
+      const clone = el.cloneNode(true) as HTMLElement
+      for (const hidden of clone.querySelectorAll('[data-reserve]')) hidden.remove()
+      return clone.textContent
+    }
+    /** Every wording `el` holds room for, shown or not: equal sets take equal room. */
+    const roomOf = (el: HTMLElement) => {
+      const stacks = new Set(
+        [...el.querySelectorAll('[data-reserve]')].map((hidden) => hidden.parentElement!),
+      )
+      return [...stacks].flatMap((stack) => [...stack.children].map((c) => c.textContent).sort())
+    }
+    /** The node's answer is read once and repeated, so a later read costs no real time under a pinned clock. */
+    const coreKeepsSaying = (over: Record<string, unknown>) => {
+      const original = core.tx.bind(core)
+      let answer: ReturnType<typeof original> | undefined
+      return vi.spyOn(core, 'tx').mockImplementation((net, txid, signal) => {
+        answer ??= original(net, txid, signal).then((found) =>
+          found.data ? { ...found, data: { ...found.data, ...over } } : found,
+        )
+        return answer
+      })
+    }
+
+    it('says a pending transaction two sources report locked is InstantSend locked', async () => {
+      coreSays({ ...PENDING, ...TWO_SOURCES })
+      renderAt(`/tx/${MAINNET.transfer}`)
+      const el = await step()
+      expect(el.dataset.state).toBe('done')
+      expect(shownIn(el)).toBe('InstantSend lockedmasternodes locked its inputs; final from here')
+      expect(chip()).toHaveAttribute('data-instant', 'locked')
+      expect(chip()).not.toHaveAttribute('data-claim')
+      expect(shownIn(chip()!)).toBe('InstantSend locked')
+      expect(chip()!.querySelector('[data-tone="success"]')).toBeVisible()
+      expect(screen.getAllByText('Unconfirmed').length).toBeGreaterThan(0)
+    })
+
+    it('shows a pending lock only one node reports as that node’s claim', async () => {
       coreSays({ ...PENDING, ...NODE })
       renderAt(`/tx/${MAINNET.transfer}`)
-      expect(
-        await screen.findByText('InstantSend lock reported by one node', {}, { timeout: 4000 }),
-      ).toBeInTheDocument()
-      expect((await step()).dataset.state).toBe('claimed')
+      const el = await step()
+      expect(el.dataset.state).toBe('claimed')
+      expect(shownIn(el)).toBe(
+        'InstantSend lockreported by one node; no second source has confirmed it',
+      )
+      expect(chip()).toHaveAttribute('data-claim', 'one-node')
+      expect(chip()).toHaveAttribute(
+        'title',
+        'reported by one node; no second source has confirmed it',
+      )
+      expect(shownIn(chip()!)).toBe('InstantSend lock')
+      expect(chip()!.querySelector('[data-tone="warning"]')).toBeVisible()
     })
 
     it('shows a pending transaction with no lock as waiting for one', async () => {
@@ -491,7 +539,70 @@ describe('Transaction page', () => {
       renderAt(`/tx/${MAINNET.transfer}`)
       const el = await step()
       expect(el.dataset.state).toBe('pending')
-      expect(el).toHaveTextContent('waiting for the masternodes to lock it')
+      expect(shownIn(el)).toBe('InstantSendwaiting for the masternodes to lock it')
+      expect(chip()).toHaveAttribute('data-instant', 'waiting')
+      expect(shownIn(chip()!)).toBe('InstantSend')
+      expect(chip()!.querySelector('[data-tone="neutral"]')).toBeVisible()
+    })
+
+    it('moves a waiting transaction to locked without a reload, and nothing changes size', async () => {
+      const original = core.tx.bind(core)
+      let reads = 0
+      vi.spyOn(core, 'tx').mockImplementation(async (net, txid, signal) => {
+        const found = await original(net, txid, signal)
+        const lock = ++reads > 1 ? TWO_SOURCES : NO_NODE
+        return found.data ? { ...found, data: { ...found.data, ...PENDING, ...lock } } : found
+      })
+      renderAt(`/tx/${MAINNET.transfer}`)
+      const el = await step()
+      expect(el.dataset.state).toBe('pending')
+      const before = { chip: roomOf(chip()!), step: roomOf(el) }
+      await waitFor(() => expect(chip()).toHaveAttribute('data-instant', 'locked'), {
+        timeout: 8000,
+      })
+      const after = await step()
+      expect(after.dataset.state).toBe('done')
+      expect(shownIn(after)).toBe(
+        'InstantSend lockedmasternodes locked its inputs; final from here',
+      )
+      expect({ chip: roomOf(chip()!), step: roomOf(after) }).toEqual(before)
+      expect(before.chip).toEqual(['InstantSend', 'InstantSend lock', 'InstantSend locked'])
+      expect(before.step).toHaveLength(6)
+    })
+
+    it('reads a transaction that stays unlocked again for about half a minute, then leaves it to the next block', async () => {
+      const read = coreKeepsSaying({ ...PENDING, ...NO_NODE })
+      vi.useFakeTimers({ shouldAdvanceTime: true })
+      try {
+        renderAt(`/tx/${MAINNET.transfer}`)
+        await step()
+        const first = read.mock.calls.length
+        await vi.advanceTimersByTimeAsync(10_000)
+        expect(read.mock.calls.length - first).toBe(4)
+        await vi.advanceTimersByTimeAsync(35_000)
+        expect(read.mock.calls.length - first).toBe(12)
+        await vi.advanceTimersByTimeAsync(60_000)
+        expect(read.mock.calls.length - first).toBe(12)
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it.each([
+      ['locked by two sources', { ...PENDING, ...TWO_SOURCES }],
+      ['mined with a lock one node reports', { ...NOT_CHAIN_LOCKED, ...NODE }],
+    ])('does not keep reading a transaction that is %s', async (_name, over) => {
+      const read = coreKeepsSaying(over)
+      vi.useFakeTimers({ shouldAdvanceTime: true })
+      try {
+        renderAt(`/tx/${MAINNET.transfer}`)
+        await step()
+        const first = read.mock.calls.length
+        await vi.advanceTimersByTimeAsync(20_000)
+        expect(read.mock.calls.length).toBe(first)
+      } finally {
+        vi.useRealTimers()
+      }
     })
 
     it('says no lock was seen for a mined block that is not ChainLocked yet', async () => {
@@ -500,16 +611,26 @@ describe('Transaction page', () => {
       const el = await step()
       await settled()
       expect(el).toHaveTextContent('No InstantSend lock was seen')
-      expect(screen.queryByText(/InstantSend lock (recorded|reported)/)).toBeNull()
+      expect(chip()).toBeNull()
     })
 
-    it('shows a lock the node reports for a mined block that is not ChainLocked yet', async () => {
+    it('shows a lock one node reports for a mined block that is not ChainLocked yet as its claim', async () => {
       coreSays({ ...NOT_CHAIN_LOCKED, ...NODE })
       renderAt(`/tx/${MAINNET.transfer}`)
-      expect(
-        await screen.findByText('InstantSend lock reported by one node', {}, { timeout: 4000 }),
-      ).toBeInTheDocument()
-      expect((await step()).dataset.state).toBe('claimed')
+      const el = await step()
+      expect(el.dataset.state).toBe('claimed')
+      expect(chip()).toHaveAttribute('data-claim', 'one-node')
+      expect(el.querySelector('[data-reserve]')).toBeNull()
+      expect(chip()!.querySelector('[data-reserve]')).toBeNull()
+    })
+
+    it('says a mined transaction two sources report locked is InstantSend locked until its ChainLock', async () => {
+      coreSays({ ...NOT_CHAIN_LOCKED, ...TWO_SOURCES })
+      renderAt(`/tx/${MAINNET.transfer}`)
+      const el = await step()
+      expect(el.dataset.state).toBe('done')
+      expect(chip()).toHaveAttribute('data-instant', 'locked')
+      expect(screen.getAllByText('InstantSend locked')).toHaveLength(2)
     })
 
     it.each([
@@ -617,7 +738,7 @@ describe('Transaction page', () => {
       expect(document.querySelectorAll('#io tbody tr[id^="in-"]')).toHaveLength(TOTAL)
       await release()
       await waitFor(() =>
-        expect(screen.getByRole('status')).toHaveTextContent(
+        expect(document.querySelector('#io [role="status"]')).toHaveTextContent(
           `Loading amounts: 30 of ${TOTAL} inputs`,
         ),
       )

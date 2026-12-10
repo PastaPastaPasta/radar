@@ -44,7 +44,7 @@ export function Proposers() {
     <Card
       level="section"
       id="proposers"
-      layer="network"
+      layer="platform"
       title={t`Top proposers`}
       subtitle={
         answer

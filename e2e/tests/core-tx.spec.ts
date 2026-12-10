@@ -1,5 +1,7 @@
+import type { Page } from '@playwright/test'
 import { expectAccessible } from '../helpers/a11y'
 import { answerAsUnmined } from '../helpers/fixtures'
+import { settled as pageSettled } from '../helpers/settled'
 import { expect as baseExpect, test } from '../helpers/test'
 
 const expect = baseExpect.configure({ timeout: 15_000 })
@@ -8,6 +10,10 @@ const TRANSFER = '8acce06e01135b73f1acc26c8cb1084917e9bcf4a83ef1d1068df96a7c427a
 const NO_SUCH = '0000000000000000000000000000000000000000000000000000000000000001'
 const ASSET_LOCK = '2972859ef7fdc7a52397b7f844d69888414e22dcaa2be2b6e432a81c7b812cf6'
 const MNHF = '46a47fe65c9fd29e9379f3f74020df33dabb1d4095c8da6b1fa05e508b74a491'
+
+/** Insight's recording says this transfer is locked, and Insight may second a lock: a spec about a lone claim takes it away. */
+const withoutInsight = (page: Page) =>
+  page.addInitScript(() => sessionStorage.setItem('radar.fixture.down', '["insight"]'))
 
 const PAYLOADS: { name: string; txid: string; kind: string; shows: string }[] = [
   {
@@ -258,12 +264,15 @@ test.describe('Transaction page', () => {
   })
 
   test('shows a step green only if it happened, in both themes @HY-07', async ({ page }) => {
-    await answerAsUnmined(page, TRANSFER, { instantLocked: true })
+    await withoutInsight(page)
+    await answerAsUnmined(page, TRANSFER, { instantLocked: true, otherNodesLocked: false })
     await page.goto(`/tx/${TRANSFER}`)
     const settled = page.locator('#settlement')
-    await expect(settled.locator('[data-step="instantsend"]')).toContainText(
-      'reported by one node; no second source has confirmed it',
-    )
+    await expect(
+      settled
+        .locator('[data-step="instantsend"]')
+        .getByText('reported by one node; no second source has confirmed it'),
+    ).toBeVisible()
     const look = (name: string) =>
       settled.locator(`[data-step="${name}"]`).evaluate((el) => {
         const dot = getComputedStyle(el, '::before')
@@ -305,21 +314,103 @@ test.describe('Transaction page', () => {
     await expectAccessible(page)
   })
 
-  test('shows the node’s InstantSend answer for a pending transaction, as a one-source claim @IN-05 @HY-07', async ({
+  test('says a pending transaction is InstantSend locked once a second node agrees @IN-05 @HY-07', async ({
     page,
   }) => {
     await answerAsUnmined(page, TRANSFER, { instantLocked: true })
     await page.goto(`/tx/${TRANSFER}`)
     await expect(page.getByText('Unconfirmed').first()).toBeVisible()
-    await expect(page.getByText('InstantSend lock reported by one node')).toBeVisible()
-    await expect(page.locator('#settlement [data-step="instantsend"]')).toHaveAttribute(
-      'data-state',
-      'claimed',
-    )
+    const chip = page.locator('.rx-rec__meta [data-instant]')
+    await expect(chip).toHaveAttribute('data-instant', 'locked')
+    await expect(chip.getByText('InstantSend locked', { exact: true })).toBeVisible()
+    const step = page.locator('#settlement [data-step="instantsend"]')
+    await expect(step).toHaveAttribute('data-state', 'done')
+    await expect(step.getByText('masternodes locked its inputs; final from here')).toBeVisible()
+    await expect(page.locator('[data-claim="one-node"]')).toHaveCount(0)
     await expect(page.locator('#settlement [data-step="mined"]')).toHaveAttribute(
       'data-state',
       'future',
     )
+    await expectAccessible(page)
+  })
+
+  test('keeps a lock only one node reports as that node’s claim @IN-05 @HY-07', async ({
+    page,
+  }) => {
+    await withoutInsight(page)
+    await answerAsUnmined(page, TRANSFER, { instantLocked: true, otherNodesLocked: false })
+    await page.goto(`/tx/${TRANSFER}`)
+    await expect(page.getByText('Unconfirmed').first()).toBeVisible()
+    const chip = page.locator('.rx-rec__meta [data-instant]')
+    await expect(chip).toHaveAttribute('data-claim', 'one-node')
+    await expect(chip.getByText('InstantSend lock', { exact: true })).toBeVisible()
+    await expect(chip).toHaveAttribute(
+      'title',
+      'reported by one node; no second source has confirmed it',
+    )
+    await expect(page.locator('#settlement [data-step="instantsend"]')).toHaveAttribute(
+      'data-state',
+      'claimed',
+    )
+    await expectAccessible(page)
+  })
+
+  test('takes Insight’s lock flag as the second source when no other node reports the lock @IN-05', async ({
+    page,
+  }) => {
+    await answerAsUnmined(page, TRANSFER, { instantLocked: true, otherNodesLocked: false })
+    await page.goto(`/tx/${TRANSFER}`)
+    await expect(page.locator('.rx-rec__meta [data-instant]')).toHaveAttribute(
+      'data-instant',
+      'locked',
+    )
+    await expect(page.locator('#settlement [data-step="instantsend"]')).toHaveAttribute(
+      'data-state',
+      'done',
+    )
+  })
+
+  test('moves a waiting transaction to locked without a reload, and nothing on the page moves @IN-05 @HY-07', async ({
+    page,
+  }) => {
+    await answerAsUnmined(page, TRANSFER, { instantLocked: true, unlockedReads: 4 })
+    await page.goto(`/tx/${TRANSFER}`)
+    const chip = page.locator('.rx-rec__meta [data-instant]')
+    const step = page.locator('#settlement [data-step="instantsend"]')
+    await expect(chip).toHaveAttribute('data-instant', 'waiting')
+    await expect(chip.getByText('InstantSend', { exact: true })).toBeVisible()
+    await expect(step).toHaveAttribute('data-state', 'pending')
+    await expect(step.getByText('waiting for the masternodes to lock it')).toBeVisible()
+    // The inputs' amounts arrive after the transaction and size the figures and the flow: measure once they are in.
+    await expect(page.locator('.rx-kpis')).not.toContainText('Loading inputs')
+    await expect(page.locator('#flow svg').first()).toBeVisible()
+    await pageSettled(page)
+    const places = () =>
+      page.evaluate(() => ({
+        chips: [...document.querySelectorAll('.rx-rec__meta > *')]
+          .slice(0, 2)
+          .map((el) => Math.round(el.getBoundingClientRect().x)),
+        // The last section's own rows fill in as its lookups answer, so only where it starts is compared.
+        blocks: ['.rx-rec__meta', '.rx-kpis', '#settlement', '#io'].map((selector) => {
+          const box = document.querySelector(selector)!.getBoundingClientRect()
+          return [
+            selector,
+            Math.round(box.y + scrollY),
+            selector === '#io' ? 0 : Math.round(box.height),
+          ]
+        }),
+        steps: [...document.querySelectorAll('#settlement [data-step]')].map((el) =>
+          Math.round(el.getBoundingClientRect().height),
+        ),
+      }))
+    const before = await places()
+    await expect(chip).toHaveAttribute('data-instant', 'waiting')
+
+    await expect(chip).toHaveAttribute('data-instant', 'locked')
+    await expect(chip.getByText('InstantSend locked', { exact: true })).toBeVisible()
+    await expect(step).toHaveAttribute('data-state', 'done')
+    await expect(step.getByText('masternodes locked its inputs; final from here')).toBeVisible()
+    expect(await places()).toEqual(before)
     await expectAccessible(page)
   })
 
@@ -328,8 +419,15 @@ test.describe('Transaction page', () => {
     await page.goto(`/tx/${TRANSFER}`)
     const step = page.locator('#settlement [data-step="instantsend"]')
     await expect(step).toHaveAttribute('data-state', 'pending')
-    await expect(step).toContainText('waiting for the masternodes to lock it')
-    await expect(page.getByText(/InstantSend lock (recorded|reported)/)).toHaveCount(0)
+    await expect(step.getByText('waiting for the masternodes to lock it')).toBeVisible()
+    await expect(page.locator('.rx-rec__meta [data-instant]')).toHaveAttribute(
+      'data-instant',
+      'waiting',
+    )
+    await expect(page.locator('[data-claim="one-node"]')).toHaveCount(0)
+    await expect(
+      page.getByText(/InstantSend locked|reported by one node/).locator('visible=true'),
+    ).toHaveCount(0)
   })
 
   test('shows the numeric code beside a revocation reason and says whose names they are @HY-07', async ({

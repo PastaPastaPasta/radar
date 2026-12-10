@@ -1,29 +1,37 @@
 /* Radar page signatures: home, value flow, record header, uptime, epoch clock, activity calendar. */
-/* ============================================================ 17. home: one claim and the node map, then the layers */
+/* ============================================================ 17. home: the claim, its readouts and the node map share one panel, then the layers */
 .rx-home {
-  /* The space beside the container, less a classic scrollbar's width, so the map never causes a sideways scroll. */
-  --rx-bleed: max(0px, (100vw - min(100vw, var(--dh-max))) / 2 + var(--dh-gutter) - 12px);
-  --rx-map-land: color-mix(in srgb, var(--dh-ink) 24%, transparent);
-}
-.rx-hero {
   display: grid;
-  grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
-  column-gap: 16px;
-  align-items: center;
-  padding: 28px 0 44px;
-  border-bottom: 1px solid var(--dh-line);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+/* the claim on the left, the node map filling the rest of the panel to its edges, the readouts in a strip below */
+.rx-hero {
+  --rx-ground: var(--dh-surface);
+  --rx-hero-pad: 28px;
+  display: grid;
+  grid-template-columns: clamp(340px, 36%, 450px) minmax(0, 1fr);
+  border: 1px solid var(--rx-panel-line);
+  border-radius: var(--dh-r3);
+  background: var(--rx-ground);
+  box-shadow: var(--rx-panel-shadow);
+  overflow: hidden;
 }
 .rx-hero__copy {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   min-width: 0;
+  padding: var(--rx-hero-pad) 8px var(--rx-hero-pad) var(--rx-hero-pad);
 }
 .rx-hero__kicker {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   font-size: var(--dh-fs-sm);
   color: var(--dh-ink-2);
 }
@@ -33,8 +41,7 @@
 }
 .rx-hero h1 {
   margin: 0;
-  font: 680 clamp(30px, 4.2vw, 48px) / 1.06 var(--dh-font);
-  font-stretch: 118%;
+  font: 700 clamp(28px, 2.7vw, 38px) / 1.08 var(--dh-font);
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -46,23 +53,23 @@
   height: 0.7em;
 }
 .rx-hero__lede {
-  margin: 16px 0 0;
+  margin: 12px 0 0;
   max-width: 46ch;
-  font-size: 17px;
+  font-size: var(--dh-fs-body);
   line-height: 1.5;
   color: var(--dh-ink-2);
   text-wrap: pretty;
 }
 .rx-hero .rx-unavail,
 .rx-hero .rx-note {
-  margin: 20px 0 0;
+  margin: 14px 0 0;
 }
 .rx-hero__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 14px;
-  margin-top: 26px;
+  margin-top: 20px;
 }
 /* The page's link colour is declared in a later layer than the shell's buttons, so a link styled as a button says its own. */
 .rx-hero__actions .dh-btn {
@@ -82,15 +89,26 @@
   gap: 18px 24px;
   margin: 28px 0 0;
 }
+.rx-hero .rx-figs {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px 0;
+  margin: 0;
+  padding: 18px var(--rx-hero-pad) 16px;
+  border-top: 1px solid var(--dh-line);
+}
 .rx-fig {
   position: relative;
   min-width: 0;
-  padding-left: 12px;
-  border-left: 2px solid var(--dh-line);
+  padding-left: 14px;
+  border-left: 1px solid var(--dh-line);
+}
+.rx-hero .rx-fig {
+  padding-right: 12px;
 }
 .rx-fig[data-tone] {
-  padding-left: 10px;
-  border-left-width: 4px;
+  padding-left: 12px;
+  border-left-width: 3px;
 }
 .rx-fig[data-tone='good'] {
   border-left-color: var(--dh-good);
@@ -128,8 +146,7 @@
 }
 .rx-fig__value {
   margin-top: 2px;
-  font: 650 24px/1.2 var(--dh-font);
-  font-stretch: 110%;
+  font: 650 23px/1.2 var(--dh-font);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
 }
@@ -154,7 +171,6 @@
   display: block;
   margin: 2px 0 0;
   font: 450 12.5px/1.4 var(--dh-font);
-  font-stretch: 100%;
   letter-spacing: 0;
   color: var(--dh-ink-2);
 }
@@ -202,7 +218,7 @@
   overflow: visible;
   clip-path: none;
   border-radius: var(--dh-r2);
-  background: var(--dh-surface);
+  background: var(--dh-raised);
   box-shadow: var(--dh-shadow-pop);
 }
 /* a proof-checked row of a key-value list holds its own mark the same way */
@@ -230,47 +246,80 @@
   }
 }
 .rx-hero .rx-home__src {
-  margin: 18px 0 0;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0 var(--rx-hero-pad) 14px;
 }
 
-/* the node map: on the page ground, bleeding past the container, with nothing floating over it */
+/* the node map: sea to the panel's edges, land with its borders, a disc per city */
+.rx-hero__map,
+.rx-minimap {
+  --rx-map-sea: var(--dh-sunken);
+  --rx-map-land: var(--dh-surface);
+  --rx-map-coast: color-mix(in srgb, var(--dh-ink) 26%, var(--dh-surface));
+  --rx-map-border: color-mix(in srgb, var(--dh-ink) 12%, var(--dh-surface));
+}
+:root[data-theme='dark'] :is(.rx-hero__map, .rx-minimap) {
+  --rx-map-land: color-mix(in srgb, var(--dh-ink) 7%, var(--dh-surface));
+  --rx-map-coast: color-mix(in srgb, var(--dh-ink) 24%, var(--dh-surface));
+  --rx-map-border: color-mix(in srgb, var(--dh-ink) 13%, var(--dh-surface));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) :is(.rx-hero__map, .rx-minimap) {
+    --rx-map-land: color-mix(in srgb, var(--dh-ink) 7%, var(--dh-surface));
+    --rx-map-coast: color-mix(in srgb, var(--dh-ink) 24%, var(--dh-surface));
+    --rx-map-border: color-mix(in srgb, var(--dh-ink) 13%, var(--dh-surface));
+  }
+}
 .rx-hero__map {
   position: relative;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  max-width: 920px;
-  margin-left: -40px;
-  margin-right: calc(-1 * var(--rx-bleed));
+  min-height: 380px;
+  padding: 14px 16px 12px 0;
+  background: linear-gradient(90deg, var(--rx-ground), var(--rx-map-sea) 26%);
 }
 .rx-map {
   display: block;
+  flex: 1 1 auto;
   width: 100%;
   height: auto;
-  overflow: visible;
+  min-height: 0;
 }
 .rx-map .land {
+  fill: var(--rx-map-land);
+  stroke: var(--rx-map-coast);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+.rx-map .border {
   fill: none;
-  stroke: var(--rx-map-land);
-  stroke-width: 2.6;
-  stroke-linecap: round;
+  stroke: var(--rx-map-border);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+#rx-map-disc stop {
+  stop-color: var(--dh-brand);
 }
 .rx-map .mn {
-  fill: var(--dh-brand);
-  fill-opacity: 0.55;
+  fill: url(#rx-map-disc);
   stroke: var(--dh-brand);
-  stroke-width: 0.8;
+  stroke-width: 1.1;
 }
 .rx-map .mn--all {
   fill: none;
-  stroke-opacity: 0.5;
-  stroke-width: 1;
+  stroke-opacity: 0.45;
+  stroke-width: 0.9;
 }
 .rx-maplegend {
   position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 4px 16px;
-  margin: 6px 0 0 96px;
+  margin: 6px 0 0;
   font-size: 12.5px;
   color: var(--dh-ink-2);
 }
@@ -294,29 +343,20 @@
   box-shadow: inset 0 0 0 1.4px color-mix(in srgb, var(--dh-brand) 60%, transparent);
 }
 
-/* the layer sections under the hero: on the page ground, the hero's rule above the first and a rule between them */
+/* the layer sections under the hero are panels like any other section */
 .rx-home__sec {
-  padding: 34px 0 38px;
-  border-top: 0;
-  border-bottom: 1px solid var(--dh-line);
-  scroll-margin-top: 8px;
-}
-.rx-home__sec:last-child {
-  padding-bottom: 8px;
-  border-bottom: 0;
+  scroll-margin-top: calc(var(--dh-bar-h) + 8px);
 }
 .rx-home__sec > .rx-sec__body {
   margin-top: 0;
 }
 .rx-home__sec .rx-figs {
-  max-width: 760px;
-  margin-top: 22px;
+  margin-top: 18px;
 }
 /* the Core row holds four figures: difficulty, hash rate, supply and size */
 @media (min-width: 1024px) {
   #core-figures .rx-figs {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    max-width: 1000px;
   }
 }
 .rx-home__sec .rx-note,
@@ -328,8 +368,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: 20px;
-  margin-top: 26px;
+  gap: 20px 40px;
+  margin-top: 22px;
 }
 @media (min-width: 900px) {
   .rx-home__lists {
@@ -338,30 +378,37 @@
 }
 @media (max-width: 1023px) {
   .rx-hero {
+    --rx-hero-pad: 20px;
     grid-template-columns: minmax(0, 1fr);
-    padding: 12px 0 28px;
   }
   .rx-hero__copy {
-    max-width: 640px;
+    padding: var(--rx-hero-pad) var(--rx-hero-pad) 16px;
   }
   .rx-hero__map {
-    max-width: none;
-    margin: 24px 0 0;
+    min-height: 0;
+    padding: 10px var(--rx-hero-pad) 10px;
+    background: var(--rx-map-sea);
+  }
+  .rx-map {
+    aspect-ratio: 926 / 400;
+  }
+  .rx-hero .rx-figs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .rx-maplegend {
-    margin-left: 0;
+    justify-content: flex-start;
   }
 }
 @media (max-width: 640px) {
   .rx-hero {
-    padding: 0 0 20px;
+    --rx-hero-pad: 14px;
   }
   .rx-hero__kicker {
     margin-bottom: 6px;
   }
   .rx-hero h1 {
     font-size: clamp(23px, 6.2vw, 28px);
-    line-height: 1.06;
+    line-height: 1.08;
   }
   .rx-hero__lede {
     margin-top: 6px;
@@ -372,6 +419,12 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px 14px;
     margin-top: 10px;
+  }
+  .rx-hero .rx-figs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 0;
+    margin-top: 0;
+    padding-top: 12px;
   }
   /* a difficulty or a supply is wider than a count: these go one to a row before they would run into each other */
   .rx-home__sec .rx-figs {
@@ -385,14 +438,11 @@
     right: 0;
   }
   .rx-hero .rx-home__src {
-    margin-top: 6px;
+    margin-top: 0;
   }
   .rx-hero__actions {
-    margin-top: 8px;
+    margin-top: 12px;
     gap: 8px 10px;
-  }
-  .rx-hero__map {
-    margin-top: 6px;
   }
   .rx-maplegend {
     margin-top: 2px;
@@ -404,9 +454,6 @@
   }
   .rx-maplegend .rx-maplegend__short {
     display: inline;
-  }
-  .rx-home__sec {
-    padding: 26px 0 30px;
   }
 }
 
@@ -446,7 +493,7 @@
 }
 .rx-flow text.m {
   font-family: var(--dh-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   fill: var(--dh-brand-ink);
 }
 .rx-flow .c {
@@ -717,11 +764,21 @@
   grid-column: 2 / -1;
   margin: 2px 0 0;
 }
+/* the record's headline figures: a strip under its name, set from the left, each as wide as it needs */
 .rx-kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 12px;
-  margin-top: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 250px));
+  gap: 16px 0;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--dh-line);
+}
+.rx-kpis > .rx-stat {
+  padding-right: 16px;
+}
+.rx-kpis .rx-stat__value {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 @media (max-width: 760px) {
   .rx-rec {
@@ -747,8 +804,12 @@
   }
   .rx-kpis {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 18px;
+    gap: 12px 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+  .rx-kpis > .rx-stat {
+    padding-right: 0;
   }
 }
 
@@ -853,8 +914,8 @@
   border-radius: 8px;
   overflow: hidden;
 }
-.rx-minimap .rx-map .land {
-  stroke-width: 2.2;
+.rx-minimap {
+  background: var(--rx-map-sea);
 }
 
 /* epoch reward bars with an 80% band (masternode page) */
@@ -1050,36 +1111,6 @@
   }
 }
 
-/* on a phone the header's search is an icon: the label stays for screen readers, and the tab bar has Search too */
-@media (max-width: 640px) {
-  .rx-hdr-search {
-    display: inline-grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border-radius: var(--dh-r2);
-    color: var(--dh-ink);
-  }
-  .rx-hdr-search > span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .rx-hdr-search > kbd {
-    display: none;
-  }
-  .rx-hdr-search::before {
-    content: '';
-    width: 22px;
-    height: 22px;
-    background: currentColor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E")
-      center / contain no-repeat;
-  }
-}
 .rx-lockmark {
   display: inline-flex;
   align-items: center;
@@ -1094,4 +1125,66 @@
   border-radius: 999px;
   background: var(--dh-warn-soft);
   color: var(--dh-warn);
+}
+
+/* a record's actions are one row of controls of one height */
+.rx-rec__actions {
+  align-items: center;
+}
+.rx-rec__actions > :is(.dh-btn, .rx-out) {
+  height: var(--dh-ctl-h);
+  font-size: var(--dh-fs-ui);
+}
+.rx-rec__actions > .dh-btn {
+  min-width: var(--dh-ctl-h);
+  padding-inline: 12px;
+}
+
+/* One or two headline figures do not earn a strip of their own: on a wide screen they stand at the header's right,
+   under the actions, and the header is one block. Three or more keep the strip. */
+@media (min-width: 1024px) {
+  .rx-page__band
+    > .dh-container:has(> .rx-kpis[data-record-facts]):not(:has(> .rx-kpis > :nth-child(3))) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: repeat(4, auto) 1fr;
+    gap: 6px 18px;
+    align-items: start;
+  }
+  .rx-page__band
+    > .dh-container:has(> .rx-kpis[data-record-facts]):not(:has(> .rx-kpis > :nth-child(3)))
+    > .rx-rec {
+    display: contents;
+  }
+  .rx-page__band
+    > .dh-container:has(> .rx-kpis[data-record-facts]):not(:has(> .rx-kpis > :nth-child(3)))
+    :is(.rx-rec__meta, .rx-rec__also, .rx-rec__src) {
+    grid-column: 2;
+  }
+  .rx-page__band
+    > .dh-container:not(:has(> .rx-kpis > :nth-child(3)))
+    > .rx-kpis[data-record-facts] {
+    grid-column: 3;
+    grid-row: 3 / -1;
+    align-self: start;
+    justify-self: end;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0 28px;
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+  }
+  .rx-page__band
+    > .dh-container:not(:has(> .rx-kpis > :nth-child(3)))
+    > .rx-kpis[data-record-facts]
+    > .rx-stat {
+    min-width: 120px;
+    padding-right: 0;
+  }
+  .rx-page__band
+    > .dh-container:not(:has(> .rx-kpis > :nth-child(3)))
+    > .rx-kpis[data-record-facts]
+    :is(.rx-stat__value, .rx-stat__note) {
+    white-space: nowrap;
+  }
 }

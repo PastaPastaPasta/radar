@@ -24,6 +24,7 @@ import {
   Unavailable,
 } from '@/ui'
 import { HistoryTab } from './HistoryTab'
+import { deferred } from '@/ui/deferred'
 import type { MnContext } from './mn-context'
 import { useDapiFacts, useRadarRecord } from './mn-data'
 import {
@@ -40,7 +41,9 @@ import {
 import { NetworkTab } from './NetworkTab'
 import { OverviewTab } from './OverviewTab'
 import { PaymentsTab } from './PaymentsTab'
-import { PlatformTab } from './PlatformTab'
+
+/** Only an evonode has a Platform tab, and only its reader opens it: the tab's code loads then. */
+const PlatformTab = deferred(() => import('./PlatformTab').then((m) => m.PlatformTab))
 
 export interface MasternodePageProps {
   protx: string
@@ -133,7 +136,7 @@ interface RecordProps {
   activity: MnActivity | undefined
 }
 
-function Record({ net, protx, off, tab, epoch, before, activity }: RecordProps) {
+function Record({ net, protx, off, tab, before, activity }: RecordProps) {
   const { t } = useLingui()
   const radar = useRadarRecord(net, protx)
   const dapi = useDapiFacts(net, protx)
@@ -206,7 +209,7 @@ function Record({ net, protx, off, tab, epoch, before, activity }: RecordProps) 
       ) : null}
       {current === 'overview' ? <OverviewTab ctx={ctx} /> : null}
       {current === 'network' ? <NetworkTab ctx={ctx} /> : null}
-      {current === 'platform' ? <PlatformTab ctx={ctx} epoch={epoch} activity={activity} /> : null}
+      {current === 'platform' ? <PlatformTab ctx={ctx} activity={activity} /> : null}
       {current === 'history' ? <HistoryTab ctx={ctx} /> : null}
       {current === 'payments' ? <PaymentsTab ctx={ctx} before={before} /> : null}
     </SourceSection>

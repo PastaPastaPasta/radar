@@ -32,6 +32,9 @@ msgstr "64 onaltılık karakter"
 msgid "A batch type shows batches only."
 msgstr "Bir toplu iş türü yalnızca toplu işleri gösterir."
 
+msgid "A node confirms it"
+msgstr "Bir düğüm doğruluyor"
+
 msgid "A node reports whether a transition executed, and its error if it failed."
 msgstr "Bir düğüm, geçişin yürütülüp yürütülmediğini ve başarısız olduysa hatasını bildirir."
 
@@ -131,6 +134,9 @@ msgstr "Blok sürümü"
 msgid "BLS12-381"
 msgstr "BLS12-381"
 
+msgid "Broadcast"
+msgstr "Yayın"
+
 msgid "ChainLock"
 msgstr "ChainLock"
 
@@ -143,6 +149,9 @@ msgstr "Seçim"
 msgid "Clear"
 msgstr "Temizle"
 
+msgid "Complete"
+msgstr "Tamamlandı"
+
 msgid "Contract"
 msgstr "Sözleşme"
 
@@ -152,11 +161,17 @@ msgstr "Gönderildiği haliyle sözleşme"
 msgid "Contract nonce"
 msgstr "Sözleşme nonce’u"
 
+msgid "Core block"
+msgstr "Core bloğu"
+
 msgid "Core block hash"
 msgstr "Core blok hash’i"
 
 msgid "Core fee per byte"
 msgstr "Bayt başına Core ücreti"
+
+msgid "Core transaction"
+msgstr "Core işlemi"
 
 msgid "Created at Core block"
 msgstr "Oluşturulduğu Core bloğu"
@@ -237,6 +252,9 @@ msgstr "Evonode"
 
 msgid "Executed"
 msgstr "Yürütüldü"
+
+msgid "Expired"
+msgstr "Süresi doldu"
 
 msgid "Failed"
 msgstr "Başarısız"
@@ -344,6 +362,9 @@ msgstr "Ara"
 msgid "Look up a block by its height"
 msgstr "Bir bloğu yüksekliğine göre ara"
 
+msgid "Looking for it on Core…"
+msgstr "Core’da aranıyor…"
+
 msgid "Master"
 msgstr "Ana"
 
@@ -378,11 +399,25 @@ msgstr "Bu filtrelere uyan durum geçişi yok"
 msgid "Nonce"
 msgstr "Nonce"
 
+msgid "None yet: Core did not mine it in time, and Platform signs it again."
+msgstr "Henüz yok: Core onu zamanında kazmadı ve Platform onu yeniden imzalıyor."
+
 msgid "None: direct purchase is turned off"
 msgstr "Yok: doğrudan satın alma kapalı"
 
+#. placeholder {0}: formatInt(BLOCKS_SEARCHED)
+#. placeholder {1}: formatInt(signed)
+msgid "Not found in the {0} Core blocks after block {1}, where it was signed."
+msgstr "İmzalandığı {1}. bloktan sonraki {0} Core bloğunda bulunamadı."
+
 msgid "Not in Platform Explorer's index"
 msgstr "Platform Explorer dizininde yok"
+
+msgid "Not mined yet"
+msgstr "Henüz madenciliği yapılmadı"
+
+msgid "Not sent to Core yet"
+msgstr "Henüz Core’a gönderilmedi"
 
 msgid "Not valid"
 msgstr "Geçerli değil"
@@ -393,6 +428,9 @@ msgstr "Not"
 msgctxt "list of blocks"
 msgid "Oldest first"
 msgstr "Önce en eski"
+
+msgid "On Core"
+msgstr "Core’da"
 
 msgid "Only an index knows which block holds a height."
 msgstr "Hangi bloğun hangi yüksekliğe sahip olduğunu yalnızca bir dizin bilir."
@@ -431,6 +469,9 @@ msgstr "Sonrasında sahibin bakiyesi"
 #. placeholder {0}: search.owner.slice(0, 8)
 msgid "Owner: {0}…"
 msgstr "Sahip: {0}…"
+
+msgid "Paid to"
+msgstr "Ödenen"
 
 msgid "Pays out to"
 msgstr "Ödenen adres"
@@ -487,6 +528,9 @@ msgstr "Platform durum geçişleri"
 msgid "Poll"
 msgstr "Oylama"
 
+msgid "Pooled"
+msgstr "Havuzlanmış"
+
 msgctxt "withdrawal pooling"
 msgid "Pooling"
 msgstr "Havuzlama"
@@ -516,6 +560,10 @@ msgstr "Genel anahtar"
 
 msgid "Purpose"
 msgstr "Amaç"
+
+msgctxt "withdrawal status"
+msgid "Queued"
+msgstr "Kuyrukta"
 
 msgid "Quorum"
 msgstr "Quorum"
@@ -619,6 +667,9 @@ msgstr "Bu bir durum geçişi hash’i değil."
 msgid "That isn’t an identity ID: it is 43 or 44 base58 characters."
 msgstr "Bu bir kimlik ID’si değil: 43 veya 44 base58 karakterdir."
 
+msgid "The Core transaction that pays this withdrawal out."
+msgstr "Bu çekimi ödeyen Core işlemi."
+
 msgid "The identity's withdrawal address"
 msgstr "Kimliğin çekim adresi"
 
@@ -695,6 +746,15 @@ msgstr "Bir düğümün hâlâ yanıtlayabilecekleri"
 
 msgid "What it does"
 msgstr "Ne yaptığı"
+
+msgid "Withdrawal"
+msgstr "Çekim"
+
+msgid "Withdrawal document"
+msgstr "Çekim belgesi"
+
+msgid "Withdrawal index"
+msgstr "Çekim dizini"
 
 msgid "Yes"
 msgstr "Evet"

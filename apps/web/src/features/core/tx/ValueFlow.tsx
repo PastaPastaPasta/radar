@@ -51,10 +51,10 @@ export function ValueFlow({
           {layout.left.map((n) => (
             <g key={`l-${n.key}`}>
               <rect className="node" x={n.x - 8} y={n.y} width={8} height={n.h} rx={2} />
-              <text className="v" x={n.x - 18} y={n.y + n.h / 2 - 2} textAnchor="end">
+              <text className="v" x={n.x - 18} y={n.y + n.h / 2 - 3} textAnchor="end">
                 {text(n.value)}
               </text>
-              <text className="m" x={n.x - 18} y={n.y + n.h / 2 + 12} textAnchor="end">
+              <text className="m" x={n.x - 18} y={n.y + n.h / 2 + 13} textAnchor="end">
                 {n.label}
               </text>
             </g>
@@ -69,10 +69,10 @@ export function ValueFlow({
                 height={n.h}
                 rx={2}
               />
-              <text className="v" x={n.x + 18} y={n.y + n.h / 2 - 2}>
+              <text className="v" x={n.x + 18} y={n.y + n.h / 2 - 3}>
                 {n.kind === 'fee' ? t`${formatInt(n.value)} duffs` : text(n.value)}
               </text>
-              <text className="m" x={n.x + 18} y={n.y + n.h / 2 + 12}>
+              <text className="m" x={n.x + 18} y={n.y + n.h / 2 + 13}>
                 {n.kind === 'fee' ? t`Fee` : n.label}
                 {n.kind === 'change' ? (
                   <tspan className="c" dx={8}>

@@ -32,7 +32,8 @@ import {
   Unavailable,
 } from '@/ui'
 import { BlockLookup } from '../block/BlockLookup'
-import { LiveResult, type PeStatus } from './LiveResult'
+import { LiveResult, liveAgrees, useLiveResult, type PeStatus } from './LiveResult'
+import { WithdrawalOnCore } from './WithdrawalOnCore'
 import { humanize } from './decoded'
 import { Credits, Facts, type Fact } from './panel-parts'
 import { RawCard } from './RawCard'
@@ -106,6 +107,7 @@ function TransitionView({ hash }: { hash: string }) {
     retry: false,
   })
   const decoded = decodedQuery.data?.data
+  const live = useLiveResult(hash)
 
   return (
     <PageFrame
@@ -121,7 +123,12 @@ function TransitionView({ hash }: { hash: string }) {
         facts:
           tx && stamp ? (
             <>
-              <Stat label={t`Status`} value={<StatusBadge tx={tx} />} source={stamp} />
+              <Stat
+                label={t`Status`}
+                value={<StatusBadge tx={tx} />}
+                note={liveAgrees(live.data?.data, statusOf(tx)) ? t`A node confirms it` : undefined}
+                source={stamp}
+              />
               <Stat
                 label={t`Block`}
                 value={
@@ -191,6 +198,11 @@ function TransitionView({ hash }: { hash: string }) {
               </p>
             </Card>
           )}
+          {tx?.type === 'IDENTITY_CREDIT_WITHDRAWAL' &&
+          tx.owner?.identifier &&
+          statusOf(tx) === 'success' ? (
+            <WithdrawalOnCore owner={tx.owner.identifier} at={tx.timestamp} amount={tx.amount} />
+          ) : null}
           <LiveResult hash={hash} indexed={statusOf(tx)} />
           {tx && stamp ? (
             <>

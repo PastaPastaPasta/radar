@@ -200,8 +200,17 @@ test.describe('every route on a phone', () => {
       )
       expect(stiff, 'tables that keep their header row instead of becoming cards').toEqual([])
 
-      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
-      await page.waitForTimeout(100)
+      // A page that draws more as its end comes into view grows under the reader, so its end is reached in a few
+      // scrolls. A list without an end never gets there; its end is then below the screen, where nothing covers it.
+      for (let i = 0; i < 8; i++) {
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+        await page.waitForTimeout(250)
+        const left = await page.evaluate(
+          () =>
+            document.documentElement.scrollHeight - Math.ceil(window.scrollY + window.innerHeight),
+        )
+        if (left <= 1) break
+      }
       const covered = await page.evaluate(() => {
         const last = document.querySelector('main')
         if (!last) return []

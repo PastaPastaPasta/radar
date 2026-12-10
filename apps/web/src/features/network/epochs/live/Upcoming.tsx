@@ -261,7 +261,7 @@ export function Upcoming({
   return (
     <Card
       id="upcoming"
-      layer="network"
+      layer="platform"
       title={t`Who proposes next`}
       subtitle={<OrderNote state={state} />}
       source={stamps}

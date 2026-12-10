@@ -96,8 +96,8 @@ msgstr "{0} ms"
 msgid "{0} ms from Radar’s crawler"
 msgstr "距 Radar 抓取器 {0} 毫秒"
 
-#. placeholder {0}: formatInt(rank.rank)
-#. placeholder {1}: formatInt(rank.of)
+#. placeholder {0}: formatInt(row.original.rank.rank)
+#. placeholder {1}: formatInt(row.original.rank.of)
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
@@ -180,9 +180,6 @@ msgstr "地址类型"
 
 msgid "Addresses, keys and PoSe status, as Radar recorded them"
 msgstr "地址、密钥和 PoSe 状态，以 Radar 的记录为准"
-
-msgid "among the evonodes that proposed blocks"
-msgstr "在提议过区块的 evonode 中"
 
 msgid "Amount"
 msgstr "金额"
@@ -268,9 +265,6 @@ msgstr "区块 {0}"
 msgid "Blocks"
 msgstr "区块"
 
-msgid "Blocks (proofs)"
-msgstr "区块（证明）"
-
 msgid "Blocks and rewards of the last 12 finalized epochs, from Platform’s proofs"
 msgstr "最近 12 个已完结纪元的区块和奖励，来自 Platform 的证明"
 
@@ -282,9 +276,6 @@ msgstr "提议区块数，累计"
 
 msgid "Blocks this epoch"
 msgstr "本纪元区块"
-
-msgid "Blocks this evonode proposed in one epoch, from Platform"
-msgstr "此 evonode 在一个纪元内提议的区块，来自 Platform"
 
 #. placeholder {0}: timeframe === '24h' ? t`24 hours` : t`week`
 msgid "Blocks this evonode proposed, over the last {0}"
@@ -329,9 +320,6 @@ msgstr "抵押品"
 
 msgid "Collateral address"
 msgstr "抵押品地址"
-
-msgid "Combined from {answers, plural, one {# proof-checked answer} other {# proof-checked answers}}: the finalized epochs, the current epoch and this evonode’s proposed blocks."
-msgstr "综合自 {answers, plural, other {# 个经证明验证的应答}}：已完结的纪元、当前纪元以及此 evonode 提议的区块。"
 
 msgid "Compact block filters"
 msgstr "紧凑区块过滤器"
@@ -419,21 +407,9 @@ msgstr "已启用，PoSe 罚分 {0}"
 msgid "Epoch"
 msgstr "纪元"
 
-#. placeholder {0}: formatInt(selected)
-#. placeholder {1}: infos.length
-msgid "Epoch {0} is outside the {1, plural, one {# recent epoch} other {# recent epochs}} read here, or not final yet."
-msgstr "纪元 {0} 不在此处读取的最近 {1, plural, other {# 个纪元}}之内，或尚未完结。"
-
 #. placeholder {0}: formatInt(watched.epoch)
 msgid "Epoch {0}, blocks"
 msgstr "纪元 {0}，区块"
-
-#. placeholder {0}: info.protocolVersion
-msgid "Epoch ran protocol {0}"
-msgstr "该纪元运行协议 {0}"
-
-msgid "Epoch record"
-msgstr "纪元记录"
 
 msgid "Error"
 msgstr "错误"
@@ -495,9 +471,6 @@ msgstr "根据其 {0} 天内的付款"
 
 msgid "From Platform Explorer’s index of Platform."
 msgstr "来自 Platform Explorer 对 Platform 的索引。"
-
-msgid "from Radar’s count"
-msgstr "来自 Radar 的统计"
 
 msgid "Grade"
 msgstr "评级"
@@ -624,9 +597,6 @@ msgstr "已离开列表"
 #. placeholder {0}: formatInt(left.height)
 msgid "Left the list at block {0}"
 msgstr "在区块 {0} 离开列表"
-
-msgid "Listed by DAPI"
-msgstr "DAPI 已列出"
 
 msgid "Live from Platform"
 msgstr "实时来自 Platform"
@@ -802,9 +772,6 @@ msgstr "最近一次抓取中未检查"
 msgid "Not checked yet"
 msgstr "尚未检查"
 
-msgid "not compared: Radar’s record is not in use"
-msgstr "未比较：未使用 Radar 的记录"
-
 msgid "Not confirmed"
 msgstr "未确认"
 
@@ -846,10 +813,6 @@ msgstr "暂无"
 
 msgid "now"
 msgstr "现在"
-
-#. placeholder {0}: formatInt(total)
-msgid "of {0}"
-msgstr "/ {0}"
 
 msgid "On protocol {voted}"
 msgstr "使用协议 {voted}"
@@ -901,9 +864,6 @@ msgstr "P2P {0}"
 
 msgid "Paid"
 msgstr "已付款"
-
-msgid "Paid (proofs)"
-msgstr "已支付（证明）"
 
 msgid "Paid to"
 msgstr "支付给"
@@ -1063,9 +1023,6 @@ msgstr "ProTx"
 msgid "ProTx (base58, its identity)"
 msgstr "ProTx（base58，其标识）"
 
-msgid "ProTx (hex)"
-msgstr "ProTx（十六进制）"
-
 msgid "Quantum safe"
 msgstr "抗量子"
 
@@ -1108,9 +1065,6 @@ msgstr "Radar 的抓取中没有此主节点的记录。"
 
 msgid "Radar’s crawl, which also lists nodes missing from DAPI’s list, is off"
 msgstr "Radar 的抓取（也会列出 DAPI 列表中缺失的节点）已关闭"
-
-msgid "Radar’s epoch numbers"
-msgstr "Radar 的纪元数据"
 
 msgid "Radar’s last crawl differs"
 msgstr "Radar 上次抓取的结果不同"
@@ -1251,6 +1205,10 @@ msgstr "设置 peerblockfilters=1 和 blockfilterindex=1，或移除其中任一
 msgid "Share of blocks"
 msgstr "区块占比"
 
+#. placeholder {0}: formatInt(Math.min(docs.length, 50))
+msgid "Show {0} withdrawals"
+msgstr "显示 {0} 笔提现"
+
 msgid "Show on map"
 msgstr "在地图上显示"
 
@@ -1282,9 +1240,6 @@ msgstr "速度测试"
 
 msgid "Speed test results by location"
 msgstr "按位置显示的速度测试结果"
-
-msgid "started"
-msgstr "已开始"
 
 msgid "Status"
 msgstr "状态"
@@ -1460,9 +1415,6 @@ msgstr "前往 Governance 投票"
 msgid "Votes"
 msgstr "票数"
 
-msgid "votes are not kept per epoch"
-msgstr "投票不按纪元保留"
-
 msgid "Votes for protocol {voted}"
 msgstr "投票支持协议 {voted}"
 
@@ -1501,9 +1453,6 @@ msgstr "提现"
 
 msgid "Withdrawals from this evonode’s identity"
 msgstr "此 evonode 身份的提现"
-
-msgid "worked out from the epoch’s proven fees"
-msgstr "根据该纪元经证明的手续费计算得出"
 
 msgid "Yes"
 msgstr "是"

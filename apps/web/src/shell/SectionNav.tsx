@@ -6,7 +6,7 @@ import { PageLink, sectionLabel, findPage, railEntries, sectionOfPath } from '@/
 import { Icon } from '@/ui'
 import { UnitSwitch } from './UnitSwitch'
 
-/** Matches `--cut-start` / `--cut-end` (22px) in `radar-kit.css`. */
+/** Matches `--cut-start` / `--cut-end` (22px) in `radar-shell.css`. */
 const CUT_PX = 22
 
 /** Marks which edges of the rail have more links beyond them and hides edge-clipped partial labels. */
@@ -36,8 +36,11 @@ function markOverflow(el: HTMLElement) {
   }
 }
 
-/** The page layer of navigation: the other pages in this section. */
-export function SectionNav() {
+/**
+ * The other pages of this section, as a rail above the page. `hidden` leaves it out where the navigation column is
+ * showing: the column lists the same pages.
+ */
+export function SectionNav({ hidden = false }: { hidden?: boolean }) {
   const { pathname, routeId } = useRouterState({
     select: (s) => ({ pathname: s.location.pathname, routeId: s.matches.at(-1)?.routeId ?? '' }),
   })
@@ -67,7 +70,7 @@ export function SectionNav() {
       rail.scrollLeft = chosen ?? ideal
     }
     update()
-  }, [current?.path, section, update])
+  }, [current?.path, section, update, hidden])
 
   useEffect(() => {
     const rail = railRef.current
@@ -77,9 +80,9 @@ export function SectionNav() {
     return () => {
       observer.disconnect()
     }
-  }, [section, update])
+  }, [section, update, hidden])
 
-  if (section === 'home' || section === 'search') return null
+  if (hidden || section === 'home' || section === 'search') return null
   const entries = railEntries(section)
   return (
     <div className="rx-secbar">

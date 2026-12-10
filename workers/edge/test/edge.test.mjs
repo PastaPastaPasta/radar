@@ -932,6 +932,21 @@ describe('sources batch', () => {
     ])
   })
 
+  it('leaves a Platform Explorer epoch, which can outlast a batched read, for the page to read alone', async () => {
+    reset(() => Response.json({ ok: true }))
+    const answered = await results(
+      await batch(['pe/mainnet/epoch/88', 'pe/testnet/epoch', 'pe/mainnet/status']),
+    )
+    assert.deepEqual(
+      answered.map((r) => (r.status === 400 ? r.body.error : r.status)),
+      ['not_batched', 'not_batched', 200],
+    )
+    assert.deepEqual(
+      upstreamCalls.map((c) => c.url),
+      ['https://api.pe.dashhq.org/status'],
+    )
+  })
+
   it('refuses a body that is not JSON, a redirect, an empty or oversized batch, and any method but GET', async () => {
     reset((req) =>
       new URL(req.url).pathname.endsWith('/geo')
@@ -970,7 +985,6 @@ describe('sources batch', () => {
       'pe/mainnet/status',
       'pe/mainnet/blocks?limit=5',
       'pe/mainnet/transactions?limit=5',
-      'pe/mainnet/epoch',
       'pe/mainnet/identities?limit=10',
       'pe/mainnet/dataContracts?limit=10',
       'pe/mainnet/validator/' + 'a'.repeat(64),
@@ -999,7 +1013,6 @@ describe('sources batch', () => {
       '/status',
       '/blocks',
       '/transactions',
-      '/epoch',
       '/identities',
       '/dataContracts',
       '/validator/' + 'a'.repeat(64),

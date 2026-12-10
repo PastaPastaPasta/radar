@@ -80,13 +80,13 @@ export function ProtocolPage() {
     <PageFrame
       path="/protocol"
       title={t`Protocol`}
-      eyebrow={t`Network`}
-      layer="network"
+      eyebrow={t`Platform`}
+      layer="platform"
       lede={t`The Platform protocol version in force, and how the evonodes are voting on the next one.`}
     >
       <Card
         id="vote"
-        layer="network"
+        layer="platform"
         title={t`Upgrade vote`}
         subtitle={
           next === null && state.data
@@ -99,11 +99,11 @@ export function ProtocolPage() {
         {state.data ? (
           <div className="grid grid-cols-1 gap-4">
             <Stats>
-              <Stat label={t`Current version`} value={`v${current}`} layer="network" />
+              <Stat label={t`Current version`} value={`v${current}`} layer="platform" />
               <Stat
                 label={t`Next version`}
                 value={next === null ? t`None proposed` : `v${next}`}
-                layer="network"
+                layer="platform"
               />
               <Stat
                 label={t`Votes for it`}
@@ -113,7 +113,7 @@ export function ProtocolPage() {
                     ? t`${formatInt(needed)} of ${formatInt(total)} evonodes are needed`
                     : undefined
                 }
-                layer="network"
+                layer="platform"
                 source={
                   state.data?.data.voteCount != null
                     ? undefined
@@ -300,7 +300,7 @@ function Tally({
   return (
     <Card
       id="tally"
-      layer="network"
+      layer="platform"
       title={t`Votes by version`}
       subtitle={subtitle}
       source={stampsOf(votes.data)}
@@ -351,7 +351,7 @@ function VoteTable({ votes }: { votes: VotesQuery }) {
   return (
     <Card
       id="vote-table"
-      layer="network"
+      layer="platform"
       title={t`Each evonode’s vote`}
       subtitle={
         pages > 1

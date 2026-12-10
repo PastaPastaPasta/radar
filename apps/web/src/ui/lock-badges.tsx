@@ -42,33 +42,75 @@ export function ChainLockBadge({
   ) : null
 }
 
+const STACKED = { gridArea: '1 / 1' } as const
+
 /**
- * An InstantSend lock is one source's claim: the DAPI node that answered, or Hyphen's lock tag when Hyphen stands in
- * for DAPI. It is drawn only while the transaction's block is not ChainLocked; after that it no longer matters.
+ * Lays `children` over hidden copies of `also`, so the box is as large as its largest wording and nothing around it
+ * moves when the wording changes. For a state that changes while it is on screen.
+ */
+export function Reserve({ also, children }: { also: readonly ReactNode[]; children: ReactNode }) {
+  if (also.length === 0) return children
+  return (
+    <span style={{ display: 'inline-grid', justifyItems: 'start' }}>
+      <span style={STACKED}>{children}</span>
+      {also.map((wording, i) => (
+        <span key={i} aria-hidden data-reserve style={{ ...STACKED, visibility: 'hidden' }}>
+          {wording}
+        </span>
+      ))}
+    </span>
+  )
+}
+
+type InstantSendState = 'waiting' | 'claimed' | 'locked'
+
+/**
+ * A transaction's InstantSend state while its block is not ChainLocked; after that it no longer matters. `locked`:
+ * two sources report the lock. `claimed`: one does (the DAPI node that answered, or Hyphen's lock tag when Hyphen
+ * stands in), and the hint says which. `waiting`: not mined and no lock yet. `steady` keeps the footprint of every
+ * wording, for a page that watches the state change.
  */
 export function InstantSendBadge({
-  claim,
+  state,
   source = 'dapi',
   size,
+  steady = false,
 }: {
-  claim: 'one-node' | undefined
+  state: InstantSendState
   source?: 'dapi' | 'hyphen'
   size?: 'sm'
+  steady?: boolean
 }) {
-  if (!claim) {
-    return (
-      <Badge tone="success" size={size} icon={<Icon name="is" size="sm" />}>
-        {t`InstantSend locked`}
-      </Badge>
-    )
-  }
+  const badge = (of: InstantSendState) => (
+    <Badge
+      tone={of === 'locked' ? 'success' : of === 'claimed' ? 'warning' : 'neutral'}
+      size={size}
+      icon={<Icon name="is" size="sm" />}
+    >
+      {of === 'locked'
+        ? t`InstantSend locked`
+        : of === 'claimed'
+          ? t`InstantSend lock`
+          : t`InstantSend`}
+    </Badge>
+  )
+  const hint =
+    state === 'locked'
+      ? undefined
+      : state === 'waiting'
+        ? t`waiting for the masternodes to lock it`
+        : source === 'hyphen'
+          ? t`recorded by Hyphen; no second source has confirmed it`
+          : t`reported by one node; no second source has confirmed it`
+  const others = (['waiting', 'claimed', 'locked'] as const).filter((of) => of !== state)
   return (
-    <span data-claim="one-node" data-source={source}>
-      <Badge tone="warning" size={size} icon={<Icon name="is" size="sm" />}>
-        {source === 'hyphen'
-          ? t`InstantSend lock recorded by Hyphen`
-          : t`InstantSend lock reported by one node`}
-      </Badge>
+    <span
+      data-instant={state}
+      data-claim={state === 'claimed' ? 'one-node' : undefined}
+      data-source={state === 'claimed' ? source : undefined}
+      title={hint}
+    >
+      <Reserve also={steady ? others.map(badge) : []}>{badge(state)}</Reserve>
     </span>
   )
 }

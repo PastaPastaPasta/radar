@@ -55,6 +55,7 @@ msgstr "{0} 已锁定为 Platform 积分"
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
+#. placeholder {0}: sectionLabel(s)
 #. placeholder {0}: sectionLabel(section)
 msgid "{0} pages"
 msgstr "{0}页面"
@@ -98,6 +99,12 @@ msgstr "另有 {n} 个输出"
 
 msgid "{name} (reason {reason})"
 msgstr "{name}（原因 {reason}）"
+
+msgid "{name} is slow to answer"
+msgstr "{name} 响应缓慢"
+
+msgid "{name} isn't answering"
+msgstr "{name} 没有响应"
 
 msgid "{outCount, plural, one {# output} other {# outputs}}"
 msgstr "{outCount, plural, other {# 个输出}}"
@@ -383,8 +390,14 @@ msgstr "DAPI"
 msgid "DAPI is busy. Open this page to load them."
 msgstr "DAPI 繁忙。请打开此页面以加载。"
 
+msgid "Dark"
+msgstr "深色"
+
 msgid "Dash Core relays a mix without a fee, so its inputs add up to exactly its outputs. Radar calls a transaction CoinJoin by that shape, the way Dash Core checks one: as many inputs as outputs, and every output a standard denomination paid to a plain address."
 msgstr "Dash Core 免手续费转发混币交易,因此其输入总额正好等于输出总额。Radar 按这种形态将交易认定为 CoinJoin,与 Dash Core 的检查方式一致:输入与输出数量相同,且每个输出都是支付到普通地址的标准面额。"
+
+msgid "dashhq tools"
+msgstr "dashhq 工具"
 
 msgid "data"
 msgstr "数据"
@@ -418,6 +431,9 @@ msgstr "解码器"
 
 msgid "Details"
 msgstr "详情"
+
+msgid "Dismiss"
+msgstr "关闭"
 
 msgid "document"
 msgstr "文档"
@@ -639,6 +655,9 @@ msgstr "最近出现"
 msgid "Leading"
 msgstr "领先"
 
+msgid "Light"
+msgstr "浅色"
+
 msgid "Link copied"
 msgstr "链接已复制"
 
@@ -699,6 +718,9 @@ msgstr "主节点"
 msgid "masternodes locked its inputs; final from here"
 msgstr "主节点已锁定其输入；从此处起即为最终状态"
 
+msgid "Match device"
+msgstr "跟随设备"
+
 msgid "Mempool"
 msgstr "内存池"
 
@@ -738,6 +760,9 @@ msgstr "名称"
 msgid "Names follow Dash Core’s definitions of the revocation reason codes."
 msgstr "名称遵循 Dash Core 对撤销原因代码的定义。"
 
+msgid "Navigation"
+msgstr "导航"
+
 msgid "Needs an indexer: off in Decentralized only mode"
 msgstr "需要索引器：在“仅去中心化”模式下已关闭"
 
@@ -749,6 +774,9 @@ msgstr "网络内部信息"
 
 msgid "Network pulse"
 msgstr "网络脉搏"
+
+msgid "Network: {network}"
+msgstr "网络：{network}"
 
 msgid "New operator key"
 msgstr "新运营者密钥"
@@ -1084,6 +1112,9 @@ msgstr "Radar"
 msgid "Radar API"
 msgstr "Radar API"
 
+msgid "Radar on GitHub"
+msgstr "GitHub 上的 Radar"
+
 msgid "Radar shows this payload type as raw data."
 msgstr "Radar 以原始数据显示此类载荷。"
 
@@ -1138,6 +1169,9 @@ msgstr "请求时的高度"
 msgid "Result"
 msgstr "结果"
 
+msgid "Retry"
+msgstr "重试"
+
 msgid "Revision"
 msgstr "修订版本"
 
@@ -1167,6 +1201,9 @@ msgstr "SDK 参考"
 
 msgid "Search"
 msgstr "搜索"
+
+msgid "Search blocks, transactions, masternodes, names…"
+msgstr "搜索区块、交易、主节点、名称…"
 
 msgid "Search DPNS names by prefix, or browse all of them alphabetically."
 msgstr "按前缀搜索 DPNS 名称，或按字母顺序浏览全部名称。"
@@ -1254,6 +1291,9 @@ msgstr "较小的金额会以最小高度绘制。"
 
 msgid "Some amounts could not be loaded."
 msgstr "部分金额无法加载。"
+
+msgid "Some panels are waiting for it."
+msgstr "部分面板正在等待它的响应。"
 
 msgid "Special transaction payload"
 msgstr "特殊交易载荷"
@@ -1353,6 +1393,9 @@ msgstr "Radar 从原始字节解码并按其 ID 校验后的交易。金额单�
 
 msgid "The transaction is not in a block yet."
 msgstr "该交易尚未进入区块。"
+
+msgid "Theme"
+msgstr "主题"
 
 msgid "There is no page at {pathname}"
 msgstr "{pathname} 处没有页面"

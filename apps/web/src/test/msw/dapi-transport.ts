@@ -90,6 +90,16 @@ function abortError(): SourceError {
   return new SourceError({ source: 'dapi', kind: 'aborted', message: 'The request was aborted' })
 }
 
+/** How a recorded transaction is answered while a spec shows it pending. */
+export interface UnminedAnswer {
+  /** The InstantSend flag the node that answers first reports. */
+  instantLocked: boolean
+  /** The flag any other node reports, when the caller asks one for a second opinion. Left out, they agree with the first. */
+  otherNodesLocked?: boolean
+  /** The first node's first this many answers report no lock yet, as before the masternodes have locked it. */
+  unlockedReads?: number
+}
+
 export class FixtureDapiTransport implements DapiTransport {
   readonly budget: FixtureBudget
   /** A live-follow transcript stays open after its last message, as the real stream would. Set false to end it there. */
@@ -104,14 +114,14 @@ export class FixtureDapiTransport implements DapiTransport {
   }
   private broken = false
   /** Recorded transactions answered as if they were still in the mempool, so a spec can show a pending one. */
-  private readonly unmined = new Map<string, { instantLocked: boolean }>()
+  private readonly unmined = new Map<string, UnminedAnswer & { reads: number }>()
 
-  /** From now on `txid` is answered as unmined, with the InstantSend flag given. */
-  answerAsUnmined(txid: string, opts: { instantLocked: boolean }): void {
-    this.unmined.set(txid.toLowerCase(), opts)
+  /** From now on `txid` is answered as unmined, with the InstantSend flag each node is to report. */
+  answerAsUnmined(txid: string, opts: UnminedAnswer): void {
+    this.unmined.set(txid.toLowerCase(), { ...opts, reads: 0 })
   }
 
-  private asUnmined(request: Uint8Array, response: Uint8Array): Uint8Array {
+  private asUnmined(request: Uint8Array, response: Uint8Array, otherNode: boolean): Uint8Array {
     const pending = this.unmined.get(fromBinary(GetTransactionRequestSchema, request).id)
     if (!pending) return response
     const message = fromBinary(GetTransactionResponseSchema, response)
@@ -119,7 +129,9 @@ export class FixtureDapiTransport implements DapiTransport {
     message.height = 0
     message.confirmations = 0
     message.isChainLocked = false
-    message.isInstantLocked = pending.instantLocked
+    message.isInstantLocked = otherNode
+      ? (pending.otherNodesLocked ?? pending.instantLocked)
+      : pending.instantLocked && ++pending.reads > (pending.unlockedReads ?? 0)
     return toBinary(GetTransactionResponseSchema, message)
   }
   private readonly openStreams = new Set<(error: SourceError) => void>()
@@ -218,12 +230,13 @@ export class FixtureDapiTransport implements DapiTransport {
     const recorded = fromBase64(fixture.response)
     const response =
       method === 'getCurrentQuorumsInfo' ? advancedQuorumsAnswer(recorded, net) : recorded
+    const node = replicaOf(fixture.node, opts)
     return {
       response:
         method === 'getTransaction' && this.unmined.size > 0
-          ? this.asUnmined(request, response)
+          ? this.asUnmined(request, response, node !== fixture.node)
           : response,
-      node: replicaOf(fixture.node, opts),
+      node,
     }
   }
 

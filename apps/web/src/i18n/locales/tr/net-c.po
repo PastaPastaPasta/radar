@@ -96,8 +96,8 @@ msgstr "{0} ms"
 msgid "{0} ms from Radar’s crawler"
 msgstr "Radar tarayıcısından {0} ms"
 
-#. placeholder {0}: formatInt(rank.rank)
-#. placeholder {1}: formatInt(rank.of)
+#. placeholder {0}: formatInt(row.original.rank.rank)
+#. placeholder {1}: formatInt(row.original.rank.of)
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
@@ -180,9 +180,6 @@ msgstr "Adres türü"
 
 msgid "Addresses, keys and PoSe status, as Radar recorded them"
 msgstr "Adresler, anahtarlar ve PoSe durumu, Radar’ın kaydettiği şekliyle"
-
-msgid "among the evonodes that proposed blocks"
-msgstr "blok öneren evonode’lar arasında"
 
 msgid "Amount"
 msgstr "Tutar"
@@ -268,9 +265,6 @@ msgstr "Blok {0}"
 msgid "Blocks"
 msgstr "Bloklar"
 
-msgid "Blocks (proofs)"
-msgstr "Bloklar (kanıtlar)"
-
 msgid "Blocks and rewards of the last 12 finalized epochs, from Platform’s proofs"
 msgstr "Son 12 kesinleşmiş epoch’un blokları ve ödülleri, Platform’un kanıtlarından"
 
@@ -282,9 +276,6 @@ msgstr "Önerilen bloklar, tüm zamanlar"
 
 msgid "Blocks this epoch"
 msgstr "Bu epoch’taki bloklar"
-
-msgid "Blocks this evonode proposed in one epoch, from Platform"
-msgstr "Bu evonode’un bir epoch’ta önerdiği bloklar, Platform’dan"
 
 #. placeholder {0}: timeframe === '24h' ? t`24 hours` : t`week`
 msgid "Blocks this evonode proposed, over the last {0}"
@@ -329,9 +320,6 @@ msgstr "Teminat"
 
 msgid "Collateral address"
 msgstr "Teminat adresi"
-
-msgid "Combined from {answers, plural, one {# proof-checked answer} other {# proof-checked answers}}: the finalized epochs, the current epoch and this evonode’s proposed blocks."
-msgstr "{answers, plural, one {# kanıtla doğrulanmış yanıttan} other {# kanıtla doğrulanmış yanıttan}} birleştirildi: kesinleşmiş epoch’lar, güncel epoch ve bu evonode’un önerdiği bloklar."
 
 msgid "Compact block filters"
 msgstr "Kompakt blok filtreleri"
@@ -419,21 +407,9 @@ msgstr "Etkin, PoSe cezası {0}"
 msgid "Epoch"
 msgstr "Epoch"
 
-#. placeholder {0}: formatInt(selected)
-#. placeholder {1}: infos.length
-msgid "Epoch {0} is outside the {1, plural, one {# recent epoch} other {# recent epochs}} read here, or not final yet."
-msgstr "{0}. epoch, burada okunan {1, plural, one {# son epoch} other {# son epoch}} dışında ya da henüz kesinleşmedi."
-
 #. placeholder {0}: formatInt(watched.epoch)
 msgid "Epoch {0}, blocks"
 msgstr "Epoch {0}, bloklar"
-
-#. placeholder {0}: info.protocolVersion
-msgid "Epoch ran protocol {0}"
-msgstr "Epoch {0} protokolüyle çalıştı"
-
-msgid "Epoch record"
-msgstr "Epoch kaydı"
 
 msgid "Error"
 msgstr "Hata"
@@ -495,9 +471,6 @@ msgstr "{0} günlük ödemelerinden"
 
 msgid "From Platform Explorer’s index of Platform."
 msgstr "Platform Explorer’ın Platform dizininden."
-
-msgid "from Radar’s count"
-msgstr "Radar’ın sayımından"
 
 msgid "Grade"
 msgstr "Not"
@@ -624,9 +597,6 @@ msgstr "Listeden çıktı"
 #. placeholder {0}: formatInt(left.height)
 msgid "Left the list at block {0}"
 msgstr "{0} numaralı blokta listeden çıktı"
-
-msgid "Listed by DAPI"
-msgstr "DAPI tarafından listelendi"
 
 msgid "Live from Platform"
 msgstr "Platform’dan canlı"
@@ -802,9 +772,6 @@ msgstr "son taramada kontrol edilmedi"
 msgid "Not checked yet"
 msgstr "Henüz kontrol edilmedi"
 
-msgid "not compared: Radar’s record is not in use"
-msgstr "karşılaştırılmadı: Radar’ın kaydı kullanımda değil"
-
 msgid "Not confirmed"
 msgstr "Doğrulanmadı"
 
@@ -846,10 +813,6 @@ msgstr "henüz hiçbir şey"
 
 msgid "now"
 msgstr "şimdi"
-
-#. placeholder {0}: formatInt(total)
-msgid "of {0}"
-msgstr "/ {0}"
 
 msgid "On protocol {voted}"
 msgstr "{voted} protokolünde"
@@ -901,9 +864,6 @@ msgstr "P2P {0}"
 
 msgid "Paid"
 msgstr "Ödendi"
-
-msgid "Paid (proofs)"
-msgstr "Ödenen (kanıtlar)"
 
 msgid "Paid to"
 msgstr "Ödenen"
@@ -1063,9 +1023,6 @@ msgstr "ProTx"
 msgid "ProTx (base58, its identity)"
 msgstr "ProTx (base58, kimliği)"
 
-msgid "ProTx (hex)"
-msgstr "ProTx (hex)"
-
 msgid "Quantum safe"
 msgstr "Kuantuma karşı güvenli"
 
@@ -1108,9 +1065,6 @@ msgstr "Radar’ın taramasında bu masternode’a ait kayıt yok."
 
 msgid "Radar’s crawl, which also lists nodes missing from DAPI’s list, is off"
 msgstr "DAPI’nin listesinde olmayan düğümleri de listeleyen Radar taraması kapalı"
-
-msgid "Radar’s epoch numbers"
-msgstr "Radar’ın epoch sayıları"
 
 msgid "Radar’s last crawl differs"
 msgstr "Radar’ın son taraması farklı"
@@ -1251,6 +1205,10 @@ msgstr "peerblockfilters=1 ve blockfilterindex=1 ayarlayın ya da ikisinden biri
 msgid "Share of blocks"
 msgstr "Blok payı"
 
+#. placeholder {0}: formatInt(Math.min(docs.length, 50))
+msgid "Show {0} withdrawals"
+msgstr "{0} çekimi göster"
+
 msgid "Show on map"
 msgstr "Haritada göster"
 
@@ -1282,9 +1240,6 @@ msgstr "Hız testi"
 
 msgid "Speed test results by location"
 msgstr "Konuma göre hız testi sonuçları"
-
-msgid "started"
-msgstr "başladı"
 
 msgid "Status"
 msgstr "Durum"
@@ -1460,9 +1415,6 @@ msgstr "Governance’ta oy ver"
 msgid "Votes"
 msgstr "Oylar"
 
-msgid "votes are not kept per epoch"
-msgstr "oylar epoch başına tutulmaz"
-
 msgid "Votes for protocol {voted}"
 msgstr "{voted} protokolü için oy veriyor"
 
@@ -1501,9 +1453,6 @@ msgstr "Çekimler"
 
 msgid "Withdrawals from this evonode’s identity"
 msgstr "Bu evonode’un kimliğinden yapılan çekimler"
-
-msgid "worked out from the epoch’s proven fees"
-msgstr "epoch’un kanıtlanmış ücretlerinden hesaplandı"
 
 msgid "Yes"
 msgstr "Evet"

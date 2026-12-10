@@ -188,7 +188,7 @@ test.describe('the section rail', () => {
     }, testInfo) => {
       test.skip(testInfo.project.name !== 'desktop-light', 'one project walks the rail')
       await page.goto(start)
-      const rail = page.locator('nav[data-section-nav]')
+      const rail = page.locator('[data-section-nav]')
       await expect(rail).toBeVisible()
       const hrefs = await rail
         .locator('a')
@@ -205,7 +205,7 @@ test.describe('the section rail', () => {
           `${href} is a built page`,
         ).toHaveCount(0)
         await expect(
-          page.locator('nav[data-section-nav] a[aria-current="page"]'),
+          page.locator('[data-section-nav] a[aria-current="page"]'),
           `${href} marks its rail entry`,
         ).toHaveCount(1)
       }

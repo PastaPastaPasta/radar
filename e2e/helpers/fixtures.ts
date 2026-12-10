@@ -2,12 +2,15 @@ import type { Page } from '@playwright/test'
 
 /**
  * From the next page load on, the fixture DAPI transport answers `txid` as a transaction still in the mempool
- * (`FIXTURE_UNMINED_KEY` in `apps/web/src/test/msw/browser.ts`). Recordings hold mined transactions only.
+ * (`FIXTURE_UNMINED_KEY` and `UnminedAnswer` in `apps/web/src/test/msw`). Recordings hold mined transactions only.
+ * `instantLocked` is what the node that answers first reports. `otherNodesLocked` is what a second node reports when
+ * the page asks one to confirm the lock (left out, it agrees). `unlockedReads` first answers say "no lock yet", so a
+ * spec can watch the lock arrive.
  */
 export async function answerAsUnmined(
   page: Page,
   txid: string,
-  opts: { instantLocked: boolean },
+  opts: { instantLocked: boolean; otherNodesLocked?: boolean; unlockedReads?: number },
 ): Promise<void> {
   await page.addInitScript(
     ([id, o]) => {

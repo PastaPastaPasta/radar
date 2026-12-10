@@ -3,21 +3,20 @@ import { useDecentralizedOnly } from '@/data/health'
 import { PageFrame, useNetwork } from '@/features/entity'
 import { isDevnet } from '@/lib/network'
 import { Empty, Section, Unavailable, useAfterIdle } from '@/ui'
-import { deferred } from '@/ui/deferred'
+import { deferred, QuietBoundary } from '@/ui/deferred'
 import type { ChartRangeSearch } from '@/lib/chart-range'
 import { ContractsCard, PollsCard, QuorumsCard } from './ChainFacts'
 import { EpochNow, useEpochClaim } from './EpochNow'
 import { RecentEpochs } from './Epochs'
-import { Leaderboards } from './Leaderboards'
 import { NewestBlocks, NewestTransitions } from './Newest'
 import { Proposers } from './Proposers'
 import { Pulse } from './Pulse'
 import { QuickEntry } from './QuickEntry'
 import { useInView } from './use-in-view'
-import { Validators } from './Validators'
 import { Vitals } from './Vitals'
 
 const PlatformCharts = deferred(() => import('./Charts').then((m) => m.PlatformCharts))
+const Leaderboards = deferred(() => import('./Leaderboards').then((m) => m.Leaderboards))
 
 export interface PlatformHomePageProps {
   range?: ChartRangeSearch
@@ -104,9 +103,12 @@ export function PlatformHomePage({
       {indexed ? (
         <Section id="history" layer="platform" title={t`History and leaders`}>
           <div className="rx-pile" ref={historyRef}>
-            <PlatformCharts range={range} active={historySeen} />
-            <Leaderboards rich={rich} active={historySeen} />
-            <Validators active={historySeen} />
+            <QuietBoundary>
+              <PlatformCharts range={range} active={historySeen} />
+            </QuietBoundary>
+            <QuietBoundary>
+              <Leaderboards rich={rich} active={historySeen} />
+            </QuietBoundary>
           </div>
         </Section>
       ) : null}

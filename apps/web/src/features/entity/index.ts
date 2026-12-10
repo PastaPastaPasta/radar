@@ -20,6 +20,7 @@ export {
   sectionOfPath,
 } from './site-map'
 export type { RailEntry, SiteGroup, SitePage, SiteSection } from './site-map'
+export { PAGE_KEYWORDS } from './site-keywords'
 export { PageGroupTabs } from './PageGroupTabs'
 export type { PageGroupTabsProps } from './PageGroupTabs'
 export { keepPreviousOnNetwork } from './keep-previous'

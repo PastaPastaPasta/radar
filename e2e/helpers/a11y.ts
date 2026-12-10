@@ -10,29 +10,6 @@ export interface AccessibleOptions {
 const BLOCKING = new Set(['serious', 'critical'])
 const ENTRANCE_LIMIT_MS = 3000
 
-interface AcceptedViolation {
-  rule: string
-  /** Selector path inside the vendored shell's shadow tree. */
-  target: string[]
-}
-
-/**
- * The vendored dashhq shell is byte-identical to its release and has these axe findings of its own.
- * Each entry skips one rule on one element of the bar; the rest of the bar, and every other
- * element on the page, is still audited.
- */
-const ACCEPTED_SHELL_VIOLATIONS: AcceptedViolation[] = [
-  { rule: 'aria-prohibited-attr', target: ['dashhq-bar', '#dh-sheet'] },
-  { rule: 'label-content-name-mismatch', target: ['dashhq-bar', '.switch'] },
-  { rule: 'target-size', target: ['dashhq-bar', 'a[aria-label="dashhq.org home"]'] },
-  { rule: 'target-size', target: ['dashhq-bar', '.product'] },
-]
-
-const isAccepted = (rule: string, target: unknown[]) =>
-  ACCEPTED_SHELL_VIOLATIONS.some(
-    (a) => a.rule === rule && JSON.stringify(a.target) === JSON.stringify(target.flat()),
-  )
-
 interface AuditedNode {
   target: unknown[]
   any: { id: string; data?: unknown; relatedNodes?: { target: unknown[] }[] }[]
@@ -43,15 +20,32 @@ interface AuditedNode {
  * bar leaves of it, and its spacing against the bar's links. That is a scroll position, not the
  * target: the same targets further down the page are audited in full.
  */
-const coveredByShellBar = (rule: string, node: AuditedNode, underBar: ReadonlySet<string>) =>
+const coveredByShellBar = (
+  rule: string,
+  node: AuditedNode,
+  underBar: ReadonlySet<string>,
+  inBar: ReadonlySet<string>,
+) =>
   rule === 'target-size' &&
   (underBar.has(JSON.stringify(node.target)) ||
     node.any.some(
       (check) =>
         (check.data as { messageKey?: string } | null)?.messageKey === 'partiallyObscured' &&
         !!check.relatedNodes?.length &&
-        check.relatedNodes.every((r) => r.target.flat()[0] === 'dashhq-bar'),
+        check.relatedNodes.every((r) => inBar.has(JSON.stringify(r.target))),
     ))
+
+/** Which of these targets are the shell bar's own controls. */
+async function targetsInShellBar(page: Page, targets: unknown[][]): Promise<Set<string>> {
+  const selectors = targets.filter((t) => t.length === 1 && typeof t[0] === 'string') as string[][]
+  if (selectors.length === 0) return new Set()
+  const inside = await page.evaluate(
+    (list) =>
+      list.filter(([selector]) => !!document.querySelector(selector!)?.closest('[data-shell-bar]')),
+    selectors,
+  )
+  return new Set(inside.map((t) => JSON.stringify(t)))
+}
 
 /**
  * The page's targets that sit part-way or wholly under the shell's sticky bar: a list that opens at a
@@ -64,7 +58,7 @@ async function targetsUnderShellBar(page: Page, targets: unknown[][]): Promise<S
   const selectors = targets.filter((t) => t.length === 1 && typeof t[0] === 'string') as string[][]
   if (selectors.length === 0) return new Set()
   const under = await page.evaluate((list) => {
-    const host = document.querySelector('dashhq-bar')
+    const host = document.querySelector('[data-shell-bar]')
     const bar = host?.getBoundingClientRect()
     if (!host || !bar || bar.height === 0) return []
     return list.filter(([selector]) => {
@@ -120,13 +114,19 @@ export async function expectAccessible(page: Page, options: AccessibleOptions = 
     page,
     violations.filter((v) => v.id === 'target-size').flatMap((v) => v.nodes.map((n) => n.target)),
   )
+  const inBar = await targetsInShellBar(
+    page,
+    violations
+      .filter((v) => v.id === 'target-size')
+      .flatMap((v) =>
+        v.nodes.flatMap((n) => n.any.flatMap((c) => (c.relatedNodes ?? []).map((r) => r.target))),
+      ),
+  )
   const blocking = violations
     .filter((v) => v.impact && BLOCKING.has(v.impact))
     .map((v) => ({
       ...v,
-      nodes: v.nodes.filter(
-        (n) => !isAccepted(v.id, n.target) && !coveredByShellBar(v.id, n, underBar),
-      ),
+      nodes: v.nodes.filter((n) => !coveredByShellBar(v.id, n, underBar, inBar)),
     }))
     .filter((v) => v.nodes.length > 0)
     .map((v) => ({

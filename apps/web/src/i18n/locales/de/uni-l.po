@@ -55,6 +55,7 @@ msgstr "{0} in Platform-Credits gesperrt"
 msgid "{0} of {1}"
 msgstr "{0} von {1}"
 
+#. placeholder {0}: sectionLabel(s)
 #. placeholder {0}: sectionLabel(section)
 msgid "{0} pages"
 msgstr "Seiten: {0}"
@@ -98,6 +99,12 @@ msgstr "{n} weitere Outputs"
 
 msgid "{name} (reason {reason})"
 msgstr "{name} (Grund {reason})"
+
+msgid "{name} is slow to answer"
+msgstr "{name} antwortet langsam"
+
+msgid "{name} isn't answering"
+msgstr "{name} antwortet nicht"
 
 msgid "{outCount, plural, one {# output} other {# outputs}}"
 msgstr "{outCount, plural, one {# Output} other {# Outputs}}"
@@ -383,8 +390,14 @@ msgstr "DAPI"
 msgid "DAPI is busy. Open this page to load them."
 msgstr "DAPI ist ausgelastet. Öffne diese Seite, um sie zu laden."
 
+msgid "Dark"
+msgstr "Dunkel"
+
 msgid "Dash Core relays a mix without a fee, so its inputs add up to exactly its outputs. Radar calls a transaction CoinJoin by that shape, the way Dash Core checks one: as many inputs as outputs, and every output a standard denomination paid to a plain address."
 msgstr "Dash Core leitet einen Mix ohne Gebühr weiter, daher ergeben seine Eingaben genau seine Ausgaben. Radar nennt eine Transaktion CoinJoin nach dieser Form, so wie Dash Core sie prüft: so viele Eingaben wie Ausgaben, und jede Ausgabe ist eine Standardstückelung an eine einfache Adresse."
+
+msgid "dashhq tools"
+msgstr "dashhq-Tools"
 
 msgid "data"
 msgstr "Daten"
@@ -418,6 +431,9 @@ msgstr "Decoder"
 
 msgid "Details"
 msgstr "Details"
+
+msgid "Dismiss"
+msgstr "Schließen"
 
 msgid "document"
 msgstr "Dokument"
@@ -639,6 +655,9 @@ msgstr "Zuletzt gesehen"
 msgid "Leading"
 msgstr "Führend"
 
+msgid "Light"
+msgstr "Hell"
+
 msgid "Link copied"
 msgstr "Link kopiert"
 
@@ -699,6 +718,9 @@ msgstr "Masternodes"
 msgid "masternodes locked its inputs; final from here"
 msgstr "Masternodes haben die Inputs gesperrt; ab hier final"
 
+msgid "Match device"
+msgstr "Wie das Gerät"
+
 msgid "Mempool"
 msgstr "Mempool"
 
@@ -738,6 +760,9 @@ msgstr "Namen"
 msgid "Names follow Dash Core’s definitions of the revocation reason codes."
 msgstr "Die Namen folgen den Definitionen von Dash Core für die Widerrufsgrund-Codes."
 
+msgid "Navigation"
+msgstr "Navigation"
+
 msgid "Needs an indexer: off in Decentralized only mode"
 msgstr "Braucht einen Indexer: im Modus „Nur dezentral“ aus"
 
@@ -749,6 +774,9 @@ msgstr "Netzwerk-Interna"
 
 msgid "Network pulse"
 msgstr "Netzwerk-Puls"
+
+msgid "Network: {network}"
+msgstr "Netzwerk: {network}"
 
 msgid "New operator key"
 msgstr "Neuer Operator-Schlüssel"
@@ -1084,6 +1112,9 @@ msgstr "Radar"
 msgid "Radar API"
 msgstr "Radar-API"
 
+msgid "Radar on GitHub"
+msgstr "Radar auf GitHub"
+
 msgid "Radar shows this payload type as raw data."
 msgstr "Radar zeigt diesen Payload-Typ als Rohdaten an."
 
@@ -1138,6 +1169,9 @@ msgstr "Angefordert bei Höhe"
 msgid "Result"
 msgstr "Ergebnis"
 
+msgid "Retry"
+msgstr "Erneut versuchen"
+
 msgid "Revision"
 msgstr "Revision"
 
@@ -1167,6 +1201,9 @@ msgstr "SDK-Referenz"
 
 msgid "Search"
 msgstr "Suche"
+
+msgid "Search blocks, transactions, masternodes, names…"
+msgstr "Blöcke, Transaktionen, Masternodes, Namen suchen …"
 
 msgid "Search DPNS names by prefix, or browse all of them alphabetically."
 msgstr "DPNS-Namen nach Präfix suchen oder alle alphabetisch durchblättern."
@@ -1254,6 +1291,9 @@ msgstr "Kleine Beträge werden mit einer Mindesthöhe gezeichnet."
 
 msgid "Some amounts could not be loaded."
 msgstr "Einige Beträge konnten nicht geladen werden."
+
+msgid "Some panels are waiting for it."
+msgstr "Einige Bereiche warten noch auf die Antwort."
 
 msgid "Special transaction payload"
 msgstr "Payload einer Spezialtransaktion"
@@ -1353,6 +1393,9 @@ msgstr "Die Transaktion, wie Radar sie aus ihren Rohbytes dekodiert und gegen ih
 
 msgid "The transaction is not in a block yet."
 msgstr "Die Transaktion ist noch nicht in einem Block."
+
+msgid "Theme"
+msgstr "Erscheinungsbild"
 
 msgid "There is no page at {pathname}"
 msgstr "Unter {pathname} gibt es keine Seite"
