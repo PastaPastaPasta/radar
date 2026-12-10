@@ -45,16 +45,9 @@ export function HeaderTip() {
   const lock = useQuery(coreQueries.chainLock(net))
   const height = tip.data?.data.height ?? status.data?.data.blocks
   const covers = height !== undefined && lock.data ? lock.data.data.height >= height : undefined
-  const claim = lock.data?.data.claim
-  const locked = covers === undefined ? undefined : covers && !claim
+  const locked = covers === undefined ? undefined : covers && !lock.data?.data.claim
   const lockWord =
-    covers === undefined
-      ? undefined
-      : locked
-        ? t`ChainLocked`
-        : covers
-          ? t`ChainLock reported by one node`
-          : t`Not ChainLocked yet`
+    locked === undefined ? undefined : locked ? t`ChainLocked` : t`Not ChainLocked yet`
   const degraded = view.state !== 'live' && (view.state !== 'connecting' || slowConnect)
   return (
     <div

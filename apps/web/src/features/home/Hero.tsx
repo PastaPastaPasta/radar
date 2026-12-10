@@ -98,12 +98,6 @@ function useCoreFigure() {
       <Icon name="cl" size="sm" />
       {t`ChainLocked`}
     </span>
-  ) : best?.claim ? (
-    <span data-claim="one-node">
-      {t`ChainLock at ${formatInt(best.height)}, reported by one node`}
-    </span>
-  ) : tipRow?.chainLockClaim ? (
-    <span data-claim="one-node">{t`ChainLock reported by one node`}</span>
   ) : null
   const source = tip.data
     ? pushed(stampOf(tip.data))

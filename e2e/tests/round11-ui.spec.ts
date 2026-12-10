@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import { answerAsUnmined } from '../helpers/fixtures'
 import { settled } from '../helpers/settled'
 import { expect as baseExpect, test } from '../helpers/test'
 
@@ -48,7 +49,6 @@ test.describe('section index on the phone block and transaction pages', () => {
     await expect(index.getByRole('link')).toHaveText([
       'Payload',
       'Value',
-      'Settlement',
       'Inputs and outputs',
       'Raw data',
     ])
@@ -60,20 +60,38 @@ test.describe('section index on the phone block and transaction pages', () => {
     )
     expect(box.y + box.height, 'before the first section').toBeLessThanOrEqual(firstSection.y + 1)
     expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width)
-    for (const id of ['payload', 'flow', 'settlement', 'io', 'raw']) {
+    for (const id of ['payload', 'flow', 'io', 'raw']) {
       await expect(page.locator(`#${id}`)).toHaveCount(1)
     }
+    await expect(page.locator('#settlement'), 'a ChainLocked transaction is settled').toHaveCount(0)
     expect(await index.evaluate((el) => getComputedStyle(el).position), 'not sticky').not.toBe(
       'sticky',
     )
     for (const [name, id] of [
       ['Value', 'flow'],
-      ['Settlement', 'settlement'],
       ['Inputs and outputs', 'io'],
       ['Raw data', 'raw'],
     ] as const) {
       await expectJumpClearsHeader(page, name, id, id !== 'raw')
     }
+  })
+
+  test('a transaction that is not settled yet lists Settlement and jumps to it @IN-05', async ({
+    page,
+  }) => {
+    test.skip(!onPhone(page), 'phone layout only')
+    await answerAsUnmined(page, TRANSFER, { instantLocked: false })
+    await page.goto(`/tx/${TRANSFER}`)
+    const index = page.getByRole('navigation', { name: 'On this page' })
+    await settled(page)
+    await expect(index.getByRole('link')).toHaveText([
+      'Value',
+      'Settlement',
+      'Inputs and outputs',
+      'Raw data',
+    ])
+    await expect(page.locator('#settlement [data-step]')).toHaveCount(4)
+    await expectJumpClearsHeader(page, 'Settlement', 'settlement')
   })
 
   test('a transaction without a payload has no Payload entry @IN-05', async ({ page }) => {
@@ -108,7 +126,7 @@ test.describe('section index on the phone block and transaction pages', () => {
     await settled(page)
     const sections = page.locator('.rx-sec')
     await expect(sections.first()).toBeVisible()
-    expect(await sections.count()).toBeGreaterThanOrEqual(4)
+    expect(await sections.count()).toBeGreaterThanOrEqual(3)
     expect(
       await sections.first().evaluate((el) => parseFloat(getComputedStyle(el).marginBottom)),
     ).toBeLessThanOrEqual(28)

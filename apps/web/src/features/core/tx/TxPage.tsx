@@ -45,7 +45,7 @@ import { insightSpendsOf } from './spend'
 import { IoTables } from './IoTables'
 import { PayloadRows, usePayloadInfo } from './Payload'
 import { txQueries } from './queries'
-import { Settlement } from './Settlement'
+import { Settlement, settlementToShow } from './Settlement'
 import { useFirstSeen } from './useFirstSeen'
 import { usePrevoutSteps } from './usePrevoutSteps'
 import {
@@ -184,6 +184,11 @@ function TxView({
   const hyFee = hy.data?.data?.fee ?? undefined
   const lockFacts = useMemo(() => ({ ...tx, confirmations }), [tx, confirmations])
   const instant = instantLockView(lockFacts)
+  // A transaction this page watched settle keeps its steps, so nothing is taken away under the reader.
+  const [watched, setWatched] = useState<string>()
+  const unsettled = settlementToShow(lockFacts, stamp.fallback === 'dapi-cold')
+  if (unsettled && watched !== tx.txid) setWatched(tx.txid)
+  const settling = unsettled || watched === tx.txid
   const instantChip =
     instant.state === 'corroborated'
       ? 'locked'
@@ -354,7 +359,7 @@ function TxView({
                 {instantChip ? (
                   <InstantSendBadge state={instantChip} source={instant.source} steady={!mined} />
                 ) : null}
-                <ChainLockBadge locked={tx.isChainLocked === true} claim={tx.chainLockClaim} />
+                <ChainLockBadge locked={tx.isChainLocked === true} />
                 {confirmations === undefined || !mined ? null : (
                   <span>
                     {plural(confirmations, { one: '# confirmation', other: '# confirmations' })}
@@ -409,7 +414,13 @@ function TxView({
             }
             note={
               mined && tx.time ? (
-                <Time ms={tx.time} mode="absolute" />
+                <>
+                  <Time ms={tx.time} mode="absolute" />
+                  {' · '}
+                  <Link to="/block/$id" params={{ id: tx.blockHash ?? String(tx.height) }}>
+                    {t`block ${formatInt(tx.height ?? 0)}`}
+                  </Link>
+                </>
               ) : mined ? undefined : firstSeen ? (
                 <>
                   {t`First seen`} <Time ms={firstSeen.at} mode="absolute" />
@@ -428,7 +439,7 @@ function TxView({
           sections={[
             ...(info && payload ? [{ id: 'payload', label: t`Payload` }] : []),
             { id: 'flow', label: t`Value` },
-            { id: 'settlement', label: t`Settlement` },
+            ...(settling ? [{ id: 'settlement', label: t`Settlement` }] : []),
             { id: 'io', label: t`Inputs and outputs` },
             { id: 'raw', label: t`Raw data` },
           ]}
@@ -473,16 +484,18 @@ function TxView({
           </Card>
         </Section>
 
-        <Section
-          id="settlement"
-          title={t`How it settled`}
-          description={mined ? undefined : t`Waiting to be mined.`}
-          source={[stamp, ...(firstSeen ? [firstSeen.stamp] : [])]}
-        >
-          <Card layer="core">
-            <Settlement tx={lockFacts} coinbase={coinbase} firstSeen={firstSeen} />
-          </Card>
-        </Section>
+        {settling ? (
+          <Section
+            id="settlement"
+            title={t`Settlement`}
+            description={mined ? undefined : t`Waiting to be mined.`}
+            source={[stamp, ...(firstSeen ? [firstSeen.stamp] : [])]}
+          >
+            <Card layer="core">
+              <Settlement tx={lockFacts} coinbase={coinbase} firstSeen={firstSeen} />
+            </Card>
+          </Section>
+        ) : null}
 
         <Section
           id="io"

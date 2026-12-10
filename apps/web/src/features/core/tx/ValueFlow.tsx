@@ -1,10 +1,33 @@
 import { useLingui } from '@lingui/react/macro'
-import { useMemo, useState } from 'react'
+import { Link } from '@tanstack/react-router'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Entity } from '@/features/entity'
 import { formatInt } from '@/lib/format'
 import { formatAmountText } from '@/lib/units'
 import { Amount, useUnits } from '@/ui'
 import { FLOW, layoutFlow, limitNodes, shortAddress, type FlowNode } from './tx-info'
+
+/** A node's label in the drawing, linked to its address when it has one. */
+function linked(node: FlowNode, label: ReactNode) {
+  return node.address ? (
+    <Link to="/address/$address" params={{ address: node.address }}>
+      {label}
+    </Link>
+  ) : (
+    label
+  )
+}
+
+/** The same label in the table: the output's number, then its address as a link. */
+function linkedRow(node: FlowNode) {
+  if (!node.address) return node.label
+  return (
+    <>
+      {node.label.split(' ')[0]}{' '}
+      <Entity kind="address" id={node.address} label={shortAddress(node.address)} />
+    </>
+  )
+}
 
 const swatch = (kind: FlowNode['kind']) =>
   kind === 'fee' ? 'var(--dh-warn)' : kind === 'change' ? 'var(--dh-line-2)' : 'var(--rx-core)'
@@ -38,7 +61,7 @@ export function ValueFlow({
         <svg
           className="rx-flow"
           viewBox={`0 0 ${FLOW.width} ${height}`}
-          role="img"
+          role="group"
           aria-label={caption}
         >
           {layout.ribbons.map((r, i) => (
@@ -54,9 +77,12 @@ export function ValueFlow({
               <text className="v" x={n.x - 18} y={n.y + n.h / 2 - 3} textAnchor="end">
                 {text(n.value)}
               </text>
-              <text className="m" x={n.x - 18} y={n.y + n.h / 2 + 13} textAnchor="end">
-                {n.label}
-              </text>
+              {linked(
+                n,
+                <text className="m" x={n.x - 18} y={n.y + n.h / 2 + 13} textAnchor="end">
+                  {n.label}
+                </text>,
+              )}
             </g>
           ))}
           {layout.right.map((n) => (
@@ -72,14 +98,17 @@ export function ValueFlow({
               <text className="v" x={n.x + 18} y={n.y + n.h / 2 - 3}>
                 {n.kind === 'fee' ? t`${formatInt(n.value)} duffs` : text(n.value)}
               </text>
-              <text className="m" x={n.x + 18} y={n.y + n.h / 2 + 13}>
-                {n.kind === 'fee' ? t`Fee` : n.label}
-                {n.kind === 'change' ? (
-                  <tspan className="c" dx={8}>
-                    {t`· change`}
-                  </tspan>
-                ) : null}
-              </text>
+              {linked(
+                n,
+                <text className="m" x={n.x + 18} y={n.y + n.h / 2 + 13}>
+                  {n.kind === 'fee' ? t`Fee` : n.label}
+                  {n.kind === 'change' ? (
+                    <tspan className="c" dx={8}>
+                      {t`· change`}
+                    </tspan>
+                  ) : null}
+                </text>,
+              )}
             </g>
           ))}
         </svg>
@@ -107,12 +136,13 @@ export function ValueFlow({
           {outs.map((n) => (
             <li key={n.key}>
               <span className="rx-sw" style={{ ['--c' as string]: swatch(n.kind) }} />
-              {n.kind === 'out' && n.address ? (
-                <Entity kind="address" id={n.address} label={shortAddress(n.address)} />
-              ) : (
+              {n.address ? (
                 <span>
-                  {n.kind === 'fee' ? t`Fee` : n.kind === 'change' ? t`Change to sender` : n.label}
+                  <Entity kind="address" id={n.address} label={shortAddress(n.address)} />
+                  {n.kind === 'change' ? ` · ${t`change`}` : null}
                 </span>
+              ) : (
+                <span>{n.kind === 'fee' ? t`Fee` : n.label}</span>
               )}
               <b>{n.kind === 'fee' ? t`${formatInt(n.value)} duffs` : text(n.value)}</b>
             </li>
@@ -144,11 +174,8 @@ export function ValueFlow({
               {outs.map((n) => (
                 <tr key={n.key}>
                   <td>
-                    {n.kind === 'fee'
-                      ? t`Fee`
-                      : n.kind === 'change'
-                        ? `${n.label} · ${t`change`}`
-                        : n.label}
+                    {n.kind === 'fee' ? t`Fee` : linkedRow(n)}
+                    {n.kind === 'change' ? ` · ${t`change`}` : null}
                   </td>
                   <td className="r">{text(n.value)}</td>
                 </tr>

@@ -53,7 +53,6 @@ export function BlockHoverCard({ id }: { id: string }) {
             value: (
               <ChainLockBadge
                 locked={block.chainLocked}
-                claim={block.chainLockClaim}
                 unlockedLabel={t`Not ChainLocked yet`}
                 size="sm"
               />
