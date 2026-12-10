@@ -28,8 +28,8 @@ export function retryable(error: unknown): boolean {
 /**
  * How long to wait before a retry: what the source asked for (Retry-After), else 1 s then 2 s, or 4 s then 8 s after
  * a failure that says the source is under load (a timeout, a rate limit, an error that took seconds to come), since a
- * quick retry adds to that load. Each wait is spread by a quarter either way, so reads that failed together do not
- * come back together.
+ * quick retry adds to that load. A rate limit gets a third retry, 16 s on. Each wait is spread by a quarter either
+ * way, so reads that failed together do not come back together.
  */
 export function retryDelay(attempt: number, error: unknown, random = Math.random): number {
   const e = isSourceError(error) ? error : undefined

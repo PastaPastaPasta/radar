@@ -404,7 +404,6 @@ test.describe('State transition', () => {
 test.describe('Result of a state transition from a node', () => {
   test('shows that a transition executed @NX-60', async ({ page }) => {
     await page.goto(`/platform/tx/${PTX}`)
-    // A result that only repeats the index is said once, in the header; either way a final result is not asked for again.
     await expect(page.getByText(/A node confirms it|Executed/).first()).toBeVisible()
     await expect(page.getByRole('button', { name: 'Check again' })).toHaveCount(0)
   })

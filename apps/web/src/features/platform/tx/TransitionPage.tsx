@@ -198,8 +198,10 @@ function TransitionView({ hash }: { hash: string }) {
               </p>
             </Card>
           )}
-          {tx?.type === 'IDENTITY_CREDIT_WITHDRAWAL' && tx.owner?.identifier ? (
-            <WithdrawalOnCore owner={tx.owner.identifier} at={tx.timestamp} />
+          {tx?.type === 'IDENTITY_CREDIT_WITHDRAWAL' &&
+          tx.owner?.identifier &&
+          statusOf(tx) === 'success' ? (
+            <WithdrawalOnCore owner={tx.owner.identifier} at={tx.timestamp} amount={tx.amount} />
           ) : null}
           <LiveResult hash={hash} indexed={statusOf(tx)} />
           {tx && stamp ? (

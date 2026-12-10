@@ -9,20 +9,21 @@ import { formatInt } from '@/lib/format'
 import { systemContract } from '@/lib/well-known'
 import { Badge, Card, KeyValue } from '@/ui'
 import { scriptAddressOf } from './decoded'
+import {
+  BLOCKS_SEARCHED,
+  BROADCAST,
+  COMPLETE,
+  EXPIRED,
+  POOLED,
+  QUEUED,
+  STATUSES,
+  findAssetUnlock,
+  num,
+  pickWithdrawal,
+} from './withdrawal'
 
-/** Drive's withdrawal statuses, the likeliest first: a withdrawal Core has paid is COMPLETE. */
-const COMPLETE = 3
-const BROADCAST = 2
-const POOLED = 1
-const QUEUED = 0
-const EXPIRED = 4
-const STATUSES = [COMPLETE, BROADCAST, POOLED, QUEUED, EXPIRED]
-
-/** Core mines a signed withdrawal within a few blocks, and refuses it after 48: the search stops well inside that. */
-const BLOCKS_SEARCHED = 12
-
-const num = (v: unknown): number | undefined =>
-  typeof v === 'bigint' || typeof v === 'number' ? Number(v) : undefined
+/** More withdrawals than one identity gets into one block. */
+const SAME_BLOCK = 10
 
 function base64Of(v: unknown): string | undefined {
   if (typeof v === 'string') return v
@@ -33,38 +34,52 @@ function base64Of(v: unknown): string | undefined {
 /**
  * Where a credit withdrawal went on Core. The transition makes a document in the Withdrawals contract at its block's
  * time; that document carries the withdrawal's index and the Core height it was signed at, and the Core transaction
- * that pays it (an asset unlock with the same index) is in one of the next blocks.
+ * that pays it (an asset unlock with the same index) is in one of the blocks after that height.
  */
-export function WithdrawalOnCore({ owner, at }: { owner: string; at: number }) {
+export function WithdrawalOnCore({
+  owner,
+  at,
+  amount,
+}: {
+  owner: string
+  at: number
+  amount: unknown
+}) {
   const { t } = useLingui()
   const net = useNetwork()
   const client = useQueryClient()
   const contractId = systemContract('withdrawals').id
 
   const found = useQuery({
-    queryKey: viewKeys(net, 'ptx-withdrawal', { owner, at }),
+    queryKey: viewKeys(net, 'ptx-withdrawal', { owner, at, amount: String(amount) }),
     queryFn: async () => {
-      for (const status of STATUSES) {
-        const read = await client.fetchQuery(
-          sdkQueries['documents.query'](net, {
-            contractId,
-            type: 'withdrawal',
-            where: [
-              ['$ownerId', '==', owner],
-              ['status', '==', status],
-              ['$createdAt', '==', at],
-            ],
-            orderBy: [
-              ['status', 'asc'],
-              ['$createdAt', 'asc'],
-            ],
-            limit: 1,
-          }),
-        )
-        const document = read.data[0]
-        if (document) return { document, status, stamp: stampOf(read) }
-      }
-      return null
+      const reads = await Promise.all(
+        STATUSES.map((status) =>
+          client.fetchQuery(
+            sdkQueries['documents.query'](net, {
+              contractId,
+              type: 'withdrawal',
+              where: [
+                ['$ownerId', '==', owner],
+                ['status', '==', status],
+                ['$createdAt', '==', at],
+              ],
+              orderBy: [
+                ['status', 'asc'],
+                ['$createdAt', 'asc'],
+              ],
+              limit: SAME_BLOCK,
+            }),
+          ),
+        ),
+      )
+      const picked = pickWithdrawal(
+        reads.flatMap((read, i) =>
+          read.data.map((document) => ({ document, status: STATUSES[i]!, stamp: stampOf(read) })),
+        ),
+        amount,
+      )
+      return picked ?? null
     },
     staleTime: 30_000,
     retry: 1,
@@ -80,26 +95,20 @@ export function WithdrawalOnCore({ owner, at }: { owner: string; at: number }) {
   const paid = useQuery({
     queryKey: viewKeys(net, 'ptx-withdrawal-core', { index, signed }),
     enabled: sent && index !== undefined && signed !== undefined,
-    queryFn: async () => {
-      if (index === undefined || signed === undefined) return null
-      for (let height = signed; height <= signed + BLOCKS_SEARCHED; height++) {
-        let block
-        try {
-          block = await client.fetchQuery(coreQueries.block(net, { height }))
-        } catch {
-          return null
-        }
-        if (!block.data) return null
-        const tx = block.data.txs.find(
-          (x) => x.payload?.kind === 'assetUnlockTx' && num(x.payload.index) === index,
-        )
-        if (tx) return { txid: tx.txid, height, stamp: stampOf(block) }
-      }
-      return null
-    },
-    staleTime: (query) => (query.state.data ? Infinity : 30_000),
-    retry: 1,
+    queryFn: ({ signal }) =>
+      findAssetUnlock(
+        async (height) => {
+          signal.throwIfAborted()
+          const block = await client.fetchQuery(coreQueries.block(net, { height }))
+          return block.data ? { txs: block.data.txs, stamp: stampOf(block) } : null
+        },
+        index ?? 0,
+        signed ?? 0,
+      ),
+    staleTime: (query) => (query.state.data?.kind === 'found' ? Infinity : 30_000),
+    retry: false,
   })
+  const onCore = paid.data?.kind === 'found' ? paid.data : undefined
 
   if (found.isSuccess && !document) return null
 
@@ -113,53 +122,56 @@ export function WithdrawalOnCore({ owner, at }: { owner: string; at: number }) {
     ) : status === QUEUED ? (
       <Badge>{t({ message: 'Queued', context: 'withdrawal status' })}</Badge>
     ) : status === EXPIRED ? (
-      <Badge tone="danger">{t`Expired (refunded)`}</Badge>
+      <Badge tone="warning">{t`Expired`}</Badge>
     ) : (
       '…'
     )
   const coreTx = !sent ? (
     status === EXPIRED ? (
-      t`None: Core never mined it, and the credits went back to the identity.`
+      t`None yet: Core did not mine it in time, and Platform signs it again.`
     ) : status === undefined ? (
       '…'
     ) : (
       t`Not sent to Core yet`
     )
-  ) : paid.data ? (
-    <Entity kind="tx" id={paid.data.txid} />
-  ) : paid.isPending ? (
+  ) : onCore ? (
+    <Entity kind="tx" id={onCore.txid} />
+  ) : paid.isLoading ? (
     t`Looking for it on Core…`
-  ) : signed === undefined ? (
+  ) : signed === undefined || !paid.data ? (
     '—'
+  ) : paid.data.kind === 'tip' ? (
+    t`Not mined yet`
   ) : (
     t`Not found in the ${formatInt(BLOCKS_SEARCHED)} Core blocks after block ${formatInt(signed)}, where it was signed.`
   )
+  const failed = found.isError ? found : paid.isError ? paid : undefined
 
   return (
-    <div data-withdrawal-on-core={paid.data ? 'found' : (status ?? 'pending')}>
+    <div data-withdrawal-on-core={onCore ? 'found' : (status ?? 'pending')}>
       <Card
         layer="core"
         title={t`On Core`}
         subtitle={t`The Core transaction that pays this withdrawal out.`}
-        source={[found.data?.stamp, paid.data?.stamp].filter((x) => x !== undefined)}
-        state={found.isError ? 'error' : 'ready'}
-        error={found.error}
-        onRetry={() => void found.refetch()}
+        source={[found.data?.stamp, onCore?.stamp].filter((x) => x !== undefined)}
+        state={failed ? 'error' : 'ready'}
+        error={failed?.error}
+        onRetry={() => void failed?.refetch()}
       >
         <KeyValue
           columns={2}
           items={[
             { label: t`Core transaction`, value: coreTx },
             { label: t`Withdrawal`, value: statusBadge },
-            ...(paid.data
+            ...(onCore
               ? [
                   {
                     label: t`Core block`,
                     value: (
                       <Entity
                         kind="block"
-                        id={String(paid.data.height)}
-                        label={formatInt(paid.data.height)}
+                        id={String(onCore.height)}
+                        label={formatInt(onCore.height)}
                       />
                     ),
                   },
