@@ -21,8 +21,6 @@ export interface BatchEnv {
   RADAR?: Fetcher
   /** `off` leaves Platform Explorer out of `/x/batch`: its reads answer `not_batched` and go out on their own. */
   BATCH_PE?: string
-  /** Wait before retrying a rate-limited Platform Explorer batch read (ms); tests lower it. */
-  PE_RATE_LIMIT_RETRY_MS?: string
 }
 
 const PROTX = '[0-9a-fA-F]{64}'
@@ -63,67 +61,22 @@ const MAX_QUERY = 2_000
 /** Each line goes out when its read is done, so a read may take nearly as long as the page waits for it alone (10 s). */
 const SOURCES_READ_TIMEOUT_MS = 9_000
 /**
- * Platform Explorer rate-limits burst concurrency per IP (~10–12 requests) with HTTP 500 `{"error":"rate limited"}`.
- * Pacing PE reads per network inside a batch keeps a 15-read `/platform` burst well below that ceiling while still
- * finishing in ~2–3 s, and lets other sources (Hyphen, Radar) run unthrottled.
- */
-export const PE_BATCH_CONCURRENCY = 3
-const DEFAULT_PE_RETRY_MS = 1_200
-const MAX_PE_RETRY_MS = 3_000
-const MIN_RETRY_HEADROOM_MS = 1_500
-/**
  * Aggregate/list Platform Explorer reads that already have a 5-minute client staleTime and 5-minute aligned windows.
  * Caching their 2xx replies at Cloudflare's edge for 60 s shields PE's upstream DAPI rate-limit budget (150/min)
  * from repeat `/platform` loads and concurrent monitors, while live tip/detail endpoints remain uncached.
  */
-const PE_AGGREGATE_TTL_SECONDS = 60
+export const PE_AGGREGATE_TTL_SECONDS = 60
 const PE_CACHEABLE_PATH =
   /^(?:validators|identities\/active|dataContracts\/active|tokens\/rating|transactions\/(?:history|statistic|shield\/history|unshield\/history)|identities\/history|blocks\/avgBlockTime\/history)$/
+
+/** Edge cache TTL in seconds for a Platform Explorer path (without network prefix or query), or 0 to skip caching. */
+export function peCacheTtl(pePath: string): number {
+  return PE_CACHEABLE_PATH.test(pePath) ? PE_AGGREGATE_TTL_SECONDS : 0
+}
 
 const refuse = (status: number, error: string): BatchEntry => ({ status, body: { error } })
 /** A read this batch does not carry; the page sends it on its own (`sharedGet`). */
 const notBatched = (): BatchEntry => refuse(400, 'not_batched')
-
-function limiter(max: number) {
-  let active = 0
-  const queue: (() => void)[] = []
-  return async <T>(run: () => Promise<T>): Promise<T> => {
-    if (active >= max) await new Promise<void>((r) => queue.push(r))
-    active++
-    try {
-      return await run()
-    } finally {
-      active--
-      queue.shift()?.()
-    }
-  }
-}
-
-function isRateLimitedEntry(entry: BatchEntry): boolean {
-  if (entry.status === 429) return true
-  if (entry.status < 500 || !entry.body || typeof entry.body !== 'object') return false
-  const body = entry.body as { error?: unknown; message?: unknown }
-  const msg =
-    typeof body.error === 'string'
-      ? body.error
-      : typeof body.message === 'string'
-        ? body.message
-        : ''
-  return /rate[\s-]*limit/i.test(msg)
-}
-
-function peRetryDelayMs(entry: BatchEntry, fallbackMs: number): number {
-  const h = entry.headers?.['retry-after']
-  if (h) {
-    const secs = Number(h)
-    if (Number.isFinite(secs)) return Math.min(MAX_PE_RETRY_MS, Math.max(0, secs * 1000))
-    const at = Date.parse(h)
-    if (!Number.isNaN(at)) return Math.min(MAX_PE_RETRY_MS, Math.max(0, at - Date.now()))
-  }
-  return fallbackMs
-}
-
-const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
 function split(path: string): { segments: string[]; search: string } | null {
   const [pathname = '', search = ''] = path.split(/\?(.*)/s, 2)
@@ -139,7 +92,6 @@ async function upstream(
   url: string,
   accept: Headers,
   via?: Fetcher,
-  timeoutMs = SOURCES_READ_TIMEOUT_MS,
   cacheTtlSeconds = 0,
 ): Promise<BatchEntry> {
   const headers = new Headers({ 'user-agent': UPSTREAM_USER_AGENT })
@@ -147,7 +99,7 @@ async function upstream(
   const init: RequestInit = {
     headers,
     redirect: 'manual',
-    signal: AbortSignal.timeout(timeoutMs),
+    signal: AbortSignal.timeout(SOURCES_READ_TIMEOUT_MS),
     ...(cacheTtlSeconds > 0
       ? {
           cf: {
@@ -175,47 +127,11 @@ async function upstream(
   return batchEntry(res)
 }
 
-async function readPe(
-  url: string,
-  accept: Headers,
-  gate: ReturnType<typeof limiter>,
-  deadline: number,
-  retryFallbackMs: number,
-  cacheTtlSeconds: number,
-): Promise<BatchEntry> {
-  const attempt = () => {
-    const remaining = deadline - Date.now()
-    if (remaining <= 0) return Promise.resolve(refuse(502, 'upstream_unavailable'))
-    return upstream(
-      url,
-      accept,
-      undefined,
-      Math.max(1_000, Math.min(SOURCES_READ_TIMEOUT_MS, remaining)),
-      cacheTtlSeconds,
-    )
-  }
-  const first = await gate(attempt)
-  if (!isRateLimitedEntry(first)) return first
-  const waitMs = peRetryDelayMs(first, retryFallbackMs)
-  if (Date.now() + waitMs + MIN_RETRY_HEADROOM_MS > deadline) return first
-  if (waitMs > 0) await sleep(waitMs)
-  if (deadline - Date.now() < 1_000) return first
-  return gate(attempt)
-}
-
 /**
  * One read of a cross-source batch: `hy/<net>/<path>` (the Hyphen pass-through), `radar/<path>` (under Radar's
  * `/api/v1/`) or `pe/<net>/<path>` (Platform Explorer), each limited to the reads the app makes.
  */
-function readOne(
-  env: BatchEnv,
-  origin: URL,
-  read: string,
-  accept: Headers,
-  peGate: (net: string) => ReturnType<typeof limiter>,
-  deadline: number,
-  peRetryMs: number,
-): Promise<BatchEntry> {
+function readOne(env: BatchEnv, origin: URL, read: string, accept: Headers): Promise<BatchEntry> {
   const [source, ...rest] = read.split('/')
   const path = rest.join('/')
   if (source === 'hy') {
@@ -236,14 +152,11 @@ function readOne(
     PE_ROOTS.has(root)
   ) {
     const pePath = parts.segments.slice(1).join('/')
-    const ttl = PE_CACHEABLE_PATH.test(pePath) ? PE_AGGREGATE_TTL_SECONDS : 0
-    return readPe(
+    return upstream(
       `${PE_API[net]}/${path.slice(net.length + 1)}`,
       accept,
-      peGate(net),
-      deadline,
-      peRetryMs,
-      ttl,
+      undefined,
+      peCacheTtl(pePath),
     )
   }
   return Promise.resolve(notBatched())
@@ -252,9 +165,10 @@ function readOne(
 /**
  * Up to 16 reads from Hyphen, Radar and Platform Explorer in one request (`?r=<read>&r=<read>…`). The answer is
  * NDJSON, one `{ i, status, body, headers }` line per read as soon as that read is done, so a slow source holds up
- * only its own reads, and each read keeps its own status and 6 s limit: a source that is down answers only its own
- * reads with an error. A read the batch does not carry (another source, a path its client never asks for) answers
- * `not_batched` and goes out on its own. A page's first reads cost the zone's rate limit one request.
+ * only its own reads, and each read keeps its own status and timeout (6 s for Hyphen, 9 s for Radar/PE): a source
+ * that is down answers only its own reads with an error. A read the batch does not carry (another source, a path its
+ * client never asks for) answers `not_batched` and goes out on its own. A page's first reads cost the zone's rate
+ * limit one request.
  */
 export function handleSourcesBatch(request: Request, url: URL, env: BatchEnv): Response {
   if (request.method !== 'GET') {
@@ -270,22 +184,10 @@ export function handleSourcesBatch(request: Request, url: URL, env: BatchEnv): R
   const writer = writable.getWriter()
   const encoder = new TextEncoder()
   const once = new Map<string, Promise<BatchEntry>>()
-  const peGates = new Map<string, ReturnType<typeof limiter>>()
-  const peGate = (net: string) => {
-    let gate = peGates.get(net)
-    if (!gate) peGates.set(net, (gate = limiter(PE_BATCH_CONCURRENCY)))
-    return gate
-  }
-  const deadline = Date.now() + SOURCES_READ_TIMEOUT_MS
-  const parsedRetry = Number(env.PE_RATE_LIMIT_RETRY_MS)
-  const peRetryMs =
-    env.PE_RATE_LIMIT_RETRY_MS !== undefined && Number.isFinite(parsedRetry) && parsedRetry >= 0
-      ? Math.min(MAX_PE_RETRY_MS, parsedRetry)
-      : DEFAULT_PE_RETRY_MS
   const done = reads.map((read, i) => {
     let entry = once.get(read)
     if (!entry) {
-      entry = readOne(env, url, read, accept, peGate, deadline, peRetryMs).catch((e: unknown) => {
+      entry = readOne(env, url, read, accept).catch((e: unknown) => {
         console.error('batch read failed', read, e)
         return refuse(502, 'upstream_unavailable')
       })

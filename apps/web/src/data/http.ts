@@ -301,7 +301,7 @@ async function readSourced<S extends z.ZodType, N extends 'throw' | 'null' = 'th
       }
       const detail = await errorDetail(res, controller.signal)
       // Platform Explorer signals rate limiting with HTTP 500 `{"error":"rate limited"}` rather than 429.
-      if (res.status >= 500 && /rate[\s-]*limit/i.test(detail)) {
+      if (res.status >= 500 && /\brate[\s-]+limit/i.test(detail)) {
         throw fail({
           kind: 'rate-limited',
           status: res.status,

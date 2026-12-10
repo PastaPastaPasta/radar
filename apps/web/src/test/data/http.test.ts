@@ -87,6 +87,16 @@ describe('fetchSourced', () => {
     expect(healthRegistry.get('mainnet', 'pe').lastError).toMatchObject({ kind: 'rate-limited' })
   })
 
+  it('does not misclassify unrelated 5xx messages containing "limit" as rate-limited', async () => {
+    server.use(
+      http.get(URL_, () =>
+        HttpResponse.json({ error: 'corporate limit exceeded' }, { status: 500 }),
+      ),
+    )
+    const e = await failure(call())
+    expect(e).toMatchObject({ kind: 'http', status: 500 })
+  })
+
   it('maps 5xx to http with the server message and records the failure', async () => {
     server.use(
       http.get(URL_, () =>
