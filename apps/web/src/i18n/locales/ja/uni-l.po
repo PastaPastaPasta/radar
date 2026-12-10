@@ -200,6 +200,7 @@ msgstr "ブロック"
 msgid "Block"
 msgstr "ブロック"
 
+#. placeholder {0}: formatInt(tx.height ?? 0)
 #. placeholder {0}: formatInt(tx.height)
 msgid "block {0}"
 msgstr "ブロック {0}"
@@ -237,9 +238,6 @@ msgstr "チェーンの状態"
 msgid "ChainLock"
 msgstr "ChainLock"
 
-msgid "ChainLock reported by one node"
-msgstr "1つのノードが報告した ChainLock"
-
 msgid "ChainLock signature"
 msgstr "ChainLock の署名"
 
@@ -255,9 +253,6 @@ msgstr "おつり"
 msgid "Change of keys"
 msgstr "鍵の変更"
 
-msgid "Change to sender"
-msgstr "送信者へのおつり"
-
 msgid "Changes"
 msgstr "変更"
 
@@ -266,6 +261,9 @@ msgstr "チャート"
 
 msgid "Check a signed message against a Core address, in your browser."
 msgstr "署名済みメッセージを Core アドレスに対してブラウザ内で検証します。"
+
+msgid "checking the lock with a second source"
+msgstr "2 つ目のソースでロックを確認中"
 
 msgid "Close"
 msgstr "閉じる"
@@ -558,9 +556,6 @@ msgstr "表を隠す"
 msgid "Home"
 msgstr "ホーム"
 
-msgid "How it settled"
-msgstr "決着の内容"
-
 msgid "Hyphen"
 msgstr "Hyphen"
 
@@ -627,9 +622,6 @@ msgstr "Insight"
 
 msgid "InstantSend"
 msgstr "InstantSend"
-
-msgid "InstantSend lock"
-msgstr "InstantSend ロック"
 
 msgid "InstantSend locked"
 msgstr "InstantSend ロック済み"
@@ -723,9 +715,6 @@ msgstr "デバイスに合わせる"
 
 msgid "Mempool"
 msgstr "メモリプール"
-
-msgid "Mempool arrival times aren’t kept once a transaction is mined."
-msgstr "トランザクションがマイニングされると、メモリプールへの到着時刻は保持されません。"
 
 msgid "Mined"
 msgstr "マイニング済み"
@@ -1156,12 +1145,6 @@ msgstr "通常のマスターノード"
 
 msgid "Removed from saved"
 msgstr "保存済みから削除しました"
-
-msgid "reported by one node; no second source has confirmed it"
-msgstr "1つのノードが報告。2つ目のソースによる確認はありません"
-
-msgid "reported by one node; waiting for a second source to agree"
-msgstr "1つのノードが報告。2つ目のソースの一致を待っています"
 
 msgid "Requested at height"
 msgstr "リクエスト時の高さ"

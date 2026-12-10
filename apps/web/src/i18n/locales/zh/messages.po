@@ -458,9 +458,6 @@ msgstr "链大小"
 msgid "Chain state"
 msgstr "链状态"
 
-msgid "ChainLock reported by one node"
-msgstr "由一个节点报告的 ChainLock"
-
 msgid "ChainLocked"
 msgstr "ChainLocked"
 
@@ -478,6 +475,9 @@ msgstr "检查中"
 
 msgid "Checking every 30 s"
 msgstr "每 30 秒检查一次"
+
+msgid "checking the lock with a second source"
+msgstr "正在通过第二个来源核实锁定"
 
 msgid "Choose a picture with a QR code"
 msgstr "选择含二维码的图片"
@@ -963,9 +963,6 @@ msgstr "Insight 的 {name} 索引也落后了:{lag}。"
 msgid "InstantSend"
 msgstr "InstantSend"
 
-msgid "InstantSend lock"
-msgstr "InstantSend 锁"
-
 msgid "InstantSend locked"
 msgstr "已被 InstantSend 锁定"
 
@@ -1407,9 +1404,6 @@ msgstr "普通主节点"
 msgid "Remove filter {0}"
 msgstr "移除筛选条件 {0}"
 
-msgid "reported by one node; no second source has confirmed it"
-msgstr "由一个节点报告；尚无第二个来源确认"
-
 msgid "Requested"
 msgstr "已请求"
 
@@ -1842,6 +1836,10 @@ msgstr "交易"
 
 msgid "Transaction velocity"
 msgstr "交易速率"
+
+#. placeholder {0}: formatInt(HISTORY.blocks)
+msgid "Transaction velocity and metrics history cover the last {0} blocks."
+msgstr "交易速度和指标历史涵盖最近 {0} 个区块。"
 
 msgid "Transactions"
 msgstr "交易"

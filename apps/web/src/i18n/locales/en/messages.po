@@ -458,9 +458,6 @@ msgstr "Chain size"
 msgid "Chain state"
 msgstr "Chain state"
 
-msgid "ChainLock reported by one node"
-msgstr "ChainLock reported by one node"
-
 msgid "ChainLocked"
 msgstr "ChainLocked"
 
@@ -478,6 +475,9 @@ msgstr "Checking"
 
 msgid "Checking every 30 s"
 msgstr "Checking every 30 s"
+
+msgid "checking the lock with a second source"
+msgstr "checking the lock with a second source"
 
 msgid "Choose a picture with a QR code"
 msgstr "Choose a picture with a QR code"
@@ -963,9 +963,6 @@ msgstr "Insight’s {name} index is behind too: {lag}."
 msgid "InstantSend"
 msgstr "InstantSend"
 
-msgid "InstantSend lock"
-msgstr "InstantSend lock"
-
 msgid "InstantSend locked"
 msgstr "InstantSend locked"
 
@@ -1407,9 +1404,6 @@ msgstr "Regular masternodes"
 msgid "Remove filter {0}"
 msgstr "Remove filter {0}"
 
-msgid "reported by one node; no second source has confirmed it"
-msgstr "reported by one node; no second source has confirmed it"
-
 msgid "Requested"
 msgstr "Requested"
 
@@ -1842,6 +1836,10 @@ msgstr "Transaction"
 
 msgid "Transaction velocity"
 msgstr "Transaction velocity"
+
+#. placeholder {0}: formatInt(HISTORY.blocks)
+msgid "Transaction velocity and metrics history cover the last {0} blocks."
+msgstr "Transaction velocity and metrics history cover the last {0} blocks."
 
 msgid "Transactions"
 msgstr "Transactions"

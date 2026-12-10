@@ -200,6 +200,7 @@ msgstr "блок"
 msgid "Block"
 msgstr "Блок"
 
+#. placeholder {0}: formatInt(tx.height ?? 0)
 #. placeholder {0}: formatInt(tx.height)
 msgid "block {0}"
 msgstr "блок {0}"
@@ -237,9 +238,6 @@ msgstr "Стан ланцюга"
 msgid "ChainLock"
 msgstr "ChainLock"
 
-msgid "ChainLock reported by one node"
-msgstr "ChainLock повідомлено одним вузлом"
-
 msgid "ChainLock signature"
 msgstr "Підпис ChainLock"
 
@@ -255,9 +253,6 @@ msgstr "Решта"
 msgid "Change of keys"
 msgstr "Зміна ключів"
 
-msgid "Change to sender"
-msgstr "Решта відправнику"
-
 msgid "Changes"
 msgstr "Зміни"
 
@@ -266,6 +261,9 @@ msgstr "Графіки"
 
 msgid "Check a signed message against a Core address, in your browser."
 msgstr "Перевірте підписане повідомлення за адресою Core прямо в браузері."
+
+msgid "checking the lock with a second source"
+msgstr "перевіряємо блокування за другим джерелом"
 
 msgid "Close"
 msgstr "Закрити"
@@ -558,9 +556,6 @@ msgstr "Сховати таблицю"
 msgid "Home"
 msgstr "Головна"
 
-msgid "How it settled"
-msgstr "Чим закінчилося"
-
 msgid "Hyphen"
 msgstr "Hyphen"
 
@@ -627,9 +622,6 @@ msgstr "Insight"
 
 msgid "InstantSend"
 msgstr "InstantSend"
-
-msgid "InstantSend lock"
-msgstr "Блокування InstantSend"
 
 msgid "InstantSend locked"
 msgstr "Заблоковано InstantSend"
@@ -723,9 +715,6 @@ msgstr "Як на пристрої"
 
 msgid "Mempool"
 msgstr "Мемпул"
-
-msgid "Mempool arrival times aren’t kept once a transaction is mined."
-msgstr "Час надходження до мемпулу не зберігається після майнінгу транзакції."
 
 msgid "Mined"
 msgstr "Видобуто"
@@ -1156,12 +1145,6 @@ msgstr "Звичайна мастернода"
 
 msgid "Removed from saved"
 msgstr "Прибрано зі збереженого"
-
-msgid "reported by one node; no second source has confirmed it"
-msgstr "повідомлено одним вузлом; друге джерело не підтвердило"
-
-msgid "reported by one node; waiting for a second source to agree"
-msgstr "повідомлено одним вузлом; чекаємо на підтвердження від другого джерела"
 
 msgid "Requested at height"
 msgstr "Запитано на висоті"

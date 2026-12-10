@@ -55,9 +55,6 @@ msgstr "Totaux d’activité"
 msgid "Add"
 msgstr "Ajouter"
 
-msgid "Add a token ID"
-msgstr "Ajouter un ID de jeton"
-
 msgid "Advanced"
 msgstr "Avancé"
 
@@ -94,6 +91,9 @@ msgstr "Solde {0} DASH"
 
 msgid "Check"
 msgstr "Vérifier"
+
+msgid "Check another token"
+msgstr "Vérifier un autre jeton"
 
 msgid "Check on-chain"
 msgstr "Vérifier sur la chaîne"
@@ -180,9 +180,6 @@ msgstr "Documents {0}"
 
 msgid "DPNS names"
 msgstr "Noms DPNS"
-
-msgid "Enter a contract ID to see its nonce and keys."
-msgstr "Saisissez un ID de contrat pour voir son nonce et ses clés."
 
 msgid "Enter a public key hash: 40 hexadecimal characters."
 msgstr "Saisissez un hash de clé publique : 40 caractères hexadécimaux."
@@ -282,9 +279,6 @@ msgstr "Gérer dans Bridge"
 msgid "Masternode"
 msgstr "Masternode"
 
-msgid "Name a contract to see this identity’s groups in it."
-msgstr "Indiquez un contrat pour voir les groupes de cette identité qui s’y trouvent."
-
 msgid "Names"
 msgstr "Noms"
 
@@ -320,9 +314,6 @@ msgstr "Aucun nom"
 
 msgid "No single identity owns this hash; these identities share it."
 msgstr "Aucune identité ne possède ce hash à elle seule ; ces identités le partagent."
-
-msgid "No tokens to check."
-msgstr "Aucun jeton à vérifier."
 
 msgid "No transition from this identity matches these filters"
 msgstr "Aucune transition de cette identité ne correspond à ces filtres"
@@ -382,6 +373,12 @@ msgstr "Ou collez un ID de contrat"
 msgid "Overview"
 msgstr "Aperçu"
 
+msgid "Paste a contract ID"
+msgstr "Collez un ID de contrat"
+
+msgid "Paste a token ID"
+msgstr "Collez un ID de jeton"
+
 msgid "Paste the HASH160 of a public key to find the identity that holds it."
 msgstr "Collez le HASH160 d’une clé publique pour trouver l’identité qui la détient."
 
@@ -412,9 +409,6 @@ msgstr "Platform Explorer n’en a pas d’enregistrement"
 msgid "Platform Explorer has no record of this identity yet."
 msgstr "Platform Explorer n’a encore aucune trace de cette identité."
 
-msgid "Platform Explorer has no tokens for this identity."
-msgstr "Platform Explorer n’a aucun jeton pour cette identité."
-
 msgid "Platform Explorer isn’t answering"
 msgstr "Platform Explorer ne répond pas"
 
@@ -430,8 +424,8 @@ msgstr "Position"
 msgid "Power"
 msgstr "Poids"
 
-msgid "Proof-checked balances for well-known tokens and any token ID you add."
-msgstr "Soldes vérifiés par preuve pour les jetons connus et tout ID de jeton que vous ajoutez."
+msgid "Proof-checked balances of the well-known tokens it holds and of any token you name."
+msgstr "Soldes vérifiés par preuve des jetons connus qu’elle détient et de tout jeton que vous indiquez."
 
 msgid "Public key hash"
 msgstr "Hash de clé publique"
@@ -530,6 +524,9 @@ msgstr "Aucun vote enregistré pour cette identité."
 
 msgid "This identity has sent no transitions."
 msgstr "Cette identité n’a envoyé aucune transition."
+
+msgid "This identity holds none of the well-known tokens."
+msgstr "Cette identité ne détient aucun des jetons connus."
 
 msgid "This identity is not a member of any group in those contracts."
 msgstr "Cette identité n’appartient à aucun groupe de ces contrats."

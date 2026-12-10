@@ -200,6 +200,7 @@ msgstr "bloc"
 msgid "Block"
 msgstr "Bloc"
 
+#. placeholder {0}: formatInt(tx.height ?? 0)
 #. placeholder {0}: formatInt(tx.height)
 msgid "block {0}"
 msgstr "bloc {0}"
@@ -237,9 +238,6 @@ msgstr "État de la chaîne"
 msgid "ChainLock"
 msgstr "ChainLock"
 
-msgid "ChainLock reported by one node"
-msgstr "ChainLock signalé par un seul nœud"
-
 msgid "ChainLock signature"
 msgstr "Signature ChainLock"
 
@@ -255,9 +253,6 @@ msgstr "Monnaie rendue"
 msgid "Change of keys"
 msgstr "Changement de clés"
 
-msgid "Change to sender"
-msgstr "Monnaie rendue à l’expéditeur"
-
 msgid "Changes"
 msgstr "Changements"
 
@@ -266,6 +261,9 @@ msgstr "Graphiques"
 
 msgid "Check a signed message against a Core address, in your browser."
 msgstr "Vérifiez un message signé par rapport à une adresse Core, dans votre navigateur."
+
+msgid "checking the lock with a second source"
+msgstr "vérification du verrou auprès d’une seconde source"
 
 msgid "Close"
 msgstr "Fermer"
@@ -558,9 +556,6 @@ msgstr "Masquer le tableau"
 msgid "Home"
 msgstr "Accueil"
 
-msgid "How it settled"
-msgstr "Comment cela s’est conclu"
-
 msgid "Hyphen"
 msgstr "Hyphen"
 
@@ -627,9 +622,6 @@ msgstr "Insight"
 
 msgid "InstantSend"
 msgstr "InstantSend"
-
-msgid "InstantSend lock"
-msgstr "Verrou InstantSend"
 
 msgid "InstantSend locked"
 msgstr "Verrouillé par InstantSend"
@@ -723,9 +715,6 @@ msgstr "Suivre l’appareil"
 
 msgid "Mempool"
 msgstr "Mempool"
-
-msgid "Mempool arrival times aren’t kept once a transaction is mined."
-msgstr "Les heures d’arrivée dans le mempool ne sont pas conservées une fois la transaction minée."
 
 msgid "Mined"
 msgstr "Miné"
@@ -1156,12 +1145,6 @@ msgstr "Masternode standard"
 
 msgid "Removed from saved"
 msgstr "Retiré des enregistrés"
-
-msgid "reported by one node; no second source has confirmed it"
-msgstr "signalé par un seul nœud ; aucune seconde source ne l’a confirmé"
-
-msgid "reported by one node; waiting for a second source to agree"
-msgstr "signalé par un seul nœud ; en attente de l’accord d’une seconde source"
 
 msgid "Requested at height"
 msgstr "Demandé à la hauteur"

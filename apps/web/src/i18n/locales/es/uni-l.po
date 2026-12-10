@@ -200,6 +200,7 @@ msgstr "bloque"
 msgid "Block"
 msgstr "Bloque"
 
+#. placeholder {0}: formatInt(tx.height ?? 0)
 #. placeholder {0}: formatInt(tx.height)
 msgid "block {0}"
 msgstr "bloque {0}"
@@ -237,9 +238,6 @@ msgstr "Estado de la cadena"
 msgid "ChainLock"
 msgstr "ChainLock"
 
-msgid "ChainLock reported by one node"
-msgstr "ChainLock informado por un solo nodo"
-
 msgid "ChainLock signature"
 msgstr "Firma de ChainLock"
 
@@ -255,9 +253,6 @@ msgstr "Cambio"
 msgid "Change of keys"
 msgstr "Cambio de claves"
 
-msgid "Change to sender"
-msgstr "Cambio al remitente"
-
 msgid "Changes"
 msgstr "Cambios"
 
@@ -266,6 +261,9 @@ msgstr "Gráficos"
 
 msgid "Check a signed message against a Core address, in your browser."
 msgstr "Comprueba un mensaje firmado con una dirección Core, en tu navegador."
+
+msgid "checking the lock with a second source"
+msgstr "comprobando el bloqueo con una segunda fuente"
 
 msgid "Close"
 msgstr "Cerrar"
@@ -558,9 +556,6 @@ msgstr "Ocultar la tabla"
 msgid "Home"
 msgstr "Inicio"
 
-msgid "How it settled"
-msgstr "Cómo se resolvió"
-
 msgid "Hyphen"
 msgstr "Hyphen"
 
@@ -627,9 +622,6 @@ msgstr "Insight"
 
 msgid "InstantSend"
 msgstr "InstantSend"
-
-msgid "InstantSend lock"
-msgstr "Bloqueo InstantSend"
 
 msgid "InstantSend locked"
 msgstr "Bloqueada por InstantSend"
@@ -723,9 +715,6 @@ msgstr "Según el dispositivo"
 
 msgid "Mempool"
 msgstr "Mempool"
-
-msgid "Mempool arrival times aren’t kept once a transaction is mined."
-msgstr "Las horas de llegada al mempool no se conservan una vez minada la transacción."
 
 msgid "Mined"
 msgstr "Minado"
@@ -1156,12 +1145,6 @@ msgstr "Masternode normal"
 
 msgid "Removed from saved"
 msgstr "Quitado de guardados"
-
-msgid "reported by one node; no second source has confirmed it"
-msgstr "informado por un solo nodo; ninguna segunda fuente lo ha confirmado"
-
-msgid "reported by one node; waiting for a second source to agree"
-msgstr "informado por un solo nodo; a la espera de que una segunda fuente coincida"
 
 msgid "Requested at height"
 msgstr "Solicitado en la altura"

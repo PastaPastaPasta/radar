@@ -55,9 +55,6 @@ msgstr "アクティビティの合計"
 msgid "Add"
 msgstr "追加"
 
-msgid "Add a token ID"
-msgstr "トークン ID を追加"
-
 msgid "Advanced"
 msgstr "詳細"
 
@@ -94,6 +91,9 @@ msgstr "残高 {0} DASH"
 
 msgid "Check"
 msgstr "確認"
+
+msgid "Check another token"
+msgstr "別のトークンを確認"
 
 msgid "Check on-chain"
 msgstr "オンチェーンで確認"
@@ -180,9 +180,6 @@ msgstr "ドキュメント {0}"
 
 msgid "DPNS names"
 msgstr "DPNS 名"
-
-msgid "Enter a contract ID to see its nonce and keys."
-msgstr "コントラクト ID を入力すると、ノンスとキーが表示されます。"
 
 msgid "Enter a public key hash: 40 hexadecimal characters."
 msgstr "公開鍵ハッシュ（16 進数 40 文字）を入力してください。"
@@ -282,9 +279,6 @@ msgstr "Bridge で管理"
 msgid "Masternode"
 msgstr "マスターノード"
 
-msgid "Name a contract to see this identity’s groups in it."
-msgstr "コントラクトを指定すると、このアイデンティティのグループが表示されます。"
-
 msgid "Names"
 msgstr "名前"
 
@@ -320,9 +314,6 @@ msgstr "名前なし"
 
 msgid "No single identity owns this hash; these identities share it."
 msgstr "このハッシュを単独で持つアイデンティティはなく、以下のアイデンティティが共有しています。"
-
-msgid "No tokens to check."
-msgstr "確認するトークンはありません。"
 
 msgid "No transition from this identity matches these filters"
 msgstr "このアイデンティティのトランジションでこのフィルターに一致するものはありません"
@@ -382,6 +373,12 @@ msgstr "またはコントラクト ID を貼り付け"
 msgid "Overview"
 msgstr "概要"
 
+msgid "Paste a contract ID"
+msgstr "コントラクト ID を貼り付け"
+
+msgid "Paste a token ID"
+msgstr "トークン ID を貼り付け"
+
 msgid "Paste the HASH160 of a public key to find the identity that holds it."
 msgstr "公開鍵の HASH160 を貼り付けると、それを持つアイデンティティが見つかります。"
 
@@ -412,9 +409,6 @@ msgstr "Platform Explorer に記録がありません"
 msgid "Platform Explorer has no record of this identity yet."
 msgstr "Platform Explorer にはこのアイデンティティの記録がまだありません。"
 
-msgid "Platform Explorer has no tokens for this identity."
-msgstr "Platform Explorer にはこのアイデンティティのトークンがありません。"
-
 msgid "Platform Explorer isn’t answering"
 msgstr "Platform Explorer が応答していません"
 
@@ -430,8 +424,8 @@ msgstr "位置"
 msgid "Power"
 msgstr "重み"
 
-msgid "Proof-checked balances for well-known tokens and any token ID you add."
-msgstr "既知のトークンと追加した任意のトークン ID の、証明で検証済みの残高。"
+msgid "Proof-checked balances of the well-known tokens it holds and of any token you name."
+msgstr "保有している既知のトークンと、指定したトークンの、証明で確認済みの残高。"
 
 msgid "Public key hash"
 msgstr "公開鍵ハッシュ"
@@ -530,6 +524,9 @@ msgstr "このアイデンティティの投票記録はありません。"
 
 msgid "This identity has sent no transitions."
 msgstr "このアイデンティティはトランジションを送信していません。"
+
+msgid "This identity holds none of the well-known tokens."
+msgstr "このアイデンティティは既知のトークンを保有していません。"
 
 msgid "This identity is not a member of any group in those contracts."
 msgstr "このアイデンティティは、それらのコントラクトのどのグループにも属していません。"

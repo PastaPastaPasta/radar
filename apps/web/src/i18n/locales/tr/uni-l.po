@@ -200,6 +200,7 @@ msgstr "blok"
 msgid "Block"
 msgstr "Blok"
 
+#. placeholder {0}: formatInt(tx.height ?? 0)
 #. placeholder {0}: formatInt(tx.height)
 msgid "block {0}"
 msgstr "blok {0}"
@@ -237,9 +238,6 @@ msgstr "Zincir durumu"
 msgid "ChainLock"
 msgstr "ChainLock"
 
-msgid "ChainLock reported by one node"
-msgstr "Tek bir düğümün bildirdiği ChainLock"
-
 msgid "ChainLock signature"
 msgstr "ChainLock imzası"
 
@@ -255,9 +253,6 @@ msgstr "Para üstü"
 msgid "Change of keys"
 msgstr "Anahtar değişikliği"
 
-msgid "Change to sender"
-msgstr "Göndericiye para üstü"
-
 msgid "Changes"
 msgstr "Değişiklikler"
 
@@ -266,6 +261,9 @@ msgstr "Grafikler"
 
 msgid "Check a signed message against a Core address, in your browser."
 msgstr "İmzalı bir mesajı bir Core adresiyle tarayıcınızda doğrulayın."
+
+msgid "checking the lock with a second source"
+msgstr "kilit ikinci bir kaynakla doğrulanıyor"
 
 msgid "Close"
 msgstr "Kapat"
@@ -558,9 +556,6 @@ msgstr "Tabloyu gizle"
 msgid "Home"
 msgstr "Ana sayfa"
 
-msgid "How it settled"
-msgstr "Nasıl sonuçlandı"
-
 msgid "Hyphen"
 msgstr "Hyphen"
 
@@ -627,9 +622,6 @@ msgstr "Insight"
 
 msgid "InstantSend"
 msgstr "InstantSend"
-
-msgid "InstantSend lock"
-msgstr "InstantSend kilidi"
 
 msgid "InstantSend locked"
 msgstr "InstantSend ile kilitlendi"
@@ -723,9 +715,6 @@ msgstr "Cihaza uy"
 
 msgid "Mempool"
 msgstr "Mempool"
-
-msgid "Mempool arrival times aren’t kept once a transaction is mined."
-msgstr "Bir işlem madenciliği yapıldıktan sonra mempool varış zamanları tutulmaz."
 
 msgid "Mined"
 msgstr "Madenciliği yapıldı"
@@ -1156,12 +1145,6 @@ msgstr "Normal masternode"
 
 msgid "Removed from saved"
 msgstr "Kaydedilenlerden kaldırıldı"
-
-msgid "reported by one node; no second source has confirmed it"
-msgstr "tek bir düğüm bildirdi; ikinci bir kaynak doğrulamadı"
-
-msgid "reported by one node; waiting for a second source to agree"
-msgstr "tek bir düğüm bildirdi; ikinci bir kaynağın onaylaması bekleniyor"
 
 msgid "Requested at height"
 msgstr "İstendiği yükseklik"

@@ -200,6 +200,7 @@ msgstr "区块"
 msgid "Block"
 msgstr "区块"
 
+#. placeholder {0}: formatInt(tx.height ?? 0)
 #. placeholder {0}: formatInt(tx.height)
 msgid "block {0}"
 msgstr "区块 {0}"
@@ -237,9 +238,6 @@ msgstr "链状态"
 msgid "ChainLock"
 msgstr "ChainLock"
 
-msgid "ChainLock reported by one node"
-msgstr "由一个节点报告的 ChainLock"
-
 msgid "ChainLock signature"
 msgstr "ChainLock 签名"
 
@@ -255,9 +253,6 @@ msgstr "找零"
 msgid "Change of keys"
 msgstr "更换密钥"
 
-msgid "Change to sender"
-msgstr "找零至发送方"
-
 msgid "Changes"
 msgstr "变更"
 
@@ -266,6 +261,9 @@ msgstr "图表"
 
 msgid "Check a signed message against a Core address, in your browser."
 msgstr "在浏览器中用 Core 地址验证已签名的消息。"
+
+msgid "checking the lock with a second source"
+msgstr "正在通过第二个来源核实锁定"
 
 msgid "Close"
 msgstr "关闭"
@@ -558,9 +556,6 @@ msgstr "隐藏表格"
 msgid "Home"
 msgstr "首页"
 
-msgid "How it settled"
-msgstr "结算情况"
-
 msgid "Hyphen"
 msgstr "Hyphen"
 
@@ -627,9 +622,6 @@ msgstr "Insight"
 
 msgid "InstantSend"
 msgstr "InstantSend"
-
-msgid "InstantSend lock"
-msgstr "InstantSend 锁"
 
 msgid "InstantSend locked"
 msgstr "已被 InstantSend 锁定"
@@ -723,9 +715,6 @@ msgstr "跟随设备"
 
 msgid "Mempool"
 msgstr "内存池"
-
-msgid "Mempool arrival times aren’t kept once a transaction is mined."
-msgstr "交易被打包后，不再保留其进入内存池的时间。"
 
 msgid "Mined"
 msgstr "已挖出"
@@ -1156,12 +1145,6 @@ msgstr "普通主节点"
 
 msgid "Removed from saved"
 msgstr "已从已保存中移除"
-
-msgid "reported by one node; no second source has confirmed it"
-msgstr "由一个节点报告；尚无第二个来源确认"
-
-msgid "reported by one node; waiting for a second source to agree"
-msgstr "由一个节点报告；等待第二个来源确认一致"
 
 msgid "Requested at height"
 msgstr "请求时的高度"

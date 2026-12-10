@@ -458,9 +458,6 @@ msgstr "Tamaño de la cadena"
 msgid "Chain state"
 msgstr "Estado de la cadena"
 
-msgid "ChainLock reported by one node"
-msgstr "ChainLock informado por un solo nodo"
-
 msgid "ChainLocked"
 msgstr "ChainLocked"
 
@@ -478,6 +475,9 @@ msgstr "Comprobando"
 
 msgid "Checking every 30 s"
 msgstr "Comprobación cada 30 s"
+
+msgid "checking the lock with a second source"
+msgstr "comprobando el bloqueo con una segunda fuente"
 
 msgid "Choose a picture with a QR code"
 msgstr "Elegir una imagen con un código QR"
@@ -963,9 +963,6 @@ msgstr "El índice de {name} de Insight también va por detrás: {lag}."
 msgid "InstantSend"
 msgstr "InstantSend"
 
-msgid "InstantSend lock"
-msgstr "Bloqueo InstantSend"
-
 msgid "InstantSend locked"
 msgstr "Bloqueada por InstantSend"
 
@@ -1407,9 +1404,6 @@ msgstr "Masternodes normales"
 msgid "Remove filter {0}"
 msgstr "Quitar el filtro {0}"
 
-msgid "reported by one node; no second source has confirmed it"
-msgstr "informado por un solo nodo; ninguna segunda fuente lo ha confirmado"
-
 msgid "Requested"
 msgstr "Solicitado"
 
@@ -1842,6 +1836,10 @@ msgstr "Transacción"
 
 msgid "Transaction velocity"
 msgstr "Velocidad de transacciones"
+
+#. placeholder {0}: formatInt(HISTORY.blocks)
+msgid "Transaction velocity and metrics history cover the last {0} blocks."
+msgstr "La velocidad de transacciones y el historial de métricas abarcan los últimos {0} bloques."
 
 msgid "Transactions"
 msgstr "Transacciones"

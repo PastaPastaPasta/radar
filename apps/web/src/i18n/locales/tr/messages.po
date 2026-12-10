@@ -458,9 +458,6 @@ msgstr "Zincir boyutu"
 msgid "Chain state"
 msgstr "Zincir durumu"
 
-msgid "ChainLock reported by one node"
-msgstr "Tek bir düğümün bildirdiği ChainLock"
-
 msgid "ChainLocked"
 msgstr "ChainLocked"
 
@@ -478,6 +475,9 @@ msgstr "Denetleniyor"
 
 msgid "Checking every 30 s"
 msgstr "Her 30 sn’de bir denetlenir"
+
+msgid "checking the lock with a second source"
+msgstr "kilit ikinci bir kaynakla doğrulanıyor"
 
 msgid "Choose a picture with a QR code"
 msgstr "QR kodlu bir resim seçin"
@@ -963,9 +963,6 @@ msgstr "Insight’ın {name} indeksi de geride: {lag}."
 msgid "InstantSend"
 msgstr "InstantSend"
 
-msgid "InstantSend lock"
-msgstr "InstantSend kilidi"
-
 msgid "InstantSend locked"
 msgstr "InstantSend ile kilitlendi"
 
@@ -1407,9 +1404,6 @@ msgstr "Normal masternode’lar"
 msgid "Remove filter {0}"
 msgstr "{0} filtresini kaldır"
 
-msgid "reported by one node; no second source has confirmed it"
-msgstr "tek bir düğüm bildirdi; ikinci bir kaynak doğrulamadı"
-
 msgid "Requested"
 msgstr "İstendi"
 
@@ -1842,6 +1836,10 @@ msgstr "İşlem"
 
 msgid "Transaction velocity"
 msgstr "İşlem hızı"
+
+#. placeholder {0}: formatInt(HISTORY.blocks)
+msgid "Transaction velocity and metrics history cover the last {0} blocks."
+msgstr "İşlem hızı ve metrik geçmişi son {0} bloğu kapsar."
 
 msgid "Transactions"
 msgstr "İşlemler"

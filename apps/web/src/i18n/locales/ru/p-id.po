@@ -55,9 +55,6 @@ msgstr "Итоги активности"
 msgid "Add"
 msgstr "Добавить"
 
-msgid "Add a token ID"
-msgstr "Добавить ID токена"
-
 msgid "Advanced"
 msgstr "Дополнительно"
 
@@ -94,6 +91,9 @@ msgstr "Баланс {0} DASH"
 
 msgid "Check"
 msgstr "Проверить"
+
+msgid "Check another token"
+msgstr "Проверить другой токен"
 
 msgid "Check on-chain"
 msgstr "Проверить в сети"
@@ -180,9 +180,6 @@ msgstr "Документы {0}"
 
 msgid "DPNS names"
 msgstr "Имена DPNS"
-
-msgid "Enter a contract ID to see its nonce and keys."
-msgstr "Введите ID контракта, чтобы увидеть его nonce и ключи."
 
 msgid "Enter a public key hash: 40 hexadecimal characters."
 msgstr "Введите хеш открытого ключа: 40 шестнадцатеричных символов."
@@ -282,9 +279,6 @@ msgstr "Управлять в Bridge"
 msgid "Masternode"
 msgstr "Мастернода"
 
-msgid "Name a contract to see this identity’s groups in it."
-msgstr "Укажите контракт, чтобы увидеть группы этой идентичности в нём."
-
 msgid "Names"
 msgstr "Имена"
 
@@ -320,9 +314,6 @@ msgstr "Нет имён"
 
 msgid "No single identity owns this hash; these identities share it."
 msgstr "Этот хеш не принадлежит одной идентичности; им владеют несколько."
-
-msgid "No tokens to check."
-msgstr "Нет токенов для проверки."
 
 msgid "No transition from this identity matches these filters"
 msgstr "Ни один переход этой идентичности не подходит под эти фильтры"
@@ -382,6 +373,12 @@ msgstr "Или вставьте ID контракта"
 msgid "Overview"
 msgstr "Обзор"
 
+msgid "Paste a contract ID"
+msgstr "Вставьте ID контракта"
+
+msgid "Paste a token ID"
+msgstr "Вставьте ID токена"
+
 msgid "Paste the HASH160 of a public key to find the identity that holds it."
 msgstr "Вставьте HASH160 открытого ключа, чтобы найти идентичность, которой он принадлежит."
 
@@ -412,9 +409,6 @@ msgstr "У Platform Explorer нет записи об этом"
 msgid "Platform Explorer has no record of this identity yet."
 msgstr "У Platform Explorer пока нет записи об этой идентичности."
 
-msgid "Platform Explorer has no tokens for this identity."
-msgstr "В Platform Explorer нет токенов для этой идентичности."
-
 msgid "Platform Explorer isn’t answering"
 msgstr "Platform Explorer не отвечает"
 
@@ -430,8 +424,8 @@ msgstr "Позиция"
 msgid "Power"
 msgstr "Вес"
 
-msgid "Proof-checked balances for well-known tokens and any token ID you add."
-msgstr "Балансы известных токенов и любого добавленного вами ID токена, подтверждённые доказательством."
+msgid "Proof-checked balances of the well-known tokens it holds and of any token you name."
+msgstr "Проверенные доказательством балансы известных токенов, которые у неё есть, и любого токена, который вы укажете."
 
 msgid "Public key hash"
 msgstr "Хеш открытого ключа"
@@ -530,6 +524,9 @@ msgstr "У этой идентичности нет записанных гол�
 
 msgid "This identity has sent no transitions."
 msgstr "Эта идентичность не отправляла переходов."
+
+msgid "This identity holds none of the well-known tokens."
+msgstr "У этой идентичности нет ни одного из известных токенов."
 
 msgid "This identity is not a member of any group in those contracts."
 msgstr "Эта идентичность не состоит ни в одной группе этих контрактов."

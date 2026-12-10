@@ -458,9 +458,6 @@ msgstr "Размер цепочки"
 msgid "Chain state"
 msgstr "Состояние цепочки"
 
-msgid "ChainLock reported by one node"
-msgstr "ChainLock сообщён одним узлом"
-
 msgid "ChainLocked"
 msgstr "ChainLocked"
 
@@ -478,6 +475,9 @@ msgstr "Проверка"
 
 msgid "Checking every 30 s"
 msgstr "Проверка каждые 30 с"
+
+msgid "checking the lock with a second source"
+msgstr "проверяем блокировку по второму источнику"
 
 msgid "Choose a picture with a QR code"
 msgstr "Выбрать изображение с QR-кодом"
@@ -963,9 +963,6 @@ msgstr "Индекс {name} у Insight тоже отстаёт: {lag}."
 msgid "InstantSend"
 msgstr "InstantSend"
 
-msgid "InstantSend lock"
-msgstr "Блокировка InstantSend"
-
 msgid "InstantSend locked"
 msgstr "Заблокировано InstantSend"
 
@@ -1407,9 +1404,6 @@ msgstr "Обычные мастерноды"
 msgid "Remove filter {0}"
 msgstr "Убрать фильтр {0}"
 
-msgid "reported by one node; no second source has confirmed it"
-msgstr "сообщено одним узлом; второй источник не подтвердил"
-
 msgid "Requested"
 msgstr "Запрошено"
 
@@ -1842,6 +1836,10 @@ msgstr "Транзакция"
 
 msgid "Transaction velocity"
 msgstr "Скорость транзакций"
+
+#. placeholder {0}: formatInt(HISTORY.blocks)
+msgid "Transaction velocity and metrics history cover the last {0} blocks."
+msgstr "Скорость транзакций и история метрик охватывают последние {0} блоков."
 
 msgid "Transactions"
 msgstr "Транзакции"

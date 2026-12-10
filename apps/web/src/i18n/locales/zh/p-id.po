@@ -55,9 +55,6 @@ msgstr "活动总计"
 msgid "Add"
 msgstr "添加"
 
-msgid "Add a token ID"
-msgstr "添加代币 ID"
-
 msgid "Advanced"
 msgstr "高级"
 
@@ -94,6 +91,9 @@ msgstr "余额 {0} DASH"
 
 msgid "Check"
 msgstr "检查"
+
+msgid "Check another token"
+msgstr "检查其他代币"
 
 msgid "Check on-chain"
 msgstr "链上检查"
@@ -180,9 +180,6 @@ msgstr "文档 {0}"
 
 msgid "DPNS names"
 msgstr "DPNS 名称"
-
-msgid "Enter a contract ID to see its nonce and keys."
-msgstr "输入合约 ID 以查看其 Nonce 和密钥。"
 
 msgid "Enter a public key hash: 40 hexadecimal characters."
 msgstr "请输入公钥哈希：40 个十六进制字符。"
@@ -282,9 +279,6 @@ msgstr "在 Bridge 中管理"
 msgid "Masternode"
 msgstr "主节点"
 
-msgid "Name a contract to see this identity’s groups in it."
-msgstr "指定一个合约，即可查看该身份在其中的群组。"
-
 msgid "Names"
 msgstr "名称"
 
@@ -320,9 +314,6 @@ msgstr "无名称"
 
 msgid "No single identity owns this hash; these identities share it."
 msgstr "没有单一身份拥有此哈希；以下身份共用它。"
-
-msgid "No tokens to check."
-msgstr "没有可检查的代币。"
 
 msgid "No transition from this identity matches these filters"
 msgstr "此身份没有符合这些筛选条件的状态转换"
@@ -382,6 +373,12 @@ msgstr "或粘贴合约 ID"
 msgid "Overview"
 msgstr "概览"
 
+msgid "Paste a contract ID"
+msgstr "粘贴合约 ID"
+
+msgid "Paste a token ID"
+msgstr "粘贴代币 ID"
+
 msgid "Paste the HASH160 of a public key to find the identity that holds it."
 msgstr "粘贴公钥的 HASH160，即可找到持有它的身份。"
 
@@ -412,9 +409,6 @@ msgstr "Platform Explorer 没有它的记录"
 msgid "Platform Explorer has no record of this identity yet."
 msgstr "Platform Explorer 尚无此身份的记录。"
 
-msgid "Platform Explorer has no tokens for this identity."
-msgstr "Platform Explorer 中没有此身份的代币。"
-
 msgid "Platform Explorer isn’t answering"
 msgstr "Platform Explorer 没有响应"
 
@@ -430,8 +424,8 @@ msgstr "位置"
 msgid "Power"
 msgstr "权重"
 
-msgid "Proof-checked balances for well-known tokens and any token ID you add."
-msgstr "已知代币及您添加的任意代币 ID 的余额，均经证明验证。"
+msgid "Proof-checked balances of the well-known tokens it holds and of any token you name."
+msgstr "该身份持有的知名代币以及您指定的任何代币的余额，均经证明核验。"
 
 msgid "Public key hash"
 msgstr "公钥哈希"
@@ -530,6 +524,9 @@ msgstr "此身份没有投票记录。"
 
 msgid "This identity has sent no transitions."
 msgstr "此身份尚未发送任何状态转换。"
+
+msgid "This identity holds none of the well-known tokens."
+msgstr "该身份未持有任何知名代币。"
 
 msgid "This identity is not a member of any group in those contracts."
 msgstr "此身份不属于这些合约中的任何群组。"

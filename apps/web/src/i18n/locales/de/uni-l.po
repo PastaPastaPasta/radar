@@ -200,6 +200,7 @@ msgstr "Block"
 msgid "Block"
 msgstr "Block"
 
+#. placeholder {0}: formatInt(tx.height ?? 0)
 #. placeholder {0}: formatInt(tx.height)
 msgid "block {0}"
 msgstr "Block {0}"
@@ -237,9 +238,6 @@ msgstr "Kettenstatus"
 msgid "ChainLock"
 msgstr "ChainLock"
 
-msgid "ChainLock reported by one node"
-msgstr "ChainLock von einem Knoten gemeldet"
-
 msgid "ChainLock signature"
 msgstr "ChainLock-Signatur"
 
@@ -255,9 +253,6 @@ msgstr "Wechselgeld"
 msgid "Change of keys"
 msgstr "Schlüsselwechsel"
 
-msgid "Change to sender"
-msgstr "Wechselgeld an den Absender"
-
 msgid "Changes"
 msgstr "Änderungen"
 
@@ -266,6 +261,9 @@ msgstr "Diagramme"
 
 msgid "Check a signed message against a Core address, in your browser."
 msgstr "Eine signierte Nachricht im Browser gegen eine Core-Adresse prüfen."
+
+msgid "checking the lock with a second source"
+msgstr "prüft das Lock mit einer zweiten Quelle"
 
 msgid "Close"
 msgstr "Schließen"
@@ -558,9 +556,6 @@ msgstr "Tabelle ausblenden"
 msgid "Home"
 msgstr "Start"
 
-msgid "How it settled"
-msgstr "Wie es ausgegangen ist"
-
 msgid "Hyphen"
 msgstr "Hyphen"
 
@@ -627,9 +622,6 @@ msgstr "Insight"
 
 msgid "InstantSend"
 msgstr "InstantSend"
-
-msgid "InstantSend lock"
-msgstr "InstantSend-Lock"
 
 msgid "InstantSend locked"
 msgstr "InstantSend-gesperrt"
@@ -723,9 +715,6 @@ msgstr "Wie das Gerät"
 
 msgid "Mempool"
 msgstr "Mempool"
-
-msgid "Mempool arrival times aren’t kept once a transaction is mined."
-msgstr "Ankunftszeiten im Mempool werden nicht aufbewahrt, sobald eine Transaktion gemined ist."
 
 msgid "Mined"
 msgstr "Gemined"
@@ -1156,12 +1145,6 @@ msgstr "Regulärer Masternode"
 
 msgid "Removed from saved"
 msgstr "Aus Gespeichert entfernt"
-
-msgid "reported by one node; no second source has confirmed it"
-msgstr "von einem Knoten gemeldet; keine zweite Quelle hat es bestätigt"
-
-msgid "reported by one node; waiting for a second source to agree"
-msgstr "von einem Knoten gemeldet; wartet auf die Bestätigung einer zweiten Quelle"
 
 msgid "Requested at height"
 msgstr "Angefordert bei Höhe"
