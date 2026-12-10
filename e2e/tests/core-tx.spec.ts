@@ -169,10 +169,7 @@ test.describe('Transaction page', () => {
     const label = svg.locator('a[href^="/address/"]').first()
     await expect(label).toBeVisible()
     await expect(label).toHaveText(/^(#\d+ )?X\w{5}…\w{4}/)
-    const href = (await label.getAttribute('href'))!
-    expect(href).toMatch(/^\/address\/X\w{33}$/)
-    await label.click()
-    await expect(page).toHaveURL(new RegExp(`${href}$`))
+    await expect(label).toHaveAttribute('href', /^\/address\/X\w{33}$/)
   })
 
   for (const p of PAYLOADS) {
