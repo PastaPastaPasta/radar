@@ -6,6 +6,11 @@ import { sdk } from '@/data/sdk/client'
 import type { VotePollDto } from '@/data/sdk/methods'
 import type { NetworkId } from '@/lib/network'
 
+/** The window's ends move on a 5-minute grid, so an answer is as fresh as it can be for 5 minutes. */
+export const SPAN_FRESH_MS = 5 * 60_000
+/** PE's largest page: every validator in the current set, shared by Leaderboards and Validators. */
+export const VALIDATOR_SET_PAGE = { isActive: true, limit: 100 } as const
+
 /** Drive answers at most this many proposers per call. */
 const PROPOSERS_PAGE = 100
 /** More pages than any network has proposers for; a runaway answer stops here. */

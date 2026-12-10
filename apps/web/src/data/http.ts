@@ -299,10 +299,20 @@ async function readSourced<S extends z.ZodType, N extends 'throw' | 'null' = 'th
       if (res.status === 429) {
         throw fail({ kind: 'rate-limited', status: 429, retryAfterMs: retryAfterMs(res) })
       }
+      const detail = await errorDetail(res, controller.signal)
+      // Platform Explorer signals rate limiting with HTTP 500 `{"error":"rate limited"}` rather than 429.
+      if (res.status >= 500 && /\brate[\s-]+limit/i.test(detail)) {
+        throw fail({
+          kind: 'rate-limited',
+          status: res.status,
+          retryAfterMs: retryAfterMs(res),
+          detail,
+        })
+      }
       throw fail({
         kind: 'http',
         status: res.status,
-        detail: await errorDetail(res, controller.signal),
+        detail,
         reportOk: res.status < 500,
       })
     }

@@ -9,16 +9,12 @@ import { Entity, IdentityRef, PageLink, useNetwork } from '@/features/entity'
 import { formatInt } from '@/lib/format'
 import { Amount, Card, SegFilter, Time, queryView, stampsOf } from '@/ui'
 import { arrangeBoards, type Placement } from './arrange'
-import { keepWithinNetwork } from './queries'
+import { keepWithinNetwork, SPAN_FRESH_MS, VALIDATOR_SET_PAGE } from './queries'
 import { BOARD_PAGE, boardRows, newestFirst, topFloor, type Ranked } from './rank'
 
 const TOP = 10
 /** The span the activity boards count over, the one PE's own trend lists use. */
 const SPAN = '30d'
-/** The window's ends move on a 5-minute grid, so an answer is as fresh as it can be for 5 minutes. */
-const SPAN_FRESH_MS = 5 * 60_000
-/** PE's largest page: every validator in the current set, which is about a hundred. */
-const SET_PAGE = { isActive: true, limit: 100 } as const
 /** The newest blocks, the page the blocks list opens on, whose proposers are the recently active validators. */
 const NEWEST_BLOCKS = { limit: 25, order: 'desc', page: 1 } as const
 
@@ -134,7 +130,7 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
     ...peQueries.dataContracts(net, { limit: TOP, order: 'desc', order_by: 'documents_count' }),
     ...settled,
   })
-  const currentSet = useQuery({ ...peQueries.validators(net, SET_PAGE), ...settled })
+  const currentSet = useQuery({ ...peQueries.validators(net, VALIDATOR_SET_PAGE), ...settled })
   const floor = currentSet.data
     ? topFloor(
         currentSet.data.data.items.map((v) => v.proposedBlocksAmount ?? 0),

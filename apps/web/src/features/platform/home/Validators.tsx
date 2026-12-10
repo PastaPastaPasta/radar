@@ -4,6 +4,7 @@ import { peQueries } from '@/data/pe/queries'
 import { Entity, PageLink, useNetwork } from '@/features/entity'
 import { formatInt } from '@/lib/format'
 import { Card, KeyValue, Stat, Stats, queryView, stampsOf } from '@/ui'
+import { SPAN_FRESH_MS, VALIDATOR_SET_PAGE } from './queries'
 
 const ONE = { limit: 1 } as const
 
@@ -14,15 +15,10 @@ const ONE = { limit: 1 } as const
 export function Validators({ active }: { active: boolean }) {
   const { t } = useLingui()
   const net = useNetwork()
-  const total = useQuery({ ...peQueries.validators(net, ONE), enabled: active })
-  const live = useQuery({
-    ...peQueries.validators(net, { ...ONE, isActive: true }),
-    enabled: active,
-  })
-  const banned = useQuery({
-    ...peQueries.validators(net, { ...ONE, isBanned: true }),
-    enabled: active,
-  })
+  const settled = { enabled: active, staleTime: SPAN_FRESH_MS, refetchOnWindowFocus: false }
+  const total = useQuery({ ...peQueries.validators(net, ONE), ...settled })
+  const live = useQuery({ ...peQueries.validators(net, VALIDATOR_SET_PAGE), ...settled })
+  const banned = useQuery({ ...peQueries.validators(net, { ...ONE, isBanned: true }), ...settled })
   const latest = useQuery({ ...peQueries.latestBlocks(net, 5), enabled: active })
 
   const all = total.data?.data.total

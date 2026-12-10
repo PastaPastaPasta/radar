@@ -946,6 +946,77 @@ describe('sources batch', () => {
     assert.equal((await batch(Array.from({ length: 17 }, () => 'radar/status'))).status, 400)
     assert.equal((await get('/x/batch?r=radar%2Fstatus', { method: 'POST' })).status, 405)
   })
+
+  it('caches only slow-moving PE aggregate/list paths at the edge and leaves live/detail paths uncached', async () => {
+    const cfByPath = new Map()
+    reset((req) => {
+      const u = new URL(req.url)
+      cfByPath.set(u.pathname, req.cf)
+      return Response.json({ path: u.pathname })
+    })
+    const cached = [
+      'pe/mainnet/validators?isActive=true&limit=100',
+      'pe/mainnet/identities/active?limit=50',
+      'pe/mainnet/dataContracts/active?limit=50',
+      'pe/mainnet/tokens/rating?limit=50',
+      'pe/mainnet/transactions/history?intervalsCount=24',
+      'pe/mainnet/transactions/statistic',
+      'pe/mainnet/transactions/shield/history?intervalsCount=24',
+      'pe/mainnet/transactions/unshield/history?intervalsCount=24',
+      'pe/mainnet/identities/history?intervalsCount=24',
+      'pe/mainnet/blocks/avgBlockTime/history',
+    ]
+    const uncached = [
+      'pe/mainnet/status',
+      'pe/mainnet/blocks?limit=5',
+      'pe/mainnet/transactions?limit=5',
+      'pe/mainnet/epoch',
+      'pe/mainnet/identities?limit=10',
+      'pe/mainnet/dataContracts?limit=10',
+      'pe/mainnet/validator/' + 'a'.repeat(64),
+      'pe/mainnet/identity/Bjix',
+    ]
+    const r1 = await results(await batch(cached))
+    const r2 = await results(await batch(uncached))
+    assert.ok([...r1, ...r2].every((r) => r.status === 200))
+    for (const p of [
+      '/validators',
+      '/identities/active',
+      '/dataContracts/active',
+      '/tokens/rating',
+      '/transactions/history',
+      '/transactions/statistic',
+      '/transactions/shield/history',
+      '/transactions/unshield/history',
+      '/identities/history',
+      '/blocks/avgBlockTime/history',
+    ]) {
+      const cf = cfByPath.get(p)
+      assert.equal(cf?.cacheEverything, true, p)
+      assert.deepEqual(cf?.cacheTtlByStatus, { '200-299': 60, '300-499': 0, '500-599': 0 }, p)
+    }
+    for (const p of [
+      '/status',
+      '/blocks',
+      '/transactions',
+      '/epoch',
+      '/identities',
+      '/dataContracts',
+      '/validator/' + 'a'.repeat(64),
+      '/identity/Bjix',
+    ]) {
+      const cf = cfByPath.get(p)
+      assert.equal(cf?.cacheEverything, undefined, p)
+      assert.equal(cf?.cacheTtlByStatus, undefined, p)
+    }
+  })
+
+  it('passes through PE 500 rate-limited responses once without multiplying upstream calls', async () => {
+    reset(() => Response.json({ error: 'rate limited' }, { status: 500 }))
+    const [val] = await results(await batch(['pe/mainnet/validators?isActive=true&limit=100']))
+    assert.deepEqual(val, { status: 500, body: { error: 'rate limited' }, headers: {} })
+    assert.equal(upstreamCalls.length, 1)
+  })
 })
 
 describe('redirects', () => {

@@ -60,6 +60,19 @@ const MAX_QUERY = 2_000
 
 /** Each line goes out when its read is done, so a read may take nearly as long as the page waits for it alone (10 s). */
 const SOURCES_READ_TIMEOUT_MS = 9_000
+/**
+ * Aggregate/list Platform Explorer reads that already have a 5-minute client staleTime and 5-minute aligned windows.
+ * Caching their 2xx replies at Cloudflare's edge for 60 s shields PE's upstream DAPI rate-limit budget (150/min)
+ * from repeat `/platform` loads and concurrent monitors, while live tip/detail endpoints remain uncached.
+ */
+export const PE_AGGREGATE_TTL_SECONDS = 60
+const PE_CACHEABLE_PATH =
+  /^(?:validators|identities\/active|dataContracts\/active|tokens\/rating|transactions\/(?:history|statistic|shield\/history|unshield\/history)|identities\/history|blocks\/avgBlockTime\/history)$/
+
+/** Edge cache TTL in seconds for a Platform Explorer path (without network prefix or query), or 0 to skip caching. */
+export function peCacheTtl(pePath: string): number {
+  return PE_CACHEABLE_PATH.test(pePath) ? PE_AGGREGATE_TTL_SECONDS : 0
+}
 
 const refuse = (status: number, error: string): BatchEntry => ({ status, body: { error } })
 /** A read this batch does not carry; the page sends it on its own (`sharedGet`). */
@@ -75,13 +88,26 @@ function split(path: string): { segments: string[]; search: string } | null {
   return ok ? { segments, search } : null
 }
 
-async function upstream(url: string, accept: Headers, via?: Fetcher): Promise<BatchEntry> {
+async function upstream(
+  url: string,
+  accept: Headers,
+  via?: Fetcher,
+  cacheTtlSeconds = 0,
+): Promise<BatchEntry> {
   const headers = new Headers({ 'user-agent': UPSTREAM_USER_AGENT })
   headers.set('accept', accept.get('accept') ?? 'application/json')
   const init: RequestInit = {
     headers,
     redirect: 'manual',
     signal: AbortSignal.timeout(SOURCES_READ_TIMEOUT_MS),
+    ...(cacheTtlSeconds > 0
+      ? {
+          cf: {
+            cacheEverything: true,
+            cacheTtlByStatus: { '200-299': cacheTtlSeconds, '300-499': 0, '500-599': 0 },
+          },
+        }
+      : {}),
   }
   let res: Response
   try {
@@ -125,7 +151,13 @@ function readOne(env: BatchEnv, origin: URL, read: string, accept: Headers): Pro
     Object.hasOwn(PE_API, net) &&
     PE_ROOTS.has(root)
   ) {
-    return upstream(`${PE_API[net]}/${path.slice(net.length + 1)}`, accept)
+    const pePath = parts.segments.slice(1).join('/')
+    return upstream(
+      `${PE_API[net]}/${path.slice(net.length + 1)}`,
+      accept,
+      undefined,
+      peCacheTtl(pePath),
+    )
   }
   return Promise.resolve(notBatched())
 }
@@ -133,9 +165,10 @@ function readOne(env: BatchEnv, origin: URL, read: string, accept: Headers): Pro
 /**
  * Up to 16 reads from Hyphen, Radar and Platform Explorer in one request (`?r=<read>&r=<read>…`). The answer is
  * NDJSON, one `{ i, status, body, headers }` line per read as soon as that read is done, so a slow source holds up
- * only its own reads, and each read keeps its own status and 6 s limit: a source that is down answers only its own
- * reads with an error. A read the batch does not carry (another source, a path its client never asks for) answers
- * `not_batched` and goes out on its own. A page's first reads cost the zone's rate limit one request.
+ * only its own reads, and each read keeps its own status and timeout (6 s for Hyphen, 9 s for Radar/PE): a source
+ * that is down answers only its own reads with an error. A read the batch does not carry (another source, a path its
+ * client never asks for) answers `not_batched` and goes out on its own. A page's first reads cost the zone's rate
+ * limit one request.
  */
 export function handleSourcesBatch(request: Request, url: URL, env: BatchEnv): Response {
   if (request.method !== 'GET') {
