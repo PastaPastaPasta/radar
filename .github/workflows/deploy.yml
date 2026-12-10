@@ -1,0 +1,157 @@
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Cloudflare Workers target
+        required: false
+        default: production
+        type: choice
+        options:
+          - production
+          - preview
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.target || 'production' }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >-
+      github.repository == 'PastaPastaPasta/radar' &&
+      (
+        (github.event_name == 'workflow_run' &&
+          github.event.workflow_run.event == 'push' &&
+          github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.head_branch == 'main' &&
+          github.event.workflow_run.head_repository.full_name == 'PastaPastaPasta/radar') ||
+        (github.event_name == 'workflow_dispatch' &&
+          (inputs.target == 'preview' || github.ref == 'refs/heads/main'))
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: ${{ inputs.target || 'production' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Verify commit is still tip of main
+        id: check-tip
+        if: github.event_name == 'workflow_run'
+        env:
+          DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          line="$(git ls-remote origin refs/heads/main)"
+          tip="${line%%[[:space:]]*}"
+          if [ -z "$tip" ]; then
+            echo "::error::Could not resolve refs/heads/main from origin"
+            exit 1
+          fi
+          if [ "$DEPLOY_SHA" != "$tip" ]; then
+            echo "::notice::Skipping deploy: ${DEPLOY_SHA} is no longer the tip of main (${tip})"
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify Cloudflare deploy secrets
+        if: steps.check-tip.outputs.stale != 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          missing=()
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || missing+=(CLOUDFLARE_API_TOKEN)
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || missing+=(CLOUDFLARE_ACCOUNT_ID)
+          if [ "${#missing[@]}" -gt 0 ]; then
+            echo "::error::Missing required Cloudflare secrets: ${missing[*]}"
+            exit 1
+          fi
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: steps.check-tip.outputs.stale != 'true'
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.check-tip.outputs.stale != 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - if: steps.check-tip.outputs.stale != 'true'
+        run: pnpm install --frozen-lockfile
+      - if: steps.check-tip.outputs.stale != 'true'
+        run: pnpm --filter @radar/edge typecheck
+      - if: steps.check-tip.outputs.stale != 'true'
+        run: pnpm --filter @radar/edge test
+      - if: steps.check-tip.outputs.stale != 'true'
+        run: pnpm build
+      - if: steps.check-tip.outputs.stale != 'true'
+        run: pnpm size
+      - if: steps.check-tip.outputs.stale != 'true'
+        run: pnpm check:bundle
+
+      - name: Deploy radar-web to Cloudflare Workers
+        if: steps.check-tip.outputs.stale != 'true'
+        working-directory: workers/edge
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEPLOY_TARGET: ${{ inputs.target || 'production' }}
+          DEPLOY_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          if [ "$DEPLOY_TARGET" = "preview" ]; then
+            pnpm exec wrangler deploy --env preview --message "$DEPLOY_SHA"
+          else
+            pnpm exec wrangler deploy --message "$DEPLOY_SHA"
+          fi
+
+      - name: Verify deployed build is live
+        if: steps.check-tip.outputs.stale != 'true'
+        env:
+          DEPLOY_TARGET: ${{ inputs.target || 'production' }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const html = fs.readFileSync("apps/web/dist/index.html", "utf8");
+            const m = html.match(/\/assets\/index-[^"'\'']+\.js/);
+            if (!m) {
+              console.error("Could not find entry script in apps/web/dist/index.html");
+              process.exit(1);
+            }
+            const want = m[0];
+            const host =
+              process.env.DEPLOY_TARGET === "preview"
+                ? "explorer-next.dashhq.org"
+                : "explorer.dashhq.org";
+            const url = `https://${host}/`;
+            (async () => {
+              for (let i = 1; i <= 6; i++) {
+                try {
+                  const res = await fetch(url, {
+                    headers: { "cache-control": "no-cache" },
+                    signal: AbortSignal.timeout(15000),
+                  });
+                  const body = await res.text();
+                  if (res.status === 200 && body.includes(want)) {
+                    console.log(`Verified ${url} serves ${want} (attempt ${i})`);
+                    return;
+                  }
+                  console.log(`Attempt ${i}: status=${res.status}, hasBundle=${body.includes(want)}`);
+                } catch (e) {
+                  console.log(`Attempt ${i}: ${e.message}`);
+                }
+                if (i < 6) await new Promise((r) => setTimeout(r, 5000));
+              }
+              console.error(`Timed out waiting for ${url} to serve ${want}`);
+              process.exit(1);
+            })();
+          '
