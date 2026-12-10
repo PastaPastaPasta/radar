@@ -7,6 +7,7 @@ import { useSetSearch } from './common'
 export function IdForm({
   initial = '',
   label,
+  placeholder,
   submit,
   invalid,
   optional = false,
@@ -16,6 +17,7 @@ export function IdForm({
 }: {
   initial?: string
   label: string
+  placeholder?: string
   submit: string
   invalid: string
   optional?: boolean
@@ -28,7 +30,7 @@ export function IdForm({
   const [problem, setProblem] = useState<string>()
   return (
     <form
-      className="flex flex-wrap items-center gap-2"
+      className="rx-idform"
       onSubmit={(e) => {
         e.preventDefault()
         const value = draft.trim()
@@ -42,11 +44,12 @@ export function IdForm({
         onSubmit(value)
       }}
     >
-      <label className="flex flex-wrap items-center gap-2">
+      <label className="rx-idform__field">
         <span>{label}</span>
         <input
-          className="dh-input dh-input--sm"
+          className="dh-input rx-mono"
           value={draft}
+          placeholder={placeholder}
           spellCheck={false}
           autoComplete="off"
           aria-invalid={problem ? true : undefined}
@@ -55,11 +58,11 @@ export function IdForm({
           }}
         />
       </label>
-      <button type="submit" className="dh-btn dh-btn--sm">
+      <button type="submit" className="dh-btn">
         {submit}
       </button>
       {problem ? (
-        <span role="alert" className="text-bad">
+        <span role="alert" className="rx-idform__problem text-bad">
           {problem}
         </span>
       ) : null}
@@ -84,6 +87,7 @@ export function ContractForm({
       key={contract ?? ''}
       initial={contract}
       label={t`Contract ID`}
+      placeholder={t`Paste a contract ID`}
       submit={t`Check`}
       invalid={t`That isn’t a contract ID: it is 43 or 44 base58 characters.`}
       optional

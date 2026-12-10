@@ -52,9 +52,7 @@ export function AdvancedTab({
           setRefused(false)
         }}
       />
-      {contract === undefined || refused ? (
-        <Empty kind="none-yet" title={t`Enter a contract ID to see its nonce and keys.`} />
-      ) : (
+      {contract === undefined || refused ? null : (
         <>
           <KeyValue
             items={[

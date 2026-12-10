@@ -261,15 +261,15 @@ test.describe('Names tab', () => {
 })
 
 test.describe('Tokens tab', () => {
-  test('shows the well-known tokens with their balance and frozen state @NX-13', async ({
+  test('lists no well-known token the identity does not hold, and says so @NX-13', async ({
     page,
   }) => {
     await openIdentity(page, M, { tab: 'tokens' })
-    const table = page.locator('#identity-tokens table')
-    await expect(table.locator('tbody tr')).toHaveCount(2)
-    await expect(table).toContainText('SANS')
-    await expect(table).toContainText('DUSD')
-    await expect(table.getByText('Not frozen')).toHaveCount(2)
+    const card = page.locator('#identity-tokens')
+    await expect(card.locator('[data-no-tokens]')).toHaveText(
+      'This identity holds none of the well-known tokens.',
+    )
+    await expect(card.locator('tbody tr')).toHaveCount(0)
     await expectAccessible(page)
   })
 
@@ -277,14 +277,15 @@ test.describe('Tokens tab', () => {
     page,
   }) => {
     await openIdentity(page, M, { tab: 'tokens' })
-    await page.getByRole('textbox', { name: 'Add a token ID' }).fill(EXTRA_TOKEN.mainnet)
+    await page.getByRole('textbox', { name: 'Check another token' }).fill(EXTRA_TOKEN.mainnet)
     await page.getByRole('button', { name: 'Add', exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`tokens=${EXTRA_TOKEN.mainnet}`))
-    await expect(page.locator('#identity-tokens tbody tr')).toHaveCount(3)
+    const rows = page.locator('#identity-tokens tbody tr')
+    await expect(rows).toHaveCount(1)
     await page
       .getByRole('button', { name: `Remove token ${EXTRA_TOKEN.mainnet}` })
       .click({ timeout: 5000 })
-    await expect(page.locator('#identity-tokens tbody tr')).toHaveCount(2)
+    await expect(page.locator('#identity-tokens [data-no-tokens]')).toBeVisible()
     await expect(page).not.toHaveURL(/tokens=/)
   })
 
@@ -292,15 +293,17 @@ test.describe('Tokens tab', () => {
     page,
   }) => {
     await openIdentity(page, M, { tab: 'tokens' })
-    await page.getByRole('textbox', { name: 'Add a token ID' }).fill('nope')
+    await page.getByRole('textbox', { name: 'Check another token' }).fill('nope')
     await page.getByRole('button', { name: 'Add', exact: true }).click()
     await expect(page.getByRole('alert')).toContainText('That isn’t a token ID')
     await expect(page).not.toHaveURL(/tokens=/)
   })
 
-  test('shows the testnet well-known token and one added there @NX-13', async ({ page }) => {
+  test('shows a token added on testnet, and not the well-known one it does not hold @NX-13', async ({
+    page,
+  }) => {
     await openIdentity(page, T, { tab: 'tokens', tokens: EXTRA_TOKEN.testnet }, 'testnet')
-    await expect(page.locator('#identity-tokens tbody tr')).toHaveCount(2)
+    await expect(page.locator('#identity-tokens tbody tr')).toHaveCount(1)
   })
 
   test('adds the tokens Platform Explorer has indexed, with a way to check each on chain @NX-13', async ({
@@ -367,7 +370,9 @@ test.describe('Votes tab', () => {
 test.describe('Advanced tab', () => {
   test('asks for a contract before it shows anything @NX-16', async ({ page }) => {
     await openIdentity(page, M, { tab: 'advanced' })
-    await expect(page.getByText('Enter a contract ID to see its nonce and keys.')).toBeVisible()
+    const card = page.locator('#identity-advanced')
+    await expect(card.getByRole('textbox', { name: 'Contract ID' })).toBeVisible()
+    await expect(card).not.toContainText('Contract nonce')
   })
 
   test('shows the contract nonce and the keys bound to the contract named @NX-16', async ({
@@ -734,7 +739,7 @@ test.describe('Decentralized only mode', () => {
   }) => {
     await page.goto(only(identityUrl(M, { tab: 'tokens' })))
     await settled(page)
-    await expect(page.locator('#identity-tokens tbody tr')).toHaveCount(2)
+    await expect(page.locator('#identity-tokens [data-no-tokens]')).toBeVisible()
     await expect(page.locator(MODE)).toHaveCount(1)
   })
 

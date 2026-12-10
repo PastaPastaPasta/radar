@@ -10,7 +10,7 @@ import { Entity, useNetwork } from '@/features/entity'
 import { isPlatformId } from '@/lib/base58'
 import { formatAmountText } from '@/lib/units'
 import { wellKnownTokens } from '@/lib/well-known'
-import { Amount, Badge, Card, DataTable, Empty, Unavailable } from '@/ui'
+import { Amount, Badge, Card, DataTable, Unavailable } from '@/ui'
 import { loadState, peChildQuery, useSetSearch, type IdentityTabProps } from './common'
 import { IdForm } from './IdForm'
 import { useToken } from '../token/use-token'
@@ -157,7 +157,7 @@ export function TokensTab({ id, tokens }: IdentityTabProps & { tokens: string[] 
         id: 'remove',
         header: '',
         cell: ({ row }) =>
-          row.original.added ? (
+          tokens.includes(row.original.id) ? (
             <button
               type="button"
               className="dh-btn dh-btn--sm relative z-[1]"
@@ -177,6 +177,11 @@ export function TokensTab({ id, tokens }: IdentityTabProps & { tokens: string[] 
   )
 
   const indexedRows = indexed.data?.data.items ?? []
+  // A well-known token is listed once its balance is known and is not zero; one the reader named is always listed.
+  const held = rows.filter(
+    (r, i) => r.added || tokens.includes(r.id) || (balances[i]?.data?.data ?? 0n) > 0n,
+  )
+  const checking = held.length === 0 && balances.some((b) => b.isPending)
   return (
     <div className="grid gap-4">
       <Card
@@ -184,23 +189,29 @@ export function TokensTab({ id, tokens }: IdentityTabProps & { tokens: string[] 
         layer="platform"
         id="identity-tokens"
         source={stamps.length > 0 ? stamps : undefined}
-        subtitle={t`Proof-checked balances for well-known tokens and any token ID you add.`}
+        subtitle={t`Proof-checked balances of the well-known tokens it holds and of any token you name.`}
       >
-        <DataTable
-          caption={t`Token balances`}
-          columns={columns}
-          rows={rows}
-          getRowId={(r) => r.id}
-          state="ready"
-          empty={<Empty kind="none-yet" title={t`No tokens to check.`} />}
-        />
+        {held.length > 0 || checking ? (
+          <DataTable
+            caption={t`Token balances`}
+            columns={columns}
+            rows={held}
+            getRowId={(r) => r.id}
+            state={checking ? 'loading' : 'ready'}
+          />
+        ) : (
+          <p className="rx-note" data-no-tokens>
+            {t`This identity holds none of the well-known tokens.`}
+          </p>
+        )}
         <IdForm
-          label={t`Add a token ID`}
+          label={t`Check another token`}
+          placeholder={t`Paste a token ID`}
           submit={t`Add`}
           invalid={t`That isn’t a token ID: it is 43 or 44 base58 characters.`}
           clearOnSubmit
           onSubmit={(value) => {
-            if (!rows.some((r) => r.id === value)) setSearch({ tokens: [...tokens, value].sort() })
+            if (!tokens.includes(value)) setSearch({ tokens: [...tokens, value].sort() })
           }}
         />
       </Card>
@@ -208,7 +219,7 @@ export function TokensTab({ id, tokens }: IdentityTabProps & { tokens: string[] 
         <Unavailable
           title={t`The tokens Platform Explorer has indexed for this identity need an indexer`}
         />
-      ) : (
+      ) : indexed.isSuccess && indexedRows.length === 0 ? null : (
         <Card
           title={t`Indexed tokens`}
           layer="platform"
@@ -259,12 +270,6 @@ export function TokensTab({ id, tokens }: IdentityTabProps & { tokens: string[] 
             state={loadState(indexed)}
             error={indexed.error}
             onRetry={() => void indexed.refetch()}
-            empty={
-              <Empty
-                kind="none-yet"
-                title={t`Platform Explorer has no tokens for this identity.`}
-              />
-            }
           />
         </Card>
       )}
