@@ -37,6 +37,8 @@ interface RankPanelProps {
   onPick: ((key: string | undefined) => void) | undefined
   /** The list scrolls in its own box (the panel over the map) rather than with the page. */
   contained: boolean
+  /** Whether the list shows: a picked row is brought into view once it does. */
+  visible: boolean
   /** Marks each row for tests and the map: `data-<rowAttr>="key"`. */
   rowAttr?: string
 }
@@ -59,6 +61,7 @@ export function RankPanel({
   picked,
   onPick,
   contained,
+  visible,
   rowAttr,
 }: RankPanelProps) {
   const { t } = useLingui()
@@ -78,14 +81,14 @@ export function RankPanel({
   // A row picked elsewhere (the map) is brought into its column's view, without moving the page.
   useEffect(() => {
     const box = scroll.current
-    if (!contained || !box || !picked) return
+    if (!contained || !visible || !box || !picked) return
     const row = box.querySelector<HTMLElement>(`[data-rank-key="${CSS.escape(picked)}"]`)
     if (!row) return
     const top = row.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop
     if (top < box.scrollTop || top + row.offsetHeight > box.scrollTop + box.clientHeight) {
       box.scrollTop = Math.max(0, top - box.clientHeight / 3)
     }
-  }, [picked, contained])
+  }, [picked, contained, visible])
 
   const paging = reveal.paging
   return (

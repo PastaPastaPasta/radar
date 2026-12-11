@@ -2,8 +2,9 @@ import { createMemoryHistory } from '@tanstack/react-router'
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
-import { afterEach, describe, expect, it } from 'vitest'
-import { App } from '@/app'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { App, createAppRouter, createQueryClient } from '@/app'
+import { radarQueries } from '@/data/radar/queries'
 import { writeSourceMode } from '@/lib/source-mode'
 import { server } from '@/test/server'
 
@@ -81,6 +82,9 @@ function crawlOf(masternodes: ReturnType<typeof mn>[]) {
 }
 
 const MESA = { city: 'Mesa', country: 'US', lat: 33.42, lon: -111.83, as_org: 'Amazon', asn: 16509 }
+const SYDNEY = { city: 'Sydney', country: 'AU', continent: 'OC', lat: -33.87, lon: 151.21 }
+const NORTH_SYDNEY = { ...SYDNEY, city: 'North Sydney', lat: -33.84 }
+const NUREMBERG = { city: 'Nuremberg', lat: 49.45, lon: 11.08 }
 
 describe('the Map page', () => {
   it('claims how few cities hold half of the enabled masternodes, and says the rest by country and provider @RA-50', async () => {
@@ -533,6 +537,143 @@ describe('the Map page', () => {
     await userEvent.setup().click(document.querySelector('[data-place="US:Mesa"]')!)
     await waitFor(() => expect(search().get('place')).toBe('US:Mesa'))
     expect(document.querySelector('[data-place-card]')).toHaveTextContent('Mesa')
+  })
+
+  it('names the cities of a marker no zoom parts, and picks its largest city on a click @RA-50', async () => {
+    const user = userEvent.setup()
+    crawlOf([mn(1, SYDNEY), mn(2, SYDNEY), mn(3, NORTH_SYDNEY), mn(4, MESA)])
+    renderAt('/map')
+    await waitFor(() => expect(markers()).toHaveLength(2))
+    const together = document.querySelector<SVGGElement>('[data-together]')!
+    expect(together.dataset).toMatchObject({ cluster: 'AU:Sydney', cities: '2', n: '3' })
+    expect(together.dataset.place).toBeUndefined()
+    await user.hover(together)
+    const tip = document.querySelector('.rx-pmap__tip')!
+    expect(tip.querySelector('b')).toHaveTextContent('3 masternodes in 2 cities')
+    expect(
+      [...tip.querySelectorAll('.rx-pmap__tip-city')].map((row) =>
+        [...row.children].map((cell) => cell.textContent),
+      ),
+    ).toEqual([
+      ['Sydney, Australia', '2'],
+      ['North Sydney, Australia', '1'],
+    ])
+    expect(tip).not.toHaveTextContent('Click to zoom in')
+    expect(tip).not.toHaveTextContent('Largest:')
+    await user.click(together)
+    await waitFor(() => expect(search().get('place')).toBe('AU:Sydney'))
+    expect(document.querySelector('[data-place-card]')).toHaveTextContent('Sydney')
+    expect(document.querySelector('[data-selected]')).not.toBeNull()
+  })
+
+  it('offers to zoom in on a marker whose cities part closer in, and picks no city on its click @RA-50', async () => {
+    const user = userEvent.setup()
+    crawlOf([mn(1), mn(2), mn(3, NUREMBERG), mn(4, MESA)])
+    renderAt('/map')
+    await waitFor(() => expect(markers()).toHaveLength(2))
+    const merged = document.querySelector<SVGGElement>('[data-cluster="DE:Falkenstein"]')!
+    expect(merged.dataset).toMatchObject({ cities: '2', n: '3' })
+    expect(merged.dataset.together).toBeUndefined()
+    await user.hover(merged)
+    const tip = document.querySelector('.rx-pmap__tip')!
+    expect(tip).toHaveTextContent('3 masternodes in 2 cities')
+    expect(tip).toHaveTextContent('Largest: Falkenstein, Germany')
+    expect(tip).toHaveTextContent('Click to zoom in')
+    expect(tip.querySelector('.rx-pmap__tip-city')).toBeNull()
+    await user.click(merged)
+    expect(search().has('place')).toBe(false)
+  })
+
+  it('describes only what the map draws once a later read of the crawl fails @RA-50', async () => {
+    const queryClient = createQueryClient()
+    history = createMemoryHistory({ initialEntries: ['/map'] })
+    render(
+      <App
+        history={history}
+        started={{ queryClient, router: createAppRouter(queryClient, history) }}
+      />,
+    )
+    const label = () => document.querySelector('[data-map-figure] svg')!.getAttribute('aria-label')
+    await waitFor(() => expect(markers().length).toBeGreaterThan(1))
+    expect(label()).toMatch(/^World\. Map with a circle for each city.*Largest: Falkenstein/)
+    server.use(http.get('*/mainnet/masternodes', () => new HttpResponse(null, { status: 400 })))
+    await queryClient.refetchQueries({ queryKey: radarQueries.masternodes('mainnet').queryKey })
+    await waitFor(() => expect(markers()).toHaveLength(0))
+    expect(queryClient.getQueryData(radarQueries.masternodes('mainnet').queryKey)).toBeDefined()
+    expect(label()).toBe('World. Map of the land. No city is marked.')
+  })
+
+  describe('with a panel that has a layout', () => {
+    const ROW = 30
+    const BOX = 200
+    /** jsdom lays nothing out: the ranking's rows are given a height, and none while the panel is hidden. */
+    function layOut() {
+      const laidOut = (el: Element) => el.closest('[hidden]') === null
+      const top = (el: Element) => {
+        const row = el.closest('[data-rank-key]')
+        if (!row || !laidOut(el)) return 0
+        const scrolled = el.closest('.rx-mrank__scroll')?.scrollTop ?? 0
+        return [...row.parentElement!.children].indexOf(row) * ROW - scrolled
+      }
+      vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+        this: HTMLElement,
+      ) {
+        return new DOMRect(0, top(this), 0, 0)
+      })
+      vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (
+        this: HTMLElement,
+      ) {
+        return laidOut(this) ? ROW : 0
+      })
+      vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (
+        this: HTMLElement,
+      ) {
+        return laidOut(this) ? BOX : 0
+      })
+    }
+    afterEach(() => {
+      vi.restoreAllMocks()
+    })
+    /** Twelve cities far apart, the first the largest: the last one's row lies below the list's box. */
+    const spread = () =>
+      Array.from({ length: 12 }, (_, i) =>
+        Array.from({ length: 12 - i }, (_, k) =>
+          mn(i * 20 + k, {
+            city: `City ${String.fromCharCode(65 + i)}`,
+            country: 'US',
+            lat: i % 2 ? 40 : -20,
+            lon: -150 + i * 27,
+          }),
+        ),
+      ).flat()
+    const list = () => document.querySelector<HTMLElement>('.rx-mrank__scroll')!
+
+    it('scrolls the rankings to a city picked on the map once the panel shows again @RA-50', async () => {
+      const user = userEvent.setup()
+      layOut()
+      crawlOf(spread())
+      renderAt('/map')
+      await waitFor(() => expect(markers()).toHaveLength(12))
+      await user.click(screen.getByRole('button', { name: 'Hide the panel' }))
+      await user.click(document.querySelector('[data-place="US:City L"]')!)
+      await waitFor(() => expect(search().get('place')).toBe('US:City L'))
+      expect(list().scrollTop, 'a hidden list has nothing to measure').toBe(0)
+      await user.click(screen.getByRole('button', { name: 'Show the panel' }))
+      await waitFor(() => expect(list().scrollTop).toBe(11 * ROW - BOX / 3))
+    })
+
+    it('scrolls the rankings at once when the panel shows @RA-50', async () => {
+      const user = userEvent.setup()
+      layOut()
+      crawlOf(spread())
+      renderAt('/map')
+      await waitFor(() => expect(markers()).toHaveLength(12))
+      await user.click(document.querySelector('[data-place="US:City K"]')!)
+      await waitFor(() => expect(list().scrollTop).toBe(10 * ROW - BOX / 3))
+      await user.click(document.querySelector('[data-place="US:City B"]')!)
+      await waitFor(() => expect(search().get('place')).toBe('US:City B'))
+      await waitFor(() => expect(list().scrollTop).toBe(0))
+    })
   })
 
   it('folds the panel away to a button and back, keeping the headline for screen readers @RA-50', async () => {

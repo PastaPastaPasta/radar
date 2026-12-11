@@ -60,6 +60,41 @@ const touching = (page: Page) =>
     return { count: discs.length, pairs }
   })
 
+/** The view box the map is drawn in: it changes whenever the map moves. */
+const viewBox = (page: Page) => page.locator('[data-map-view] > svg').getAttribute('viewBox')
+
+/** Waits until the map has stopped moving. */
+async function atRest(page: Page) {
+  let last = ''
+  await expect
+    .poll(
+      async () => {
+        const was = last
+        last = (await viewBox(page)) ?? ''
+        return last === was
+      },
+      { intervals: [250], timeout: 10_000 },
+    )
+    .toBe(true)
+}
+
+/** The names set beside markers that reach past the map's frame, where it would cut them. */
+const cutNames = (page: Page) =>
+  page.evaluate(() => {
+    const frame = document.querySelector('[data-map-view]')!.getBoundingClientRect()
+    return [...document.querySelectorAll('.rx-pmap__names text')]
+      .filter((text) => {
+        const box = text.getBoundingClientRect()
+        return (
+          box.left < frame.left - 0.5 ||
+          box.right > frame.right + 0.5 ||
+          box.top < frame.top - 0.5 ||
+          box.bottom > frame.bottom + 0.5
+        )
+      })
+      .map((text) => text.textContent)
+  })
+
 /** Opens the map and waits for its claim, its land and its list of cities. */
 async function openMap(page: Page, query = '') {
   await page.goto(`/map${query}`)
@@ -353,7 +388,7 @@ test.describe('The map', () => {
       els.reduce((a, g) => a + Number(g.getAttribute('data-n')), 0),
     )
     expect(total, 'every masternode with a location is in one marker').toBe(130)
-    const merged = page.locator('[data-cluster]:not([data-place])').first()
+    const merged = page.locator('[data-cluster]:not([data-place]):not([data-together])').first()
     await expect(merged, 'close cities share a marker').toBeAttached()
     await expect(merged.locator('text')).toHaveText(/^\d/)
     const cities = Number(await merged.getAttribute('data-cities'))
@@ -379,7 +414,10 @@ test.describe('The map', () => {
     test.skip(isPhone(info), 'desktop only')
     await openMap(page)
     await page.getByRole('button', { name: 'Hide the panel' }).click()
-    const disc = page.locator('[data-cluster]:not([data-place])').first().locator('.rx-pmap__disc')
+    const disc = page
+      .locator('[data-cluster]:not([data-place]):not([data-together])')
+      .first()
+      .locator('.rx-pmap__disc')
     const tip = page.locator('.rx-pmap__tip')
     // The map glides to its new fit when the panel folds: the marker is found again until it holds still.
     await expect(async () => {
@@ -391,6 +429,134 @@ test.describe('The map', () => {
     const box = (await disc.boundingBox())!
     await page.mouse.move(box.x + box.width / 2, box.y + box.height + 60)
     await expect(tip).toHaveCount(0)
+  })
+
+  test('stacks in a window too short for the rail, where a plain scroll moves the page @RA-50', async ({
+    page,
+  }, info) => {
+    test.skip(isPhone(info), 'desktop only')
+    const root = page.locator('[data-map-root]')
+    const laidOut = () =>
+      root.evaluate((el) => [el.getAttribute('data-layout'), getComputedStyle(el).position])
+    await page.setViewportSize({ width: 1000, height: 520 })
+    await openMap(page)
+    expect(await laidOut(), 'the shortest window the map fills').toEqual(['overlaid', 'absolute'])
+    await page.setViewportSize({ width: 1000, height: 519 })
+    await expect(root).toHaveAttribute('data-layout', 'stacked')
+    expect((await laidOut())[1], 'the styles agree with the script').not.toBe('absolute')
+    await page.setViewportSize({ width: 1000, height: 400 })
+    await expect(root).toHaveAttribute('data-layout', 'stacked')
+    await expect(page.getByRole('button', { name: 'Hide the panel' })).toHaveCount(0)
+    const map = (await view(page).boundingBox())!
+    const feed = (await page.locator('[data-map-feed]').boundingBox())!
+    expect(feed.y, 'the latest blocks follow the map down the page').toBeGreaterThan(
+      map.y + map.height,
+    )
+    expect(feed.height, 'at their full height').toBeGreaterThan(100)
+    await atRest(page)
+    const before = await zoom(page)
+    await page.mouse.move(map.x + map.width / 2, map.y + map.height / 2)
+    await page.mouse.wheel(0, 300)
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY), 'the page scrolls')
+      .toBeGreaterThan(0)
+    expect(await zoom(page), 'and the map stays as it was').toBe(before)
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0)
+  })
+
+  test('flies to a city picked from the rankings when that leaves the region @RA-52', async ({
+    page,
+  }) => {
+    await openMap(page, '?region=europe')
+    await expect(page.locator('[data-map-figure]')).toHaveAttribute('data-region', 'europe')
+    await cities(page)
+      .getByRole('button', { name: /Del Rio/ })
+      .click()
+    await expect(page).toHaveURL(/place=US(%3A|:)Del(%20|\+)Rio/)
+    await expect(page).not.toHaveURL(/region=/)
+    await expect(page.locator('[data-map-figure]')).toHaveAttribute('data-region', 'world')
+    const own = page.locator('[data-place="US:Del Rio"]')
+    await expect(own, 'the city stands on its own marker').toBeAttached()
+    await atRest(page)
+    await expect(own, 'and the region’s reset does not take the view back').toBeAttached()
+    await expect(view(page)).toHaveAttribute('data-close', '')
+    const ring = (await page.locator('[data-selected]').boundingBox())!
+    const map = (await view(page).boundingBox())!
+    expect(ring.x, 'the city is in the frame').toBeGreaterThan(map.x)
+    expect(ring.x + ring.width).toBeLessThan(map.x + map.width)
+    expect(ring.y).toBeGreaterThan(map.y)
+    expect(ring.y + ring.height).toBeLessThan(map.y + map.height)
+  })
+
+  test('brings a picked city out from under the panel when the panel opens over it @RA-50', async ({
+    page,
+  }, info) => {
+    test.skip(isPhone(info), 'desktop only')
+    await openMap(page)
+    await page.getByRole('button', { name: 'Hide the panel' }).click()
+    await atRest(page)
+    const map = (await view(page).boundingBox())!
+    // The reader's own move of the map: a panel opening leaves such a view where it is.
+    await page.mouse.move(map.x + map.width / 2, map.y + map.height * 0.62)
+    await page.mouse.down()
+    await page.mouse.move(map.x + map.width / 2 + 40, map.y + map.height * 0.62, { steps: 4 })
+    await page.mouse.up()
+    await atRest(page)
+    const city = page.locator('[data-place="US:Portland"]')
+    const dot = (await city.locator('.rx-pmap__disc').boundingBox())!
+    expect(dot.x, 'the city lies where the panel opens').toBeLessThan(map.x + 360)
+    await city.dispatchEvent('click')
+    await expect(page).toHaveURL(/place=US(%3A|:)Portland/)
+    await atRest(page)
+    const ring = page.locator('[data-selected]')
+    expect(
+      (await ring.boundingBox())!.x,
+      'picking it with the panel folded leaves it there',
+    ).toBeLessThan(map.x + 372)
+    await page.getByRole('button', { name: 'Show the panel' }).click()
+    const panel = (await page.locator('[data-map-panel]').boundingBox())!
+    await expect
+      .poll(async () => (await ring.boundingBox())!.x, 'the city comes clear of the panel')
+      .toBeGreaterThan(panel.x + panel.width)
+    await atRest(page)
+    await expect(city, 'still on its own marker').toBeAttached()
+    const clear = await viewBox(page)
+    await page.getByRole('button', { name: 'Hide the panel' }).click()
+    await atRest(page)
+    await page.getByRole('button', { name: 'Show the panel' }).click()
+    await atRest(page)
+    expect(await viewBox(page), 'a city already in the open stays where it is').toBe(clear)
+  })
+
+  test('sets no name past the map’s frame, at the world’s scale or after a pan @RA-50', async ({
+    page,
+  }, info) => {
+    await openMap(page)
+    const names = page.locator('.rx-pmap__names text')
+    await expect(names.first()).toBeVisible()
+    await atRest(page)
+    expect(await cutNames(page), 'at the world’s scale').toEqual([])
+    if (isPhone(info)) return
+    await page.getByRole('button', { name: 'Europe' }).click()
+    await atRest(page)
+    await expect(names.first()).toBeVisible()
+    await expect.poll(() => cutNames(page), 'on a region').toEqual([])
+    // A named city is dragged to the frame's right edge, where a name on its right would be cut.
+    const map = (await view(page).boundingBox())!
+    const named = await page.evaluate(() => {
+      const text = [...document.querySelectorAll('.rx-pmap__names text')].find(
+        (t) => t.getAttribute('text-anchor') === 'start',
+      )!
+      return { name: text.textContent, x: text.getBoundingClientRect().left }
+    })
+    const from = await openSea(page)
+    await page.mouse.move(from.x, from.y)
+    await page.mouse.down()
+    await page.mouse.move(from.x + (map.x + map.width - 40 - named.x), from.y, { steps: 6 })
+    await page.mouse.up()
+    await atRest(page)
+    await expect.poll(() => cutNames(page), `with ${named.name} at the edge`).toEqual([])
+    await expect(names.first(), 'the cities still in view keep their names').toBeVisible()
   })
 
   test('rings nothing for the newest block: the pings are the home map’s @RA-50', async ({

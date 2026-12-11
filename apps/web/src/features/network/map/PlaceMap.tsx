@@ -1,6 +1,7 @@
 import { plural } from '@lingui/core/macro'
 import { useLingui } from '@lingui/react/macro'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { formatInt } from '@/lib/format'
 import { SegFilter } from '@/ui'
 import {
   projectWorld,
@@ -11,10 +12,11 @@ import {
   type ViewBox,
 } from '@/ui/world-map'
 import {
-  clusterPlaces,
+  clusterLevels,
   levelScale,
   markerCount,
   markerPx,
+  partedLevel,
   splitScale,
   zoomLevel,
   type Cluster,
@@ -75,6 +77,12 @@ const WORLD_PAST_PACIFIC: ViewBox = {
 }
 /** The closest the map comes when no two places need more: this many times the whole world's scale. */
 const MIN_DEPTH = 16
+/** The closest the map ever comes, in pixels per map unit: past it the simplified coast is a few straight lines. */
+const MAX_SCALE = 48
+/** How long the map holds still before the names are set again for the part of it in view. */
+const NAMES_AFTER_MS = 120
+/** Most cities a marker's note lists. */
+const TIP_CITIES = 6
 /** Past the scale that parts the last two places, so its zoom level parts them too. */
 const SPLIT_MARGIN = 1.2
 
@@ -224,7 +232,11 @@ export function PlaceMap({
 
   const worldScale = size.w / fitInto(WORLD_FOCUS, size, pad).w
   const maxScale = useMemo(
-    () => Math.max(worldScale * MIN_DEPTH, splitScale(points, outerPx, GAP_PX) * SPLIT_MARGIN),
+    () =>
+      Math.max(
+        worldScale * MIN_DEPTH,
+        Math.min(MAX_SCALE, splitScale(points, outerPx, GAP_PX) * SPLIT_MARGIN),
+      ),
     [worldScale, points],
   )
   const bounds = useMemo<Frame>(() => ({ size, pad, maxScale }), [size, pad, maxScale])
@@ -325,50 +337,45 @@ export function PlaceMap({
   /** Map units per screen pixel. */
   const unit = 1 / scale
   const level = zoomLevel(scale)
-  const clusters = useMemo(
-    () => clusterPlaces(points, 1 / levelScale(level), outerPx, GAP_PX),
-    [points, level],
-  )
-  const clusterOf = useMemo(() => {
-    const m = new Map<string, Cluster>()
-    for (const c of clusters) for (const id of c.members) m.set(id, c)
-    return m
-  }, [clusters])
+  const levels = useMemo(() => clusterLevels(points, outerPx, GAP_PX), [points])
+  const clusters = levels.at(level)
+  const deepest = zoomLevel(maxScale)
+  /** Whether zooming in parts a marker: not when its cities stay together at the deepest zoom. */
+  const parts = (c: Cluster): boolean =>
+    c.members.length > (levels.of(deepest, c.id)?.members.length ?? 1)
 
   /**
-   * The view that shows a place on its own marker, in the open: closer only as far as that takes. A masternode the
-   * page does not count has no marker, so its spot is only brought into the open.
+   * The view that shows a place on its own marker, in the open: closer only as far as that takes, and no closer than
+   * the level that parts it from every city it can part from. A masternode the page does not count has no marker, so
+   * its spot is only brought into the open.
    */
-  const viewOf = (id: string, spot?: readonly [number, number]): ViewBox | undefined => {
+  const inOpen = (p: { x: number; y: number }, v: ViewBox): boolean => {
+    const { bounds, clear: c } = live.current
+    const s = bounds.size
+    const px = (p.x - v.x) * (s.w / v.w)
+    const py = (p.y - v.y) * (s.w / v.w)
+    const edge = 28
+    return (
+      px >= c.left + edge &&
+      px <= s.w - c.right - edge &&
+      py >= c.top + edge &&
+      py <= s.h - c.bottom - edge
+    )
+  }
+  const viewOf = (
+    id: string,
+    spot?: readonly [number, number],
+    from: ViewBox = live.current.view,
+  ): ViewBox | undefined => {
     const p = spot ? { x: spot[0], y: spot[1] } : byId.get(id)
     if (!p) return undefined
     const now = live.current
     const { size: s } = now.bounds
-    const alone = (l: number) =>
-      clusterPlaces(points, 1 / levelScale(l), outerPx, GAP_PX).some(
-        (c) => c.id === id && c.members.length === 1,
-      )
-    let lo = zoomLevel(s.w / now.view.w)
-    let target = now.view.w
-    if (!spot && !alone(lo)) {
-      let hi = zoomLevel(now.bounds.maxScale)
-      while (hi - lo > 1) {
-        const mid = Math.floor((lo + hi) / 2)
-        if (alone(mid)) hi = mid
-        else lo = mid
-      }
-      target = s.w / (levelScale(hi) * 1.01)
-    }
+    const lo = zoomLevel(s.w / from.w)
+    const parted = spot ? lo : partedLevel(levels, id, lo, zoomLevel(now.bounds.maxScale))
+    const target = parted > lo ? s.w / (levelScale(parted) * 1.01) : from.w
     const free = open(s, now.clear)
-    const px = (p.x - now.view.x) * (s.w / now.view.w)
-    const py = (p.y - now.view.y) * (s.w / now.view.w)
-    const edge = 28
-    const inOpen =
-      px >= now.clear.left + edge &&
-      px <= s.w - now.clear.right - edge &&
-      py >= now.clear.top + edge &&
-      py <= s.h - now.clear.bottom - edge
-    if (target === now.view.w && inOpen) return now.view
+    if (target === from.w && inOpen(p, from)) return from
     const per = target / s.w
     return {
       x: p.x - (now.clear.left + free.w / 2) * per,
@@ -383,20 +390,41 @@ export function PlaceMap({
   const target = spot ? `@${spot.join()}` : (marked?.place ?? selected)
   const shown = useRef<string>(undefined)
   const sized = size !== GUESS
+  const focusRegion = useRef(region)
   useEffect(() => {
+    // A place picked together with a change of region takes the view from the region's reset.
+    const turned = focusRegion.current !== region
+    focusRegion.current = region
     if (!target) {
       shown.current = undefined
       return
     }
     if (shown.current === target || !sized || !(spot || byId.has(target))) return
-    const first = shown.current === undefined && moved === undefined
+    const first = shown.current === undefined && moved === undefined && !turned
     shown.current = target
     const next = viewOf(target, spot)
     if (!next || next === live.current.view) return
     if (first) place(next)
     else flyTo(next)
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the picked place changes or first has data
-  }, [target, sized, byId])
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the picked place or the region changes, or first has data
+  }, [target, sized, byId, region])
+
+  // A panel opening over the picked place brings it back into the open; a place still in the open stays where it is.
+  const cover = useMemo(
+    () => clear,
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the insets by value, whatever object carries them
+    [clear.top, clear.right, clear.bottom, clear.left],
+  )
+  const covered = useRef({ cover, base })
+  useEffect(() => {
+    const was = covered.current
+    covered.current = { cover, base }
+    if (was.cover === cover || !target || shown.current !== target) return
+    const p = spot ? { x: spot[0], y: spot[1] } : byId.get(target)
+    if (!p || inOpen(p, view)) return
+    const next = viewOf(target, spot, view)
+    if (next) flyTo(next, moved === undefined ? was.base : view)
+  })
 
   const splitUp = (c: Cluster) => {
     const now = live.current
@@ -525,28 +553,57 @@ export function PlaceMap({
   const close = view.w < base.w * 0.98
   const zoomed = close || moved !== undefined
 
+  // The names are set for the part of the map in view when it comes to rest or changes level, not while it is dragged.
+  const [rested, setRested] = useState({ view, level })
+  if (rested.level !== level) setRested({ view, level })
+  useEffect(() => {
+    if (grabbing || rested.view === view) return
+    const timer = setTimeout(() => {
+      setRested({ view, level })
+    }, NAMES_AFTER_MS)
+    return () => {
+      clearTimeout(timer)
+    }
+  }, [view, level, grabbing, rested])
+
   const font = narrow ? 10.5 : 12
   const names = useMemo(() => {
     const out = new Map<string, { x: number; y: number; anchor: 'start' | 'middle' | 'end' }>()
     if (labels <= 0) return out
     const at = levelScale(level)
+    // The frame less what lies over its edges, at this level's scale: no closer than the map is drawn, so a name
+    // that fits here fits on screen.
+    const per = (at * rested.view.w) / size.w
+    const inView = {
+      x: rested.view.x * at + cover.left * per,
+      y: rested.view.y * at + cover.top * per,
+      w: (size.w - cover.left - pad.right) * per,
+      h: (size.h - cover.top - cover.bottom) * per,
+    }
     const boxes = clusters.map((c) => {
       const p = byId.get(c.id)!.p
       const single = c.members.length === 1
+      const x = c.x * at
+      const y = c.y * at
+      const seen =
+        x >= inView.x && x <= inView.x + inView.w && y >= inView.y && y <= inView.y + inView.h
       return {
         id: c.id,
-        x: c.x * at,
-        y: c.y * at,
+        x,
+        y,
         r: outerPx(c.n),
         w: single ? labelWidth(p.city ?? p.country ?? '', font) : 0,
         h: font * 1.4,
-        mute: !single || !(p.city ?? p.country) || (c.n === 1 && at < worldScale * DOT_NAMES_FROM),
+        mute:
+          !seen ||
+          !single ||
+          !(p.city ?? p.country) ||
+          (c.n === 1 && at < worldScale * DOT_NAMES_FROM),
       }
     })
-    const everywhere = { x: -1e9, y: -1e9, w: 2e9, h: 2e9 }
     const most = Math.round(labels * Math.max(1, at / worldScale) ** 1.5)
-    for (const l of placeLabels(boxes, everywhere, most)) {
-      const c = clusterOf.get(l.id)!
+    for (const l of placeLabels(boxes, inView, most)) {
+      const c = levels.of(level, l.id)!
       const w = boxes.find((b) => b.id === l.id)!.w
       const left = l.x - c.x * at
       out.set(l.id, {
@@ -557,12 +614,12 @@ export function PlaceMap({
     }
     return out
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `worldScale` only sets how many names a level takes
-  }, [clusters, clusterOf, byId, level, font, labels])
+  }, [clusters, levels, byId, level, font, labels, rested, size, cover, pad])
 
   const tip = hover && !grabbing ? clusters.find((c) => c.id === hover) : undefined
   const tipPlace = tip ? byId.get(tip.id)?.p : undefined
-  const picked = selected ? clusterOf.get(selected) : undefined
-  const markedIn = marked?.place ? clusterOf.get(marked.place) : undefined
+  const picked = selected ? levels.of(level, selected) : undefined
+  const markedIn = marked?.place ? levels.of(level, marked.place) : undefined
   const mark = !marked
     ? undefined
     : markedIn
@@ -582,6 +639,8 @@ export function PlaceMap({
   const tipCities = tip ? tip.members.length : 0
   const tipCount = tip ? count(tip.n) : ''
   const tipLargest = tipPlace ? placeName(tipPlace) : ''
+  const tipParts = tip ? parts(tip) : false
+  const tipMore = tipCities > TIP_CITIES ? tipCities - TIP_CITIES + 1 : 0
 
   return (
     <figure className="rx-pmap" data-map-figure data-region={region}>
@@ -630,12 +689,14 @@ export function PlaceMap({
             {clusters.map((c) => {
               const r = markerPx(c.n)
               const single = c.members.length === 1
+              const zooms = parts(c)
               return (
                 <g
                   key={c.id}
                   className="rx-pmap__marker"
                   data-cluster={c.id}
                   data-place={single ? c.id : undefined}
+                  data-together={single || zooms ? undefined : ''}
                   data-cities={c.members.length}
                   data-n={c.n}
                   data-on={c.id === hover || c === picked ? '' : undefined}
@@ -647,8 +708,8 @@ export function PlaceMap({
                     setHover((was) => (was === c.id ? undefined : was))
                   }}
                   onClick={() => {
-                    if (single) onSelect(c.id)
-                    else splitUp(c)
+                    if (zooms) splitUp(c)
+                    else onSelect(c.id)
                   }}
                 >
                   <g className="rx-pmap__pop">
@@ -782,10 +843,28 @@ export function PlaceMap({
                     other: `${tipCount} in # cities`,
                   })}
                 </b>
-                <span>
-                  {share(tip.n)} · {t`Largest: ${tipLargest}`}
-                </span>
-                <span className="rx-pmap__tip-do">{t`Click to zoom in`}</span>
+                {tipParts ? (
+                  <>
+                    <span>
+                      {share(tip.n)} · {t`Largest: ${tipLargest}`}
+                    </span>
+                    <span className="rx-pmap__tip-do">{t`Click to zoom in`}</span>
+                  </>
+                ) : (
+                  <>
+                    <span>{share(tip.n)}</span>
+                    {tip.members.slice(0, tipMore ? TIP_CITIES - 1 : TIP_CITIES).map((id) => {
+                      const p = byId.get(id)!.p
+                      return (
+                        <span key={id} className="rx-pmap__tip-city">
+                          <span>{placeName(p)}</span>
+                          <span>{formatInt(p.n)}</span>
+                        </span>
+                      )
+                    })}
+                    {tipMore ? <span>{t`and ${formatInt(tipMore)} more`}</span> : null}
+                  </>
+                )}
               </>
             )}
           </p>

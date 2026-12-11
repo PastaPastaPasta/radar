@@ -63,8 +63,11 @@ import { RankPanel } from './RankPanel'
 import { useMapSearch, type MapSearchControls } from './use-map-search'
 import './map.css'
 
-/** Below this the map is a block at the top of a page that scrolls; from it up, the map is the page. */
-const STACKED = '(max-width: 859px)'
+/**
+ * A view too narrow or too short for the panels to lie over the map: the map is a block at the top of a page that
+ * scrolls. Otherwise the map is the page. `map.css` lays the page out by the same condition and its exact opposite.
+ */
+const STACKED = '(width < 860px) or (height < 520px)'
 
 /** The panel's width and its margin, as `map.css` sets them: the world is fitted into what they leave open. */
 const PANEL_PX = 360
@@ -458,7 +461,10 @@ function MapBoard({
         ? plural(n, { one: '# evonode', other: '# evonodes' })
         : plural(n, { one: '# masternode', other: '# masternodes' })
 
-  const largest = b.places
+  const failed = b.query.isError
+  /** What the map draws: nothing once the read has failed, whatever an earlier read left behind. */
+  const drawn = failed ? [] : b.places
+  const largest = drawn
     .slice(0, 5)
     .map((p) => `${placeText(p)} ${formatInt(p.n)}`)
     .join('; ')
@@ -540,7 +546,6 @@ function MapBoard({
       />
     ) : null
 
-  const failed = b.query.isError
   const dot =
     noun === 'nodes'
       ? t`A dot is one reachable address. A circle is a city, or cities close together, with its count.`
@@ -560,7 +565,7 @@ function MapBoard({
       }
       map={
         <PlaceMap
-          places={failed ? [] : b.places}
+          places={drawn}
           region={region}
           onRegion={(r) => {
             set({ region: r === 'world' ? undefined : r })
@@ -593,7 +598,13 @@ function MapBoard({
               />
             ) : (
               <>
-                <Rankings board={b} controls={controls} contained={!stacked} onPlace={select} />
+                <Rankings
+                  board={b}
+                  controls={controls}
+                  contained={!stacked}
+                  visible={panelShown}
+                  onPlace={select}
+                />
                 <p className="rx-mappanel__key" data-map-key>
                   {dot} {t`A city is where the address is registered, a data centre's region.`}
                 </p>
@@ -1115,11 +1126,14 @@ function Rankings({
   board: b,
   controls,
   contained,
+  visible,
   onPlace,
 }: {
   board: Board
   controls: MapSearchControls
   contained: boolean
+  /** Whether the panel that holds the rankings shows. */
+  visible: boolean
   onPlace: (id: string | undefined) => void
 }) {
   const { t } = useLingui()
@@ -1208,6 +1222,7 @@ function Rankings({
         picked={search.place}
         onPick={onPlace}
         contained={contained}
+        visible={visible}
         rowAttr="place-row"
       />
     ) : (
@@ -1242,6 +1257,7 @@ function Rankings({
                 }
           }
           contained={contained}
+          visible={visible}
         />
       ) : (
         <RankPanel
@@ -1272,6 +1288,7 @@ function Rankings({
                 }
           }
           contained={contained}
+          visible={visible}
         />
       )))
     )
