@@ -136,18 +136,16 @@ test.describe('hover cards, one per kind', () => {
 })
 
 test.describe('links between layers', () => {
-  test('an asset lock names the identity it created, or says it topped one up @X-02', async ({
+  test('an asset lock links to the shielded pool without assuming a top-up @X-02', async ({
     page,
   }) => {
     await page.goto(`/tx/${main.id('tx_assetlock', '')}`)
     await settled(page)
-    const row = page
-      .locator('dt', { hasText: 'Identity created' })
-      .locator('xpath=following-sibling::dd[1]')
-    await expect(row).toBeVisible({ timeout: 15_000 })
-    await expect(row).toContainText(
-      /None\. A top-up credits an identity that already existed\.|[1-9A-HJ-NP-Za-km-z]{40,}|…/,
-    )
+    const link = page.locator('[data-shield-deposit] a[href^="/shielded"]')
+    await expect(link).toBeVisible({ timeout: 15_000 })
+    await expect(page.locator('#payload')).not.toContainText('top-up')
+    await link.click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Shielded pool' })).toBeVisible()
   })
 
   test('an asset unlock links to its withdrawal document on Platform @X-02', async ({ page }) => {

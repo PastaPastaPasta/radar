@@ -45,10 +45,6 @@ msgstr "Входов: {0}"
 msgid "{0} inputs not loaded"
 msgstr "Входов не загружено: {0}"
 
-#. placeholder {0}: formatAmountText(locked, 'duffs', { unit: units.unit === 'DASH' ? undefined : units.unit, testnet: units.testnet })
-msgid "{0} locked into Platform credits"
-msgstr "{0} заблокировано в кредиты Platform"
-
 #. placeholder {0}: formatInt(signers)
 #. placeholder {0}: formatInt(valid)
 #. placeholder {1}: formatInt(members)
@@ -223,6 +219,9 @@ msgstr "Блоки"
 msgid "Browse a contract’s documents of one type, filtered by its indices."
 msgstr "Просмотр документов одного типа из контракта с фильтрацией по его индексам."
 
+msgid "Browse funding transitions"
+msgstr "Посмотреть переходы пополнения"
+
 msgid "Budget proposals with vote counts, status and the next superblock."
 msgstr "Бюджетные предложения с числом голосов, статусом и ближайшим суперблоком."
 
@@ -343,6 +342,9 @@ msgstr "Показатели сети Core во времени: транзакц
 msgid "Core tip and ChainLock, Platform height and epoch, the node map and census headline, the latest blocks and transitions, and upgrade status."
 msgstr "Вершина Core и ChainLock, высота и эпоха Platform, карта узлов и сводка переписи, свежие блоки и переходы, статус обновлений."
 
+msgid "Core to shielded pool"
+msgstr "Из Core в защищённый пул"
+
 msgid "Core transaction"
 msgstr "Транзакция Core"
 
@@ -372,9 +374,6 @@ msgstr "Пул кредитов"
 
 msgid "Credit pool balance"
 msgstr "Баланс пула кредитов"
-
-msgid "Credited on Platform"
-msgstr "Зачислено на Platform"
 
 msgid "Credits"
 msgstr "Кредиты"
@@ -674,6 +673,9 @@ msgstr "Загрузка входов…"
 msgid "Locked"
 msgstr "Заблокировано"
 
+msgid "Locked on Core"
+msgstr "Заблокировано в Core"
+
 msgid "Locks Dash on Core to create credits on Platform."
 msgstr "Блокирует Dash в Core, чтобы создать кредиты на Platform."
 
@@ -835,9 +837,6 @@ msgstr "Nonce"
 
 msgid "None"
 msgstr "Нет"
-
-msgid "None. A top-up credits an identity that already existed."
-msgstr "Нет. Пополнение зачисляет кредиты уже существовавшей идентичности."
 
 msgid "Not available"
 msgstr "Недоступно"
@@ -1020,14 +1019,24 @@ msgstr "API Platform"
 msgid "Platform block"
 msgstr "Блок Platform"
 
+#. placeholder {0}: formatInt(deposit.height)
+msgid "Platform block {0}"
+msgstr "Блок Platform {0}"
+
 msgid "Platform blocks"
 msgstr "Блоки Platform"
+
+msgid "Platform credits"
+msgstr "Кредиты Platform"
 
 msgid "Platform Explorer"
 msgstr "Platform Explorer"
 
 msgid "Platform Explorer's REST API for indexed Platform data: every endpoint with a ready-to-run example, and what the SDK reads without it."
 msgstr "REST API Platform Explorer для проиндексированных данных Platform: каждая конечная точка с готовым примером и то, что SDK читает без него."
+
+msgid "Platform fee"
+msgstr "Комиссия Platform"
 
 msgid "Platform holds no completed or broadcast withdrawal with this index."
 msgstr "В Platform нет завершённого или разосланного вывода с этим индексом."
@@ -1331,6 +1340,9 @@ msgstr "Перепись: сколько мастернод ответили п�
 
 msgid "The current Platform epoch, who proposes next and what evonodes earned in past epochs."
 msgstr "Текущая эпоха Platform, кто предлагает следующим и сколько эвоноды заработали в прошлых эпохах."
+
+msgid "The deposit is public. The shielded recipient is private."
+msgstr "Внесение средств видно всем. Получатель скрыт."
 
 msgid "The largest Core balances, with share of supply and the labels Radar knows."
 msgstr "Крупнейшие балансы Core с долей от предложения и известными Radar метками."

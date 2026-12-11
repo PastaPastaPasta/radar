@@ -45,7 +45,7 @@ describe('the identity an asset lock creates @X-02', () => {
         data: new Map(wanted.map((w) => [w, w === id ? 1_000_000n : null])),
       }
     })
-    renderAt(`/tx/${LOCK}`)
+    renderAt(`/tx/${LOCK}?sources=decentralized`)
     const row = await waitFor(
       () => {
         const el = screen.getByText('Identity created').closest('div')!
@@ -60,7 +60,7 @@ describe('the identity an asset lock creates @X-02', () => {
     expect(asked).toContain(id)
   })
 
-  it('says a lock that created nothing was a top-up', async () => {
+  it('does not infer a top-up or shield from a missing identity without an index', async () => {
     const real = sdk.call.bind(sdk)
     vi.spyOn(sdk, 'call').mockImplementation((net, method, args, signal) =>
       method === 'identities.balances'
@@ -70,14 +70,10 @@ describe('the identity an asset lock creates @X-02', () => {
           })
         : real(net, method, args, signal),
     )
-    renderAt(`/tx/${LOCK}`)
-    expect(
-      await screen.findByText(
-        /A top-up credits an identity that already existed/,
-        {},
-        { timeout: 8000 },
-      ),
-    ).toBeInTheDocument()
+    renderAt(`/tx/${LOCK}?sources=decentralized`)
+    await screen.findByText('Browse funding transitions', {}, { timeout: 8000 })
+    await waitFor(() => expect(screen.queryByText('Identity created')).toBeNull())
+    expect(screen.queryByText(/top-up|Shield from asset lock/i)).toBeNull()
   })
 
   it('does not call a failed read "none" @X-02', async () => {
@@ -87,7 +83,7 @@ describe('the identity an asset lock creates @X-02', () => {
         ? Promise.reject(new Error('DAPI is down'))
         : real(net, method, args, signal),
     )
-    renderAt(`/tx/${LOCK}`)
+    renderAt(`/tx/${LOCK}?sources=decentralized`)
     expect(
       await screen.findByText('Could not check this right now.', {}, { timeout: 8000 }),
     ).toBeInTheDocument()

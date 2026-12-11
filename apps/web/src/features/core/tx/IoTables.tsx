@@ -8,7 +8,7 @@ import { formatInt } from '@/lib/format'
 import { unitLabel } from '@/lib/units'
 import { Amount, AmountDensity, Card, useUnits } from '@/ui'
 import type { OutputSpend } from './spend'
-import { isCoinbaseTx, prevoutKey } from './tx-info'
+import { isCoinbaseTx, isLockOutput, prevoutKey } from './tx-info'
 import { useOutputSpends } from './useOutputSpends'
 
 const INITIAL = 10
@@ -292,6 +292,8 @@ export function IoTables({
                     <td className="t">
                       {o.address ? (
                         <Entity kind="address" id={o.address} />
+                      ) : isLockOutput(tx, o) ? (
+                        <a href="#payload">{t`Asset lock`}</a>
                       ) : (
                         <span className="rx-dim">
                           {o.scriptPubKey.startsWith('6a') ? t`Data (OP_RETURN)` : t`No address`}

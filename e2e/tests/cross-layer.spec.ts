@@ -12,18 +12,20 @@ for (const net of ['mainnet', 'testnet'] as const) {
   const at = (path: string) => withQuery(path, networkQuery(net))
 
   test.describe(`links between layers on ${net}`, () => {
-    test('an asset-lock transaction that topped an identity up says so and funds no new identity @X-02', async ({
+    test('the shielded deposit links to its Platform transition and back @X-02', async ({
       page,
     }) => {
       test.skip(net !== 'mainnet', 'the testnet transaction has no DAPI recording')
       await page.goto(at(`/tx/${ids.id('tx_assetlock', '')}`))
       await settled(page)
-      const row = page
-        .locator('dt', { hasText: 'Identity created' })
-        .locator('xpath=following-sibling::dd[1]')
-      await expect(row).toBeVisible({ timeout: 15_000 })
-      await expect(row).toContainText('A top-up credits an identity that already existed')
-      await expect(row.locator('a[href^="/identity/"]')).toHaveCount(0)
+      const deposit = page.locator('[data-shield-deposit]')
+      await expect(deposit).toBeVisible({ timeout: 15_000 })
+      await deposit.locator('a[href^="/platform/tx/"]').click()
+      await expect(page).toHaveURL(/\/platform\/tx\/c489b72d/)
+      await expect(page.locator('main dt a[href^="/shielded"]')).toBeVisible({ timeout: 15_000 })
+      await expect(page.getByText(/^Deposit\s*272\.53835631\s*DASH$/)).toBeVisible()
+      await page.locator(`[data-details] a[href^="/tx/${ids.id('tx_assetlock', '')}"]`).click()
+      await expect(deposit).toBeVisible()
     })
 
     test('a masternode opens its Platform validator record and the list chip opens the same tab @X-02', async ({

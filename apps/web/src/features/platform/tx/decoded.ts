@@ -1,25 +1,12 @@
-import { sha256 } from '@noble/hashes/sha2.js'
+import { fromBase64, isRecord, type Json } from '@/lib/transition-fields'
 import { base58CheckEncode, base58Decode } from '@/lib/base58'
 import { encodePlatformAddress, PLATFORM_HRP } from '@/lib/bech32'
 import { bytesToHex, hexToBytes } from '@/lib/hex'
 import type { NetworkId } from '@/lib/network'
 
-export type Json = Record<string, unknown>
-
-export const isRecord = (v: unknown): v is Json =>
-  typeof v === 'object' && v !== null && !Array.isArray(v)
-export const str = (v: unknown): string | undefined => (typeof v === 'string' ? v : undefined)
-export const num = (v: unknown): number | undefined => (typeof v === 'number' ? v : undefined)
+export { fundingOf, fromBase64, isRecord, num, str, type Json } from '@/lib/transition-fields'
 export const list = (v: unknown): unknown[] => (Array.isArray(v) ? v : [])
 export const records = (v: unknown): Json[] => list(v).filter(isRecord)
-
-export function fromBase64(value: string): Uint8Array | undefined {
-  try {
-    return Uint8Array.from(atob(value), (c) => c.charCodeAt(0))
-  } catch {
-    return undefined
-  }
-}
 
 /** A credit amount from the SDK's JSON, where it is a number or a numeric string. */
 export function bigintOf(v: unknown): bigint | undefined {
@@ -78,45 +65,6 @@ export function proTxHashHex(base58: string): string | undefined {
   } catch {
     return undefined
   }
-}
-
-export interface FundingRef {
-  kind: 'instant' | 'chain'
-  /** The Core transaction that locked the funds, when it can be read from the proof. */
-  txid?: string
-  vout?: number
-  /** The chain-locked height a chain proof names. */
-  coreHeight?: number
-}
-
-const HEX64 = /^[0-9a-f]{64}$/i
-
-/** What an asset-lock proof says about the Core transaction behind it. */
-export function fundingOf(proof: unknown): FundingRef | undefined {
-  if (!isRecord(proof)) return undefined
-  const type = str(proof.$type)
-  if (type === 'chain') {
-    const [txid, vout] = (str(proof.outPoint) ?? '').split(':')
-    return {
-      kind: 'chain',
-      ...(txid && HEX64.test(txid) ? { txid: txid.toLowerCase() } : {}),
-      ...(vout !== undefined && /^\d+$/.test(vout) ? { vout: Number(vout) } : {}),
-      ...(num(proof.coreChainLockedHeight) !== undefined
-        ? { coreHeight: num(proof.coreChainLockedHeight)! }
-        : {}),
-    }
-  }
-  if (type === 'instant') {
-    const raw = str(proof.transaction)
-    const bytes = raw ? fromBase64(raw) : undefined
-    const txid = bytes ? bytesToHex(sha256(sha256(bytes)).reverse()) : undefined
-    return {
-      kind: 'instant',
-      ...(txid ? { txid } : {}),
-      ...(num(proof.outputIndex) !== undefined ? { vout: num(proof.outputIndex)! } : {}),
-    }
-  }
-  return undefined
 }
 
 /** `SOME_NEW_TYPE` as "Some new type". */

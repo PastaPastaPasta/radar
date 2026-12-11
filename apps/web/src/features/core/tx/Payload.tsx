@@ -2,7 +2,8 @@ import { useLingui } from '@lingui/react/macro'
 import type { ReactNode } from 'react'
 import { Entity, IdentityRef, PageLink } from '@/features/entity'
 import { formatInt, formatPercent } from '@/lib/format'
-import { Amount, Hash, KeyValue } from '@/ui'
+import { Amount, AmountDensity, Hash, Icon, KeyValue, TypeBadge } from '@/ui'
+import { FUNDING_TYPES, type AssetLock } from './asset-lock'
 import { useFundedIdentities } from './funded-identity'
 import { useWithdrawalDocument } from './withdrawal-document'
 import { REVOKE_REASONS } from './revoke-reason'
@@ -301,58 +302,159 @@ function MnhfRows({ p }: { p: Obj }) {
   )
 }
 
-function AssetLockRows({ p, txid }: { p: Obj; txid: string }) {
+function CreditOutputs({ outputs }: { outputs: unknown[] }) {
+  return outputs.map((output, index) => {
+    const value = big(obj(output)?.value)
+    const address = str(obj(output)?.address)
+    return (
+      <div key={index} className="flex flex-wrap items-center gap-2">
+        #{index}
+        {value === undefined ? null : <Amount value={value} kind="duffs" />}
+        {address ? <Entity kind="address" id={address} /> : null}
+      </div>
+    )
+  })
+}
+
+function ShieldDeposit({
+  deposit,
+  total,
+  outputs,
+}: {
+  deposit: AssetLock['matches'][number]
+  total: bigint | undefined
+  outputs: unknown[]
+}) {
+  const { t } = useLingui()
+  return (
+    <div data-shield-deposit className="grid gap-3">
+      <div className="grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+        <div className="grid min-w-0 grid-cols-1 gap-1 rounded-lg bg-(--rx-core-soft) p-4 text-(--rx-core-text)">
+          <span className="inline-flex items-center gap-2 font-semibold">
+            <Icon name="cl" />
+            {t`Locked on Core`}
+          </span>
+          <strong className="overflow-x-auto text-lg md:text-xl">
+            {total === undefined ? '—' : <Amount value={total} kind="duffs" />}
+          </strong>
+        </div>
+        <Icon name="arrow" size="lg" className="rx-dim justify-self-center max-sm:rotate-90" />
+        <div className="grid min-w-0 grid-cols-1 gap-1 rounded-lg bg-(--rx-plat-soft) p-4 text-(--rx-plat-text)">
+          <PageLink
+            to="/shielded"
+            className="inline-flex items-center gap-2 font-semibold text-inherit underline"
+          >
+            <Icon name="shield" />
+            {t`Shielded pool`}
+          </PageLink>
+          <strong className="overflow-x-auto text-lg md:text-xl">
+            {deposit.amount == null ? '—' : <Amount value={deposit.amount} kind="credits" />}
+          </strong>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <TypeBadge type={deposit.type} />
+        <span className="rx-dim">{t`Transition`}</span>
+        <Entity kind="transition" id={deposit.hash} />
+        {deposit.height == null ? null : (
+          <Entity
+            kind="platform-block"
+            id={String(deposit.height)}
+            label={t`Platform block ${formatInt(deposit.height)}`}
+          />
+        )}
+      </div>
+      {deposit.fee !== undefined &&
+      deposit.amount != null &&
+      total !== undefined &&
+      deposit.amount + deposit.fee === total * 1000n ? (
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <span className="rx-dim">{t`Platform fee`}</span>
+          <Amount value={deposit.fee} kind="credits" />
+        </div>
+      ) : null}
+      <p className="rx-note">{t`The deposit is public. The shielded recipient is private.`}</p>
+      <details className="dh-disclosure">
+        <summary>{t`Credit outputs`}</summary>
+        <CreditOutputs outputs={outputs} />
+      </details>
+    </div>
+  )
+}
+
+function AssetLockRows({ p, txid, lock }: { p: Obj; txid: string; lock: AssetLock }) {
   const { t } = useLingui()
   const outputs = list(p.creditOutputs)
   const total = big(p.totalCredit)
-  const funded = useFundedIdentities(txid, outputs.length)
+  const deposit = lock.destination?.type === 'shield-from-asset-lock' ? lock.destination : undefined
+  const funded = useFundedIdentities(txid, deposit ? 0 : outputs.length)
   return (
-    <KeyValue
-      columns={2}
-      items={[
-        {
-          label: t`Credited on Platform`,
-          value: total === undefined ? '—' : <Amount value={total} kind="duffs" />,
-        },
-        {
-          label: t`Identity created`,
-          value: !funded.ready ? (
-            '…'
-          ) : funded.found.length > 0 ? (
-            <div>
-              {funded.found.map((f) => (
-                <div key={f.id}>
-                  <IdentityRef id={f.id} />
-                </div>
-              ))}
-            </div>
-          ) : funded.failed ? (
-            t`Could not check this right now.`
-          ) : (
-            t`None. A top-up credits an identity that already existed.`
-          ),
-          ...(funded.source ? { source: stampOf(funded.source) } : {}),
-        },
-        {
-          label: t`Credit outputs`,
-          value: outputs.map((o, i) => {
-            const value = big(obj(o)?.value)
-            const addr = str(obj(o)?.address)
-            return (
-              <div key={i}>
-                {value === undefined ? null : <Amount value={value} kind="duffs" />}
-                {addr ? (
-                  <>
-                    {' '}
-                    · <Entity kind="address" id={addr} />
-                  </>
-                ) : null}
-              </div>
-            )
-          }),
-        },
-      ]}
-    />
+    <AmountDensity value="table">
+      {deposit ? (
+        <ShieldDeposit deposit={deposit} total={total} outputs={outputs} />
+      ) : (
+        <KeyValue
+          columns={2}
+          items={[
+            {
+              label: t`Locked on Core`,
+              value: total === undefined ? '—' : <Amount value={total} kind="duffs" />,
+            },
+            {
+              label: t`On Platform`,
+              value: lock.matches.length ? (
+                lock.matches.map((match) => (
+                  <div key={match.hash} className="flex flex-wrap items-center gap-2">
+                    {outputs.length > 1 ? `#${match.index}` : null}
+                    <TypeBadge type={match.type} />
+                    <Entity kind="transition" id={match.hash} />
+                    {match.type === 'shield-from-asset-lock' ? (
+                      <PageLink to="/shielded">{t`Shielded pool`}</PageLink>
+                    ) : null}
+                  </div>
+                ))
+              ) : lock.pending ? (
+                '…'
+              ) : lock.failed ? (
+                t`Could not check this right now.`
+              ) : (
+                <PageLink
+                  to="/platform/txs"
+                  search={{
+                    type: FUNDING_TYPES.join(','),
+                  }}
+                >{t`Browse funding transitions`}</PageLink>
+              ),
+            },
+            ...(funded.found.length || !funded.ready || funded.failed
+              ? [
+                  {
+                    label: t`Identity created`,
+                    value: !funded.ready ? (
+                      '…'
+                    ) : funded.found.length > 0 ? (
+                      <div>
+                        {funded.found.map((f) => (
+                          <div key={f.id}>
+                            <IdentityRef id={f.id} />
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      t`Could not check this right now.`
+                    ),
+                    ...(funded.source ? { source: stampOf(funded.source) } : {}),
+                  },
+                ]
+              : []),
+            {
+              label: t`Credit outputs`,
+              value: <CreditOutputs outputs={outputs} />,
+            },
+          ]}
+        />
+      )}
+    </AmountDensity>
   )
 }
 
@@ -560,7 +662,15 @@ export function usePayloadInfo(kind: string | undefined): PayloadInfo | undefine
   }
 }
 
-export function PayloadRows({ payload, txid }: { payload: Obj; txid: string }) {
+export function PayloadRows({
+  payload,
+  txid,
+  lock,
+}: {
+  payload: Obj
+  txid: string
+  lock: AssetLock
+}) {
   switch (payload.kind) {
     case 'proRegTx':
       return <ProRegRows p={payload} txid={txid} />
@@ -583,7 +693,7 @@ export function PayloadRows({ payload, txid }: { payload: Obj; txid: string }) {
     case 'mnhfTx':
       return <MnhfRows p={payload} />
     case 'assetLockTx':
-      return <AssetLockRows p={payload} txid={txid} />
+      return <AssetLockRows p={payload} txid={txid} lock={lock} />
     case 'assetUnlockTx':
       return <AssetUnlockRows p={payload} />
     default:

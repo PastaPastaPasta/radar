@@ -8,7 +8,7 @@ import { coreQueries } from '@/data/core/queries'
 import type { DecodedTx } from '@/data/core/types'
 import { stampOf, type SourceStamp } from '@/data/envelope'
 import { hyQueries } from '@/data/hyphen/queries'
-import { useDocumentTitle, useNetwork } from '@/features/entity'
+import { Entity, PageLink, useDocumentTitle, useNetwork } from '@/features/entity'
 import { formatBytes, formatInt } from '@/lib/format'
 import { formatAmountText } from '@/lib/units'
 import { useFollowTip } from '../follow-tip'
@@ -16,9 +16,11 @@ import { IndexDiffered } from '../IndexDiffered'
 import { useIndexedFirst } from '../indexed-first'
 import {
   Amount,
+  AmountDensity,
   Card,
   ErrorState,
   Hash,
+  Icon,
   SourceLine,
   Stat,
   Time,
@@ -41,6 +43,7 @@ import { useIndexHealth } from '@/data/index-health'
 import { StaleIndexNotice } from '../hy-shared/HyphenGate'
 import { insQueries } from '@/data/insight/queries'
 import { CoinJoinNote } from './CoinJoinNote'
+import { useAssetLock } from './asset-lock'
 import { insightSpendsOf } from './spend'
 import { IoTables } from './IoTables'
 import { PayloadRows, usePayloadInfo } from './Payload'
@@ -51,6 +54,7 @@ import { usePrevoutSteps } from './usePrevoutSteps'
 import {
   inputValues,
   isCoinbaseTx,
+  isLockOutput,
   movesNoValue,
   senderAddresses,
   shortAddress,
@@ -204,6 +208,12 @@ function TxView({
     0n,
   )
   const payload = tx.payload
+  const creditCount =
+    payload?.kind === 'assetLockTx' && Array.isArray(payload.creditOutputs)
+      ? payload.creditOutputs.length
+      : 0
+  const lock = useAssetLock(tx.txid, creditCount, tx.time ?? firstSeen?.at)
+  const shielded = lock.matches.some((match) => match.type === 'shield-from-asset-lock')
   const locked =
     payload?.kind === 'assetLockTx' && typeof payload.totalCredit === 'bigint'
       ? payload.totalCredit
@@ -269,7 +279,7 @@ function TxView({
         : [
             {
               key: `o${n}`,
-              label: `#${n} ${o.address ? shortAddress(o.address) : t`data`}`,
+              label: `#${n} ${o.address ? shortAddress(o.address) : isLockOutput(tx, o) ? t`Asset lock` : t`data`}`,
               value: o.value,
               kind: o.address && senders.has(o.address) ? ('change' as const) : ('out' as const),
               address: o.address,
@@ -334,6 +344,18 @@ function TxView({
           kicker={
             <>
               <TypeBadge type={type} />
+              {shielded ? (
+                <>
+                  <Icon name="arrow" />
+                  <PageLink
+                    to="/shielded"
+                    className="inline-flex items-center gap-1 font-semibold text-(--rx-plat-text)"
+                  >
+                    <Icon name="shield" />
+                    {t`Shielded pool`}
+                  </PageLink>
+                </>
+              ) : null}
               <span>
                 {t`Version ${tx.version}`} ·{' '}
                 {plural(tx.inputs.length, { one: '# input', other: '# inputs' })},{' '}
@@ -377,16 +399,26 @@ function TxView({
           <Stat
             size="lg"
             layer="core"
-            label={coinbase ? t`Created` : t`Moved`}
-            value={<Amount value={outTotal} kind="duffs" fiat />}
+            label={coinbase ? t`Created` : locked !== undefined ? t`Locked on Core` : t`Moved`}
+            value={
+              locked === undefined ? (
+                <Amount value={outTotal} kind="duffs" fiat />
+              ) : (
+                <AmountDensity value="table">
+                  <Amount value={locked} kind="duffs" fiat />
+                </AmountDensity>
+              )
+            }
             note={
-              coinbase
-                ? t`Block reward, masternode and fee payments`
-                : locked !== undefined
-                  ? t`${formatAmountText(locked, 'duffs', { unit: units.unit === 'DASH' ? undefined : units.unit, testnet: units.testnet })} locked into Platform credits`
-                  : senders.size > 0
-                    ? t`${formatAmountText(toOthers, 'duffs', { unit: units.unit === 'DASH' ? undefined : units.unit, testnet: units.testnet })} to other addresses`
-                    : undefined
+              coinbase ? (
+                t`Block reward, masternode and fee payments`
+              ) : lock.destination ? (
+                <Entity kind="transition" id={lock.destination.hash} label={t`Transition`} />
+              ) : locked !== undefined ? (
+                <PageLink to="/credits">{t`Platform credits`}</PageLink>
+              ) : senders.size > 0 ? (
+                t`${formatAmountText(toOthers, 'duffs', { unit: units.unit === 'DASH' ? undefined : units.unit, testnet: units.testnet })} to other addresses`
+              ) : undefined
             }
           />
           <Stat
@@ -445,10 +477,15 @@ function TxView({
           ]}
         />
         {info && payload ? (
-          <Section id="payload" title={info.title} description={info.about} source={stamp}>
+          <Section
+            id="payload"
+            title={shielded ? t`Core to shielded pool` : info.title}
+            description={shielded ? undefined : info.about}
+            source={lock.source ? [stamp, lock.source] : stamp}
+          >
             <Card layer="core">
               <div data-payload={String(payload.kind)}>
-                <PayloadRows payload={payload} txid={tx.txid} />
+                <PayloadRows payload={payload} txid={tx.txid} lock={lock} />
               </div>
             </Card>
           </Section>

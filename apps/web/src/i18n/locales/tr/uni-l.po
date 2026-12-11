@@ -45,10 +45,6 @@ msgstr "{0} girdi"
 msgid "{0} inputs not loaded"
 msgstr "{0} girdi yüklenmedi"
 
-#. placeholder {0}: formatAmountText(locked, 'duffs', { unit: units.unit === 'DASH' ? undefined : units.unit, testnet: units.testnet })
-msgid "{0} locked into Platform credits"
-msgstr "{0} Platform kredisine kilitlendi"
-
 #. placeholder {0}: formatInt(signers)
 #. placeholder {0}: formatInt(valid)
 #. placeholder {1}: formatInt(members)
@@ -223,6 +219,9 @@ msgstr "Bloklar"
 msgid "Browse a contract’s documents of one type, filtered by its indices."
 msgstr "Bir sözleşmenin tek türdeki belgelerine göz atın; dizinlerine göre süzülür."
 
+msgid "Browse funding transitions"
+msgstr "Fonlama geçişlerini incele"
+
 msgid "Budget proposals with vote counts, status and the next superblock."
 msgstr "Bütçe teklifleri: oy sayıları, durum ve sonraki süperblok."
 
@@ -343,6 +342,9 @@ msgstr "Core ağ metriklerinin zaman içindeki seyri: işlemler, ücretler, zorl
 msgid "Core tip and ChainLock, Platform height and epoch, the node map and census headline, the latest blocks and transitions, and upgrade status."
 msgstr "Core ucu ve ChainLock, Platform yüksekliği ve epoch, düğüm haritası ve sayım özeti, en yeni bloklar ve geçişler, yükseltme durumu."
 
+msgid "Core to shielded pool"
+msgstr "Core’dan gizli havuza"
+
 msgid "Core transaction"
 msgstr "Core işlemi"
 
@@ -372,9 +374,6 @@ msgstr "Kredi havuzu"
 
 msgid "Credit pool balance"
 msgstr "Kredi havuzu bakiyesi"
-
-msgid "Credited on Platform"
-msgstr "Platform’da hesaba geçti"
 
 msgid "Credits"
 msgstr "Krediler"
@@ -674,6 +673,9 @@ msgstr "Girdiler yükleniyor…"
 msgid "Locked"
 msgstr "Kilitli"
 
+msgid "Locked on Core"
+msgstr "Core’da kilitli"
+
 msgid "Locks Dash on Core to create credits on Platform."
 msgstr "Platform’da kredi oluşturmak için Core’daki Dash’i kilitler."
 
@@ -835,9 +837,6 @@ msgstr "Nonce"
 
 msgid "None"
 msgstr "Yok"
-
-msgid "None. A top-up credits an identity that already existed."
-msgstr "Yok. Bir yükleme, zaten var olan bir kimliğe kredi ekler."
 
 msgid "Not available"
 msgstr "Kullanılamıyor"
@@ -1020,14 +1019,24 @@ msgstr "Platform API"
 msgid "Platform block"
 msgstr "Platform bloğu"
 
+#. placeholder {0}: formatInt(deposit.height)
+msgid "Platform block {0}"
+msgstr "Platform bloku {0}"
+
 msgid "Platform blocks"
 msgstr "Platform blokları"
+
+msgid "Platform credits"
+msgstr "Platform kredileri"
 
 msgid "Platform Explorer"
 msgstr "Platform Explorer"
 
 msgid "Platform Explorer's REST API for indexed Platform data: every endpoint with a ready-to-run example, and what the SDK reads without it."
 msgstr "Dizinlenmiş Platform verileri için Platform Explorer’ın REST API’si: çalıştırmaya hazır bir örnekle her uç nokta ve SDK’nın onsuz okuyabildikleri."
+
+msgid "Platform fee"
+msgstr "Platform ücreti"
 
 msgid "Platform holds no completed or broadcast withdrawal with this index."
 msgstr "Platform’da bu indekse sahip tamamlanmış veya yayınlanmış bir çekim yok."
@@ -1331,6 +1340,9 @@ msgstr "Sayım: son taramaya kaç masternode’un yanıt verdiği, sürümler, b
 
 msgid "The current Platform epoch, who proposes next and what evonodes earned in past epochs."
 msgstr "Geçerli Platform epoch’u, sıradaki önerici ve evonode’ların geçmiş epoch’larda kazandıkları."
+
+msgid "The deposit is public. The shielded recipient is private."
+msgstr "Yatırma işlemi herkese açıktır. Alıcı gizli kalır."
 
 msgid "The largest Core balances, with share of supply and the labels Radar knows."
 msgstr "En büyük Core bakiyeleri; arzdaki payları ve Radar’ın bildiği etiketlerle."
