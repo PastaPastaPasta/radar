@@ -10,7 +10,7 @@ import { server } from '@/test/server'
 import { renderInRouter } from '@/ui/test-utils'
 import { useLiveBlocks } from './live-blocks'
 import { LiveFeed } from './LiveFeed'
-import { row } from './test-rows'
+import { row } from '@/data/masternodes/test-rows'
 
 const stamped = <T,>(data: T) => ({
   data,

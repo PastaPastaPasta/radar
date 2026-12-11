@@ -1,28 +1,12 @@
 import { useQueries, useQuery } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
-import { core } from '@/data/core/client'
 import { coreQueries } from '@/data/core/queries'
+import { servedBlockQuery } from '@/data/core/served-block'
+import { byPayout, payeeOf, type Payee } from '@/data/masternodes/payee'
 import type { MnRow } from '@/data/masternodes/rows'
-import { dataClass, queryDefaults, viewKeys } from '@/data/query'
 import { radarQueries } from '@/data/radar/queries'
 import { useRefetchOnRise } from '@/features/entity'
 import type { NetworkId } from '@/lib/network'
-import { byPayout, payeeOf, type Payee } from './payee'
-
-/** A block at or below the tip that nodes don't serve yet is asked for again this often, this many times. */
-const NOT_YET_MS = 4_000
-const NOT_YET_READS = 4
-
-class NotYet extends Error {
-  constructor() {
-    super('No node serves this block yet')
-  }
-}
-
-const { retry: baseRetry, retryDelay: baseDelay } = queryDefaults.queries as {
-  retry: (failures: number, error: Error) => boolean
-  retryDelay: (attempt: number, error: Error) => number
-}
 
 export interface LiveBlock {
   height: number
@@ -68,21 +52,7 @@ export function useLiveBlocks(
     [tip, count],
   )
   const reads = useQueries({
-    queries: heights.map((height) => ({
-      ...dataClass('live'),
-      // Its own entry: here a missing block is one a node doesn't serve yet (its header came first), not a miss.
-      queryKey: viewKeys(net, 'map-block', { height }),
-      queryFn: async ({ signal }: { signal: AbortSignal }) => {
-        const got = await core.block(net, { height }, signal, { priority: 'prefetch' })
-        if (got.data === null) throw new NotYet()
-        return { ...got, data: got.data }
-      },
-      retry: (failures: number, error: Error) =>
-        error instanceof NotYet ? failures < NOT_YET_READS : baseRetry(failures, error),
-      retryDelay: (attempt: number, error: Error) =>
-        error instanceof NotYet ? NOT_YET_MS : baseDelay(attempt, error),
-      enabled,
-    })),
+    queries: heights.map((height) => ({ ...servedBlockQuery(net, height), enabled })),
   })
   const payouts = useMemo(() => (rows ? byPayout(rows) : undefined), [rows])
   const blocks = heights.map((height, i): LiveBlock => {

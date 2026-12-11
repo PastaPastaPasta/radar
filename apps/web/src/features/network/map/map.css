@@ -1,19 +1,100 @@
-/* /map: the claim, the map beside the latest blocks, then the rankings by city, country and hosting provider. */
+/* /map: the map is the page. On a wide screen it fills everything under the bar, and the panel, the rail and the
+   controls lie over it. On a narrow one it is a block at the top and the same parts follow it down the page. */
 
-.rx-mapboard {
+.rx-app__main:has(.rx-mapview) {
+  max-width: none;
+}
+.rx-app__main:has(.rx-mapview) > .rx-secbar {
+  margin-bottom: 0;
+}
+.rx-mapview {
+  --rx-map-panel: 360px;
+  --rx-map-rail: 320px;
+  --rx-map-edge: 12px;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* ---- the panel: the claim, what is counted, and the rankings ---- */
+.rx-mappanel {
+  position: relative;
   display: grid;
   gap: 14px;
   min-width: 0;
 }
-.rx-maptools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 16px;
+.rx-mappanel__head {
+  display: grid;
+  gap: 6px;
 }
-.rx-maptools .rx-search {
-  flex: 1 1 260px;
-  max-width: 380px;
+.rx-mappanel__head h1 {
+  margin: 0;
+  font: var(--dh-w-head) var(--dh-fs-h1) / 1.18 var(--dh-font);
+  font-stretch: var(--dh-stretch-head);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.rx-mappanel__body {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.rx-mappanel__body[hidden] {
+  display: none;
+}
+.rx-mappanel__toggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--dh-r2);
+  background: none;
+  color: var(--dh-ink-2);
+  cursor: pointer;
+}
+.rx-mappanel__toggle:hover {
+  background: var(--dh-hover);
+  color: var(--dh-ink);
+}
+.rx-mappanel__toggle:focus-visible {
+  outline: var(--dh-ring-w) solid var(--dh-focus);
+  outline-offset: 1px;
+}
+.rx-mappanel__toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.rx-mappanel__key {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--dh-line);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--dh-ink-2);
+}
+
+.rx-maptools {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.rx-maptools .dh-seg.rx-seg,
+.rx-mrankings > .dh-seg.rx-seg {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.rx-maptools .dh-seg.rx-seg > button,
+.rx-mrankings > .dh-seg.rx-seg > button {
+  flex: 1 1 auto;
+  padding-inline: 10px;
 }
 
 .rx-mapnotes {
@@ -25,7 +106,6 @@
 }
 .rx-mapnote {
   margin: 0;
-  max-width: 760px;
   font-size: 13px;
   color: var(--dh-ink-2);
 }
@@ -71,67 +151,26 @@
   line-height: 1;
 }
 
-/* the map, and beside it the picked city or masternode and the latest blocks: one panel, the rail as tall as the map */
-.rx-mapstage {
-  --rx-map-max: max(420px, calc(100vh - 300px));
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  align-items: stretch;
-  margin: 6px 0 0;
-  border: 1px solid var(--rx-panel-line);
-  border-radius: var(--dh-r3);
-  background: var(--dh-surface);
-  box-shadow: var(--rx-panel-shadow);
-  overflow: hidden;
-}
-.rx-mapstage--bare {
-  grid-template-columns: minmax(0, 1fr);
-}
+/* ---- the rail: the picked city or masternode, then the latest blocks ---- */
 .rx-maprail {
-  position: relative;
+  display: grid;
+  gap: 16px;
   min-width: 0;
-  border-left: 1px solid var(--rx-panel-line);
 }
-.rx-maprail__inner {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 16px 18px 24px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
-}
-.rx-maprail__inner > * {
-  flex: 0 0 auto;
-}
-@media (max-width: 1023px) {
-  .rx-mapstage {
-    --rx-map-min: 300px;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .rx-maprail {
-    border-left: 0;
-    border-top: 1px solid var(--rx-panel-line);
-  }
-  .rx-maprail__inner {
-    position: static;
-    padding: 14px var(--rx-panel-pad) 16px;
-    overflow: visible;
-    mask-image: none;
-  }
+.rx-mapview__lead {
+  min-width: 0;
 }
 
-/* the map itself: sea, land with its borders, and a disc per city; the reader can drag it and zoom it */
+/* ---- the map itself: the globe's outline, land with its borders, and a marker per city ---- */
 .rx-pmap {
   --rx-map-sea: var(--dh-sunken);
   --rx-map-land: var(--dh-surface);
   --rx-map-coast: color-mix(in srgb, var(--dh-ink) 26%, var(--dh-surface));
   --rx-map-border: color-mix(in srgb, var(--dh-ink) 12%, var(--dh-surface));
+  --rx-map-grid: color-mix(in srgb, var(--dh-ink) 7%, transparent);
   display: flex;
   flex-direction: column;
-  margin: 0;
+  margin: 0 calc(-1 * var(--dh-gutter));
   min-width: 0;
 }
 :root[data-theme='dark'] .rx-pmap {
@@ -148,10 +187,8 @@
 }
 .rx-pmap__frame {
   position: relative;
-  aspect-ratio: 2 / 1;
-  min-height: var(--rx-map-min, 420px);
-  max-height: var(--rx-map-max, 780px);
-  background: var(--rx-map-sea);
+  height: clamp(280px, 46svh, 520px);
+  background: var(--dh-page);
   overflow: hidden;
   cursor: grab;
   touch-action: pan-y;
@@ -171,6 +208,13 @@
   width: 100%;
   height: 100%;
 }
+.rx-pmap__sphere {
+  fill: var(--rx-map-sea);
+}
+.rx-pmap__grid {
+  fill: none;
+  stroke: var(--rx-map-grid);
+}
 .rx-pmap__land {
   fill: var(--rx-map-land);
   stroke: var(--rx-map-coast);
@@ -181,45 +225,70 @@
   stroke: var(--rx-map-border);
   stroke-linejoin: round;
 }
-#rx-pmap-disc stop {
-  stop-color: var(--dh-brand);
-}
-.rx-pmap__disc {
-  fill: url(#rx-pmap-disc);
-  stroke: var(--dh-brand);
+
+.rx-pmap__marker {
   cursor: pointer;
+}
+.rx-pmap__frame[data-grabbing] .rx-pmap__marker {
+  cursor: grabbing;
+}
+.rx-pmap__pop {
+  transform-origin: 0 0;
+  animation: rx-marker-in var(--dh-dur-2) var(--dh-ease) both;
+}
+@keyframes rx-marker-in {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+}
+.rx-pmap__hit {
+  fill: transparent;
+}
+.rx-pmap__halo {
+  fill: var(--rx-core);
+  fill-opacity: 0.26;
   transition: fill-opacity var(--dh-dur-1) linear;
 }
-.rx-pmap__disc[data-on] {
-  fill: color-mix(in srgb, var(--dh-brand) 78%, transparent);
+.rx-pmap__disc {
+  fill: var(--rx-core);
+  stroke: var(--rx-map-sea);
+  stroke-width: 1.25px;
+}
+.rx-pmap__count {
+  fill: var(--rx-core-ink);
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+}
+.rx-pmap__marker[data-on] .rx-pmap__halo {
+  fill-opacity: 0.5;
+}
+.rx-pmap__marker[data-on] .rx-pmap__disc {
+  stroke: var(--dh-ink);
 }
 .rx-pmap__ring {
   fill: none;
   stroke: var(--dh-ink);
+  stroke-width: 2px;
   pointer-events: none;
 }
-.rx-pmap__ring--node {
-  stroke: var(--dh-act);
-  stroke-dasharray: none;
-}
-.rx-pmap__labels text {
+.rx-pmap__names text {
   fill: var(--dh-ink);
   font-weight: 600;
   paint-order: stroke;
   stroke: var(--rx-map-sea);
+  stroke-width: 3.5px;
   stroke-linejoin: round;
   pointer-events: none;
 }
-.rx-pmap__labels .rx-pmap__n {
-  fill: var(--dh-ink-2);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
+
 .rx-pmap__tools {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  right: 12px;
+  top: 8px;
+  left: 8px;
+  right: 8px;
   display: flex;
   pointer-events: none;
 }
@@ -228,27 +297,30 @@
   overflow-x: auto;
   max-width: 100%;
   pointer-events: auto;
-  background: color-mix(in srgb, var(--dh-surface) 88%, transparent);
-  backdrop-filter: blur(8px);
-  box-shadow: var(--rx-panel-shadow);
+  border: 1px solid var(--rx-panel-line);
+  background: var(--dh-surface);
+  box-shadow: var(--dh-shadow-pop);
+}
+.rx-pmap__tools .dh-seg.rx-seg > [aria-pressed='true'] {
+  background: var(--dh-select-soft);
+  box-shadow: none;
 }
 .rx-pmap__zoom {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
+  right: 8px;
+  bottom: 8px;
   display: grid;
-  border: 1px solid var(--dh-raised-line);
+  border: 1px solid var(--rx-panel-line);
   border-radius: var(--dh-r2);
-  background: color-mix(in srgb, var(--dh-surface) 92%, transparent);
-  backdrop-filter: blur(8px);
-  box-shadow: var(--rx-panel-shadow);
+  background: var(--dh-surface);
+  box-shadow: var(--dh-shadow-pop);
   overflow: hidden;
 }
 .rx-pmap__zoom button {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border: 0;
   background: none;
   color: var(--dh-ink);
@@ -277,35 +349,6 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.rx-pmap__sizes {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 12px;
-  padding: 6px 10px;
-  border-radius: var(--dh-r2);
-  background: color-mix(in srgb, var(--dh-surface) 84%, transparent);
-  backdrop-filter: blur(8px);
-  font-size: 12px;
-  color: var(--dh-ink-2);
-  font-variant-numeric: tabular-nums;
-  pointer-events: none;
-}
-.rx-pmap__sizes > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.rx-pmap__sizes svg {
-  display: block;
-  overflow: visible;
-}
-.rx-pmap__sizes .rx-pmap__disc {
-  cursor: default;
-  stroke-width: 1.25px;
-}
 .rx-pmap__tip {
   position: absolute;
   z-index: 2;
@@ -319,29 +362,27 @@
   font-size: 13px;
   white-space: nowrap;
   pointer-events: none;
-  transform: translate(-50%, calc(-100% - 14px));
+  transform: translate(-50%, calc(-100% - var(--rx-tip-gap, 14px)));
 }
 .rx-pmap__tip[data-below] {
-  transform: translate(-50%, 14px);
+  transform: translate(-50%, var(--rx-tip-gap, 14px));
 }
 .rx-pmap__tip span {
   color: var(--dh-ink-2);
   font-variant-numeric: tabular-nums;
 }
-.rx-pmap__key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 18px;
-  padding: 10px 16px 12px;
-  border-top: 1px solid var(--rx-panel-line);
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--dh-ink-2);
+.rx-pmap__tip .rx-pmap__tip-do {
+  font-size: 12px;
 }
-.rx-pmap__key > span:first-child {
-  flex: 1 1 420px;
+.rx-pmap__tip .rx-pmap__tip-city {
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
 }
 .rx-pmap__credit {
+  padding: 6px var(--dh-gutter) 0;
+  font-size: 11.5px;
+  line-height: 1.4;
   color: var(--dh-ink-2);
 }
 
@@ -350,7 +391,6 @@
   gap: 8px;
   padding: 14px 16px;
   border: 1px solid var(--dh-line);
-  border-left: 3px solid var(--dh-brand);
   border-radius: 8px;
   background: var(--dh-surface);
 }
@@ -364,6 +404,12 @@
   margin: 0;
   font-size: 17px;
   font-weight: 620;
+}
+.rx-mapcard__title .rx-places__country {
+  margin-left: 8px;
+  color: var(--dh-ink-2);
+  font-size: 14px;
+  font-weight: 500;
 }
 .rx-mapcard__close {
   width: 30px;
@@ -476,6 +522,11 @@
   font-size: 13px;
   color: var(--dh-ink-2);
 }
+.rx-feed__behind {
+  margin: 0;
+  font-size: 12px;
+  color: var(--dh-ink-2);
+}
 .rx-feed__wait {
   margin: 0;
   font-size: 13.5px;
@@ -495,6 +546,9 @@
   padding: 7px 0;
   border-bottom: 1px solid var(--dh-line);
   font-size: 13.5px;
+}
+.rx-feed__row:last-child {
+  border-bottom: 0;
 }
 .rx-feed__row[data-newest] {
   animation: rx-feed-in 1.6s ease-out;
@@ -551,6 +605,13 @@
   min-width: 0;
   font-weight: 560;
   white-space: nowrap;
+}
+.rx-feed__where > * {
+  flex: none;
+}
+.rx-feed__where > .rx-feed__place {
+  flex: 0 1 auto;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -568,99 +629,22 @@
   height: 14px;
   margin-top: 3px;
 }
-@media (min-width: 641px) and (max-width: 1023px) {
-  .rx-feed__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 24px;
-  }
-}
 
-.rx-pmap__flash circle {
-  fill: none;
-  stroke: var(--dh-act);
-  pointer-events: none;
-}
-.rx-pmap__flash-wave {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: rx-map-flash 1.8s ease-out 2;
-  opacity: 0;
-}
-@keyframes rx-map-flash {
-  from {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  to {
-    transform: scale(3.2);
-    opacity: 0;
-  }
-}
-
-/* cities, countries and hosting providers: three rankings in columns that scroll on their own */
+/* ---- cities, countries and hosting providers: one ranking at a time, under its tab ---- */
 .rx-mrankings {
-  margin: 32px 0 0;
-  padding: 26px 0 0;
-  border-top: 1px solid var(--dh-line);
-  display: grid;
-  gap: 16px;
-  min-width: 0;
-}
-.rx-mrankings__title {
-  margin: 0;
-  font-size: 21px;
-  font-weight: 660;
-  font-stretch: 110%;
-}
-.rx-mrankings__lede {
-  margin: 6px 0 0;
-  max-width: 760px;
-  font-size: 15px;
-  color: var(--dh-ink-2);
-}
-.rx-mrankings__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  align-items: start;
-}
-/* one ranking at a time, at a width where its numbers stay next to its names */
-.rx-mrankings > .rx-mrank {
-  max-width: 640px;
-}
-.rx-mrankings > .dh-seg.rx-seg {
-  justify-self: start;
-  max-width: 100%;
-  overflow-x: auto;
-}
-
-.rx-mrank {
   display: grid;
   gap: 10px;
   min-width: 0;
-  padding: 14px 14px 10px;
-  border: 1px solid var(--dh-line);
-  border-radius: 8px;
-  background: var(--dh-surface);
 }
-.rx-mrankings__grid > .rx-mrank--wide {
-  grid-column: span 2;
+.rx-mrank {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
 }
-.rx-mrank__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 2px 12px;
-}
-.rx-mrank__title {
+.rx-mrank__hint {
   margin: 0;
-  font-size: 17px;
-  font-weight: 620;
-}
-.rx-mrank__summary {
-  margin: 0;
-  font-size: 13px;
+  font-size: 12px;
+  line-height: 1.45;
   color: var(--dh-ink-2);
 }
 .rx-mrank__track {
@@ -847,62 +831,225 @@ button.rx-mrank__row[aria-pressed='true'] {
   margin: 4px 0;
 }
 
-@media (max-width: 640px) {
-  .rx-mapboard {
+/* ---- a wide screen, tall enough for the rail: the map is the page, and everything else lies over it. `STACKED` in
+   `MapPage.tsx` is the exact opposite of this condition ---- */
+@media (width >= 860px) and (height >= 520px) {
+  .rx-app:has(.rx-mapview) .rx-app__col {
+    height: 100dvh;
+  }
+  .rx-app:has(.rx-mapview) .rx-footer {
+    display: none;
+  }
+  .rx-app__main:has(.rx-mapview) {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0;
+  }
+  .rx-app__main:has(.rx-mapview) > .rx-secbar {
+    flex: none;
+    padding-inline: var(--dh-gutter);
+  }
+  .rx-app__main:has(.rx-mapview) > .rx-page {
+    position: relative;
+    display: block;
+    flex: 1 1 0;
+    min-height: 0;
+  }
+  .rx-mapview {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+  }
+  .rx-pmap {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+  .rx-pmap__frame {
+    flex: 1 1 auto;
+    height: auto;
+    touch-action: none;
+  }
+
+  .rx-mappanel,
+  .rx-maprail > * {
+    border: 1px solid var(--rx-panel-line);
+    border-radius: var(--dh-r3);
+    background: var(--dh-surface);
+    box-shadow: var(--dh-shadow-pop);
+  }
+  .rx-mappanel {
+    position: absolute;
+    z-index: 3;
+    top: var(--rx-map-edge);
+    left: var(--rx-map-edge);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: var(--rx-map-panel);
+    max-height: calc(100% - 2 * var(--rx-map-edge));
+    overflow: hidden;
+  }
+  .rx-mappanel__head {
+    flex: none;
+    padding: 16px 50px 0 16px;
+  }
+  .rx-mappanel__head h1 {
+    font-size: 20px;
+  }
+  .rx-mappanel__head .rx-page__lede {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .rx-mappanel__toggle {
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    right: 10px;
+  }
+  .rx-mappanel__body {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    padding: 12px 16px 14px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .rx-mappanel__body > * {
+    flex: none;
+  }
+  .rx-mappanel__body > .rx-mrankings {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .rx-mrankings[data-map-bars=''] {
+    min-height: 250px;
+  }
+  .rx-mrankings > * {
+    flex: none;
+  }
+  .rx-mrankings > .rx-mrank {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .rx-mrank > * {
+    flex: none;
+  }
+  .rx-mrank > .rx-mrank__scroll[data-contained] {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
+  .rx-mappanel[data-map-panel='closed'] {
+    width: auto;
+  }
+  .rx-mappanel[data-map-panel='closed'] .rx-mappanel__head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .rx-mappanel[data-map-panel='closed'] .rx-mappanel__head .rx-page__src {
+    visibility: hidden;
+  }
+  .rx-mappanel[data-map-panel='closed'] .rx-mappanel__toggle {
+    position: static;
+    width: 38px;
+    height: 38px;
+    color: var(--dh-ink);
+  }
+
+  .rx-maprail {
+    position: absolute;
+    z-index: 3;
+    top: var(--rx-map-edge);
+    right: calc(var(--rx-map-edge) - 6px);
+    display: flex;
+    flex-direction: column;
     gap: 10px;
+    width: calc(var(--rx-map-rail) + 12px);
+    max-height: calc(100% - 2 * var(--rx-map-edge) - 126px);
+    padding: 0 6px 26px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    pointer-events: none;
   }
-  .rx-maptools {
-    gap: 8px 12px;
+  .rx-maprail > * {
+    flex: none;
+    pointer-events: auto;
   }
-  .rx-maptools .rx-search {
-    flex-basis: 100%;
-    max-width: none;
+  .rx-maprail .rx-feed {
+    gap: 6px;
+    padding: 12px 14px 10px;
   }
-  .rx-maptools .dh-seg.rx-seg {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    max-width: 100%;
+  .rx-maprail .rx-feed__title {
+    font-size: 15px;
   }
+  .rx-maprail .rx-feed__lede {
+    font-size: 12.5px;
+  }
+
   .rx-pmap__tools {
-    top: 8px;
-    left: 8px;
-    right: 8px;
+    top: auto;
+    right: auto;
+    bottom: var(--rx-map-edge);
+    left: var(--rx-map-edge);
+    transition: left var(--dh-dur-2) var(--dh-ease);
   }
-  .rx-pmap__key {
-    padding: 10px var(--rx-panel-pad) 12px;
-    font-size: 12px;
-  }
-  .rx-pmap__sizes {
-    left: 8px;
-    bottom: 8px;
+  .rx-mapview:has(.rx-mappanel[data-map-panel='open']) .rx-pmap__tools {
+    left: calc(var(--rx-map-panel) + 2 * var(--rx-map-edge));
   }
   .rx-pmap__zoom {
-    right: 8px;
-    bottom: 8px;
+    right: var(--rx-map-edge);
+    bottom: var(--rx-map-edge);
   }
-  .rx-mapstage {
-    --rx-map-min: 250px;
-    margin-top: 2px;
+  .rx-pmap__credit {
+    position: absolute;
+    right: calc(var(--rx-map-edge) + 46px);
+    bottom: var(--rx-map-edge);
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--dh-surface) 78%, transparent);
+    font-size: 11px;
+    white-space: nowrap;
+    pointer-events: none;
   }
-  .rx-mrankings {
-    margin-top: 24px;
-    padding-top: 20px;
+}
+/* too narrow for the regions and the credit to share the bottom edge: the credit goes above the zoom buttons */
+@media (width >= 860px) and (width < 1100px) and (height >= 520px) {
+  .rx-pmap__credit {
+    right: var(--rx-map-edge);
+    bottom: calc(var(--rx-map-edge) + 118px);
+  }
+}
+
+@media (width < 860px) or (height < 520px) {
+  .rx-maprail > * + *,
+  .rx-maprail > :first-child {
+    padding-top: 16px;
+    border-top: 1px solid var(--dh-line);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rx-pmap__disc {
-    transition: none;
-  }
-  .rx-pmap__flash-wave {
-    animation: none;
-  }
+  .rx-pmap__pop,
   .rx-feed__row[data-newest] {
     animation: none;
   }
-}
-
-/* the map page uses the whole column: the map is the page */
-.rx-app__main:has(.rx-mapboard) {
-  max-width: none;
+  .rx-pmap__halo,
+  .rx-pmap__tools {
+    transition: none;
+  }
 }

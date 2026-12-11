@@ -80,23 +80,6 @@ export function standingOf(
 
 // ---- sizes and shares ----
 
-/** A disc's radius in map units at the world's scale. Its area is proportional to the count. */
-export const DISC_K = 0.95
-export const discRadius = (n: number): number => DISC_K * Math.sqrt(n)
-/** The smallest disc drawn, in screen pixels: a city with a few nodes stays visible and clickable. */
-export const MIN_DISC_PX = 2.5
-
-/**
- * A disc's radius on screen, in pixels, given the map's units per pixel and the view's scale. The map and its size
- * key both draw from this, so the key always matches the discs.
- */
-export const discPx = (n: number, unitsPerPx: number, scale: number): number =>
-  Math.max((discRadius(n) * scale) / unitsPerPx, MIN_DISC_PX)
-
-/** The count below which a disc is drawn at the smallest size rather than to scale. */
-export const smallestToScale = (unitsPerPx: number, scale: number): number =>
-  Math.ceil(((MIN_DISC_PX * unitsPerPx) / (DISC_K * scale)) ** 2)
-
 /**
  * A share as the fraction to print with `digits` decimals of a percent, never rounded up to the whole when part of
  * it is missing: 199 of 200 prints as 99%, not 100%.
@@ -390,6 +373,8 @@ export interface LabelBox {
   /** The label's size in map units. */
   w: number
   h: number
+  /** A marker that keeps its room and takes no name. */
+  mute?: boolean
 }
 
 export interface PlacedLabel {
@@ -434,6 +419,7 @@ export function placeLabels(
   const strictDiscs = options?.strictDiscs === true
   for (const b of boxes) {
     if (placed.length >= max) break
+    if (b.mute) continue
     const gap = b.r * 0.25 + b.h * 0.2
     const side = b.r + gap
     const diag = b.r * 0.72 + gap

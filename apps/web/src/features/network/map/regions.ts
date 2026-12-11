@@ -22,8 +22,8 @@ const AREAS: Record<
 
 const ASPECT = WORLD_WIDTH / WORLD_HEIGHT
 
-/** The map's view of a region in the world box, widened to the map's own shape so the frame never changes size. */
-export function regionBox(region: Region): ViewBox {
+/** A region's own box in the world box, as tight as its longitudes and latitudes. */
+export function regionBounds(region: Region): ViewBox {
   if (region === 'world') return { x: 0, y: 0, w: WORLD_WIDTH, h: WORLD_HEIGHT }
   const [lon0, lon1, lat0, lat1] = AREAS[region]
   const xs: number[] = []
@@ -41,10 +41,14 @@ export function regionBox(region: Region): ViewBox {
       ys.push(y)
     }
   }
-  let x = Math.min(...xs)
-  let y = Math.min(...ys)
-  let w = Math.max(...xs) - x
-  let h = Math.max(...ys) - y
+  const x = Math.min(...xs)
+  const y = Math.min(...ys)
+  return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }
+}
+
+/** A region widened to the world's own shape: what counts as inside it. */
+export function regionBox(region: Region): ViewBox {
+  let { x, y, w, h } = regionBounds(region)
   if (w / h > ASPECT) {
     const nh = w / ASPECT
     y -= (nh - h) / 2

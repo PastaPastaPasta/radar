@@ -87,6 +87,8 @@ export interface PageFrameProps {
   share?: boolean
   /** The entity this page is about. The page then opens with the record header, and its title names the entity. */
   record?: PageRecord
+  /** The page draws its own head: the map, whose headline sits in a panel over it. */
+  bare?: boolean
   children: ReactNode
 }
 
@@ -122,6 +124,7 @@ export function PageFrame({
   actions,
   share = false,
   record,
+  bare,
   children,
 }: PageFrameProps) {
   const { i18n } = useLingui()
@@ -192,7 +195,7 @@ export function PageFrame({
                 ) : null}
               </div>
             </header>
-          ) : (
+          ) : bare ? null : (
             <header className="rx-page__head">
               {above ? (
                 <p data-eyebrow className="rx-page__eyebrow">

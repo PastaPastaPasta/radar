@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test'
 import { expectAccessible } from '../helpers/a11y'
 import { tabBarHeight } from '../helpers/contrast'
 import { pinClockAfterCrawl } from '../helpers/clock'
@@ -25,6 +26,31 @@ interface RadarFixtureWindow {
   }
 }
 
+/** A recorded block whose coinbase pays a masternode in Radar's recorded list, in Frankfurt am Main. */
+const PAYS_FRANKFURT = 2_570_084
+
+/** Moves the Core tip the page holds to `height`, as the header stream does when a block arrives. */
+async function showBlock(page: Page, height: number) {
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (window as unknown as RadarFixtureWindow).__radarQueryClient.getQueryData([
+            'mainnet',
+            'dapi',
+            'tip',
+          ]) !== undefined,
+      ),
+    )
+    .toBe(true)
+  await page.evaluate((h) => {
+    const client = (window as unknown as RadarFixtureWindow).__radarQueryClient
+    const key = ['mainnet', 'dapi', 'tip']
+    const tip = client.getQueryData(key)!
+    client.setQueryData(key, { ...tip, height: h, data: { ...tip.data, height: h } })
+  }, height)
+}
+
 test.describe('Home', () => {
   test('opens on the claim from the crawl, a figure for each layer and the node map @IN-01 @HY-01 @RA-01', async ({
     page,
@@ -42,6 +68,63 @@ test.describe('Home', () => {
     await expect(map.locator('.rx-callout')).toHaveCount(0)
     await expect(page.getByText(/not loaded yet|Arrives with the network pages/)).toHaveCount(0)
     await expectAccessible(page)
+  })
+
+  test('pings the city of the masternode a new block paid, then leaves the map as it was @RA-01', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    const map = page.locator('[data-map="nodes"]')
+    await expect(map.locator('circle.mn').first()).toBeVisible()
+    const ping = map.locator('[data-ping]')
+    // The page's own tip reads can put the recorded tip back before the block is read: the block is shown again.
+    await expect(async () => {
+      await showBlock(page, PAYS_FRANKFURT)
+      await expect(ping).toBeAttached({ timeout: 2_000 })
+    }).toPass({ timeout: 25_000 })
+    await expect(ping).toHaveAttribute('data-ping', String(PAYS_FRANKFURT))
+    await expect(ping.locator('circle')).toHaveCount(2)
+    const stroke = await ping
+      .locator('circle')
+      .first()
+      .evaluate((el) => getComputedStyle(el).stroke)
+    const core = await page.evaluate(() => {
+      const probe = document.createElement('i')
+      probe.style.color = 'color-mix(in srgb, var(--rx-core-line) 70%, var(--dh-ink))'
+      document.body.append(probe)
+      const color = getComputedStyle(probe).color
+      probe.remove()
+      return color
+    })
+    expect(stroke, 'in the Core blue, lifted towards the ink so it reads over the discs').toBe(core)
+    const spot = await ping.evaluate((g) => {
+      const box = g.getBoundingClientRect()
+      const frame = g.closest('svg')!.getBoundingClientRect()
+      return {
+        x: (box.x + box.width / 2 - frame.x) / frame.width,
+        y: (box.y + box.height / 2 - frame.y) / frame.height,
+      }
+    })
+    expect(spot.x, 'over central Europe').toBeGreaterThan(0.4)
+    expect(spot.x).toBeLessThan(0.6)
+    expect(spot.y).toBeLessThan(0.4)
+    await expect(ping, 'and it is gone once it has faded').toHaveCount(0, { timeout: 15_000 })
+  })
+
+  test('draws no ping with reduced motion, and none for a payee Radar’s list does not hold @RA-01', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    const map = page.locator('[data-map="nodes"]')
+    await expect(map.locator('circle.mn').first()).toBeVisible()
+    await settled(page)
+    // The recorded tip pays a masternode the recorded list does not have.
+    await page.waitForTimeout(6_000)
+    await expect(map.locator('[data-ping]')).toHaveCount(0)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await showBlock(page, PAYS_FRANKFURT)
+    await page.waitForTimeout(4_000)
+    await expect(map.locator('[data-ping]')).toHaveCount(0)
   })
 
   test('says each source once in the hero, and a figure shows its own on hover and on focus @IN-09 @IN-01', async ({

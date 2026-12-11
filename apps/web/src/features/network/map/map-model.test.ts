@@ -1,12 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
   baseCity,
-  discPx,
-  discRadius,
   halfForm,
-  MIN_DISC_PX,
   shownFraction,
-  smallestToScale,
   standingOf,
   concentration,
   concentrationsOfNodes,
@@ -22,7 +18,7 @@ import {
   segments,
 } from './map-model'
 import { regionBox } from './regions'
-import { row } from './test-rows'
+import { row } from '@/data/masternodes/test-rows'
 
 const FRA = { city: 'Frankfurt am Main', lat: 50.11, lon: 8.68 }
 
@@ -120,18 +116,6 @@ describe('the map model', () => {
     expect(places[0]).toMatchObject({ evo: 1, answering: 2 })
     expect(placeOfRow(places, rows[4]!)?.id).toBe(fra.id)
     expect(placeOfRow(places, rows[6]!)).toBeUndefined()
-  })
-
-  it('draws disc areas in proportion to the count, with a stated smallest size @RA-50', () => {
-    expect(discRadius(400) / discRadius(100)).toBeCloseTo(2)
-    expect(discRadius(0)).toBe(0)
-    // 1 map unit per pixel at the world's scale: 400 nodes is a 19 px disc, 1 node is held at the minimum
-    expect(discPx(400, 1, 1)).toBeCloseTo(19)
-    expect(discPx(1, 1, 1)).toBe(MIN_DISC_PX)
-    // on a phone (2.8 units a pixel) the same disc is smaller, and so is its key
-    expect(discPx(400, 2.8, 1)).toBeCloseTo(19 / 2.8)
-    expect(smallestToScale(1, 1)).toBe(7)
-    expect(smallestToScale(2.8, 1)).toBeGreaterThan(smallestToScale(1, 1))
   })
 
   it('never rounds a part up to the whole @RA-50', () => {

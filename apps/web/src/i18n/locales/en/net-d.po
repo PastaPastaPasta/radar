@@ -27,18 +27,6 @@ msgstr "{0, plural, one {# PoSe-banned evonode is not counted: it serves nothing
 msgid "{0, plural, one {# PoSe-banned masternode is not counted: it serves nothing until it is revived.} other {# PoSe-banned masternodes are not counted: they serve nothing until they are revived.}}"
 msgstr "{0, plural, one {# PoSe-banned masternode is not counted: it serves nothing until it is revived.} other {# PoSe-banned masternodes are not counted: they serve nothing until they are revived.}}"
 
-#. placeholder {0}: f.k
-msgid "{0, plural, one {Half in # city} other {Half in # cities}}"
-msgstr "{0, plural, one {Half in # city} other {Half in # cities}}"
-
-#. placeholder {0}: f.k
-msgid "{0, plural, one {Half in # country} other {Half in # countries}}"
-msgstr "{0, plural, one {Half in # country} other {Half in # countries}}"
-
-#. placeholder {0}: f.k
-msgid "{0, plural, one {Half with # provider} other {Half with # providers}}"
-msgstr "{0, plural, one {Half with # provider} other {Half with # providers}}"
-
 #. placeholder {0}: p.rows.length
 msgid "{0, plural, one {One of # masternodes paid at this address} other {One of # masternodes paid at this address}}"
 msgstr "{0, plural, one {One of # masternodes paid at this address} other {One of # masternodes paid at this address}}"
@@ -117,6 +105,9 @@ msgstr "{pct} of these {tot} run in one city, {where}"
 msgid "{since, plural, one {Radar’s list is # block behind the chain.} other {Radar’s list is # blocks behind the chain.}}"
 msgstr "{since, plural, one {Radar’s list is # block behind the chain.} other {Radar’s list is # blocks behind the chain.}}"
 
+msgid "{tipCities, plural, one {{tipCount} in # city} other {{tipCount} in # cities}}"
+msgstr "{tipCities, plural, one {{tipCount} in # city} other {{tipCount} in # cities}}"
+
 msgid "{title} (opens in a new tab)"
 msgstr "{title} (opens in a new tab)"
 
@@ -134,6 +125,18 @@ msgstr "<0.1%"
 
 msgid "200 while every network's data is fresh and saved, 503 with what is wrong otherwise. For uptime checks."
 msgstr "200 while every network's data is fresh and saved, 503 with what is wrong otherwise. For uptime checks."
+
+msgid "A city is where the address is registered, a data centre's region."
+msgstr "A city is where the address is registered, a data centre's region."
+
+msgid "A dot is one evonode. A circle is a city, or cities close together, with its count."
+msgstr "A dot is one evonode. A circle is a city, or cities close together, with its count."
+
+msgid "A dot is one masternode. A circle is a city, or cities close together, with its count."
+msgstr "A dot is one masternode. A circle is a city, or cities close together, with its count."
+
+msgid "A dot is one reachable address. A circle is a city, or cities close together, with its count."
+msgstr "A dot is one reachable address. A circle is a city, or cities close together, with its count."
 
 msgid "A node reachable on both IPv4 and IPv6 counts at each address."
 msgstr "A node reachable on both IPv4 and IPv6 counts at each address."
@@ -163,6 +166,7 @@ msgid "An identity's, contract's, token's or address's transitions"
 msgstr "An identity's, contract's, token's or address's transitions"
 
 #. placeholder {0}: formatInt(more)
+#. placeholder {0}: formatInt(tipMore)
 msgid "and {0} more"
 msgstr "and {0} more"
 
@@ -174,10 +178,6 @@ msgstr "Answered the last crawl"
 
 msgid "Asia and Oceania"
 msgstr "Asia and Oceania"
-
-#. placeholder {0}: formatInt(smallest)
-msgid "At this size, cities with fewer than {0} are drawn at the smallest size."
-msgstr "At this size, cities with fewer than {0} are drawn at the smallest size."
 
 msgid "Back in the list"
 msgstr "Back in the list"
@@ -241,6 +241,9 @@ msgstr "Clear the filters"
 
 msgid "Clear them"
 msgstr "Clear them"
+
+msgid "Click to zoom in"
+msgstr "Click to zoom in"
 
 msgid "Close"
 msgstr "Close"
@@ -322,8 +325,8 @@ msgstr "DKG: {d}"
 msgid "Documents"
 msgstr "Documents"
 
-msgid "Each block pays one masternode. The newest one’s city is ringed on the map."
-msgstr "Each block pays one masternode. The newest one’s city is ringed on the map."
+msgid "Each block pays one masternode."
+msgstr "Each block pays one masternode."
 
 msgid "Enabled"
 msgstr "Enabled"
@@ -388,6 +391,9 @@ msgstr "Half of the total above"
 msgid "Half of these {tot} run in {cities}"
 msgstr "Half of these {tot} run in {cities}"
 
+msgid "Hide the panel"
+msgstr "Hide the panel"
+
 msgid "Hosting"
 msgstr "Hosting"
 
@@ -434,6 +440,9 @@ msgstr "Kind of change"
 msgid "Known issue:"
 msgstr "Known issue:"
 
+msgid "Largest: {tipLargest}"
+msgstr "Largest: {tipLargest}"
+
 msgid "Last paid"
 msgstr "Last paid"
 
@@ -473,14 +482,14 @@ msgstr "Locations: DB-IP (CC BY 4.0). Land: Natural Earth."
 msgid "Map"
 msgstr "Map"
 
-msgid "Map of the land. No city is drawn."
-msgstr "Map of the land. No city is drawn."
+msgid "Map of the land. No city is marked."
+msgstr "Map of the land. No city is marked."
 
 msgid "Map of the world. Radar's crawl places the nodes on it, and it is not read in this mode."
 msgstr "Map of the world. Radar's crawl places the nodes on it, and it is not read in this mode."
 
-msgid "Map with a disc for each city, sized by how many nodes run there: {all}. Largest: {largest}."
-msgstr "Map with a disc for each city, sized by how many nodes run there: {all}. Largest: {largest}."
+msgid "Map with a circle for each city, or for cities close together, with its count: {all}. Largest: {largest}."
+msgstr "Map with a circle for each city, or for cities close together, with its count: {all}. Largest: {largest}."
 
 msgid "Masternode"
 msgstr "Masternode"
@@ -500,9 +509,6 @@ msgstr "Masternode registrations and payments come from our own Dash node. Platf
 
 msgid "Masternodes"
 msgstr "Masternodes"
-
-msgid "More than half in one"
-msgstr "More than half in one"
 
 msgid "Needs an index such as Platform Explorer"
 msgstr "Needs an index such as Platform Explorer"
@@ -558,9 +564,6 @@ msgstr "Not checked"
 msgid "Older payments of one masternode, newest first. Page with before set to the last height you got."
 msgstr "Older payments of one masternode, newest first. Page with before set to the last height you got."
 
-msgid "One disc per city; its area is the count. A city is where the node's IP address is registered, so it marks a data centre's region, not a building."
-msgstr "One disc per city; its area is the count. A city is where the node's IP address is registered, so it marks a data centre's region, not a building."
-
 msgid "One masternode: its list entry, collateral, keys, addresses, version history, uptime, payments, returns, changes and, for an evonode, Platform rewards."
 msgstr "One masternode: its list entry, collateral, keys, addresses, version history, uptime, payments, returns, changes and, for an evonode, Platform rewards."
 
@@ -602,6 +605,15 @@ msgstr "Payout and key changes"
 
 msgid "Per network"
 msgstr "Per network"
+
+msgid "Pick a city to ring it on the map."
+msgstr "Pick a city to ring it on the map."
+
+msgid "Pick a country to count only its masternodes."
+msgstr "Pick a country to count only its masternodes."
+
+msgid "Pick a provider to count only its masternodes."
+msgstr "Pick a provider to count only its masternodes."
 
 msgid "Platform address balances and the shielded pool"
 msgstr "Platform address balances and the shielded pool"
@@ -754,6 +766,9 @@ msgstr "Shielded pool"
 msgid "Show more"
 msgstr "Show more"
 
+msgid "Show the panel"
+msgstr "Show the panel"
+
 #. placeholder {0}: formatInt(n)
 #. placeholder {1}: formatInt(all)
 msgid "Showing {0} of {1} cities"
@@ -826,6 +841,9 @@ msgstr "The masternode in the address is not in Radar's list: it may have left t
 msgid "The masternode list’s filters can’t leave out what the old map link hid. Remove that filter to open these in the list."
 msgstr "The masternode list’s filters can’t leave out what the old map link hid. Remove that filter to open these in the list."
 
+msgid "The network by city, country and hosting provider"
+msgstr "The network by city, country and hosting provider"
+
 msgid "The only evonode counted runs in {where}"
 msgstr "The only evonode counted runs in {where}"
 
@@ -841,11 +859,11 @@ msgstr "The rest"
 msgid "The site and the API are served from documents the crawler publishes after each crawl, so they stay up when the crawler doesn't."
 msgstr "The site and the API are served from documents the crawler publishes after each crawl, so they stay up when the crawler doesn't."
 
-msgid "The tick on each bar marks half of every reachable address."
-msgstr "The tick on each bar marks half of every reachable address."
+msgid "The tick marks half of every reachable address."
+msgstr "The tick marks half of every reachable address."
 
-msgid "The tick on each bar marks half. Pick a city to ring it on the map, or a country or a provider to count only its masternodes."
-msgstr "The tick on each bar marks half. Pick a city to ring it on the map, or a country or a provider to count only its masternodes."
+msgid "The tick marks half."
+msgstr "The tick marks half."
 
 msgid "This block couldn’t be read."
 msgstr "This block couldn’t be read."

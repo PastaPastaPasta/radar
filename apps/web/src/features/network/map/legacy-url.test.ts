@@ -6,7 +6,7 @@ import {
   listFilterWith,
   topVersions,
 } from './legacy-url'
-import { row } from './test-rows'
+import { row } from '@/data/masternodes/test-rows'
 
 const rows = [
   row('a', {}, { reachable: true, version: '24.0.0' }),

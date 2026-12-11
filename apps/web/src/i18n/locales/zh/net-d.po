@@ -27,18 +27,6 @@ msgstr "{0, plural, other {# 个被 PoSe 封禁的 Evonode 未计入：在恢复
 msgid "{0, plural, one {# PoSe-banned masternode is not counted: it serves nothing until it is revived.} other {# PoSe-banned masternodes are not counted: they serve nothing until they are revived.}}"
 msgstr "{0, plural, other {# 个被 PoSe 封禁的主节点未计入：在恢复之前它们不提供任何服务。}}"
 
-#. placeholder {0}: f.k
-msgid "{0, plural, one {Half in # city} other {Half in # cities}}"
-msgstr "{0, plural, other {一半在 # 个城市}}"
-
-#. placeholder {0}: f.k
-msgid "{0, plural, one {Half in # country} other {Half in # countries}}"
-msgstr "{0, plural, other {一半在 # 个国家/地区}}"
-
-#. placeholder {0}: f.k
-msgid "{0, plural, one {Half with # provider} other {Half with # providers}}"
-msgstr "{0, plural, other {一半由 # 家提供商承载}}"
-
 #. placeholder {0}: p.rows.length
 msgid "{0, plural, one {One of # masternodes paid at this address} other {One of # masternodes paid at this address}}"
 msgstr "{0, plural, other {在此地址收款的 # 个主节点之一}}"
@@ -117,6 +105,9 @@ msgstr "这{tot}中有 {pct} 运行在同一个城市：{where}"
 msgid "{since, plural, one {Radar’s list is # block behind the chain.} other {Radar’s list is # blocks behind the chain.}}"
 msgstr "{since, plural, other {Radar 的列表落后于链 # 个区块。}}"
 
+msgid "{tipCities, plural, one {{tipCount} in # city} other {{tipCount} in # cities}}"
+msgstr "{tipCities, plural, other {{tipCount}，分布在 # 个城市}}"
+
 msgid "{title} (opens in a new tab)"
 msgstr "{title}（在新标签页中打开）"
 
@@ -134,6 +125,18 @@ msgstr "<0.1%"
 
 msgid "200 while every network's data is fresh and saved, 503 with what is wrong otherwise. For uptime checks."
 msgstr "所有网络的数据都是最新且已保存时返回 200，否则返回 503 并说明问题。用于可用性检查。"
+
+msgid "A city is where the address is registered, a data centre's region."
+msgstr "城市是地址的注册地，即数据中心所在的地区。"
+
+msgid "A dot is one evonode. A circle is a city, or cities close together, with its count."
+msgstr "一个点是一个 Evonode。一个圆是一个城市或几个相邻的城市，并标出数量。"
+
+msgid "A dot is one masternode. A circle is a city, or cities close together, with its count."
+msgstr "一个点是一个主节点。一个圆是一个城市或几个相邻的城市，并标出数量。"
+
+msgid "A dot is one reachable address. A circle is a city, or cities close together, with its count."
+msgstr "一个点是一个可达地址。一个圆是一个城市或几个相邻的城市，并标出数量。"
 
 msgid "A node reachable on both IPv4 and IPv6 counts at each address."
 msgstr "同时通过 IPv4 和 IPv6 可达的节点在每个地址各计一次。"
@@ -163,6 +166,7 @@ msgid "An identity's, contract's, token's or address's transitions"
 msgstr "身份、合约、代币或地址的状态转换"
 
 #. placeholder {0}: formatInt(more)
+#. placeholder {0}: formatInt(tipMore)
 msgid "and {0} more"
 msgstr "以及另外 {0} 家"
 
@@ -174,10 +178,6 @@ msgstr "响应了上次抓取"
 
 msgid "Asia and Oceania"
 msgstr "亚洲和大洋洲"
-
-#. placeholder {0}: formatInt(smallest)
-msgid "At this size, cities with fewer than {0} are drawn at the smallest size."
-msgstr "在此尺寸下，少于 {0} 的城市按最小尺寸绘制。"
 
 msgid "Back in the list"
 msgstr "已回到列表"
@@ -241,6 +241,9 @@ msgstr "清除筛选"
 
 msgid "Clear them"
 msgstr "清除"
+
+msgid "Click to zoom in"
+msgstr "点击放大"
 
 msgid "Close"
 msgstr "关闭"
@@ -322,8 +325,8 @@ msgstr "DKG：{d}"
 msgid "Documents"
 msgstr "文档"
 
-msgid "Each block pays one masternode. The newest one’s city is ringed on the map."
-msgstr "每个区块向一个主节点付款。最新收款主节点所在的城市在地图上以圆环标出。"
+msgid "Each block pays one masternode."
+msgstr "每个区块向一个主节点付款。"
 
 msgid "Enabled"
 msgstr "已启用"
@@ -388,6 +391,9 @@ msgstr "以上合计占总数的一半"
 msgid "Half of these {tot} run in {cities}"
 msgstr "这{tot}中有一半运行在{cities}"
 
+msgid "Hide the panel"
+msgstr "隐藏面板"
+
 msgid "Hosting"
 msgstr "托管"
 
@@ -434,6 +440,9 @@ msgstr "变更类型"
 msgid "Known issue:"
 msgstr "已知问题："
 
+msgid "Largest: {tipLargest}"
+msgstr "最大：{tipLargest}"
+
 msgid "Last paid"
 msgstr "最近付款"
 
@@ -473,14 +482,14 @@ msgstr "位置：DB-IP (CC BY 4.0)。陆地：Natural Earth。"
 msgid "Map"
 msgstr "地图"
 
-msgid "Map of the land. No city is drawn."
-msgstr "陆地地图。未绘制任何城市。"
+msgid "Map of the land. No city is marked."
+msgstr "陆地地图。未标出任何城市。"
 
 msgid "Map of the world. Radar's crawl places the nodes on it, and it is not read in this mode."
 msgstr "世界地图。节点由 Radar 的抓取标注，此模式下不读取。"
 
-msgid "Map with a disc for each city, sized by how many nodes run there: {all}. Largest: {largest}."
-msgstr "地图，每个城市一个圆，大小按其运行的节点数：{all}。最多的：{largest}。"
+msgid "Map with a circle for each city, or for cities close together, with its count: {all}. Largest: {largest}."
+msgstr "地图，每个城市或相邻的几个城市一个圆，并标出数量：{all}。最多的：{largest}。"
 
 msgid "Masternode"
 msgstr "主节点"
@@ -500,9 +509,6 @@ msgstr "主节点注册和支付信息来自我们自己的 Dash 节点。Platfo
 
 msgid "Masternodes"
 msgstr "主节点"
-
-msgid "More than half in one"
-msgstr "一个就超过一半"
 
 msgid "Needs an index such as Platform Explorer"
 msgstr "需要 Platform Explorer 等索引"
@@ -558,9 +564,6 @@ msgstr "未检查"
 msgid "Older payments of one masternode, newest first. Page with before set to the last height you got."
 msgstr "某个主节点较早的支付记录，最新的在前。将 before 设为你收到的最后一个高度即可翻页。"
 
-msgid "One disc per city; its area is the count. A city is where the node's IP address is registered, so it marks a data centre's region, not a building."
-msgstr "每个城市一个圆，面积表示数量。城市是节点 IP 地址的注册地，因此它标示的是数据中心所在的地区，而不是建筑。"
-
 msgid "One masternode: its list entry, collateral, keys, addresses, version history, uptime, payments, returns, changes and, for an evonode, Platform rewards."
 msgstr "单个主节点：其列表条目、抵押、密钥、地址、版本历史、在线率、支付、收益、变更，以及（若为 Evonode）Platform 奖励。"
 
@@ -602,6 +605,15 @@ msgstr "收款与密钥变更"
 
 msgid "Per network"
 msgstr "按网络"
+
+msgid "Pick a city to ring it on the map."
+msgstr "选择一个城市可在地图上以圆环标出。"
+
+msgid "Pick a country to count only its masternodes."
+msgstr "选择一个国家/地区则只计算其主节点。"
+
+msgid "Pick a provider to count only its masternodes."
+msgstr "选择一个提供商则只计算其主节点。"
 
 msgid "Platform address balances and the shielded pool"
 msgstr "Platform 地址余额和隐私池"
@@ -754,6 +766,9 @@ msgstr "隐私池"
 msgid "Show more"
 msgstr "显示更多"
 
+msgid "Show the panel"
+msgstr "显示面板"
+
 #. placeholder {0}: formatInt(n)
 #. placeholder {1}: formatInt(all)
 msgid "Showing {0} of {1} cities"
@@ -826,6 +841,9 @@ msgstr "地址中的主节点不在 Radar 的列表中：它可能已离开网�
 msgid "The masternode list’s filters can’t leave out what the old map link hid. Remove that filter to open these in the list."
 msgstr "主节点列表的筛选无法排除旧地图链接隐藏的内容。移除该筛选即可在列表中打开它们。"
 
+msgid "The network by city, country and hosting provider"
+msgstr "按城市、国家/地区和托管提供商划分的网络"
+
 msgid "The only evonode counted runs in {where}"
 msgstr "唯一计入的 Evonode 运行在 {where}"
 
@@ -841,11 +859,11 @@ msgstr "其余"
 msgid "The site and the API are served from documents the crawler publishes after each crawl, so they stay up when the crawler doesn't."
 msgstr "网站和 API 由爬虫在每次爬取后发布的文档提供，因此即使爬虫停止，它们也能继续运行。"
 
-msgid "The tick on each bar marks half of every reachable address."
-msgstr "每个条形上的刻度标出所有可达地址的一半。"
+msgid "The tick marks half of every reachable address."
+msgstr "刻度标出所有可达地址的一半。"
 
-msgid "The tick on each bar marks half. Pick a city to ring it on the map, or a country or a provider to count only its masternodes."
-msgstr "每个条形上的刻度标出一半。选择一个城市可在地图上以圆环标出，选择一个国家/地区或提供商则只计算其主节点。"
+msgid "The tick marks half."
+msgstr "刻度标出一半。"
 
 msgid "This block couldn’t be read."
 msgstr "无法读取此区块。"

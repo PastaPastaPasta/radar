@@ -22,8 +22,8 @@ interface RankPanelProps {
   title: string
   /** The ordered list's accessible name: "Cities, largest first". */
   listLabel: string
-  /** One line under the title: "Half in 3 cities". */
-  summary: string | undefined
+  /** One line under the share bar: what its tick marks and what picking a row does. */
+  hint: string
   c: Concentration
   /** `c.ranked` in its order, named. */
   items: readonly RankItem[]
@@ -35,22 +35,24 @@ interface RankPanelProps {
   picked: string | undefined
   /** Picks a row, or unpicks the picked one; rows are plain text without it. */
   onPick: ((key: string | undefined) => void) | undefined
-  /** The list scrolls in its own box (a desktop column) rather than with the page. */
+  /** The list scrolls in its own box (the panel over the map) rather than with the page. */
   contained: boolean
+  /** Whether the list shows: a picked row is brought into view once it does. */
+  visible: boolean
   /** Marks each row for tests and the map: `data-<rowAttr>="key"`. */
   rowAttr?: string
 }
 
 /**
- * One ranking of the counted nodes (by city, country or hosting provider): the stacked bar of the five largest with a
- * tick at half, then every group, largest first, loading more as the reader scrolls. A row's bar is its count against
- * the largest, so the row's width carries its size rather than empty space.
+ * One ranking of the counted nodes (by city, country or hosting provider), under the tab that names it: the stacked
+ * bar of the five largest with a tick at half, then every group, largest first, loading more as the reader scrolls. A
+ * row's bar is its count against the largest, so the row's width carries its size rather than empty space.
  */
 export function RankPanel({
   id,
   title,
   listLabel,
-  summary,
+  hint,
   c,
   items,
   share,
@@ -59,6 +61,7 @@ export function RankPanel({
   picked,
   onPick,
   contained,
+  visible,
   rowAttr,
 }: RankPanelProps) {
   const { t } = useLingui()
@@ -78,24 +81,21 @@ export function RankPanel({
   // A row picked elsewhere (the map) is brought into its column's view, without moving the page.
   useEffect(() => {
     const box = scroll.current
-    if (!contained || !box || !picked) return
+    if (!contained || !visible || !box || !picked) return
     const row = box.querySelector<HTMLElement>(`[data-rank-key="${CSS.escape(picked)}"]`)
     if (!row) return
     const top = row.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop
     if (top < box.scrollTop || top + row.offsetHeight > box.scrollTop + box.clientHeight) {
       box.scrollTop = Math.max(0, top - box.clientHeight / 3)
     }
-  }, [picked, contained])
+  }, [picked, contained, visible])
 
   const paging = reveal.paging
   return (
     <section className="rx-mrank" aria-labelledby={contained ? undefined : id} data-ranking={id}>
-      <header className="rx-mrank__head">
-        <h3 id={id} className="rx-mrank__title">
-          {title}
-        </h3>
-        {summary ? <p className="rx-mrank__summary">{summary}</p> : null}
-      </header>
+      <h3 id={id} className="dh-sr">
+        {title}
+      </h3>
       <div className="rx-mrank__track" aria-hidden="true">
         {parts.map((p) => (
           <span
@@ -109,6 +109,7 @@ export function RankPanel({
         ))}
         <i className="rx-mrank__half" />
       </div>
+      <p className="rx-mrank__hint">{hint}</p>
       <div
         ref={scroll}
         className="rx-mrank__scroll"
