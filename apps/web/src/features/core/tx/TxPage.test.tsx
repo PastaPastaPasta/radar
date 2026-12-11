@@ -391,9 +391,17 @@ describe('Transaction page', () => {
     expect(el).toHaveTextContent('Reason')
   })
 
-  it('renders an asset lock @IN-05 @HY-07', async () => {
+  it('follows the ChainLock proof to the net shielded deposit @IN-05 @HY-07', async () => {
     const el = await payload(`/tx/${MAINNET.assetlock}`, 'assetLockTx')
-    expect(el).toHaveTextContent('Credited on Platform')
+    await within(el).findByText('Shield from asset lock', {}, { timeout: 8000 })
+    expect(el.querySelector('[data-amount="27253999771"]')).toBeInTheDocument()
+    expect(el.querySelector('[data-amount="27253835631000"]')).toBeInTheDocument()
+    expect(el.querySelector('[data-amount="164140000"]')).toBeInTheDocument()
+    expect(el.querySelector('a[href^="/platform/tx/c489b72d"]')).toBeInTheDocument()
+    expect(el.querySelector('a[href="/shielded"]')).toBeInTheDocument()
+    expect(el).not.toHaveTextContent('Identity created')
+    expect(document.getElementById('out-0')).toHaveTextContent('Asset lock')
+    expect(document.getElementById('flow')).toHaveTextContent('#0 Asset lock')
   })
 
   it('renders an asset unlock @IN-05 @HY-07', async () => {
@@ -414,9 +422,12 @@ describe('Transaction page', () => {
   })
 
   it('says an asset lock moved DASH into Platform credits, not to other addresses @W2-19 @X-02', async () => {
-    await payload(`/tx/${MAINNET.assetlock}`, 'assetLockTx')
-    const moved = screen.getByText('Moved').closest('.rx-stat')!
-    await waitFor(() => expect(moved).toHaveTextContent('locked into Platform credits'))
+    const el = await payload(`/tx/${MAINNET.assetlock}`, 'assetLockTx')
+    await within(el).findByText('Shield from asset lock', {}, { timeout: 8000 })
+    const moved = document
+      .querySelector('.rx-stat a[href^="/platform/tx/c489b72d"]')!
+      .closest('.rx-stat')!
+    expect(moved).toHaveTextContent('Locked on Core')
     expect(moved).not.toHaveTextContent('to other addresses')
   })
 

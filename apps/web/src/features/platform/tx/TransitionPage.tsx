@@ -11,6 +11,7 @@ import {
   Entity,
   IdentityRef,
   PageFrame,
+  PageLink,
   TransitionTable,
   transitionBadgeType,
   useNetwork,
@@ -19,6 +20,7 @@ import { formatInt } from '@/lib/format'
 import { bytesToHex } from '@/lib/hex'
 import { isDevnet, type NetworkId } from '@/lib/network'
 import {
+  AmountDensity,
   Badge,
   Card,
   Empty,
@@ -246,16 +248,25 @@ function Summary({
       label: t`Platform address`,
       value: <Entity kind="platform-address" id={tx.bech32mAddress} />,
     })
-  if (tx.amount != null) items.push({ label: t`Amount`, value: <Credits value={tx.amount} /> })
+  if (tx.amount != null && tx.amount !== tx.shielded?.amount)
+    items.push({ label: t`Amount`, value: <Credits value={tx.amount} /> })
   if (tx.shielded)
     items.push({
-      label: t`Shielded`,
-      value: [
-        tx.shielded.direction,
-        tx.shielded.amount == null ? undefined : formatInt(tx.shielded.amount),
-      ]
-        .filter(Boolean)
-        .join(' · '),
+      label: <PageLink to="/shielded">{t`Shielded pool`}</PageLink>,
+      value: (
+        <span className="inline-flex flex-wrap gap-2">
+          {tx.shielded.direction === 'IN'
+            ? t`Deposit`
+            : tx.shielded.direction === 'OUT'
+              ? t`Withdrawal`
+              : tx.shielded.direction}
+          {tx.shielded.amount == null ? null : (
+            <AmountDensity value="table">
+              <Credits value={tx.shielded.amount} />
+            </AmountDensity>
+          )}
+        </span>
+      ),
     })
   return (
     <Card layer="platform" title={t`Overview`} source={stamp}>

@@ -45,10 +45,6 @@ msgstr "{0} 个输入"
 msgid "{0} inputs not loaded"
 msgstr "{0} 个输入未加载"
 
-#. placeholder {0}: formatAmountText(locked, 'duffs', { unit: units.unit === 'DASH' ? undefined : units.unit, testnet: units.testnet })
-msgid "{0} locked into Platform credits"
-msgstr "{0} 已锁定为 Platform 积分"
-
 #. placeholder {0}: formatInt(signers)
 #. placeholder {0}: formatInt(valid)
 #. placeholder {1}: formatInt(members)
@@ -223,6 +219,9 @@ msgstr "区块"
 msgid "Browse a contract’s documents of one type, filtered by its indices."
 msgstr "按索引筛选，浏览合约中某一类型的文档。"
 
+msgid "Browse funding transitions"
+msgstr "浏览注资状态转换"
+
 msgid "Budget proposals with vote counts, status and the next superblock."
 msgstr "预算提案，含票数、状态和下一个超级区块。"
 
@@ -343,6 +342,9 @@ msgstr "Core 网络指标随时间的变化：交易、手续费、难度、供�
 msgid "Core tip and ChainLock, Platform height and epoch, the node map and census headline, the latest blocks and transitions, and upgrade status."
 msgstr "Core 链顶端与 ChainLock、Platform 高度与纪元、节点地图与普查概览、最新区块与状态转换，以及升级状态。"
 
+msgid "Core to shielded pool"
+msgstr "从 Core 转入隐私池"
+
 msgid "Core transaction"
 msgstr "Core 交易"
 
@@ -372,9 +374,6 @@ msgstr "信用池"
 
 msgid "Credit pool balance"
 msgstr "信用池余额"
-
-msgid "Credited on Platform"
-msgstr "已记入 Platform"
 
 msgid "Credits"
 msgstr "积分"
@@ -674,6 +673,9 @@ msgstr "正在加载输入…"
 msgid "Locked"
 msgstr "已锁定"
 
+msgid "Locked on Core"
+msgstr "已在 Core 上锁定"
+
 msgid "Locks Dash on Core to create credits on Platform."
 msgstr "在 Core 上锁定 Dash，以在 Platform 上生成积分。"
 
@@ -835,9 +837,6 @@ msgstr "Nonce"
 
 msgid "None"
 msgstr "无"
-
-msgid "None. A top-up credits an identity that already existed."
-msgstr "无。充值是向已存在的身份增加积分。"
 
 msgid "Not available"
 msgstr "不可用"
@@ -1020,14 +1019,24 @@ msgstr "Platform API"
 msgid "Platform block"
 msgstr "Platform 区块"
 
+#. placeholder {0}: formatInt(deposit.height)
+msgid "Platform block {0}"
+msgstr "Platform 区块 {0}"
+
 msgid "Platform blocks"
 msgstr "Platform 区块"
+
+msgid "Platform credits"
+msgstr "Platform 积分"
 
 msgid "Platform Explorer"
 msgstr "Platform Explorer"
 
 msgid "Platform Explorer's REST API for indexed Platform data: every endpoint with a ready-to-run example, and what the SDK reads without it."
 msgstr "Platform Explorer 针对已索引 Platform 数据的 REST API：每个端点都附有可直接运行的示例，以及不借助它时 SDK 可以读取的内容。"
+
+msgid "Platform fee"
+msgstr "Platform 手续费"
 
 msgid "Platform holds no completed or broadcast withdrawal with this index."
 msgstr "Platform 上没有此序号的已完成或已广播提现。"
@@ -1331,6 +1340,9 @@ msgstr "普查：上次抓取中有多少主节点响应、版本、托管、国
 
 msgid "The current Platform epoch, who proposes next and what evonodes earned in past epochs."
 msgstr "当前的 Platform 纪元、下一个提议者，以及 Evonode 在过去纪元中的收益。"
+
+msgid "The deposit is public. The shielded recipient is private."
+msgstr "存款信息公开，隐私收款人信息保密。"
 
 msgid "The largest Core balances, with share of supply and the labels Radar knows."
 msgstr "最大的 Core 余额，含占供应量的比例以及 Radar 已知的标签。"

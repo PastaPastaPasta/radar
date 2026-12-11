@@ -45,10 +45,6 @@ msgstr "入力 {0} 件"
 msgid "{0} inputs not loaded"
 msgstr "未読み込みの入力 {0} 件"
 
-#. placeholder {0}: formatAmountText(locked, 'duffs', { unit: units.unit === 'DASH' ? undefined : units.unit, testnet: units.testnet })
-msgid "{0} locked into Platform credits"
-msgstr "{0} が Platform クレジットとしてロックされました"
-
 #. placeholder {0}: formatInt(signers)
 #. placeholder {0}: formatInt(valid)
 #. placeholder {1}: formatInt(members)
@@ -223,6 +219,9 @@ msgstr "ブロック"
 msgid "Browse a contract’s documents of one type, filtered by its indices."
 msgstr "コントラクトの特定タイプのドキュメントを、インデックスで絞り込んで閲覧します。"
 
+msgid "Browse funding transitions"
+msgstr "資金供給の遷移を表示"
+
 msgid "Budget proposals with vote counts, status and the next superblock."
 msgstr "予算提案（票数、状態、次のスーパーブロック）。"
 
@@ -343,6 +342,9 @@ msgstr "Core ネットワーク指標の推移：トランザクション、手�
 msgid "Core tip and ChainLock, Platform height and epoch, the node map and census headline, the latest blocks and transitions, and upgrade status."
 msgstr "Core の先頭と ChainLock、Platform の高さとエポック、ノードマップとセンサスの概要、最新のブロックとトランジション、アップグレードの状況。"
 
+msgid "Core to shielded pool"
+msgstr "Core からシールドプールへ"
+
 msgid "Core transaction"
 msgstr "Core トランザクション"
 
@@ -372,9 +374,6 @@ msgstr "クレジットプール"
 
 msgid "Credit pool balance"
 msgstr "クレジットプールの残高"
-
-msgid "Credited on Platform"
-msgstr "Platform に反映済み"
 
 msgid "Credits"
 msgstr "クレジット"
@@ -674,6 +673,9 @@ msgstr "入力を読み込み中…"
 msgid "Locked"
 msgstr "ロック済み"
 
+msgid "Locked on Core"
+msgstr "Core でロック済み"
+
 msgid "Locks Dash on Core to create credits on Platform."
 msgstr "Core 上の Dash をロックして、Platform 上にクレジットを作成します。"
 
@@ -835,9 +837,6 @@ msgstr "ノンス"
 
 msgid "None"
 msgstr "なし"
-
-msgid "None. A top-up credits an identity that already existed."
-msgstr "なし。チャージは、すでに存在するアイデンティティにクレジットを加えます。"
 
 msgid "Not available"
 msgstr "利用不可"
@@ -1020,14 +1019,24 @@ msgstr "Platform API"
 msgid "Platform block"
 msgstr "Platform ブロック"
 
+#. placeholder {0}: formatInt(deposit.height)
+msgid "Platform block {0}"
+msgstr "Platform ブロック {0}"
+
 msgid "Platform blocks"
 msgstr "Platform ブロック"
+
+msgid "Platform credits"
+msgstr "Platform クレジット"
 
 msgid "Platform Explorer"
 msgstr "Platform Explorer"
 
 msgid "Platform Explorer's REST API for indexed Platform data: every endpoint with a ready-to-run example, and what the SDK reads without it."
 msgstr "インデックス化された Platform データ用の Platform Explorer の REST API: すべてのエンドポイントとすぐに実行できる例、そしてそれなしで SDK が読み取れるもの。"
+
+msgid "Platform fee"
+msgstr "Platform 手数料"
 
 msgid "Platform holds no completed or broadcast withdrawal with this index."
 msgstr "Platform には、このインデックスの完了済みまたはブロードキャスト済みの出金がありません。"
@@ -1331,6 +1340,9 @@ msgstr "センサス：直近のクロールに応答したマスターノード
 
 msgid "The current Platform epoch, who proposes next and what evonodes earned in past epochs."
 msgstr "現在の Platform エポック、次に提案するノード、過去のエポックでエボノードが得た報酬。"
+
+msgid "The deposit is public. The shielded recipient is private."
+msgstr "入金は公開されますが、シールドされた受取人は非公開です。"
 
 msgid "The largest Core balances, with share of supply and the labels Radar knows."
 msgstr "Core の大口残高（供給量に占める割合と、Radar が把握しているラベル付き）。"

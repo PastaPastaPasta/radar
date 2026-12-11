@@ -45,10 +45,6 @@ msgstr "{0} entradas"
 msgid "{0} inputs not loaded"
 msgstr "{0} entradas não carregadas"
 
-#. placeholder {0}: formatAmountText(locked, 'duffs', { unit: units.unit === 'DASH' ? undefined : units.unit, testnet: units.testnet })
-msgid "{0} locked into Platform credits"
-msgstr "{0} bloqueados em créditos da Platform"
-
 #. placeholder {0}: formatInt(signers)
 #. placeholder {0}: formatInt(valid)
 #. placeholder {1}: formatInt(members)
@@ -223,6 +219,9 @@ msgstr "Blocos"
 msgid "Browse a contract’s documents of one type, filtered by its indices."
 msgstr "Navegue pelos documentos de um contrato de um tipo, filtrados por seus índices."
 
+msgid "Browse funding transitions"
+msgstr "Ver transições de financiamento"
+
 msgid "Budget proposals with vote counts, status and the next superblock."
 msgstr "Propostas de orçamento com contagem de votos, estado e o próximo superbloco."
 
@@ -343,6 +342,9 @@ msgstr "Métricas da rede Core ao longo do tempo: transações, taxas, dificulda
 msgid "Core tip and ChainLock, Platform height and epoch, the node map and census headline, the latest blocks and transitions, and upgrade status."
 msgstr "Ponta do Core e ChainLock, altura e época do Platform, mapa de nós e resumo do censo, os blocos e transições mais recentes e o estado das atualizações."
 
+msgid "Core to shielded pool"
+msgstr "Do Core para o pool blindado"
+
 msgid "Core transaction"
 msgstr "Transação Core"
 
@@ -372,9 +374,6 @@ msgstr "Pool de créditos"
 
 msgid "Credit pool balance"
 msgstr "Saldo do pool de créditos"
-
-msgid "Credited on Platform"
-msgstr "Creditado na Platform"
 
 msgid "Credits"
 msgstr "Créditos"
@@ -674,6 +673,9 @@ msgstr "A carregar entradas…"
 msgid "Locked"
 msgstr "Bloqueado"
 
+msgid "Locked on Core"
+msgstr "Bloqueado no Core"
+
 msgid "Locks Dash on Core to create credits on Platform."
 msgstr "Bloqueia Dash no Core para criar créditos na Platform."
 
@@ -835,9 +837,6 @@ msgstr "Nonce"
 
 msgid "None"
 msgstr "Nenhum"
-
-msgid "None. A top-up credits an identity that already existed."
-msgstr "Nenhuma. Uma recarga credita uma identidade que já existia."
 
 msgid "Not available"
 msgstr "Indisponível"
@@ -1020,14 +1019,24 @@ msgstr "API da Platform"
 msgid "Platform block"
 msgstr "Bloco da Platform"
 
+#. placeholder {0}: formatInt(deposit.height)
+msgid "Platform block {0}"
+msgstr "Bloco da Platform {0}"
+
 msgid "Platform blocks"
 msgstr "Blocos da Platform"
+
+msgid "Platform credits"
+msgstr "Créditos da Platform"
 
 msgid "Platform Explorer"
 msgstr "Platform Explorer"
 
 msgid "Platform Explorer's REST API for indexed Platform data: every endpoint with a ready-to-run example, and what the SDK reads without it."
 msgstr "A API REST do Platform Explorer para dados indexados da Platform: cada endpoint com um exemplo pronto a executar, e o que o SDK lê sem ela."
+
+msgid "Platform fee"
+msgstr "Taxa da Platform"
 
 msgid "Platform holds no completed or broadcast withdrawal with this index."
 msgstr "A Platform não tem um saque concluído ou difundido com este índice."
@@ -1331,6 +1340,9 @@ msgstr "O censo: quantos masternodes responderam ao último rastreio, versões, 
 
 msgid "The current Platform epoch, who proposes next and what evonodes earned in past epochs."
 msgstr "A época atual da Platform, quem propõe a seguir e o que os evonodes ganharam em épocas passadas."
+
+msgid "The deposit is public. The shielded recipient is private."
+msgstr "O depósito é público. O destinatário permanece privado."
 
 msgid "The largest Core balances, with share of supply and the labels Radar knows."
 msgstr "Os maiores saldos Core, com a parcela da oferta e as etiquetas que o Radar conhece."

@@ -2,6 +2,11 @@ import type { DecodedTx, PrevOut } from '@/data/core/types'
 
 export const prevoutKey = (txid: string, vout: number) => `${txid}:${vout}`
 
+export const isLockOutput = (tx: DecodedTx, output: DecodedTx['outputs'][number]) =>
+  tx.payload?.kind === 'assetLockTx' &&
+  output.scriptPubKey === '6a00' &&
+  output.value === tx.payload.totalCredit
+
 export const isCoinbaseTx = (tx: Pick<DecodedTx, 'inputs'>): boolean =>
   tx.inputs.some((i) => i.coinbase !== undefined || /^0+$/.test(i.txid))
 

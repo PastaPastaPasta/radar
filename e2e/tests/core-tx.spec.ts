@@ -56,7 +56,7 @@ const PAYLOADS: { name: string; txid: string; kind: string; shows: string }[] = 
     name: 'an asset lock',
     txid: '2972859ef7fdc7a52397b7f844d69888414e22dcaa2be2b6e432a81c7b812cf6',
     kind: 'assetLockTx',
-    shows: 'Credited on Platform',
+    shows: 'Locked on Core',
   },
   {
     name: 'an asset unlock',
