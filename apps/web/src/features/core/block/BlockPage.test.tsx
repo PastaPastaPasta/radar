@@ -146,7 +146,7 @@ describe('Block page', () => {
     await waitFor(() => expect(document.title).toMatch(/^Block 2,570,084/))
   })
 
-  it('says a ChainLock is reported by one node, not that the block is locked @IN-03', async () => {
+  it('shows a block whose ChainLock only one node reports as not ChainLocked yet @IN-03', async () => {
     const original = core.block.bind(core)
     vi.spyOn(core, 'block').mockImplementation(async (net, ref, signal) => {
       const found = await original(net, ref, signal)
@@ -155,9 +155,11 @@ describe('Block page', () => {
         : found
     })
     renderAt(`/block/${TIP}`)
-    expect(await screen.findByText('ChainLock reported by one node')).toBeInTheDocument()
+    const badge = await screen.findByText('Not ChainLocked yet')
+    expect(badge.closest('.rx-rec__meta')).not.toBeNull()
     expect(screen.queryByText('ChainLocked')).toBeNull()
-    expect(screen.queryByText('Not ChainLocked yet')).toBeNull()
+    expect(screen.queryByText(/reported by one node/)).toBeNull()
+    expect(document.querySelector('[data-claim="one-node"]')).toBeNull()
   })
 
   it('words the pool as what the coinbase tag says and shows no bidi controls @IN-03', async () => {

@@ -20,6 +20,26 @@ const row = (id: string) =>
   )
 
 describe('Identity tokens tab @NX-13', () => {
+  it('lists no well-known token the identity does not hold, and says so in one line', async () => {
+    renderAt(`/identity/${IDENTITY}?tab=tokens`)
+    await waitFor(() => {
+      expect(document.querySelector('#identity-tokens [data-no-tokens]')).toHaveTextContent(
+        'This identity holds none of the well-known tokens.',
+      )
+    })
+    expect(row(SANS)).toBeUndefined()
+    expect(document.querySelectorAll('#identity-tokens tbody tr')).toHaveLength(0)
+  })
+
+  it('keeps a token the reader added, whatever its balance', async () => {
+    renderAt(`/identity/${IDENTITY}?tab=tokens&tokens=${ADDED}`)
+    await waitFor(() => {
+      expect(row(ADDED)).toBeDefined()
+    })
+    expect(row(SANS)).toBeUndefined()
+    expect(document.querySelector('#identity-tokens [data-no-tokens]')).toBeNull()
+  })
+
   it('reads an added token’s name and decimals from its contract, not as raw units', async () => {
     const real = sdk.call.bind(sdk)
     vi.spyOn(sdk, 'call').mockImplementation((net, method, args, signal) =>

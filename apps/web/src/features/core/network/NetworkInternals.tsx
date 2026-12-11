@@ -1,5 +1,6 @@
 import { useLingui } from '@lingui/react/macro'
 import { useQuery } from '@tanstack/react-query'
+import { useNavigate } from '@tanstack/react-router'
 import type { ColumnDef } from '@tanstack/react-table'
 import { useMemo } from 'react'
 import { stampOf } from '@/data/envelope'
@@ -7,14 +8,13 @@ import { hyQueries } from '@/data/hyphen/queries'
 import type { HyNetwork } from '@/data/hyphen/schemas'
 import { useNetwork } from '@/features/entity'
 import { formatBytes, formatInt, formatNumber, formatPercent } from '@/lib/format'
-import { Amount, Badge, Card, Chart, DataTable, Meter, Stat, Time, useUnits } from '@/ui'
+import { Amount, Badge, Card, Chart, DataTable, Meter, SegFilter, Stat, Time, useUnits } from '@/ui'
 import { seriesVar, useSeriesSlots } from '@/ui/series'
 import { buildOption, formatHashrate, METRICS, points, type MetricId } from '../charts/options'
+import { DEFAULT_RANGE, RANGES, rangeWindow, type Range } from '../charts/ranges'
 import { Difficulty } from '../hy-shared/Difficulty'
 import { cardState } from '../hy-shared/infinite-list'
 import { coreVersion, velocity, versionCounts } from './versions'
-
-const HISTORY = { blocks: 144, points: 48 } as const
 
 type Peer = HyNetwork['peerInfo'][number]
 
@@ -54,13 +54,27 @@ function ShareBar({ parts, of = formatInt }: { parts: Part[]; of?: (count: numbe
 }
 
 /** Hyphen's view of the chain and of the node it indexes from (HY-12). */
-export function NetworkInternals() {
+export function NetworkInternals({ range = DEFAULT_RANGE }: { range?: Range }) {
   const { t } = useLingui()
   const net = useNetwork()
+  const navigate = useNavigate()
   const network = useQuery(hyQueries.network(net))
   const latest = useQuery(hyQueries.metricsLatest(net))
   const mempool = useQuery(hyQueries.mempool(net))
-  const history = useQuery(hyQueries.metricsChart(net, HISTORY))
+  const asked = rangeWindow(range, latest.data?.data.height)
+  const span = asked ?? rangeWindow(DEFAULT_RANGE, undefined)!
+  const history = useQuery({
+    ...hyQueries.metricsChart(net, span),
+    enabled: asked !== undefined || !latest.isPending,
+  })
+  const ranges: Record<Range, string> = {
+    '1h': t`1 h`,
+    '1d': t`1 d`,
+    '1w': t`1 w`,
+    '1m': t`1 m`,
+    '1y': t`1 y`,
+    all: t`All`,
+  }
 
   const n = network.data?.data
   const l = latest.data?.data
@@ -158,6 +172,27 @@ export function NetworkInternals() {
         </div>
       </Card>
 
+      <div className="flex flex-wrap items-center gap-3" data-internals-range>
+        <SegFilter
+          label={t`Range`}
+          value={range}
+          options={RANGES.map((r) => ({ id: r, label: ranges[r] }))}
+          onChange={(r) => {
+            void navigate({
+              to: '/internals',
+              search: ((was: Record<string, unknown>) => ({
+                ...was,
+                range: r === DEFAULT_RANGE ? undefined : r,
+              })) as never,
+              replace: true,
+            })
+          }}
+        />
+        <p className="text-sm text-[var(--dh-ink-2,inherit)]">
+          {t`Transaction velocity and metrics history cover the last ${formatInt(span.blocks)} blocks.`}
+        </p>
+      </div>
+
       <div className="grid gap-4 lg:grid-cols-2">
         <Card
           title={t`Mempool pressure`}
@@ -190,7 +225,7 @@ export function NetworkInternals() {
         </Card>
         <Card
           title={t`Transaction velocity`}
-          subtitle={t`Last ${formatInt(HISTORY.blocks)} blocks`}
+          subtitle={t`Last ${formatInt(span.blocks)} blocks`}
           layer="core"
           source={history.data ? stampOf(history.data) : undefined}
           state={cardState(history)}
@@ -207,7 +242,7 @@ export function NetworkInternals() {
               {plot(
                 'transactions',
                 t`Transactions`,
-                t`Transactions per bucket over the last ${formatInt(HISTORY.blocks)} blocks`,
+                t`Transactions per bucket over the last ${formatInt(span.blocks)} blocks`,
                 150,
               )}
             </div>
@@ -217,7 +252,7 @@ export function NetworkInternals() {
 
       <Card
         title={t`Metrics history`}
-        subtitle={t`Last ${formatInt(HISTORY.blocks)} blocks`}
+        subtitle={t`Last ${formatInt(span.blocks)} blocks`}
         layer="core"
         source={history.data ? stampOf(history.data) : undefined}
         id="history"
@@ -228,7 +263,7 @@ export function NetworkInternals() {
             {plot(
               'hashrate',
               t`Hash rate`,
-              t`Hash rate over the last ${formatInt(HISTORY.blocks)} blocks`,
+              t`Hash rate over the last ${formatInt(span.blocks)} blocks`,
               190,
             )}
           </div>
@@ -237,7 +272,7 @@ export function NetworkInternals() {
             {plot(
               'difficulty',
               t`Difficulty`,
-              t`Difficulty over the last ${formatInt(HISTORY.blocks)} blocks`,
+              t`Difficulty over the last ${formatInt(span.blocks)} blocks`,
               190,
             )}
           </div>
@@ -246,7 +281,7 @@ export function NetworkInternals() {
             {plot(
               'utxos',
               t`Spendable outputs`,
-              t`Spendable outputs over the last ${formatInt(HISTORY.blocks)} blocks`,
+              t`Spendable outputs over the last ${formatInt(span.blocks)} blocks`,
               190,
             )}
           </div>

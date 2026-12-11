@@ -199,6 +199,7 @@ msgstr "block"
 msgid "Block"
 msgstr "Block"
 
+#. placeholder {0}: formatInt(tx.height ?? 0)
 #. placeholder {0}: formatInt(tx.height)
 msgid "block {0}"
 msgstr "block {0}"
@@ -236,9 +237,6 @@ msgstr "Chain state"
 msgid "ChainLock"
 msgstr "ChainLock"
 
-msgid "ChainLock reported by one node"
-msgstr "ChainLock reported by one node"
-
 msgid "ChainLock signature"
 msgstr "ChainLock signature"
 
@@ -254,9 +252,6 @@ msgstr "Change"
 msgid "Change of keys"
 msgstr "Change of keys"
 
-msgid "Change to sender"
-msgstr "Change to sender"
-
 msgid "Changes"
 msgstr "Changes"
 
@@ -265,6 +260,9 @@ msgstr "Charts"
 
 msgid "Check a signed message against a Core address, in your browser."
 msgstr "Check a signed message against a Core address, in your browser."
+
+msgid "checking the lock with a second source"
+msgstr "checking the lock with a second source"
 
 msgid "Close"
 msgstr "Close"
@@ -557,9 +555,6 @@ msgstr "Hide the table"
 msgid "Home"
 msgstr "Home"
 
-msgid "How it settled"
-msgstr "How it settled"
-
 msgid "Hyphen"
 msgstr "Hyphen"
 
@@ -626,9 +621,6 @@ msgstr "Insight"
 
 msgid "InstantSend"
 msgstr "InstantSend"
-
-msgid "InstantSend lock"
-msgstr "InstantSend lock"
 
 msgid "InstantSend locked"
 msgstr "InstantSend locked"
@@ -722,9 +714,6 @@ msgstr "Match device"
 
 msgid "Mempool"
 msgstr "Mempool"
-
-msgid "Mempool arrival times aren’t kept once a transaction is mined."
-msgstr "Mempool arrival times aren’t kept once a transaction is mined."
 
 msgid "Mined"
 msgstr "Mined"
@@ -1155,12 +1144,6 @@ msgstr "Regular masternode"
 
 msgid "Removed from saved"
 msgstr "Removed from saved"
-
-msgid "reported by one node; no second source has confirmed it"
-msgstr "reported by one node; no second source has confirmed it"
-
-msgid "reported by one node; waiting for a second source to agree"
-msgstr "reported by one node; waiting for a second source to agree"
 
 msgid "Requested at height"
 msgstr "Requested at height"

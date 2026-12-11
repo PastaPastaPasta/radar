@@ -35,6 +35,28 @@ describe('Network internals', () => {
     await waitFor(() => expect(within(peers).getAllByRole('row')).toHaveLength(11))
   })
 
+  it('covers the range in the address, a day unless another is named @HY-12', async () => {
+    renderAt('/internals?range=1w')
+    const range = await waitFor(() => {
+      const el = document.querySelector<HTMLElement>('[data-internals-range]')
+      expect(el).not.toBeNull()
+      return el!
+    })
+    expect(range).toHaveTextContent('cover the last 4,032 blocks')
+    expect(within(range).getByRole('button', { name: '1 w' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    await waitFor(() => {
+      expect(
+        within(document.querySelector<HTMLElement>('[data-internals-plot="hashrate"]')!).getByRole(
+          'img',
+          { name: 'Hash rate over the last 4,032 blocks' },
+        ),
+      ).toBeVisible()
+    })
+  })
+
   it('draws each history metric as a chart that fills its column, with units and every value @HY-12', async () => {
     renderAt('/internals')
     const plot = await waitFor(() => {
@@ -43,7 +65,7 @@ describe('Network internals', () => {
       return el!
     })
     expect(
-      within(plot).getByRole('img', { name: 'Hash rate over the last 144 blocks' }),
+      within(plot).getByRole('img', { name: 'Hash rate over the last 576 blocks' }),
     ).toBeVisible()
     expect(plot.querySelector('tbody td')).toHaveTextContent(/[\d.,]+ [kMGTPE]?H\/s/)
     expect(within(plot).getByRole('columnheader', { name: 'Block height' })).toBeInTheDocument()

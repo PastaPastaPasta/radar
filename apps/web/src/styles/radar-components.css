@@ -674,6 +674,10 @@ kbd,
   font-size: 12.5px;
   color: var(--dh-ink-2);
 }
+.rx-stat__note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 a.rx-stat:hover .rx-stat__label,
 a.rx-stat:hover .rx-stat__value {
   color: var(--dh-brand-ink);
@@ -3821,4 +3825,32 @@ article[data-page]:not(.rx-page),
 .rx-note .dh-spin {
   flex: none;
   display: inline-block;
+}
+
+/* A one-field form for an ID: the label over a wide field, its button level with the field. */
+.rx-idform {
+  display: grid;
+  grid-template-columns: minmax(0, 46ch) auto;
+  gap: 6px 8px;
+  align-items: end;
+  justify-content: start;
+  margin-top: 14px;
+}
+.rx-card__body > .rx-idform:first-child {
+  margin-top: 0;
+}
+.rx-idform__field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-size: var(--dh-fs-sm);
+  color: var(--dh-ink-2);
+}
+.rx-idform__field .dh-input {
+  width: 100%;
+  min-width: 0;
+}
+.rx-idform__problem {
+  grid-column: 1 / -1;
+  font-size: var(--dh-fs-sm);
 }

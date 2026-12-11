@@ -250,11 +250,7 @@ function BlockView({
                 <Hash value={block.hash} display="full" />
               </div>
               <div className="rx-rec__meta">
-                <ChainLockBadge
-                  locked={block.chainLocked}
-                  claim={block.chainLockClaim}
-                  unlockedLabel={t`Not ChainLocked yet`}
-                />
+                <ChainLockBadge locked={block.chainLocked} unlockedLabel={t`Not ChainLocked yet`} />
                 {confirmations === undefined ? null : (
                   <span>
                     {plural(confirmations, { one: '# confirmation', other: '# confirmations' })}

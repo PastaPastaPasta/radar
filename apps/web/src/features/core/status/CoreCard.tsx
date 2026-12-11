@@ -28,8 +28,6 @@ export function CoreCard({ tip, chainLock, chain }: CoreCardProps) {
       ? Math.max(0, tip.data.data.height - chainLock.data.data.height)
       : undefined
 
-  const claim = chainLock.data?.data.claim !== undefined
-
   const missing = (r: UseQueryResult) => (r.isError ? t`Not available right now` : '…')
 
   return (
@@ -70,9 +68,6 @@ export function CoreCard({ tip, chainLock, chain }: CoreCardProps) {
                 {behind === undefined || behind === 0
                   ? ''
                   : ` · ${t`${behind} blocks behind the tip`}`}
-                {claim ? (
-                  <span data-claim="one-node"> · {t`ChainLock reported by one node`}</span>
-                ) : null}
               </span>
             ) : (
               missing(chainLock)
@@ -84,9 +79,7 @@ export function CoreCard({ tip, chainLock, chain }: CoreCardProps) {
             value: tip.data ? <Hash value={tip.data.data.hash} /> : missing(tip),
           },
           {
-            label: claim
-              ? t`ChainLock block hash, reported by one node`
-              : t`ChainLocked block hash`,
+            label: t`Best ChainLock block hash`,
             value: chainLock.data ? <Hash value={chainLock.data.data.hash} /> : missing(chainLock),
           },
           {

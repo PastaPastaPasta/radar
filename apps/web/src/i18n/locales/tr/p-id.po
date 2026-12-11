@@ -55,9 +55,6 @@ msgstr "Etkinlik toplamları"
 msgid "Add"
 msgstr "Ekle"
 
-msgid "Add a token ID"
-msgstr "Token kimliği ekle"
-
 msgid "Advanced"
 msgstr "Gelişmiş"
 
@@ -94,6 +91,9 @@ msgstr "Bakiye {0} DASH"
 
 msgid "Check"
 msgstr "Kontrol et"
+
+msgid "Check another token"
+msgstr "Başka bir token kontrol et"
 
 msgid "Check on-chain"
 msgstr "Zincirde kontrol et"
@@ -180,9 +180,6 @@ msgstr "Belgeler {0}"
 
 msgid "DPNS names"
 msgstr "DPNS adları"
-
-msgid "Enter a contract ID to see its nonce and keys."
-msgstr "Nonce ve anahtarları görmek için bir sözleşme kimliği girin."
 
 msgid "Enter a public key hash: 40 hexadecimal characters."
 msgstr "Bir açık anahtar hash’i girin: 40 onaltılık karakter."
@@ -282,9 +279,6 @@ msgstr "Bridge’de yönet"
 msgid "Masternode"
 msgstr "Masternode"
 
-msgid "Name a contract to see this identity’s groups in it."
-msgstr "Bu kimliğin gruplarını görmek için bir sözleşme belirtin."
-
 msgid "Names"
 msgstr "Adlar"
 
@@ -320,9 +314,6 @@ msgstr "Ad yok"
 
 msgid "No single identity owns this hash; these identities share it."
 msgstr "Bu hash’e tek bir kimlik sahip değil; bu kimlikler paylaşıyor."
-
-msgid "No tokens to check."
-msgstr "Kontrol edilecek token yok."
 
 msgid "No transition from this identity matches these filters"
 msgstr "Bu kimliğin hiçbir geçişi bu filtrelerle eşleşmiyor"
@@ -382,6 +373,12 @@ msgstr "Ya da bir sözleşme kimliği yapıştırın"
 msgid "Overview"
 msgstr "Genel bakış"
 
+msgid "Paste a contract ID"
+msgstr "Bir sözleşme kimliği yapıştırın"
+
+msgid "Paste a token ID"
+msgstr "Bir token kimliği yapıştırın"
+
 msgid "Paste the HASH160 of a public key to find the identity that holds it."
 msgstr "Açık anahtarın HASH160 değerini yapıştırarak onu tutan kimliği bulun."
 
@@ -412,9 +409,6 @@ msgstr "Platform Explorer’da bunun kaydı yok"
 msgid "Platform Explorer has no record of this identity yet."
 msgstr "Platform Explorer’da bu kimliğe ait henüz bir kayıt yok."
 
-msgid "Platform Explorer has no tokens for this identity."
-msgstr "Platform Explorer’da bu kimlik için token yok."
-
 msgid "Platform Explorer isn’t answering"
 msgstr "Platform Explorer yanıt vermiyor"
 
@@ -430,8 +424,8 @@ msgstr "Konum"
 msgid "Power"
 msgstr "Ağırlık"
 
-msgid "Proof-checked balances for well-known tokens and any token ID you add."
-msgstr "Bilinen tokenlar ve eklediğiniz her token kimliği için kanıtla doğrulanmış bakiyeler."
+msgid "Proof-checked balances of the well-known tokens it holds and of any token you name."
+msgstr "Elinde bulunan bilinen tokenların ve belirttiğiniz herhangi bir tokenın kanıtla doğrulanmış bakiyeleri."
 
 msgid "Public key hash"
 msgstr "Açık anahtar hash’i"
@@ -530,6 +524,9 @@ msgstr "Bu kimliğin kayıtlı oyu yok."
 
 msgid "This identity has sent no transitions."
 msgstr "Bu kimlik hiç geçiş göndermedi."
+
+msgid "This identity holds none of the well-known tokens."
+msgstr "Bu kimlik bilinen tokenların hiçbirini tutmuyor."
 
 msgid "This identity is not a member of any group in those contracts."
 msgstr "Bu kimlik, bu sözleşmelerdeki hiçbir grubun üyesi değil."

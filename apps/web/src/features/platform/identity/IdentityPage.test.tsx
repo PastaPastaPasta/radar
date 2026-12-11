@@ -336,9 +336,8 @@ describe('Votes tab', () => {
 describe('Advanced tab', () => {
   it('asks for a contract, then shows its nonce @NX-16', async () => {
     renderAt(`/identity/${M}?tab=advanced`)
-    expect(
-      await screen.findByText('Enter a contract ID to see its nonce and keys.'),
-    ).toBeInTheDocument()
+    expect(await screen.findByRole('textbox', { name: 'Contract ID' })).toBeInTheDocument()
+    expect(document.getElementById('identity-advanced')).not.toHaveTextContent('Contract nonce')
   })
 
   it('shows the nonce and the keys bound to the named contract @NX-16', async () => {

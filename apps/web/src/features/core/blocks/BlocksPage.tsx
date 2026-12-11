@@ -19,7 +19,7 @@ import {
 } from '@/features/entity'
 import { formatBytes, formatDate, formatInt } from '@/lib/format'
 import { isDevnet } from '@/lib/network'
-import { Card, DataTable, Empty, Hash, Icon, LockMark, Time } from '@/ui'
+import { Card, DataTable, Empty, Hash, LockMark, Time } from '@/ui'
 import {
   InfiniteSentinel,
   barInset,
@@ -606,7 +606,6 @@ export function BlocksPage({
   const today = todayUtc()
   const fresh = useFreshRows(shownRows, atTip && (!date || date === today))
   const hasPool = shownRows.some((r) => r.pool)
-  const hasOneNodeClaim = shownRows.some((r) => !r.chainLocked && r.chainLockClaim === 'one-node')
 
   const columns = useMemo<ColumnDef<BlockRow>[]>(
     () => [
@@ -616,11 +615,7 @@ export function BlocksPage({
         cell: ({ row }) => (
           <span className="rx-row" style={{ gap: 6 }}>
             <Entity kind="block" id={String(row.original.height)} />
-            <LockMark
-              locked={row.original.chainLocked}
-              claim={row.original.chainLockClaim}
-              compact
-            />
+            <LockMark locked={row.original.chainLocked} />
           </span>
         ),
         meta: { phone: 'title' },
@@ -744,14 +739,6 @@ export function BlocksPage({
           }
           source={stamp}
         >
-          {hasOneNodeClaim ? (
-            <p className="rx-note rx-dim flex items-center gap-1.5" data-chainlock-legend>
-              <span className="rx-lockmark" data-claim="one-node" aria-hidden="true">
-                <Icon name="cl" size="sm" />
-              </span>
-              {t`Amber lock: ChainLock reported by one node, not yet corroborated.`}
-            </p>
-          ) : null}
           {!pageSource.waiting && pageSource.requested > size ? (
             <p className="rx-note rx-dim" data-nav="page-size-note">
               {pageSource.off

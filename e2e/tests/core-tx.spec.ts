@@ -76,12 +76,23 @@ const DATA_ONLY = '05ae6f4ccbb3faa242da965f1dc33ee73f63527ef9c9c896184dc2c22829b
 const TESTNET_TRANSFER = '92fe2c05fde07f7cb7d1e2189b352e2003f76b536e6b81d78458ac096c1e9cf6'
 
 test.describe('Transaction page', () => {
-  test('shows the fee, flow, settlement steps and both lists @IN-05', async ({ page }) => {
+  test('shows the fee, flow and both lists, with no settlement section once ChainLocked @IN-05', async ({
+    page,
+  }) => {
     await page.goto(`/tx/${TRANSFER}`)
     await expect(page.getByRole('heading', { level: 1, name: /Transaction/ })).toBeVisible()
     await expect(page.getByText('Fee').first()).toBeVisible()
     await expect(page.locator('#flow')).toBeVisible()
-    await expect(page.locator('[data-step="chainlocked"]')).toBeVisible()
+    await expect(
+      page.locator('.rx-rec__meta').getByText('ChainLocked', { exact: true }),
+    ).toBeVisible()
+    await expect(page.locator('#settlement')).toHaveCount(0)
+    await expect(page.locator('[data-step]')).toHaveCount(0)
+    await expect(
+      page.getByRole('navigation', { name: 'On this page' }).getByRole('link', {
+        name: 'Settlement',
+      }),
+    ).toHaveCount(0)
     await expect(page.locator('#in-0')).toBeVisible()
     await expect(page.locator('#out-0')).toBeVisible()
     await expect(page.locator('[data-source="dapi"]').first()).toBeVisible()
@@ -142,7 +153,23 @@ test.describe('Transaction page', () => {
   test('flips the flow to a table on request @HY-07', async ({ page }) => {
     await page.goto(`/tx/${TRANSFER}`)
     await page.getByRole('button', { name: /Show as a table/ }).click()
-    await expect(page.locator('#flow').getByRole('table').first()).toBeVisible()
+    const table = page.locator('#flow').getByRole('table').first()
+    await expect(table).toBeVisible()
+    await expect(table.getByRole('link').first()).toHaveAttribute('href', /^\/address\/X\w{33}$/)
+  })
+
+  test('links the address labels in the value flow diagram to their address pages @HY-07', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/tx/${TRANSFER}`)
+    const svg = page.locator('#flow svg.rx-flow')
+    await expect(svg).toBeVisible()
+    await expect(svg).toHaveAttribute('role', 'group')
+    const label = svg.locator('a[href^="/address/"]').first()
+    await expect(label).toBeVisible()
+    await expect(label).toHaveText(/^(#\d+ )?X\w{5}…\w{4}/)
+    await expect(label).toHaveAttribute('href', /^\/address\/X\w{33}$/)
   })
 
   for (const p of PAYLOADS) {
@@ -250,64 +277,89 @@ test.describe('Transaction page', () => {
     await expect(page.locator('#out-0')).not.toContainText('finding where')
   })
 
-  test('starts a mined transaction’s timeline at the step it has, with no empty Received step @HY-07', async ({
+  test('shows a mined, ChainLocked transaction’s block and time in its figures, with no settlement steps @HY-07', async ({
     page,
   }) => {
     await page.goto(`/tx/${PROREG}`)
-    const settled = page.locator('#settlement')
-    await expect(settled.locator('[data-step="mined"]')).toContainText(/Mined.*2026/)
-    await expect(settled.locator('[data-step="seen"]')).toHaveCount(0)
-    await expect(settled).not.toContainText('not recorded')
-    await expect(settled.locator('[data-received-note]')).toContainText(
-      'Mempool arrival times aren’t kept once a transaction is mined.',
+    const mined = page.locator('.rx-kpis .rx-stat').filter({ hasText: /^Mined/ })
+    await expect(mined).toContainText(/2026/)
+    await expect(mined.getByRole('link', { name: /^block [\d,]+$/ })).toHaveAttribute(
+      'href',
+      /^\/block\/[0-9a-f]{64}$/,
     )
+    await expect(
+      page.locator('.rx-rec__meta').getByText('ChainLocked', { exact: true }),
+    ).toBeVisible()
+    await expect(page.locator('#io')).toBeVisible()
+    await expect(page.locator('#settlement')).toHaveCount(0)
+    await expect(page.locator('[data-step]')).toHaveCount(0)
+    await expect(page.locator('[data-received-note]')).toHaveCount(0)
+    await expect(page.locator('main')).not.toContainText('Mempool arrival times')
+    await expect(page.locator('main')).not.toContainText('How it settled')
+    await expect(page.locator('main')).not.toContainText('not recorded')
   })
 
-  test('shows a step green only if it happened, in both themes @HY-07', async ({ page }) => {
+  test('shows a step green only if it happened, and a lock still being checked neither green nor amber @HY-07', async ({
+    page,
+  }) => {
     await withoutInsight(page)
     await answerAsUnmined(page, TRANSFER, { instantLocked: true, otherNodesLocked: false })
     await page.goto(`/tx/${TRANSFER}`)
     const settled = page.locator('#settlement')
+    await expect(settled.getByRole('heading', { name: 'Settlement' })).toBeVisible()
     await expect(
       settled
         .locator('[data-step="instantsend"]')
-        .getByText('reported by one node; no second source has confirmed it'),
+        .getByText('checking the lock with a second source'),
     ).toBeVisible()
     const look = (name: string) =>
       settled.locator(`[data-step="${name}"]`).evaluate((el) => {
-        const dot = getComputedStyle(el, '::before')
+        const node = getComputedStyle(el.querySelector('.rx-life__node')!)
         const line = getComputedStyle(el, '::after')
         return {
           state: el.getAttribute('data-state'),
-          dot: dot.backgroundColor,
-          ring: dot.borderTopColor,
+          dot: node.backgroundColor,
+          ring: node.borderTopColor,
           line: line.backgroundColor,
         }
       })
+    const amber = await page.evaluate(() => {
+      const probe = document.createElement('span')
+      probe.style.color = 'var(--dh-warn)'
+      document.body.append(probe)
+      const color = getComputedStyle(probe).color
+      probe.remove()
+      return color
+    })
     const instant = await look('instantsend')
     const seen = await look('seen')
-    expect(instant.state).toBe('claimed')
+    const mined = await look('mined')
+    expect(instant.state).toBe('pending')
     expect(seen.state).toBe('done')
-    expect(instant.dot, 'a claim has no green dot').not.toBe(seen.dot)
+    expect(mined.state).toBe('future')
+    expect(seen.ring, 'a step that happened is filled').toBe(seen.dot)
+    expect(instant.dot, 'a lock being checked has no green dot').not.toBe(seen.dot)
+    expect(instant.ring, 'nor a green ring').not.toBe(seen.dot)
+    expect(instant.ring, 'nor an amber one').not.toBe(amber)
+    expect(instant.ring, 'the step in progress is ringed, unlike one still to come').not.toBe(
+      mined.ring,
+    )
     expect(instant.line, 'nor a green line').not.toBe(seen.dot)
-    expect(seen.line, 'and the line into a claim is not green either').not.toBe(seen.dot)
-    expect(instant.ring).not.toBe(seen.dot)
+    expect(seen.line, 'and the line into it is not green either').not.toBe(seen.dot)
+    await expect(settled.locator('[data-state="claimed"]')).toHaveCount(0)
   })
 
-  test('shows no InstantSend state anywhere once the block is ChainLocked @IN-05 @HY-07', async ({
+  test('shows no InstantSend state and no settlement steps once the block is ChainLocked @IN-05 @HY-07', async ({
     page,
   }) => {
     for (const txid of [REVOCATION, ASSET_LOCK, TRANSFER, NEVER_LOCKED]) {
       await page.goto(`/tx/${txid}`)
-      const steps = page.locator('#settlement [data-step]')
-      await expect(steps).toHaveCount(2)
-      expect(
-        await steps.evaluateAll((els) => els.map((el) => el.getAttribute('data-step'))),
-      ).toEqual(['mined', 'chainlocked'])
-      await expect(page.locator('#settlement [data-step="chainlocked"]')).toHaveAttribute(
-        'data-state',
-        'done',
-      )
+      await expect(
+        page.locator('.rx-rec__meta').getByText('ChainLocked', { exact: true }),
+      ).toBeVisible()
+      await expect(page.locator('#io')).toBeVisible()
+      await expect(page.locator('#settlement')).toHaveCount(0)
+      await expect(page.locator('[data-step]')).toHaveCount(0)
       await expect(page.locator('main').getByText(/InstantSend/)).toHaveCount(0)
       await expect(page.locator('main').getByText(/not known/)).toHaveCount(0)
     }
@@ -334,7 +386,7 @@ test.describe('Transaction page', () => {
     await expectAccessible(page)
   })
 
-  test('keeps a lock only one node reports as that node’s claim @IN-05 @HY-07', async ({
+  test('reads a lock only one node reports as InstantSend still being checked, not as locked @IN-05 @HY-07', async ({
     page,
   }) => {
     await withoutInsight(page)
@@ -342,16 +394,20 @@ test.describe('Transaction page', () => {
     await page.goto(`/tx/${TRANSFER}`)
     await expect(page.getByText('Unconfirmed').first()).toBeVisible()
     const chip = page.locator('.rx-rec__meta [data-instant]')
-    await expect(chip).toHaveAttribute('data-claim', 'one-node')
-    await expect(chip.getByText('InstantSend lock', { exact: true })).toBeVisible()
-    await expect(chip).toHaveAttribute(
-      'title',
-      'reported by one node; no second source has confirmed it',
-    )
-    await expect(page.locator('#settlement [data-step="instantsend"]')).toHaveAttribute(
-      'data-state',
-      'claimed',
-    )
+    await expect(chip).toHaveAttribute('data-instant', 'claimed')
+    await expect(chip).not.toHaveAttribute('data-claim')
+    await expect(chip).toHaveAttribute('title', 'checking the lock with a second source')
+    const shown = chip.locator('[data-tone]').locator('visible=true')
+    await expect(shown).toHaveCount(1)
+    await expect(shown).toHaveText('InstantSend')
+    await expect(shown).toHaveAttribute('data-tone', 'neutral')
+    const step = page.locator('#settlement [data-step="instantsend"]')
+    await expect(step).toHaveAttribute('data-state', 'pending')
+    await expect(step.getByText('checking the lock with a second source')).toBeVisible()
+    await expect(page.locator('[data-claim="one-node"]')).toHaveCount(0)
+    await expect(
+      page.getByText(/InstantSend locked|reported by one node/).locator('visible=true'),
+    ).toHaveCount(0)
     await expectAccessible(page)
   })
 

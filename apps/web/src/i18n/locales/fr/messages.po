@@ -458,9 +458,6 @@ msgstr "Taille de la chaîne"
 msgid "Chain state"
 msgstr "État de la chaîne"
 
-msgid "ChainLock reported by one node"
-msgstr "ChainLock signalé par un seul nœud"
-
 msgid "ChainLocked"
 msgstr "ChainLocked"
 
@@ -478,6 +475,9 @@ msgstr "Vérification"
 
 msgid "Checking every 30 s"
 msgstr "Vérification toutes les 30 s"
+
+msgid "checking the lock with a second source"
+msgstr "vérification du verrou auprès d’une seconde source"
 
 msgid "Choose a picture with a QR code"
 msgstr "Choisir une image contenant un code QR"
@@ -651,7 +651,7 @@ msgstr "Détails"
 msgid "Difficulty"
 msgstr "Difficulté"
 
-#. placeholder {0}: formatInt(HISTORY.blocks)
+#. placeholder {0}: formatInt(span.blocks)
 msgid "Difficulty over the last {0} blocks"
 msgstr "Difficulté sur les {0} derniers blocs"
 
@@ -841,7 +841,7 @@ msgstr "Groupe"
 msgid "Hash rate"
 msgstr "Taux de hachage"
 
-#. placeholder {0}: formatInt(HISTORY.blocks)
+#. placeholder {0}: formatInt(span.blocks)
 msgid "Hash rate over the last {0} blocks"
 msgstr "Taux de hachage sur les {0} derniers blocs"
 
@@ -963,9 +963,6 @@ msgstr "L’index {name} d’Insight est lui aussi en retard : {lag}."
 msgid "InstantSend"
 msgstr "InstantSend"
 
-msgid "InstantSend lock"
-msgstr "Verrou InstantSend"
-
 msgid "InstantSend locked"
 msgstr "Verrouillé par InstantSend"
 
@@ -987,7 +984,7 @@ msgstr "Plus gros soldes"
 msgid "Last"
 msgstr "Dernière"
 
-#. placeholder {0}: formatInt(HISTORY.blocks)
+#. placeholder {0}: formatInt(span.blocks)
 msgid "Last {0} blocks"
 msgstr "{0} derniers blocs"
 
@@ -1407,9 +1404,6 @@ msgstr "Masternodes standard"
 msgid "Remove filter {0}"
 msgstr "Supprimer le filtre {0}"
 
-msgid "reported by one node; no second source has confirmed it"
-msgstr "signalé par un seul nœud ; aucune seconde source ne l’a confirmé"
-
 msgid "Requested"
 msgstr "Demandé"
 
@@ -1554,7 +1548,7 @@ msgstr "Sources"
 msgid "Spendable outputs"
 msgstr "Sorties dépensables"
 
-#. placeholder {0}: formatInt(HISTORY.blocks)
+#. placeholder {0}: formatInt(span.blocks)
 msgid "Spendable outputs over the last {0} blocks"
 msgstr "Sorties dépensables sur les {0} derniers blocs"
 
@@ -1843,6 +1837,10 @@ msgstr "Transaction"
 msgid "Transaction velocity"
 msgstr "Vitesse des transactions"
 
+#. placeholder {0}: formatInt(span.blocks)
+msgid "Transaction velocity and metrics history cover the last {0} blocks."
+msgstr "La vitesse des transactions et l’historique des métriques couvrent les {0} derniers blocs."
+
 msgid "Transactions"
 msgstr "Transactions"
 
@@ -1852,7 +1850,7 @@ msgstr "Transactions de cette adresse, des plus récentes aux plus anciennes"
 msgid "Transactions per block"
 msgstr "Transactions par bloc"
 
-#. placeholder {0}: formatInt(HISTORY.blocks)
+#. placeholder {0}: formatInt(span.blocks)
 msgid "Transactions per bucket over the last {0} blocks"
 msgstr "Transactions par intervalle sur les {0} derniers blocs"
 

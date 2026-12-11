@@ -20,7 +20,6 @@ import {
   Card,
   DataTable,
   Empty,
-  Icon,
   LiveControl,
   Section,
   LockMark,
@@ -121,7 +120,6 @@ function useCoreFigures() {
             layer="core"
             label={t`Best ChainLock`}
             value={chainLock.data ? formatInt(chainLock.data.data.height) : '—'}
-            note={chainLock.data?.data.claim ? t`ChainLock reported by one node` : undefined}
             loading={chainLock.isPending}
             source={sources.lock}
           />
@@ -182,9 +180,6 @@ function BlocksCard({ blocks }: { blocks: ReturnType<typeof useCoreBlocks> }) {
   const view = queryView(rows, tip)
   const phone = useMediaQuery('(max-width: 640px)')
   const hasPool = (shown?.data ?? []).some((r) => r.pool)
-  const hasOneNodeClaim = (shown?.data ?? []).some(
-    (r) => !r.chainLocked && r.chainLockClaim === 'one-node',
-  )
   const columns = useMemo<ColumnDef<BlockRow>[]>(
     () => [
       {
@@ -193,11 +188,7 @@ function BlocksCard({ blocks }: { blocks: ReturnType<typeof useCoreBlocks> }) {
         cell: ({ row }) => (
           <span className="rx-row" style={{ gap: 6 }}>
             <Entity kind="block" id={String(row.original.height)} copy={false} />
-            <LockMark
-              locked={row.original.chainLocked}
-              claim={row.original.chainLockClaim}
-              compact
-            />
+            <LockMark locked={row.original.chainLocked} />
           </span>
         ),
         meta: { phone: 'title' },
@@ -253,14 +244,6 @@ function BlocksCard({ blocks }: { blocks: ReturnType<typeof useCoreBlocks> }) {
         onRetry={view.onRetry}
         rowLink={(r) => ({ to: '/block/$id', params: { id: String(r.height) } })}
       />
-      {hasOneNodeClaim ? (
-        <p className="rx-note rx-dim mt-2 flex items-center gap-1.5" data-chainlock-legend>
-          <span className="rx-lockmark" data-claim="one-node" aria-hidden="true">
-            <Icon name="cl" size="sm" />
-          </span>
-          {t`Amber lock: ChainLock reported by one node, not yet corroborated.`}
-        </p>
-      ) : null}
     </Card>
   )
 }

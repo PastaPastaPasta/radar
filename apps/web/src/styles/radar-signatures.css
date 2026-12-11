@@ -494,7 +494,18 @@
 .rx-flow text.m {
   font-family: var(--dh-mono);
   font-size: 11.5px;
+}
+.rx-flow a text.m {
   fill: var(--dh-brand-ink);
+}
+.rx-flow a:is(:hover, :focus-visible) text.m {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rx-flow a:focus-visible {
+  outline: 2px solid var(--dh-brand-ink);
+  outline-offset: 3px;
+  border-radius: 3px;
 }
 .rx-flow .c {
   font-family: var(--dh-font);
@@ -515,86 +526,72 @@
 }
 .rx-life {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   margin: 0;
-  padding: 0;
+  padding: 2px 0 0;
   list-style: none;
 }
 .rx-life li {
   position: relative;
   display: grid;
-  gap: 2px;
-  padding: 26px 12px 0 0;
+  align-content: start;
+  gap: 3px;
+  padding: 0 16px 0 0;
   font-size: var(--dh-fs-sm);
   color: var(--dh-ink-2);
 }
-.rx-life li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 4px;
-  width: 14px;
-  height: 14px;
+.rx-life__node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 8px;
+  border: 2px solid var(--dh-line-2);
   border-radius: 50%;
-  box-sizing: border-box;
-  background: var(--dh-good);
-  box-shadow: 0 0 0 4px var(--dh-good-soft);
+  background: var(--dh-surface);
+  color: var(--dh-ink-3);
 }
+/* the line to the next step, behind the nodes */
 .rx-life li::after {
   content: '';
   position: absolute;
-  left: 20px;
-  right: 6px;
-  top: 10px;
+  left: 28px;
+  right: 0;
+  top: 13px;
   height: 2px;
-  border-radius: 1px;
-  background: var(--dh-good);
-  opacity: 0.5;
+  background: var(--dh-line-2);
 }
 .rx-life li:last-child::after {
   display: none;
 }
-/* A step shows green only if it happened: a claim, a wait and a step that did not occur each read differently. */
-.rx-life li[data-state='claimed']::before {
-  background: var(--dh-warn-soft);
-  border: 2px solid var(--dh-warn);
-  box-shadow: none;
-}
-.rx-life li[data-state='pending']::before {
-  background: var(--dh-surface);
-  border: 2px solid var(--dh-warn);
-  box-shadow: 0 0 0 4px var(--dh-warn-soft);
-}
-.rx-life li[data-state='future']::before,
-.rx-life li[data-state='skipped']::before {
-  background: var(--dh-surface);
-  border: 2px solid var(--dh-line-2);
-  box-shadow: none;
-}
-.rx-life li[data-state='unknown']::before {
-  background: var(--dh-surface);
-  border: 2px dashed var(--dh-ink-3);
-  box-shadow: none;
-}
-.rx-life li::after {
-  background: var(--dh-line-2);
-  opacity: 1;
+/* A step is green only if it happened; the one in progress is ringed; the rest stay hollow. */
+.rx-life li[data-state='done'] .rx-life__node {
+  border-color: var(--dh-good);
+  background: var(--dh-good);
+  color: var(--dh-surface);
 }
 .rx-life li[data-state='done']:has(+ li[data-state='done'])::after {
   background: var(--dh-good);
-  opacity: 0.5;
 }
-.rx-life li[data-state='skipped'] b,
-.rx-life li[data-state='unknown'] b {
-  color: var(--dh-ink-2);
+.rx-life li[data-state='pending'] .rx-life__node {
+  border-color: var(--rx-core);
+  color: var(--rx-core);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--rx-core) 18%, transparent);
+}
+.rx-life li[data-state='unknown'] .rx-life__node {
+  border-style: dashed;
+  border-color: var(--dh-ink-3);
 }
 .rx-life b {
   color: var(--dh-ink);
   font-weight: var(--dh-w-strong);
   font-size: var(--dh-fs-ui);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+}
+.rx-life li:is([data-state='future'], [data-state='skipped'], [data-state='unknown']) b {
+  color: var(--dh-ink-2);
 }
 .rx-life a {
   text-decoration: underline;
@@ -688,21 +685,24 @@
 }
 @media (max-width: 640px) {
   .rx-life {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    grid-auto-flow: row;
+    gap: 16px;
   }
   .rx-life li {
-    padding: 0 0 0 28px;
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 0;
   }
-  .rx-life li::before {
-    top: 2px;
+  .rx-life__node {
+    grid-row: 1 / span 2;
+    margin: 0;
   }
   .rx-life li::after {
-    left: 6px;
+    left: 13px;
     right: auto;
-    top: 22px;
+    top: 28px;
     width: 2px;
-    height: calc(100% - 8px);
+    height: calc(100% - 12px);
   }
 }
 
@@ -1118,13 +1118,6 @@
 }
 .rx-lockmark .rx-lock {
   color: var(--dh-good);
-}
-.rx-lockmark[data-claim='one-node'] {
-  padding: 1px 4px;
-  border: 1px dashed var(--dh-warn);
-  border-radius: 999px;
-  background: var(--dh-warn-soft);
-  color: var(--dh-warn);
 }
 
 /* a record's actions are one row of controls of one height */

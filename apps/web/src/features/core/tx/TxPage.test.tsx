@@ -129,17 +129,139 @@ describe('Transaction page', () => {
     vi.restoreAllMocks()
   })
 
-  it('shows a transfer with its fee, flow, settlement and inputs @IN-05 @HY-07', async () => {
+  it('shows a transfer with its fee, flow and inputs @IN-05 @HY-07', async () => {
     renderAt(`/tx/${MAINNET.transfer}`)
     expect(
       await screen.findByRole('heading', { level: 1, name: /Transaction/ }),
     ).toBeInTheDocument()
     await waitFor(() => expect(screen.getByText('Fee')).toBeInTheDocument(), { timeout: 4000 })
     expect(document.querySelector('#flow')).not.toBeNull()
-    expect(document.querySelector('[data-step="chainlocked"]')).not.toBeNull()
     expect(document.querySelector('#in-0')).not.toBeNull()
     expect(document.querySelector('#out-0')).not.toBeNull()
     expect(document.querySelector('[data-source="dapi"]')).not.toBeNull()
+  })
+
+  it('has no settlement section, and no entry for one, on a mined ChainLocked transaction @IN-05 @HY-07', async () => {
+    renderAt(`/tx/${MAINNET.transfer}`)
+    await waitFor(() => expect(document.querySelector('#in-0')).not.toBeNull(), { timeout: 4000 })
+    expect(document.querySelector('.rx-rec__meta')!.parentElement).toHaveTextContent('ChainLocked')
+    expect(document.querySelector('#settlement')).toBeNull()
+    expect(document.querySelector('[data-step]')).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Settlement' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'How it settled' })).toBeNull()
+    const index = screen.getByRole('navigation', { name: 'On this page' })
+    expect(
+      within(index)
+        .getAllByRole('link')
+        .map((a) => a.getAttribute('href')),
+    ).toEqual(['#flow', '#io', '#raw'])
+  })
+
+  it('shows the settlement section, with its entry in the index, while a transaction is pending @IN-05 @HY-07', async () => {
+    const original = core.tx.bind(core)
+    vi.spyOn(core, 'tx').mockImplementation(async (net, txid, signal) => {
+      const found = await original(net, txid, signal)
+      return found.data
+        ? {
+            ...found,
+            data: {
+              ...found.data,
+              isChainLocked: false,
+              isInstantLocked: true,
+              instantLockSource: 'dapi' as const,
+              height: undefined,
+              blockHash: undefined,
+              time: undefined,
+              confirmations: undefined,
+            },
+          }
+        : found
+    })
+    renderAt(`/tx/${MAINNET.transfer}`)
+    const section = await waitFor(
+      () => {
+        const el = document.querySelector<HTMLElement>('#settlement')
+        expect(el).not.toBeNull()
+        return el!
+      },
+      { timeout: 4000 },
+    )
+    expect(within(section).getByRole('heading', { name: 'Settlement' })).toBeVisible()
+    expect(section).toHaveTextContent('Waiting to be mined.')
+    expect(
+      [...section.querySelectorAll('[data-step]')].map((el) => [
+        el.getAttribute('data-step'),
+        el.getAttribute('data-state'),
+      ]),
+    ).toEqual([
+      ['seen', 'done'],
+      ['instantsend', 'done'],
+      ['mined', 'future'],
+      ['chainlocked', 'future'],
+    ])
+    const index = screen.getByRole('navigation', { name: 'On this page' })
+    expect(within(index).getByRole('link', { name: 'Settlement' })).toHaveAttribute(
+      'href',
+      '#settlement',
+    )
+  })
+
+  it('keeps the settlement section of a transaction it watched settle @IN-05 @HY-07', async () => {
+    const original = core.tx.bind(core)
+    let reads = 0
+    vi.spyOn(core, 'tx').mockImplementation(async (net, txid, signal) => {
+      const found = await original(net, txid, signal)
+      if (++reads > 1 || !found.data) return found
+      return {
+        ...found,
+        data: {
+          ...found.data,
+          isChainLocked: false,
+          isInstantLocked: false,
+          height: undefined,
+          blockHash: undefined,
+          time: undefined,
+          confirmations: undefined,
+        },
+      }
+    })
+    renderAt(`/tx/${MAINNET.transfer}`)
+    const state = (name: string) =>
+      document.querySelector(`#settlement [data-step="${name}"]`)?.getAttribute('data-state')
+    await waitFor(() => expect(state('chainlocked')).toBe('future'), { timeout: 4000 })
+    await waitFor(() => expect(state('chainlocked')).toBe('done'), { timeout: 8000 })
+    expect(state('mined')).toBe('done')
+    expect(
+      within(screen.getByRole('navigation', { name: 'On this page' })).getByRole('link', {
+        name: 'Settlement',
+      }),
+    ).toBeInTheDocument()
+  })
+
+  it('links each address label in the value flow diagram to its address page @IN-05', async () => {
+    renderAt(`/tx/${MAINNET.transfer}`)
+    const svg = await waitFor(
+      () => {
+        const el = document.querySelector<SVGElement>('#flow svg.rx-flow')
+        expect(el).not.toBeNull()
+        expect(el!.querySelectorAll('a').length).toBeGreaterThan(1)
+        return el!
+      },
+      { timeout: 4000 },
+    )
+    expect(svg).toHaveAttribute('role', 'group')
+    const links = [...svg.querySelectorAll('a')]
+    for (const a of links) {
+      const address = a.getAttribute('href')!.replace(/^\/address\//, '')
+      expect(address).toMatch(/^X[1-9A-HJ-NP-Za-km-z]{33}$/)
+      expect(a).toHaveTextContent(`${address.slice(0, 6)}…${address.slice(-4)}`)
+    }
+    const out0 = document.querySelector<HTMLElement>('#out-0')!
+    const paidTo = within(out0)
+      .getAllByRole('link')
+      .map((a) => a.getAttribute('href'))
+      .find((href) => href?.startsWith('/address/'))
+    expect(links.map((a) => a.getAttribute('href'))).toContain(paidTo)
   })
 
   it('labels a CoinJoin mix CoinJoin, not Payment, and says why it pays no fee', async () => {
@@ -404,25 +526,53 @@ describe('Transaction page', () => {
     )
   })
 
-  it('opens a mined transaction’s settlement at the step it has and says arrival times are not kept @HY-07', async () => {
+  it('opens a mined transaction’s settlement at the step it has, with no Received step and no line about arrival times @HY-07', async () => {
+    const original = core.tx.bind(core)
+    vi.spyOn(core, 'tx').mockImplementation(async (net, txid, signal) => {
+      const found = await original(net, txid, signal)
+      return found.data ? { ...found, data: { ...found.data, isChainLocked: false } } : found
+    })
     renderAt(`/tx/${MAINNET.proreg}`)
     const mined = await waitFor(
       () => {
-        const el = document.querySelector<HTMLElement>('[data-step="mined"]')
+        const el = document.querySelector<HTMLElement>('#settlement [data-step="mined"]')
         expect(el).not.toBeNull()
         return el!
       },
       { timeout: 4000 },
     )
     expect(mined).toHaveTextContent(/2026/)
+    expect(within(mined).getByRole('link', { name: /^block [\d,]+$/ })).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^\/block\/[0-9a-f]{64}$/),
+    )
     expect(document.querySelector('[data-step="seen"]')).toBeNull()
     expect(screen.queryByText(/not recorded/)).toBeNull()
-    expect(
-      screen.getByText('Mempool arrival times aren’t kept once a transaction is mined.'),
-    ).toBeInTheDocument()
+    expect(screen.queryByText(/Mempool arrival times/)).toBeNull()
+    expect(document.querySelector('[data-received-note]')).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'How it settled' })).toBeNull()
   })
 
-  it('says a ChainLock is reported by one node until a second source agrees @IN-05', async () => {
+  it('links the block from the Mined figure of a settled transaction @HY-07', async () => {
+    renderAt(`/tx/${MAINNET.proreg}`)
+    const stat = await waitFor(
+      () => {
+        const label = [...document.querySelectorAll('.rx-kpis .rx-stat__label')].find(
+          (el) => el.textContent === 'Mined',
+        )
+        expect(label).toBeDefined()
+        return label!.closest<HTMLElement>('.rx-stat')!
+      },
+      { timeout: 4000 },
+    )
+    const note = stat.querySelector<HTMLElement>('.rx-stat__note')!
+    expect(note).toHaveTextContent(/2026/)
+    const block = within(note).getByRole('link', { name: /^block [\d,]+$/ })
+    expect(block).toHaveAttribute('href', expect.stringMatching(/^\/block\/[0-9a-f]{64}$/))
+    expect(document.querySelector('#settlement')).toBeNull()
+  })
+
+  it('shows a ChainLock only one node reports as a block that is not locked yet @IN-05', async () => {
     const original = core.tx.bind(core)
     vi.spyOn(core, 'tx').mockImplementation(async (net, txid, signal) => {
       const found = await original(net, txid, signal)
@@ -434,8 +584,20 @@ describe('Transaction page', () => {
         : found
     })
     renderAt(`/tx/${MAINNET.transfer}`)
-    expect(await screen.findByText('ChainLock reported by one node')).toBeInTheDocument()
+    const step = await waitFor(
+      () => {
+        const el = document.querySelector<HTMLElement>('#settlement [data-step="chainlocked"]')
+        expect(el).not.toBeNull()
+        return el!
+      },
+      { timeout: 4000 },
+    )
+    expect(step).toHaveAttribute('data-state', 'pending')
+    expect(step).toHaveTextContent('waiting for the masternodes to ChainLock the block')
+    expect(screen.queryByText(/reported by one node/)).toBeNull()
+    expect(document.querySelector('[data-claim="one-node"]')).toBeNull()
     expect(screen.queryByText('ChainLocked')).toBeNull()
+    expect(document.querySelector('.rx-rec__meta [data-tone="success"]')).toBeNull()
   })
 
   describe('InstantSend lock state @IN-05 @HY-07 @DATA-02', () => {
@@ -517,21 +679,40 @@ describe('Transaction page', () => {
       expect(screen.getAllByText('Unconfirmed').length).toBeGreaterThan(0)
     })
 
-    it('shows a pending lock only one node reports as that node’s claim', async () => {
+    it('shows a pending lock only one node reports as still being checked, in the neutral tone', async () => {
       coreSays({ ...PENDING, ...NODE })
       renderAt(`/tx/${MAINNET.transfer}`)
       const el = await step()
-      expect(el.dataset.state).toBe('claimed')
-      expect(shownIn(el)).toBe(
-        'InstantSend lockreported by one node; no second source has confirmed it',
-      )
-      expect(chip()).toHaveAttribute('data-claim', 'one-node')
+      expect(el.dataset.state).toBe('pending')
+      expect(shownIn(el)).toBe('InstantSendchecking the lock with a second source')
+      expect(chip()).toHaveAttribute('data-instant', 'claimed')
+      expect(chip()).not.toHaveAttribute('data-claim')
+      expect(chip()).toHaveAttribute('title', 'checking the lock with a second source')
+      expect(shownIn(chip()!)).toBe('InstantSend')
+      expect(chip()!.querySelector('[data-tone="warning"]')).toBeNull()
+      expect(
+        [...chip()!.querySelectorAll<HTMLElement>('[data-tone="neutral"]')].some(
+          (badge) => badge.closest('[data-reserve]') === null,
+        ),
+      ).toBe(true)
+      expect(screen.queryByText(/reported by one node/)).toBeNull()
+      expect(document.querySelector('[data-claim="one-node"]')).toBeNull()
+    })
+
+    it('names Hyphen in the hint of a lock only Hyphen reports, in the neutral tone', async () => {
+      coreSays({ ...PENDING, ...NODE, instantLockSource: 'hyphen' })
+      renderAt(`/tx/${MAINNET.transfer}`)
+      const el = await step()
+      expect(el.dataset.state).toBe('unknown')
+      expect(shownIn(el)).toBe('InstantSendrecorded by Hyphen; no second source has confirmed it')
+      expect(chip()).toHaveAttribute('data-instant', 'claimed')
+      expect(chip()).not.toHaveAttribute('data-claim')
       expect(chip()).toHaveAttribute(
         'title',
-        'reported by one node; no second source has confirmed it',
+        'recorded by Hyphen; no second source has confirmed it',
       )
-      expect(shownIn(chip()!)).toBe('InstantSend lock')
-      expect(chip()!.querySelector('[data-tone="warning"]')).toBeVisible()
+      expect(shownIn(chip()!)).toBe('InstantSend')
+      expect(chip()!.querySelector('[data-tone="warning"]')).toBeNull()
     })
 
     it('shows a pending transaction with no lock as waiting for one', async () => {
@@ -566,7 +747,7 @@ describe('Transaction page', () => {
         'InstantSend lockedmasternodes locked its inputs; final from here',
       )
       expect({ chip: roomOf(chip()!), step: roomOf(after) }).toEqual(before)
-      expect(before.chip).toEqual(['InstantSend', 'InstantSend lock', 'InstantSend locked'])
+      expect(before.chip).toEqual(['InstantSend', 'InstantSend locked'])
       expect(before.step).toHaveLength(6)
     })
 
@@ -614,12 +795,16 @@ describe('Transaction page', () => {
       expect(chip()).toBeNull()
     })
 
-    it('shows a lock one node reports for a mined block that is not ChainLocked yet as its claim', async () => {
+    it('keeps a lock one node reports for a mined block that is not ChainLocked yet in progress', async () => {
       coreSays({ ...NOT_CHAIN_LOCKED, ...NODE })
       renderAt(`/tx/${MAINNET.transfer}`)
       const el = await step()
-      expect(el.dataset.state).toBe('claimed')
-      expect(chip()).toHaveAttribute('data-claim', 'one-node')
+      expect(el.dataset.state).toBe('pending')
+      expect(el).toHaveTextContent('checking the lock with a second source')
+      expect(chip()).toHaveAttribute('data-instant', 'claimed')
+      expect(chip()).not.toHaveAttribute('data-claim')
+      expect(chip()).toHaveTextContent(/^InstantSend$/)
+      expect(chip()!.querySelector('[data-tone="neutral"]')).toBeVisible()
       expect(el.querySelector('[data-reserve]')).toBeNull()
       expect(chip()!.querySelector('[data-reserve]')).toBeNull()
     })
@@ -634,18 +819,24 @@ describe('Transaction page', () => {
     })
 
     it.each([
-      ['a ChainLock two sources report', CHAIN_LOCKED],
-      ['a ChainLock one node reports', { isChainLocked: false, chainLockClaim: 'one-node' }],
+      ['a ChainLock two sources report', CHAIN_LOCKED, []],
+      [
+        'a ChainLock one node reports',
+        { isChainLocked: false, chainLockClaim: 'one-node' },
+        ['mined', 'chainlocked'],
+      ],
     ])(
       'shows no InstantSend state anywhere on the page under %s, whatever the node says',
-      async (_name, lock) => {
+      async (_name, lock, expected) => {
         coreSays({ ...lock, ...NODE })
         renderAt(`/tx/${MAINNET.transfer}`)
         await settled()
         const steps = [...document.querySelectorAll('[data-step]')].map((el) =>
           el.getAttribute('data-step'),
         )
-        expect(steps).toEqual(['mined', 'chainlocked'])
+        expect(steps).toEqual(expected)
+        expect(document.querySelector('#settlement') !== null).toBe(expected.length > 0)
+        expect(chip()).toBeNull()
         expect(screen.queryByText(/InstantSend/)).toBeNull()
         expect(screen.queryByText(/not known/)).toBeNull()
       },
@@ -655,13 +846,20 @@ describe('Transaction page', () => {
       ['a transfer', MAINNET.transfer],
       ['a revocation', MAINNET.uprevtx],
       ['an asset lock', MAINNET.assetlock],
-    ])('shows no InstantSend state for %s recorded in a ChainLocked block', async (_name, txid) => {
-      renderAt(`/tx/${txid}`)
-      await settled()
-      expect(document.querySelector('[data-step="chainlocked"]')).not.toBeNull()
-      expect(document.querySelector('[data-step="instantsend"]')).toBeNull()
-      expect(screen.queryByText(/InstantSend/)).toBeNull()
-    })
+    ])(
+      'shows no InstantSend state and no settlement steps for %s recorded in a ChainLocked block',
+      async (_name, txid) => {
+        renderAt(`/tx/${txid}`)
+        await settled()
+        expect(document.querySelector('.rx-rec__meta [data-tone="success"]')).toHaveTextContent(
+          'ChainLocked',
+        )
+        expect(document.querySelector('#settlement')).toBeNull()
+        expect(document.querySelector('[data-step]')).toBeNull()
+        expect(chip()).toBeNull()
+        expect(screen.queryByText(/InstantSend/)).toBeNull()
+      },
+    )
   })
 
   describe('a long input list @IN-05', () => {
@@ -919,5 +1117,9 @@ describe('Transaction page', () => {
     await user.click(toggle)
     const flow = document.querySelector<HTMLElement>('#flow')!
     expect(within(flow).getAllByRole('table').length).toBeGreaterThan(0)
+    const table = within(flow).getAllByRole('table')[0]!
+    const addresses = within(table).getAllByRole('link')
+    expect(addresses.length).toBeGreaterThan(0)
+    for (const a of addresses) expect(a.getAttribute('href')).toMatch(/^\/address\/X\w{33}$/)
   })
 })

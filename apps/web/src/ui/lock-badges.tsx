@@ -3,18 +3,13 @@ import type { ReactNode } from 'react'
 import { Badge } from './badges'
 import { Icon } from './icon'
 
-/**
- * A ChainLock is shown as locked only once a second source agrees. One node's word is shown as exactly that,
- * and an unlocked block is not called locked at all.
- */
+/** A ChainLock is shown only once a second source agrees; until then the block is not called locked. */
 export function ChainLockBadge({
   locked,
-  claim,
   unlockedLabel,
   size,
 }: {
   locked: boolean
-  claim: 'one-node' | undefined
   /** What to say when nothing reports a lock; omit to say nothing. */
   unlockedLabel?: ReactNode
   size?: 'sm'
@@ -24,15 +19,6 @@ export function ChainLockBadge({
       <Badge tone="success" size={size} icon={<Icon name="cl" size="sm" />}>
         {t`ChainLocked`}
       </Badge>
-    )
-  }
-  if (claim) {
-    return (
-      <span data-claim="one-node">
-        <Badge tone="warning" size={size} icon={<Icon name="cl" size="sm" />}>
-          {t`ChainLock reported by one node`}
-        </Badge>
-      </span>
     )
   }
   return unlockedLabel ? (
@@ -67,8 +53,8 @@ type InstantSendState = 'waiting' | 'claimed' | 'locked'
 /**
  * A transaction's InstantSend state while its block is not ChainLocked; after that it no longer matters. `locked`:
  * two sources report the lock. `claimed`: one does (the DAPI node that answered, or Hyphen's lock tag when Hyphen
- * stands in), and the hint says which. `waiting`: not mined and no lock yet. `steady` keeps the footprint of every
- * wording, for a page that watches the state change.
+ * stands in); it reads as not locked yet, and the hint says what is still being checked. `waiting`: not mined and
+ * no lock yet. `steady` keeps the footprint of every wording, for a page that watches the state change.
  */
 export function InstantSendBadge({
   state,
@@ -83,15 +69,11 @@ export function InstantSendBadge({
 }) {
   const badge = (of: InstantSendState) => (
     <Badge
-      tone={of === 'locked' ? 'success' : of === 'claimed' ? 'warning' : 'neutral'}
+      tone={of === 'locked' ? 'success' : 'neutral'}
       size={size}
       icon={<Icon name="is" size="sm" />}
     >
-      {of === 'locked'
-        ? t`InstantSend locked`
-        : of === 'claimed'
-          ? t`InstantSend lock`
-          : t`InstantSend`}
+      {of === 'locked' ? t`InstantSend locked` : t`InstantSend`}
     </Badge>
   )
   const hint =
@@ -101,51 +83,22 @@ export function InstantSendBadge({
         ? t`waiting for the masternodes to lock it`
         : source === 'hyphen'
           ? t`recorded by Hyphen; no second source has confirmed it`
-          : t`reported by one node; no second source has confirmed it`
-  const others = (['waiting', 'claimed', 'locked'] as const).filter((of) => of !== state)
+          : t`checking the lock with a second source`
+  const others = (['waiting', 'locked'] as const).filter((of) => of !== state)
   return (
-    <span
-      data-instant={state}
-      data-claim={state === 'claimed' ? 'one-node' : undefined}
-      data-source={state === 'claimed' ? source : undefined}
-      title={hint}
-    >
+    <span data-instant={state} data-source={state === 'claimed' ? source : undefined} title={hint}>
       <Reserve also={steady ? others.map(badge) : []}>{badge(state)}</Reserve>
     </span>
   )
 }
 
-/**
- * A ChainLock in a list or a tile: the lock icon only once a second source agrees, "reported by one node" when
- * only one has said so, and nothing otherwise. `compact` is an icon whose words are its label, for a tile.
- */
-export function LockMark({
-  locked,
-  claim,
-  compact = false,
-}: {
-  locked: boolean
-  claim: 'one-node' | undefined
-  compact?: boolean
-}) {
-  if (locked) {
-    return (
-      <span className="rx-lockmark" title={t`ChainLocked`}>
-        <Icon name="cl" size="sm" className="rx-lock" />
-        <span className="sr-only">{t`ChainLocked`}</span>
-      </span>
-    )
-  }
-  if (!claim) return null
-  const words = t`ChainLock reported by one node`
-  return compact ? (
-    <span className="rx-lockmark" data-claim="one-node" title={words}>
-      <Icon name="cl" size="sm" />
-      <span className="sr-only">{words}</span>
-    </span>
-  ) : (
-    <span className="rx-tag" data-claim="one-node">
-      {words}
+/** A ChainLock in a list or a tile: the lock icon once a second source agrees, and nothing before that. */
+export function LockMark({ locked }: { locked: boolean }) {
+  if (!locked) return null
+  return (
+    <span className="rx-lockmark" title={t`ChainLocked`}>
+      <Icon name="cl" size="sm" className="rx-lock" />
+      <span className="sr-only">{t`ChainLocked`}</span>
     </span>
   )
 }

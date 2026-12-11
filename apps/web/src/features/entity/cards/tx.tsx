@@ -77,12 +77,8 @@ export function TxHoverCard({ id }: { id: string }) {
               ) : (
                 <span className="inline-flex flex-wrap items-center gap-1">
                   {t`In block ${formatInt(tx.height)}`}
-                  {tx.isChainLocked || tx.chainLockClaim ? (
-                    <ChainLockBadge
-                      locked={tx.isChainLocked === true}
-                      claim={tx.chainLockClaim}
-                      size="sm"
-                    />
+                  {tx.isChainLocked ? (
+                    <ChainLockBadge locked size="sm" />
                   ) : (
                     (instantBadge ?? <span>{confirmationsText(confirmations)}</span>)
                   )}

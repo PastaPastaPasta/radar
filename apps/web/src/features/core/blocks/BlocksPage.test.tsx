@@ -91,25 +91,36 @@ describe('Blocks list', () => {
     expect(within(table()).getByRole('link', { name: /1,589,232/ })).toBeInTheDocument()
   })
 
-  it('marks a row whose ChainLock one node reported without calling it locked @IN-02', async () => {
+  it('draws no lock mark and no legend for a row whose ChainLock only one node reported @IN-02', async () => {
     const original = core.blockRows.bind(core)
     vi.spyOn(core, 'blockRows').mockImplementation(async (net, q, signal) => {
       const rows = await original(net, q, signal)
       return {
         ...rows,
-        data: rows.data.map((r, i) =>
-          i === 0 ? { ...r, chainLocked: false, chainLockClaim: 'one-node' as const } : r,
+        data: rows.data.map((r) =>
+          r.height === 2_570_085
+            ? { ...r, chainLocked: false, chainLockClaim: 'one-node' as const }
+            : { ...r, chainLocked: true, chainLockClaim: undefined },
         ),
       }
     })
     renderAt('/blocks')
     await screen.findByRole('table', { name: 'Core blocks' })
     const table = () => screen.getByRole('table', { name: 'Core blocks' })
-    expect(await within(table()).findByText('ChainLock reported by one node')).toBeInTheDocument()
-    expect(within(table()).getAllByText('ChainLock reported by one node')).toHaveLength(1)
-    expect(document.querySelector('[data-chainlock-legend]')).toHaveTextContent(
-      /ChainLock reported by one node/,
-    )
+    await waitFor(() => expect(within(table()).getAllByRole('row')).toHaveLength(21))
+    const [, claimed, ...locked] = within(table()).getAllByRole('row')
+    expect(within(claimed!).getByRole('link', { name: /2,570,085/ })).toBeInTheDocument()
+    expect(claimed!.querySelector('.rx-lockmark')).toBeNull()
+    expect(claimed).not.toHaveTextContent(/ChainLock/)
+    expect(locked).toHaveLength(19)
+    for (const row of locked) {
+      expect(within(row).getByText('ChainLocked')).toBeInTheDocument()
+      expect(row.querySelector('.rx-lockmark .rx-lock')).not.toBeNull()
+    }
+    expect(document.querySelector('[data-chainlock-legend]')).toBeNull()
+    expect(document.querySelector('[data-claim="one-node"]')).toBeNull()
+    expect(screen.queryByText(/reported by one node/)).toBeNull()
+    expect(screen.queryByText(/Amber lock/)).toBeNull()
   })
 
   it('keeps blocks stamped across midnight on their day instead of dropping them @IN-02', async () => {

@@ -124,7 +124,7 @@ describe('BlockHoverCard', () => {
     expect(root.querySelector('[data-source="dapi"]')).not.toBeNull()
   })
 
-  it('says one node reported the ChainLock instead of calling the block locked @X-06', async () => {
+  it('shows a block whose ChainLock only one node reports as not ChainLocked yet @X-06', async () => {
     setCoreClient(
       core({
         block: () =>
@@ -139,9 +139,10 @@ describe('BlockHoverCard', () => {
     render(<Harness />)
     const card = await screen.findByText('Block 2,570,010', {}, { timeout: 5000 })
     const root = card.closest<HTMLElement>('[data-hover-card="block"]')!
-    expect(within(root).getByText('ChainLock reported by one node')).toBeInTheDocument()
+    expect(within(root).getByText('Not ChainLocked yet')).toBeInTheDocument()
     expect(within(root).queryByText('ChainLocked')).toBeNull()
-    expect(within(root).queryByText('Not ChainLocked yet')).toBeNull()
+    expect(within(root).queryByText(/reported by one node/)).toBeNull()
+    expect(root.querySelector('[data-claim="one-node"]')).toBeNull()
   })
 
   it('asks by height when the id is a number', async () => {
@@ -184,14 +185,17 @@ describe('TxHoverCard', () => {
       await screen.findByText(/In block 2,570,000/, {}, { timeout: 5000 })
     ).closest<HTMLElement>('[data-hover-card="tx"]')!
     const lock = root.querySelector<HTMLElement>('[data-instant]')!
-    expect(lock).toHaveAttribute('data-claim', 'one-node')
-    expect(lock).toHaveTextContent('InstantSend lock')
-    expect(lock).toHaveAttribute('title', 'reported by one node; no second source has confirmed it')
+    expect(lock).toHaveAttribute('data-instant', 'claimed')
+    expect(lock).not.toHaveAttribute('data-claim')
+    expect(lock).toHaveTextContent(/^InstantSend$/)
+    expect(lock).toHaveAttribute('title', 'checking the lock with a second source')
+    expect(lock.querySelector('[data-tone="neutral"]')).not.toBeNull()
+    expect(lock.querySelector('[data-tone="warning"]')).toBeNull()
     expect(root.querySelector('[data-amount="200000000"]')).toHaveTextContent('2')
     expect(within(root).getByText('1 → 2')).toBeInTheDocument()
   })
 
-  it('says one node reported the ChainLock instead of calling the transaction locked @X-06', async () => {
+  it('shows a transaction whose ChainLock only one node reports by its confirmations, with no lock @X-06', async () => {
     setCoreClient(
       core({
         tx: () =>
@@ -207,16 +211,18 @@ describe('TxHoverCard', () => {
     const root = (
       await screen.findByText(/In block 2,570,000/, {}, { timeout: 5000 })
     ).closest<HTMLElement>('[data-hover-card="tx"]')!
-    expect(within(root).getByText('ChainLock reported by one node')).toBeInTheDocument()
-    expect(within(root).queryByText('ChainLocked')).toBeNull()
+    expect(within(root).getByText('11 confirmations')).toBeInTheDocument()
+    expect(within(root).queryByText(/ChainLock/)).toBeNull()
+    expect(within(root).queryByText(/reported by one node/)).toBeNull()
+    expect(root.querySelector('[data-claim="one-node"]')).toBeNull()
   })
 
   it.each([
-    ['two sources report the ChainLock', { isChainLocked: true }],
-    ['one node reports the ChainLock', { chainLockClaim: 'one-node' as const }],
+    ['two sources report the ChainLock', { isChainLocked: true }, 'ChainLocked'],
+    ['one node reports the ChainLock', { chainLockClaim: 'one-node' as const }, '11 confirmations'],
   ])(
     'shows no InstantSend line once %s, even if the node reports a lock @X-06 @IN-05',
-    async (_name, lock) => {
+    async (_name, lock, shown) => {
       setCoreClient(core({ tx: () => Promise.resolve({ ...stamp, data: { ...tx, ...lock } }) }))
       const { TxHoverCard } = await import('./tx')
       const Harness = await harness(<TxHoverCard id={TXID} />)
@@ -225,7 +231,9 @@ describe('TxHoverCard', () => {
         await screen.findByText(/In block 2,570,000/, {}, { timeout: 5000 })
       ).closest<HTMLElement>('[data-hover-card="tx"]')!
       expect(within(root).queryByText(/InstantSend/)).toBeNull()
-      expect(within(root).getByText(/ChainLock/)).toBeInTheDocument()
+      expect(root.querySelector('[data-instant]')).toBeNull()
+      expect(within(root).getByText(shown)).toBeInTheDocument()
+      expect(within(root).queryAllByText(/ChainLock/)).toHaveLength(shown === 'ChainLocked' ? 1 : 0)
     },
   )
 

@@ -205,7 +205,7 @@ describe('Home page', () => {
     expect(headline).not.toHaveTextContent(/Difficulty\s*0(?!\.)/)
   })
 
-  it('says one node reported a ChainLock on the home lists instead of drawing a lock @IN-01', async () => {
+  it('draws no lock, no legend and no one-node wording on the home lists for a ChainLock only one node reports @IN-01', async () => {
     const original = core.blockRows.bind(core)
     vi.spyOn(core, 'blockRows').mockImplementation(async (net, q, signal) => {
       const rows = await original(net, q, signal)
@@ -225,15 +225,19 @@ describe('Home page', () => {
     })
     renderAt('/')
     const row = await coreRow('2,570,085')
-    await waitFor(() => expect(row).toHaveTextContent('reported by one node'))
-    expect(row).not.toHaveTextContent(/ChainLocked/)
     const blocks = await screen.findByRole('table', { name: 'Latest Core blocks' })
+    await waitFor(() => expect(within(blocks).getAllByRole('row').length).toBeGreaterThan(5))
     await waitFor(() =>
-      expect(within(blocks).getAllByText('ChainLock reported by one node').length).toBeGreaterThan(
-        5,
-      ),
+      expect(document.querySelector('[data-header-tip]')).toHaveTextContent('Not ChainLocked yet'),
     )
+    expect(row).not.toHaveTextContent(/ChainLock/)
     expect(blocks.querySelector('.rx-lock')).toBeNull()
+    expect(blocks.querySelector('.rx-lockmark')).toBeNull()
+    expect(blocks).not.toHaveTextContent(/ChainLock/)
+    expect(document.querySelector('[data-chainlock-legend]')).toBeNull()
+    expect(document.querySelector('[data-claim="one-node"]')).toBeNull()
+    expect(document.body).not.toHaveTextContent(/reported by one node/)
+    expect(document.body).not.toHaveTextContent(/Amber lock/)
     vi.restoreAllMocks()
   })
 
@@ -352,7 +356,7 @@ describe('Home page', () => {
     expect(tip).toHaveAttribute('data-connection', 'live')
   })
 
-  it('does not draw the header lock for a ChainLock only one node reports @IN-15', async () => {
+  it('reads a ChainLock only one node reports as not ChainLocked yet in the header, with no lock drawn @IN-15', async () => {
     const lock = await realChainLock()
     vi.spyOn(core, 'chainLock').mockResolvedValue({
       ...lock,
@@ -364,9 +368,10 @@ describe('Home page', () => {
       expect(el).toHaveTextContent('2,570,085')
       return el!
     })
-    await waitFor(() => expect(tip).toHaveTextContent('ChainLock reported by one node'))
+    await waitFor(() => expect(tip).toHaveTextContent('Not ChainLocked yet'))
     expect(tip.querySelector('.rx-hdrtip__lock')).toBeNull()
-    expect(tip).not.toHaveTextContent('ChainLocked')
+    expect(tip).not.toHaveTextContent(/reported by one node/)
+    expect(tip).not.toHaveTextContent(/, ChainLocked/)
   })
 
   it('does not call a corroborated ChainLock below the tip a claim on the Core row @IN-01', async () => {
@@ -411,7 +416,7 @@ describe('Home page', () => {
     },
   )
 
-  it('words a lock only one node reports as that on the Core row even when its block row has not heard of it @IN-01', async () => {
+  it('says nothing of a ChainLock on the Core row when only one node reports it and its block row has not heard of it @IN-01', async () => {
     const original = core.blockRows.bind(core)
     vi.spyOn(core, 'blockRows').mockImplementation(async (n, q, signal) => {
       const rows = await original(n, q, signal)
@@ -424,8 +429,13 @@ describe('Home page', () => {
     })
     renderAt('/')
     const row = await coreRow('2,570,085')
-    await waitFor(() => expect(row).toHaveTextContent('reported by one node'))
-    expect(row).not.toHaveTextContent(/ChainLocked/)
+    await screen.findByRole('table', { name: 'Latest Core blocks' })
+    await waitFor(() =>
+      expect(document.querySelector('[data-header-tip]')).toHaveTextContent('Not ChainLocked yet'),
+    )
+    expect(row).not.toHaveTextContent(/ChainLock/)
+    expect(row.querySelector('.rx-ok')).toBeNull()
+    expect(row.querySelector('[data-claim="one-node"]')).toBeNull()
   })
 
   it('the hero badge follows the crawl it sits over', async () => {
@@ -530,7 +540,7 @@ describe('Home page', () => {
     expect(lineMarks('#core', 'hyphen')).toHaveLength(0)
   })
 
-  it('words a one-node best ChainLock as a claim on the stale-Hyphen headline @IN-16', async () => {
+  it('adds no one-node note to the best ChainLock on the stale-Hyphen headline @IN-16', async () => {
     const lock = await core.chainLock('testnet')
     vi.spyOn(core, 'chainLock').mockResolvedValue({
       ...lock,
@@ -543,7 +553,9 @@ describe('Home page', () => {
       expect(el).toHaveTextContent('Best ChainLock')
       return el!
     })
-    await waitFor(() => expect(headline).toHaveTextContent('ChainLock reported by one node'))
+    await waitFor(() => expect(headline).toHaveTextContent(/Best ChainLock\s*1,5\d\d,\d{3}/))
+    expect(headline).not.toHaveTextContent(/reported by one node/)
+    expect(document.querySelector('[data-claim="one-node"]')).toBeNull()
   })
 
   it('fills the pending column from the live feed while Hyphen is behind, labelled as seen since the page opened, on testnet @IN-16 @HY-19 @HY-03', async () => {

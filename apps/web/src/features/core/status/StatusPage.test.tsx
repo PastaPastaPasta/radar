@@ -80,7 +80,7 @@ describe('Status page', () => {
     expect(document.querySelector('[data-status="sync"]')).toHaveTextContent('Synced')
   })
 
-  it('says a one-node ChainLock is one node’s word, not a lock @IN-09', async () => {
+  it('adds no one-node wording to a best ChainLock only one node reports @IN-09', async () => {
     setCoreClient(
       core({
         chainLock: () =>
@@ -92,13 +92,12 @@ describe('Status page', () => {
     )
     renderAt('/status')
     await waitFor(() =>
-      expect(document.querySelector('[data-status="chainlock"]')).toHaveTextContent(
-        '2,570,010 · ChainLock reported by one node',
-      ),
+      expect(document.querySelector('[data-status="chainlock"]')?.textContent).toBe('2,570,010'),
     )
     const card = document.querySelector<HTMLElement>('#core')!
-    expect(within(card).getByText('ChainLock block hash, reported by one node')).toBeInTheDocument()
-    expect(within(card).queryByText('ChainLocked block hash')).toBeNull()
+    expect(card).not.toHaveTextContent(/reported by one node/)
+    expect(within(card).queryByText('ChainLock block hash, reported by one node')).toBeNull()
+    expect(card.querySelector('[data-claim]')).toBeNull()
   })
 
   it('keeps the plain ChainLock wording once a second source agrees @IN-09', async () => {
@@ -109,7 +108,7 @@ describe('Status page', () => {
     )
     const card = document.querySelector<HTMLElement>('#core')!
     expect(card.querySelector('[data-claim]')).toBeNull()
-    expect(within(card).getByText('ChainLocked block hash')).toBeInTheDocument()
+    expect(within(card).getByText('Best ChainLock block hash')).toBeInTheDocument()
   })
 
   it("names the Core summary's source once, not once per figure @IN-09", async () => {
