@@ -167,11 +167,11 @@ describe('the home map’s pings @RA-01', () => {
     expect(ping()).toBeNull()
   })
 
-  it('draws nothing at all with reduced motion', async () => {
+  it('draws nothing and reads nothing for it with reduced motion', async () => {
     setReducedMotion(true)
     const { client, block } = await renderPings(100)
-    await waitFor(() => expect(block).toHaveBeenCalled())
     await waitFor(() => expect(client.isFetching()).toBe(0))
+    expect(block).not.toHaveBeenCalled()
     expect(ping()).toBeNull()
   })
 })

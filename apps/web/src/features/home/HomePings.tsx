@@ -25,15 +25,21 @@ function spotOf(payee: Payee): { lon: number; lat: number } | undefined {
  */
 export function HomePings() {
   const net = useNetwork()
-  const list = useQuery(radarQueries.masternodes(net))
+  const still = useReducedMotion()
+  const list = useQuery({
+    ...radarQueries.masternodes(net),
+    enabled: !still,
+    refetchInterval: false,
+  })
   const payouts = useMemo(() => {
     const rows = list.data ? joinMnRows(list.data, undefined)?.data.rows : undefined
     return rows ? byPayout(rows) : undefined
   }, [list.data])
   const tip = useQuery(coreQueries.tip(net)).data?.data.height
-  const block = useQuery({ ...servedBlockQuery(net, tip ?? 0), enabled: tip !== undefined }).data
-    ?.data
-  const still = useReducedMotion()
+  const block = useQuery({
+    ...servedBlockQuery(net, tip ?? 0),
+    enabled: tip !== undefined && !still,
+  }).data?.data
   const [faded, setFaded] = useState<number>()
   const spot = block && payouts ? spotOf(payeeOf(block, payouts)) : undefined
   if (!block || !spot || still || faded === block.height) return null

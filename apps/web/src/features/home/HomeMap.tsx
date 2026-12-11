@@ -8,8 +8,8 @@ import type { RadarGeo } from '@/data/radar/schemas'
 import { useNetwork } from '@/features/entity'
 import { formatInt } from '@/lib/format'
 import { isDevnet } from '@/lib/network'
-import { SourceLine } from '@/ui'
-import { deferred } from '@/ui/deferred'
+import { SourceLine, useReducedMotion } from '@/ui'
+import { deferred, QuietBoundary } from '@/ui/deferred'
 import { projectWorld as project, useWorldLand as useLand, WORLD_FOCUS } from '@/ui/world-map'
 
 type Point = RadarGeo['points'][number]
@@ -17,6 +17,9 @@ type Point = RadarGeo['points'][number]
 const HomePings = deferred(() => import('./HomePings').then((m) => m.HomePings))
 /** The pings read Radar's whole masternode list: they wait until the page's own reads are under way. */
 const PINGS_AFTER_MS = 2500
+
+const savesData = (): boolean =>
+  (navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true
 
 function radius(n: number): number {
   return 1.6 + Math.sqrt(n) * 0.9
@@ -38,15 +41,17 @@ export function HomeMap() {
   const off = useDecentralizedOnly()
   const geo = useQuery({ ...radarQueries.geo(net), enabled: !isDevnet(net) && !off })
   const land = useLand()
+  const still = useReducedMotion()
   const [pings, setPings] = useState(false)
   useEffect(() => {
+    if (still || savesData()) return
     const timer = setTimeout(() => {
       setPings(true)
     }, PINGS_AFTER_MS)
     return () => {
       clearTimeout(timer)
     }
-  }, [])
+  }, [still])
   const points = useMemo(
     () =>
       (geo.data?.data.points ?? []).filter((p) => p.nodes > 0).sort((a, b) => b.nodes - a.nodes),
@@ -107,7 +112,11 @@ export function HomeMap() {
             )
           })}
         </g>
-        {pings && points.length > 0 ? <HomePings /> : null}
+        {pings && !still && points.length > 0 ? (
+          <QuietBoundary>
+            <HomePings />
+          </QuietBoundary>
+        ) : null}
       </svg>
       {points.length > 0 ? (
         <>

@@ -954,6 +954,9 @@ button.rx-mrank__row[aria-pressed='true'] {
     clip-path: inset(50%);
     white-space: nowrap;
   }
+  .rx-mappanel[data-map-panel='closed'] .rx-mappanel__head .rx-page__src {
+    visibility: hidden;
+  }
   .rx-mappanel[data-map-panel='closed'] .rx-mappanel__toggle {
     position: static;
     width: 38px;

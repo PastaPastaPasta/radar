@@ -97,7 +97,9 @@ function useSize(ref: React.RefObject<Element | null>): Size {
       const now = el.getBoundingClientRect()
       if (now.width > 0 && now.height > 0) {
         setSize((was) =>
-          was.w === now.width && was.h === now.height ? was : { w: now.width, h: now.height },
+          was !== GUESS && was.w === now.width && was.h === now.height
+            ? was
+            : { w: now.width, h: now.height },
         )
       }
     }
@@ -421,6 +423,7 @@ export function PlaceMap({
     const wheel = (e: WheelEvent) => {
       const pinch = e.ctrlKey
       if (!pinch && !e.metaKey && !live.current.wheelZooms) return
+      if (!pinch && e.deltaY === 0) return
       e.preventDefault()
       cancelAnimationFrame(tween.current)
       const box = el.getBoundingClientRect()
@@ -449,6 +452,7 @@ export function PlaceMap({
   }
   const down = (e: React.PointerEvent) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return
+    dragged.current = false
     if ((e.target as Element).closest('button')) return
     cancelAnimationFrame(tween.current)
     const at = local(e)
@@ -466,7 +470,6 @@ export function PlaceMap({
     if (pinch) Object.assign(g, pinch, { moved: true })
     else Object.assign(g, at)
     gesture.current = g
-    dragged.current = false
   }
   const move = (e: React.PointerEvent) => {
     const g = gesture.current
