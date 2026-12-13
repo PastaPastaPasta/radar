@@ -69,6 +69,22 @@ test.describe('section rail room on phones', () => {
     })
   }
 
+  for (const path of ['/protocol', '/v24', '/upgrades']) {
+    test(`the title action clears the unit switch on ${path} @IN-12 @HY-18`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(!testInfo.project.name.startsWith('phone'), 'phone only')
+      await page.goto(path)
+      const action = page.locator('.rx-page__title :is(a, button)')
+      await expect(action).toBeVisible()
+      await settled(page)
+      const unit = (await page.locator('[data-unit-switch] select:visible').boundingBox())!
+      const box = (await action.boundingBox())!
+      expect(box.y).toBeGreaterThanOrEqual(unit.y + unit.height)
+      expect(box.height).toBeGreaterThanOrEqual(24)
+    })
+  }
+
   for (const path of [
     '/blocks',
     '/mempool',

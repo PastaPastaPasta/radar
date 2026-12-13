@@ -396,6 +396,11 @@ kbd,
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.rx-page__title > .rx-go,
+.rx-hero__actions > .rx-go {
+  padding-block: 4px;
+  margin-block: -4px;
+}
 
 /* ============================================================ 7. tiles, glyphs, identicons, nodeprints */
 .rx-tile {

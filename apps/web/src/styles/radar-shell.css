@@ -727,6 +727,9 @@ a.rx-menu__item:not(:has(.rx-menu__tick)) {
     width: max-content;
     margin: -24px 0 -16px auto;
   }
+  .rx-secbar + :is([data-page='/protocol'], [data-page='/v24'], [data-page='/upgrades']) {
+    padding-top: 24px;
+  }
   .rx-unit--rail::before {
     content: '';
     position: absolute;
