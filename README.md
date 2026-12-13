@@ -31,6 +31,7 @@ The pages follow the site map in `apps/web/src/features/entity/site-map.ts`. The
 - `/map`: Map.
 - `/epochs`: Epochs.
 - `/protocol`: Protocol version voting.
+- `/upgrades` follows Core v24 and Platform PV15 from voting to activation and first use.
 - `/v24`: Core 24 activation.
 - `/changes`: Changes to the masternode list.
 - Record pages: `/mn/$protx`, `/epoch/$n`.

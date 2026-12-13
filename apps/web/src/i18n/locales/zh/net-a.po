@@ -95,6 +95,10 @@ msgstr "{0} 在上次抓取中响应"
 msgid "{0} answering masternodes in {1} places"
 msgstr "{1} 个地点的 {0} 个响应中的主节点"
 
+#. placeholder {0}: formatInt(Math.max(0, block - core.tip.height))
+msgid "{0} blocks to go"
+msgstr "还剩 {0} 个区块"
+
 #. placeholder {0}: formatInt(n)
 msgid "{0} exposed"
 msgstr "{0} 个已暴露"
@@ -245,6 +249,11 @@ msgstr "{0} 安全"
 msgid "{0} tested · median {1} headers/s · ping {2} ms"
 msgstr "已测 {0} 个 · 中位数 {1} 区块头/秒 · ping {2} ms"
 
+#. placeholder {0}: formatInt(votes)
+#. placeholder {1}: formatInt(upgrade.required)
+msgid "{0} votes · {1} needed"
+msgstr "{0} 票 · 需要 {1} 票"
+
 #. placeholder {0}: block(b)
 #. placeholder {1}: b.estimated ? t`about` + ' ' : ''
 #. placeholder {2}: when(blockMs(b))
@@ -305,6 +314,9 @@ msgstr "<0>自 <1/> 起的每个区块都发出了信号：</0>最近 {0} 个，
 msgid "1 y"
 msgstr "1年"
 
+msgid "100 blocks after activation"
+msgstr "激活后第 100 个区块"
+
 msgid "24 h"
 msgstr "24小时"
 
@@ -325,6 +337,9 @@ msgstr "量子计算机可以从公钥推算出私钥，但无法从地址推算
 
 msgid "A registration signed with the collateral key"
 msgstr "用抵押品密钥签名的注册"
+
+msgid "A rejected transaction alone does not indicate a network failure."
+msgstr "单笔交易被拒并不意味着网络故障。"
 
 #. placeholder {0}: String(evo.params.bit)
 msgid "A second deployment, evo_shares (bit {0}), has the same window and thresholds, but Dash Core 24.0.0 doesn't sign its masternode signal, so it can't start until a later release does."
@@ -388,6 +403,9 @@ msgstr "已尝试的地址"
 
 msgid "Age"
 msgstr "时间"
+
+msgid "All"
+msgstr "全部"
 
 msgid "All blocks"
 msgstr "所有区块"
@@ -458,6 +476,9 @@ msgstr "按今天的速度没有窗口能锁定：即使最低阈值也是 {0}�
 msgid "At today's pace window #{0} locks in, about {1}."
 msgstr "按今天的速度，第 {0} 个窗口将锁定，约在 {1}。"
 
+msgid "Awaiting data"
+msgstr "等待数据"
+
 #. placeholder {0}: g.llmq
 #. placeholder {1}: formatInt(size)
 #. placeholder {2}: formatInt(threshold)
@@ -477,6 +498,10 @@ msgstr "区块"
 #. placeholder {0}: formatInt(d.ehf.height)
 #. placeholder {0}: formatInt(q.height)
 msgid "block {0}"
+msgstr "区块 {0}"
+
+#. placeholder {0}: formatInt(block)
+msgid "Block {0}"
 msgstr "区块 {0}"
 
 msgid "Block in the window"
@@ -538,8 +563,23 @@ msgstr "抵押品"
 msgid "Collateral keys whose public key has never been on chain"
 msgstr "公钥从未上链的抵押品密钥"
 
+msgid "Collateral shares"
+msgstr "抵押份额"
+
 msgid "Compact block filters"
 msgstr "紧凑区块过滤器"
+
+msgid "Compiled schemas"
+msgstr "已编译架构"
+
+msgid "Confirmed"
+msgstr "已确认"
+
+msgid "Contested resource vote"
+msgstr "争议资源投票"
+
+msgid "Contract-bound key"
+msgstr "绑定合约的密钥"
 
 msgid "Core 24"
 msgstr "Core 24"
@@ -608,11 +648,20 @@ msgstr "Core 区块、主节点和 Platform 记录，一站式查看。每个数
 msgid "Core height"
 msgstr "Core 高度"
 
+msgid "Core height advances on Platform"
+msgstr "Platform 上的 Core 高度增加"
+
 msgid "Core payments"
 msgstr "Core 支付"
 
 msgid "Core tip"
 msgstr "Core 链顶"
+
+msgid "Core v24 activation"
+msgstr "Core v24 激活"
+
+msgid "Core v24 locked in"
+msgstr "Core v24 已锁定"
 
 #. placeholder {0}: formatInt(crawl.tip_height)
 msgid "counted at block {0}"
@@ -633,8 +682,14 @@ msgstr "Dash Core"
 msgid "Dash Platform"
 msgstr "Dash Platform"
 
+msgid "Data may be out of date."
+msgstr "数据可能已过期。"
+
 msgid "Dates of windows to come are estimates."
 msgstr "未来窗口的日期为估算值。"
+
+msgid "Decision proposal"
+msgstr "决策提案"
 
 msgid "Describing"
 msgstr "统计对象"
@@ -644,6 +699,12 @@ msgstr "未响应"
 
 msgid "Difficulty"
 msgstr "难度"
+
+msgid "DKG readiness"
+msgstr "DKG 就绪状态"
+
+msgid "Document history erased"
+msgstr "已清除文档历史"
 
 msgid "Drag the slider or press the arrow keys to read a point."
 msgstr "拖动滑块或按方向键读取数据点。"
@@ -684,10 +745,18 @@ msgstr "已启用的主节点"
 msgid "ends about {0}"
 msgstr "约 {0} 结束"
 
+#. placeholder {0}: formatInt(epoch)
+#. placeholder {0}: formatInt(platform.now.epoch)
+msgid "Epoch {0}"
+msgstr "纪元 {0}"
+
 #. placeholder {0}: formatInt(data.epoch.number)
 #. placeholder {1}: formatInt(Math.max(0, data.height - data.epoch.firstBlockHeight))
 msgid "Epoch {0} · {1} blocks in"
 msgstr "纪元 {0} · 已过 {1} 个区块"
+
+msgid "Epoch progress"
+msgstr "周期进度"
 
 msgid "estimate"
 msgstr "估算"
@@ -717,6 +786,9 @@ msgstr "Evonode"
 msgid "evonodes only"
 msgstr "仅 evonode"
 
+msgid "Extended addresses"
+msgstr "扩展地址"
+
 msgid "Failed"
 msgstr "失败"
 
@@ -724,8 +796,50 @@ msgstr "失败"
 msgid "fails after {0} missed checks in a row"
 msgstr "连续 {0} 次检查未响应即判为不通过"
 
+msgid "First {name} key"
+msgstr "首个 {name} 密钥"
+
+msgid "First block after activation"
+msgstr "激活后的首个区块"
+
+msgid "First ChainLock covering v24"
+msgstr "首个覆盖 v24 的 ChainLock"
+
+msgid "First failed transition"
+msgstr "首次失败的状态转换"
+
+msgid "First full epoch completed"
+msgstr "首个完整周期结束"
+
+msgid "First full withdrawal window"
+msgstr "首个完整提现窗口"
+
+msgid "First masternode registration"
+msgstr "首次主节点注册"
+
+msgid "First PV15 header"
+msgstr "首个 PV15 区块头"
+
 msgid "First seen"
 msgstr "首次出现"
+
+msgid "First shared EvoNode"
+msgstr "首个共享 EvoNode"
+
+msgid "First shared masternode"
+msgstr "首个共享主节点"
+
+msgid "First successful transition"
+msgstr "首次成功的状态转换"
+
+msgid "First superblock height"
+msgstr "首个超级区块高度"
+
+msgid "First uses are counted from each activation. For batches, only the first action is checked."
+msgstr "从各自激活时开始统计首次使用。批量操作仅检查第一项。"
+
+msgid "First v4 coinbase"
+msgstr "首笔 v4 币基交易"
 
 msgid "First window that can count opens"
 msgstr "首个可计入的窗口开启于"
@@ -775,6 +889,9 @@ msgstr "仍在检查 Hyphen 的索引。"
 msgid "I2P"
 msgstr "I2P"
 
+msgid "Identity created"
+msgstr "创建的身份"
+
 #. placeholder {0}: at(outlook.endHeight)
 msgid "If every pool keeps signalling as it does now ({share} of blocks), this window ends with about {ends} of the {needs} it needs and locks Core 24 in, about {0}."
 msgstr "如果每个矿池都保持现在的信号状态（{share} 的区块），本窗口结束时约有 {ends} 个，所需 {needs} 个，Core 24 将锁定，约在 {0}。"
@@ -799,6 +916,15 @@ msgstr "IPv6"
 #. placeholder {0}: String(doc.tip.height)
 msgid "It's from block {0}; our dashd or the crawler host may be down."
 msgstr "这是区块 {0} 的数据；我们的 dashd 或爬虫主机可能已宕机。"
+
+msgid "Key with a spending limit"
+msgstr "有支出限额的密钥"
+
+msgid "Key with an expiry"
+msgstr "有期限的密钥"
+
+msgid "Keys"
+msgstr "密钥"
 
 msgid "last crawl"
 msgstr "上次抓取"
@@ -904,8 +1030,14 @@ msgstr "将要签名的 Quorum 成员中，已公布 Dash Core 24 的成员"
 msgid "Mempool"
 msgstr "内存池"
 
+msgid "Milestones"
+msgstr "里程碑"
+
 msgid "Mined by"
 msgstr "挖出者"
+
+msgid "Miner signalling"
+msgstr "矿工信号"
 
 msgid "Miners are signalling for Core 24"
 msgstr "矿工正在为 Core 24 发出信号"
@@ -935,6 +1067,12 @@ msgstr "矿工暂时还不能投票。从首个计入的窗口起，每个 {0} �
 
 msgid "Miners' signalling"
 msgstr "矿工的信号"
+
+msgid "Multi-action batch"
+msgstr "多操作批次"
+
+msgid "Multiple owner payouts"
+msgstr "所有者多笔分红"
 
 msgid "Needed"
 msgstr "所需"
@@ -970,6 +1108,9 @@ msgstr "网络规模变化"
 
 msgid "Network size. Use the left and right arrow keys to step through the points."
 msgstr "网络规模。使用左右方向键逐点查看。"
+
+msgid "New key with proof of possession"
+msgstr "带持有证明的新密钥"
 
 #. placeholder {0}: String((next?.attempt ?? 0) + 1)
 msgid "Next window ends (attempt {0})"
@@ -1007,6 +1148,9 @@ msgstr "暂无位置数据。"
 
 msgid "no longer possible"
 msgstr "已不可能"
+
+msgid "No milestones yet."
+msgstr "暂无里程碑。"
 
 msgid "No Platform ban"
 msgstr "无 Platform 封禁"
@@ -1139,6 +1283,9 @@ msgstr "随时间变化"
 msgid "partly"
 msgstr "部分"
 
+msgid "Pending"
+msgstr "待确认"
+
 msgid "Pending transactions"
 msgstr "待处理交易"
 
@@ -1166,6 +1313,9 @@ msgstr "Platform Explorer 没有响应"
 msgid "Platform height"
 msgstr "Platform 高度"
 
+msgid "Platform PV15 activation"
+msgstr "Platform PV15 激活"
+
 msgid "Platform rewards"
 msgstr "Platform 奖励"
 
@@ -1190,17 +1340,35 @@ msgstr "已被 PoSe 封禁"
 msgid "PoSe-banned included"
 msgstr "包括被 PoSe 封禁的"
 
+msgid "Possible CoinJoin conversion"
+msgstr "疑似 CoinJoin 转换"
+
+msgid "Private document"
+msgstr "私密文档"
+
 msgid "Protocol"
 msgstr "协议"
 
 msgid "Protocol version"
 msgstr "协议版本"
 
+msgid "PV15 advances into v24"
+msgstr "PV15 进入 v24"
+
+msgid "PV15 locked in"
+msgstr "PV15 已锁定"
+
+msgid "PV15 vote threshold"
+msgstr "PV15 投票门槛"
+
 msgid "Quantum-safe collateral"
 msgstr "抗量子抵押品"
 
 msgid "Quorum"
 msgstr "Quorum"
+
+msgid "Quorum commitment"
+msgstr "Quorum 承诺"
 
 msgid "Quorums that would sign the Core 24 signal"
 msgstr "将要对 Core 24 信号签名的 Quorum"
@@ -1283,6 +1451,12 @@ msgstr "请求 ID"
 msgid "same as a day ago"
 msgstr "与一天前相同"
 
+msgid "Scan delayed"
+msgstr "扫描延迟"
+
+msgid "Scanned through"
+msgstr "已扫描至"
+
 msgid "Search Radar"
 msgstr "搜索 Radar"
 
@@ -1297,6 +1471,9 @@ msgstr "发现时间"
 
 msgid "Seen since you opened this page"
 msgstr "打开此页面后看到"
+
+msgid "Separate activation"
+msgstr "单独激活"
 
 msgid "Series"
 msgstr "系列"
@@ -1321,6 +1498,18 @@ msgstr "各窗口区块的占比，标出阈值。未来窗口的日期为估算
 
 msgid "Share of this window's blocks by pool"
 msgstr "本窗口区块按矿池的份额"
+
+msgid "Share payout updated"
+msgstr "份额收益已更新"
+
+msgid "Shared masternode dissolved"
+msgstr "共享主节点已解散"
+
+msgid "Shared registrar updated"
+msgstr "共享注册已更新"
+
+msgid "Shielded token action"
+msgstr "屏蔽代币操作"
 
 #. placeholder {0}: formatInt(count)
 msgid "Show all {0}"
@@ -1356,6 +1545,9 @@ msgstr "{0} 个窗口的信号占比和阈值"
 msgid "since block {0}"
 msgstr "自区块 {0} 起"
 
+msgid "Six blocks after activation"
+msgstr "激活后第 6 个区块"
+
 msgid "Size"
 msgstr "大小"
 
@@ -1368,6 +1560,9 @@ msgstr "速度测试评级，{0}"
 
 msgid "Spending shows the public key"
 msgstr "花费会暴露公钥"
+
+msgid "Stable transaction ID"
+msgstr "稳定交易 ID"
 
 #. placeholder {0}: when(p.start_time)
 msgid "start time {0}"
@@ -1532,6 +1727,9 @@ msgstr "阈值"
 msgid "Threshold {0}; at this pace the window ends with {1}."
 msgstr "阈值 {0}；按此速度，窗口结束时为 {1}。"
 
+msgid "Threshold missed"
+msgstr "未达阈值"
+
 msgid "Threshold reached"
 msgstr "已达阈值"
 
@@ -1552,6 +1750,12 @@ msgstr "今天的速度取最近 {0} 个区块：{1} 个发出信号（{2}）。
 #. placeholder {2}: formatPercent(rate, 1)
 msgid "Today's pace is this window's so far: {0} of {1} blocks signalled ({2})."
 msgstr "今天的速度取本窗口目前的数据：{1} 个区块中 {0} 个发出信号（{2}）。"
+
+msgid "Token action"
+msgstr "代币操作"
+
+msgid "Token fee from the shielded pool"
+msgstr "由屏蔽池支付代币费用"
 
 msgid "Top three identified:"
 msgstr "已识别的前三名:"
@@ -1580,6 +1784,9 @@ msgstr "交易"
 msgid "Type"
 msgstr "类型"
 
+msgid "Unavailable"
+msgstr "不可用"
+
 msgid "Unknown"
 msgstr "未知"
 
@@ -1589,8 +1796,17 @@ msgstr "未知版本"
 msgid "Untagged"
 msgstr "无标签"
 
+msgid "Up next"
+msgstr "接下来"
+
 msgid "Updated"
 msgstr "更新时间"
+
+msgid "Upgrade tracker"
+msgstr "升级追踪"
+
+msgid "Upgrade vote"
+msgstr "升级投票"
 
 msgid "User agent"
 msgstr "User agent"
@@ -1600,6 +1816,9 @@ msgstr "有效"
 
 msgid "Valid members"
 msgstr "有效成员"
+
+msgid "Validator quorum changes"
+msgstr "验证者法定组变更"
 
 msgid "Value"
 msgstr "数值"
@@ -1618,6 +1837,15 @@ msgstr "查看全部"
 
 msgid "View all transitions"
 msgstr "查看所有状态转换"
+
+msgid "Voting"
+msgstr "投票"
+
+msgid "Waiting"
+msgstr "等待中"
+
+msgid "Watching"
+msgstr "监测中"
 
 #. placeholder {0}: g.error
 msgid "We couldn't read the signing quorum from our dashd: {0}"
@@ -1668,8 +1896,14 @@ msgstr "本窗口 {0} 个区块由谁挖出，以及其中多少发出了信号�
 msgid "Window"
 msgstr "窗口"
 
+msgid "Withdrawal"
+msgstr "提现"
+
 msgid "would sign now"
 msgstr "将要签名"
 
 msgid "yes"
 msgstr "是"
+
+msgid "Yes/no vote"
+msgstr "是非投票"

@@ -20,6 +20,7 @@ describe('section rails', () => {
       '/nodes',
       '/masternodes',
       '/map',
+      '/upgrades',
       '/v24',
       '/changes',
     ])

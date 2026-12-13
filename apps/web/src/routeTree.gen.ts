@@ -40,6 +40,7 @@ import { Route as ShieldedRouteImport } from './routes/shielded'
 import { Route as SourcesRouteImport } from './routes/sources'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as TokensRouteImport } from './routes/tokens'
+import { Route as UpgradesRouteImport } from './routes/upgrades'
 import { Route as V24RouteImport } from './routes/v24'
 import { Route as ValidatorsRouteImport } from './routes/validators'
 import { Route as VotesRouteImport } from './routes/votes'
@@ -232,6 +233,11 @@ const StatusRoute = StatusRouteImport.update({
 const TokensRoute = TokensRouteImport.update({
   id: '/tokens',
   path: '/tokens',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UpgradesRoute = UpgradesRouteImport.update({
+  id: '/upgrades',
+  path: '/upgrades',
   getParentRoute: () => rootRouteImport,
 } as any)
 const V24Route = V24RouteImport.update({
@@ -457,6 +463,7 @@ export interface FileRoutesByFullPath {
   '/sources': typeof SourcesRoute
   '/status': typeof StatusRoute
   '/tokens': typeof TokensRoute
+  '/upgrades': typeof UpgradesRoute
   '/v24': typeof V24Route
   '/validators': typeof ValidatorsRoute
   '/votes': typeof VotesRoute
@@ -528,6 +535,7 @@ export interface FileRoutesByTo {
   '/sources': typeof SourcesRoute
   '/status': typeof StatusRoute
   '/tokens': typeof TokensRoute
+  '/upgrades': typeof UpgradesRoute
   '/v24': typeof V24Route
   '/validators': typeof ValidatorsRoute
   '/votes': typeof VotesRoute
@@ -600,6 +608,7 @@ export interface FileRoutesById {
   '/sources': typeof SourcesRoute
   '/status': typeof StatusRoute
   '/tokens': typeof TokensRoute
+  '/upgrades': typeof UpgradesRoute
   '/v24': typeof V24Route
   '/validators': typeof ValidatorsRoute
   '/votes': typeof VotesRoute
@@ -673,6 +682,7 @@ export interface FileRouteTypes {
     | '/sources'
     | '/status'
     | '/tokens'
+    | '/upgrades'
     | '/v24'
     | '/validators'
     | '/votes'
@@ -744,6 +754,7 @@ export interface FileRouteTypes {
     | '/sources'
     | '/status'
     | '/tokens'
+    | '/upgrades'
     | '/v24'
     | '/validators'
     | '/votes'
@@ -815,6 +826,7 @@ export interface FileRouteTypes {
     | '/sources'
     | '/status'
     | '/tokens'
+    | '/upgrades'
     | '/v24'
     | '/validators'
     | '/votes'
@@ -887,6 +899,7 @@ export interface RootRouteChildren {
   SourcesRoute: typeof SourcesRoute
   StatusRoute: typeof StatusRoute
   TokensRoute: typeof TokensRoute
+  UpgradesRoute: typeof UpgradesRoute
   V24Route: typeof V24Route
   ValidatorsRoute: typeof ValidatorsRoute
   VotesRoute: typeof VotesRoute
@@ -1144,6 +1157,13 @@ declare module '@tanstack/react-router' {
       path: '/tokens'
       fullPath: '/tokens'
       preLoaderRoute: typeof TokensRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/upgrades': {
+      id: '/upgrades'
+      path: '/upgrades'
+      fullPath: '/upgrades'
+      preLoaderRoute: typeof UpgradesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/v24': {
@@ -1447,6 +1467,7 @@ const rootRouteChildren: RootRouteChildren = {
   SourcesRoute: SourcesRoute,
   StatusRoute: StatusRoute,
   TokensRoute: TokensRoute,
+  UpgradesRoute: UpgradesRoute,
   V24Route: V24Route,
   ValidatorsRoute: ValidatorsRoute,
   VotesRoute: VotesRoute,

@@ -94,6 +94,10 @@ msgstr "{0} answered the last crawl"
 msgid "{0} answering masternodes in {1} places"
 msgstr "{0} answering masternodes in {1} places"
 
+#. placeholder {0}: formatInt(Math.max(0, block - core.tip.height))
+msgid "{0} blocks to go"
+msgstr "{0} blocks to go"
+
 #. placeholder {0}: formatInt(n)
 msgid "{0} exposed"
 msgstr "{0} exposed"
@@ -244,6 +248,11 @@ msgstr "{0} safe"
 msgid "{0} tested · median {1} headers/s · ping {2} ms"
 msgstr "{0} tested · median {1} headers/s · ping {2} ms"
 
+#. placeholder {0}: formatInt(votes)
+#. placeholder {1}: formatInt(upgrade.required)
+msgid "{0} votes · {1} needed"
+msgstr "{0} votes · {1} needed"
+
 #. placeholder {0}: block(b)
 #. placeholder {1}: b.estimated ? t`about` + ' ' : ''
 #. placeholder {2}: when(blockMs(b))
@@ -304,6 +313,9 @@ msgstr "<0>Every block since <1/> has signalled:</0> the last {0}, about {1}."
 msgid "1 y"
 msgstr "1 y"
 
+msgid "100 blocks after activation"
+msgstr "100 blocks after activation"
+
 msgid "24 h"
 msgstr "24 h"
 
@@ -324,6 +336,9 @@ msgstr "A quantum computer could work a private key out from its public key, but
 
 msgid "A registration signed with the collateral key"
 msgstr "A registration signed with the collateral key"
+
+msgid "A rejected transaction alone does not indicate a network failure."
+msgstr "A rejected transaction alone does not indicate a network failure."
 
 #. placeholder {0}: String(evo.params.bit)
 msgid "A second deployment, evo_shares (bit {0}), has the same window and thresholds, but Dash Core 24.0.0 doesn't sign its masternode signal, so it can't start until a later release does."
@@ -387,6 +402,9 @@ msgstr "Addresses tried"
 
 msgid "Age"
 msgstr "Age"
+
+msgid "All"
+msgstr "All"
 
 msgid "All blocks"
 msgstr "All blocks"
@@ -457,6 +475,9 @@ msgstr "At today's pace no window locks in: even the lowest threshold is {0}."
 msgid "At today's pace window #{0} locks in, about {1}."
 msgstr "At today's pace window #{0} locks in, about {1}."
 
+msgid "Awaiting data"
+msgstr "Awaiting data"
+
 #. placeholder {0}: g.llmq
 #. placeholder {1}: formatInt(size)
 #. placeholder {2}: formatInt(threshold)
@@ -477,6 +498,10 @@ msgstr "Block"
 #. placeholder {0}: formatInt(q.height)
 msgid "block {0}"
 msgstr "block {0}"
+
+#. placeholder {0}: formatInt(block)
+msgid "Block {0}"
+msgstr "Block {0}"
 
 msgid "Block in the window"
 msgstr "Block in the window"
@@ -537,8 +562,23 @@ msgstr "Collateral"
 msgid "Collateral keys whose public key has never been on chain"
 msgstr "Collateral keys whose public key has never been on chain"
 
+msgid "Collateral shares"
+msgstr "Collateral shares"
+
 msgid "Compact block filters"
 msgstr "Compact block filters"
+
+msgid "Compiled schemas"
+msgstr "Compiled schemas"
+
+msgid "Confirmed"
+msgstr "Confirmed"
+
+msgid "Contested resource vote"
+msgstr "Contested resource vote"
+
+msgid "Contract-bound key"
+msgstr "Contract-bound key"
 
 msgid "Core 24"
 msgstr "Core 24"
@@ -607,11 +647,20 @@ msgstr "Core blocks, masternodes and Platform records in one place. Every figure
 msgid "Core height"
 msgstr "Core height"
 
+msgid "Core height advances on Platform"
+msgstr "Core height advances on Platform"
+
 msgid "Core payments"
 msgstr "Core payments"
 
 msgid "Core tip"
 msgstr "Core tip"
+
+msgid "Core v24 activation"
+msgstr "Core v24 activation"
+
+msgid "Core v24 locked in"
+msgstr "Core v24 locked in"
 
 #. placeholder {0}: formatInt(crawl.tip_height)
 msgid "counted at block {0}"
@@ -632,8 +681,14 @@ msgstr "Dash Core"
 msgid "Dash Platform"
 msgstr "Dash Platform"
 
+msgid "Data may be out of date."
+msgstr "Data may be out of date."
+
 msgid "Dates of windows to come are estimates."
 msgstr "Dates of windows to come are estimates."
+
+msgid "Decision proposal"
+msgstr "Decision proposal"
 
 msgid "Describing"
 msgstr "Describing"
@@ -643,6 +698,12 @@ msgstr "Didn't answer"
 
 msgid "Difficulty"
 msgstr "Difficulty"
+
+msgid "DKG readiness"
+msgstr "DKG readiness"
+
+msgid "Document history erased"
+msgstr "Document history erased"
 
 msgid "Drag the slider or press the arrow keys to read a point."
 msgstr "Drag the slider or press the arrow keys to read a point."
@@ -683,10 +744,18 @@ msgstr "Enabled masternodes"
 msgid "ends about {0}"
 msgstr "ends about {0}"
 
+#. placeholder {0}: formatInt(epoch)
+#. placeholder {0}: formatInt(platform.now.epoch)
+msgid "Epoch {0}"
+msgstr "Epoch {0}"
+
 #. placeholder {0}: formatInt(data.epoch.number)
 #. placeholder {1}: formatInt(Math.max(0, data.height - data.epoch.firstBlockHeight))
 msgid "Epoch {0} · {1} blocks in"
 msgstr "Epoch {0} · {1} blocks in"
+
+msgid "Epoch progress"
+msgstr "Epoch progress"
 
 msgid "estimate"
 msgstr "estimate"
@@ -716,6 +785,9 @@ msgstr "Evonodes"
 msgid "evonodes only"
 msgstr "evonodes only"
 
+msgid "Extended addresses"
+msgstr "Extended addresses"
+
 msgid "Failed"
 msgstr "Failed"
 
@@ -723,8 +795,50 @@ msgstr "Failed"
 msgid "fails after {0} missed checks in a row"
 msgstr "fails after {0} missed checks in a row"
 
+msgid "First {name} key"
+msgstr "First {name} key"
+
+msgid "First block after activation"
+msgstr "First block after activation"
+
+msgid "First ChainLock covering v24"
+msgstr "First ChainLock covering v24"
+
+msgid "First failed transition"
+msgstr "First failed transition"
+
+msgid "First full epoch completed"
+msgstr "First full epoch completed"
+
+msgid "First full withdrawal window"
+msgstr "First full withdrawal window"
+
+msgid "First masternode registration"
+msgstr "First masternode registration"
+
+msgid "First PV15 header"
+msgstr "First PV15 header"
+
 msgid "First seen"
 msgstr "First seen"
+
+msgid "First shared EvoNode"
+msgstr "First shared EvoNode"
+
+msgid "First shared masternode"
+msgstr "First shared masternode"
+
+msgid "First successful transition"
+msgstr "First successful transition"
+
+msgid "First superblock height"
+msgstr "First superblock height"
+
+msgid "First uses are counted from each activation. For batches, only the first action is checked."
+msgstr "First uses are counted from each activation. For batches, only the first action is checked."
+
+msgid "First v4 coinbase"
+msgstr "First v4 coinbase"
 
 msgid "First window that can count opens"
 msgstr "First window that can count opens"
@@ -774,6 +888,9 @@ msgstr "Hyphen's index is still being checked."
 msgid "I2P"
 msgstr "I2P"
 
+msgid "Identity created"
+msgstr "Identity created"
+
 #. placeholder {0}: at(outlook.endHeight)
 msgid "If every pool keeps signalling as it does now ({share} of blocks), this window ends with about {ends} of the {needs} it needs and locks Core 24 in, about {0}."
 msgstr "If every pool keeps signalling as it does now ({share} of blocks), this window ends with about {ends} of the {needs} it needs and locks Core 24 in, about {0}."
@@ -798,6 +915,15 @@ msgstr "IPv6"
 #. placeholder {0}: String(doc.tip.height)
 msgid "It's from block {0}; our dashd or the crawler host may be down."
 msgstr "It's from block {0}; our dashd or the crawler host may be down."
+
+msgid "Key with a spending limit"
+msgstr "Key with a spending limit"
+
+msgid "Key with an expiry"
+msgstr "Key with an expiry"
+
+msgid "Keys"
+msgstr "Keys"
 
 msgid "last crawl"
 msgstr "last crawl"
@@ -903,8 +1029,14 @@ msgstr "Members of the quorum that would sign now that announce Dash Core 24"
 msgid "Mempool"
 msgstr "Mempool"
 
+msgid "Milestones"
+msgstr "Milestones"
+
 msgid "Mined by"
 msgstr "Mined by"
+
+msgid "Miner signalling"
+msgstr "Miner signalling"
 
 msgid "Miners are signalling for Core 24"
 msgstr "Miners are signalling for Core 24"
@@ -934,6 +1066,12 @@ msgstr "Miners can't vote yet. From the first window that counts, each {0}-block
 
 msgid "Miners' signalling"
 msgstr "Miners' signalling"
+
+msgid "Multi-action batch"
+msgstr "Multi-action batch"
+
+msgid "Multiple owner payouts"
+msgstr "Multiple owner payouts"
 
 msgid "Needed"
 msgstr "Needed"
@@ -969,6 +1107,9 @@ msgstr "Network size over time"
 
 msgid "Network size. Use the left and right arrow keys to step through the points."
 msgstr "Network size. Use the left and right arrow keys to step through the points."
+
+msgid "New key with proof of possession"
+msgstr "New key with proof of possession"
 
 #. placeholder {0}: String((next?.attempt ?? 0) + 1)
 msgid "Next window ends (attempt {0})"
@@ -1006,6 +1147,9 @@ msgstr "No location data yet."
 
 msgid "no longer possible"
 msgstr "no longer possible"
+
+msgid "No milestones yet."
+msgstr "No milestones yet."
 
 msgid "No Platform ban"
 msgstr "No Platform ban"
@@ -1138,6 +1282,9 @@ msgstr "Over time"
 msgid "partly"
 msgstr "partly"
 
+msgid "Pending"
+msgstr "Pending"
+
 msgid "Pending transactions"
 msgstr "Pending transactions"
 
@@ -1165,6 +1312,9 @@ msgstr "Platform Explorer isn't answering"
 msgid "Platform height"
 msgstr "Platform height"
 
+msgid "Platform PV15 activation"
+msgstr "Platform PV15 activation"
+
 msgid "Platform rewards"
 msgstr "Platform rewards"
 
@@ -1189,17 +1339,35 @@ msgstr "PoSe-banned"
 msgid "PoSe-banned included"
 msgstr "PoSe-banned included"
 
+msgid "Possible CoinJoin conversion"
+msgstr "Possible CoinJoin conversion"
+
+msgid "Private document"
+msgstr "Private document"
+
 msgid "Protocol"
 msgstr "Protocol"
 
 msgid "Protocol version"
 msgstr "Protocol version"
 
+msgid "PV15 advances into v24"
+msgstr "PV15 advances into v24"
+
+msgid "PV15 locked in"
+msgstr "PV15 locked in"
+
+msgid "PV15 vote threshold"
+msgstr "PV15 vote threshold"
+
 msgid "Quantum-safe collateral"
 msgstr "Quantum-safe collateral"
 
 msgid "Quorum"
 msgstr "Quorum"
+
+msgid "Quorum commitment"
+msgstr "Quorum commitment"
 
 msgid "Quorums that would sign the Core 24 signal"
 msgstr "Quorums that would sign the Core 24 signal"
@@ -1282,6 +1450,12 @@ msgstr "Request id"
 msgid "same as a day ago"
 msgstr "same as a day ago"
 
+msgid "Scan delayed"
+msgstr "Scan delayed"
+
+msgid "Scanned through"
+msgstr "Scanned through"
+
 msgid "Search Radar"
 msgstr "Search Radar"
 
@@ -1296,6 +1470,9 @@ msgstr "Seen"
 
 msgid "Seen since you opened this page"
 msgstr "Seen since you opened this page"
+
+msgid "Separate activation"
+msgstr "Separate activation"
 
 msgid "Series"
 msgstr "Series"
@@ -1320,6 +1497,18 @@ msgstr "Share of each window's blocks, the threshold marked. Windows to come are
 
 msgid "Share of this window's blocks by pool"
 msgstr "Share of this window's blocks by pool"
+
+msgid "Share payout updated"
+msgstr "Share payout updated"
+
+msgid "Shared masternode dissolved"
+msgstr "Shared masternode dissolved"
+
+msgid "Shared registrar updated"
+msgstr "Shared registrar updated"
+
+msgid "Shielded token action"
+msgstr "Shielded token action"
 
 #. placeholder {0}: formatInt(count)
 msgid "Show all {0}"
@@ -1355,6 +1544,9 @@ msgstr "Signalling share and threshold for {0} windows"
 msgid "since block {0}"
 msgstr "since block {0}"
 
+msgid "Six blocks after activation"
+msgstr "Six blocks after activation"
+
 msgid "Size"
 msgstr "Size"
 
@@ -1367,6 +1559,9 @@ msgstr "Speed-test grades, {0}"
 
 msgid "Spending shows the public key"
 msgstr "Spending shows the public key"
+
+msgid "Stable transaction ID"
+msgstr "Stable transaction ID"
 
 #. placeholder {0}: when(p.start_time)
 msgid "start time {0}"
@@ -1531,6 +1726,9 @@ msgstr "Threshold"
 msgid "Threshold {0}; at this pace the window ends with {1}."
 msgstr "Threshold {0}; at this pace the window ends with {1}."
 
+msgid "Threshold missed"
+msgstr "Threshold missed"
+
 msgid "Threshold reached"
 msgstr "Threshold reached"
 
@@ -1551,6 +1749,12 @@ msgstr "Today's pace is the last {0} blocks': {1} signalled ({2})."
 #. placeholder {2}: formatPercent(rate, 1)
 msgid "Today's pace is this window's so far: {0} of {1} blocks signalled ({2})."
 msgstr "Today's pace is this window's so far: {0} of {1} blocks signalled ({2})."
+
+msgid "Token action"
+msgstr "Token action"
+
+msgid "Token fee from the shielded pool"
+msgstr "Token fee from the shielded pool"
 
 msgid "Top three identified:"
 msgstr "Top three identified:"
@@ -1579,6 +1783,9 @@ msgstr "Txs"
 msgid "Type"
 msgstr "Type"
 
+msgid "Unavailable"
+msgstr "Unavailable"
+
 msgid "Unknown"
 msgstr "Unknown"
 
@@ -1588,8 +1795,17 @@ msgstr "unknown version"
 msgid "Untagged"
 msgstr "Untagged"
 
+msgid "Up next"
+msgstr "Up next"
+
 msgid "Updated"
 msgstr "Updated"
+
+msgid "Upgrade tracker"
+msgstr "Upgrade tracker"
+
+msgid "Upgrade vote"
+msgstr "Upgrade vote"
 
 msgid "User agent"
 msgstr "User agent"
@@ -1599,6 +1815,9 @@ msgstr "Valid"
 
 msgid "Valid members"
 msgstr "Valid members"
+
+msgid "Validator quorum changes"
+msgstr "Validator quorum changes"
 
 msgid "Value"
 msgstr "Value"
@@ -1617,6 +1836,15 @@ msgstr "View all"
 
 msgid "View all transitions"
 msgstr "View all transitions"
+
+msgid "Voting"
+msgstr "Voting"
+
+msgid "Waiting"
+msgstr "Waiting"
+
+msgid "Watching"
+msgstr "Watching"
 
 #. placeholder {0}: g.error
 msgid "We couldn't read the signing quorum from our dashd: {0}"
@@ -1667,8 +1895,14 @@ msgstr "Who mined this window's {0} blocks and how many of them signalled. Best 
 msgid "Window"
 msgstr "Window"
 
+msgid "Withdrawal"
+msgstr "Withdrawal"
+
 msgid "would sign now"
 msgstr "would sign now"
 
 msgid "yes"
 msgstr "yes"
+
+msgid "Yes/no vote"
+msgstr "Yes/no vote"

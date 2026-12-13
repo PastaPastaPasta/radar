@@ -20,5 +20,6 @@ export const netA: RouteCase[] = [
     decentralized: 'partial',
     data: '[data-dapi-census]',
   },
+  { path: '/upgrades', h1: 'Upgrade tracker', decentralized: 'unavailable' },
   { path: '/v24', h1: H1.v24, decentralized: 'unavailable' },
 ]

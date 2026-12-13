@@ -6,6 +6,7 @@ import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import react from '@vitejs/plugin-react'
 import { loadEnv } from 'vite'
 import { defineConfig } from 'vitest/config'
+import { compactCatalogs } from './build/catalogs'
 import { chunkGroups } from './build/chunk-groups'
 import { dashhqAssets } from './build/dashhq-assets'
 import { fixtureWorker } from './build/fixture-worker'
@@ -34,6 +35,7 @@ export default defineConfig(({ mode }) => {
       tanstackRouter({ target: 'react', autoCodeSplitting: true }),
       react({ babel: { plugins: ['@lingui/babel-plugin-lingui-macro'] } }),
       lingui(),
+      compactCatalogs(),
       tailwindcss(),
       dashhqAssets(),
       securityHeaders(),

@@ -95,6 +95,10 @@ msgstr "{0} ответили при последнем обходе"
 msgid "{0} answering masternodes in {1} places"
 msgstr "{0} отвечающих мастернод в {1} местах"
 
+#. placeholder {0}: formatInt(Math.max(0, block - core.tip.height))
+msgid "{0} blocks to go"
+msgstr "Осталось блоков: {0}"
+
 #. placeholder {0}: formatInt(n)
 msgid "{0} exposed"
 msgstr "{0} раскрыто"
@@ -245,6 +249,11 @@ msgstr "{0} в безопасности"
 msgid "{0} tested · median {1} headers/s · ping {2} ms"
 msgstr "проверено {0} · медиана {1} заголовков/с · пинг {2} мс"
 
+#. placeholder {0}: formatInt(votes)
+#. placeholder {1}: formatInt(upgrade.required)
+msgid "{0} votes · {1} needed"
+msgstr "{0} голосов · нужно {1}"
+
 #. placeholder {0}: block(b)
 #. placeholder {1}: b.estimated ? t`about` + ' ' : ''
 #. placeholder {2}: when(blockMs(b))
@@ -305,6 +314,9 @@ msgstr "<0>Каждый блок начиная с <1/> подал сигнал:
 msgid "1 y"
 msgstr "1 г"
 
+msgid "100 blocks after activation"
+msgstr "100 блоков после активации"
+
 msgid "24 h"
 msgstr "24 ч"
 
@@ -325,6 +337,9 @@ msgstr "Квантовый компьютер мог бы вычислить з�
 
 msgid "A registration signed with the collateral key"
 msgstr "Регистрация, подписанная ключом залога"
+
+msgid "A rejected transaction alone does not indicate a network failure."
+msgstr "Отклонение одной транзакции само по себе не говорит о сбое сети."
 
 #. placeholder {0}: String(evo.params.bit)
 msgid "A second deployment, evo_shares (bit {0}), has the same window and thresholds, but Dash Core 24.0.0 doesn't sign its masternode signal, so it can't start until a later release does."
@@ -388,6 +403,9 @@ msgstr "Опрошено адресов"
 
 msgid "Age"
 msgstr "Возраст"
+
+msgid "All"
+msgstr "Все"
 
 msgid "All blocks"
 msgstr "Все блоки"
@@ -458,6 +476,9 @@ msgstr "При сегодняшнем темпе ни одно окно не з�
 msgid "At today's pace window #{0} locks in, about {1}."
 msgstr "При сегодняшнем темпе зафиксируется окно №{0}, примерно {1}."
 
+msgid "Awaiting data"
+msgstr "Ожидание данных"
+
 #. placeholder {0}: g.llmq
 #. placeholder {1}: formatInt(size)
 #. placeholder {2}: formatInt(threshold)
@@ -478,6 +499,10 @@ msgstr "Блок"
 #. placeholder {0}: formatInt(q.height)
 msgid "block {0}"
 msgstr "блок {0}"
+
+#. placeholder {0}: formatInt(block)
+msgid "Block {0}"
+msgstr "Блок {0}"
 
 msgid "Block in the window"
 msgstr "Блок в окне"
@@ -538,8 +563,23 @@ msgstr "Залог"
 msgid "Collateral keys whose public key has never been on chain"
 msgstr "Ключи залога, чей открытый ключ ни разу не был в цепочке"
 
+msgid "Collateral shares"
+msgstr "Доли залога"
+
 msgid "Compact block filters"
 msgstr "Компактные фильтры блоков"
+
+msgid "Compiled schemas"
+msgstr "Скомпилированные схемы"
+
+msgid "Confirmed"
+msgstr "Подтверждено"
+
+msgid "Contested resource vote"
+msgstr "Голос за спорный ресурс"
+
+msgid "Contract-bound key"
+msgstr "Ключ с привязкой к контракту"
 
 msgid "Core 24"
 msgstr "Core 24"
@@ -608,11 +648,20 @@ msgstr "Блоки Core, мастерноды и записи Platform в одн
 msgid "Core height"
 msgstr "Высота Core"
 
+msgid "Core height advances on Platform"
+msgstr "Высота Core в Platform выросла"
+
 msgid "Core payments"
 msgstr "Выплаты Core"
 
 msgid "Core tip"
 msgstr "Вершина Core"
+
+msgid "Core v24 activation"
+msgstr "Активация Core v24"
+
+msgid "Core v24 locked in"
+msgstr "Core v24 зафиксирован"
 
 #. placeholder {0}: formatInt(crawl.tip_height)
 msgid "counted at block {0}"
@@ -633,8 +682,14 @@ msgstr "Dash Core"
 msgid "Dash Platform"
 msgstr "Dash Platform"
 
+msgid "Data may be out of date."
+msgstr "Данные могут быть устаревшими."
+
 msgid "Dates of windows to come are estimates."
 msgstr "Даты будущих окон — оценки."
+
+msgid "Decision proposal"
+msgstr "Проект решения"
 
 msgid "Describing"
 msgstr "Показаны"
@@ -644,6 +699,12 @@ msgstr "Не ответили"
 
 msgid "Difficulty"
 msgstr "Сложность"
+
+msgid "DKG readiness"
+msgstr "Готовность к DKG"
+
+msgid "Document history erased"
+msgstr "История документа удалена"
 
 msgid "Drag the slider or press the arrow keys to read a point."
 msgstr "Перетащите ползунок или нажимайте клавиши со стрелками, чтобы прочитать точку."
@@ -684,10 +745,18 @@ msgstr "Включённые мастерноды"
 msgid "ends about {0}"
 msgstr "закончится примерно {0}"
 
+#. placeholder {0}: formatInt(epoch)
+#. placeholder {0}: formatInt(platform.now.epoch)
+msgid "Epoch {0}"
+msgstr "Эпоха {0}"
+
 #. placeholder {0}: formatInt(data.epoch.number)
 #. placeholder {1}: formatInt(Math.max(0, data.height - data.epoch.firstBlockHeight))
 msgid "Epoch {0} · {1} blocks in"
 msgstr "Эпоха {0} · прошло блоков: {1}"
+
+msgid "Epoch progress"
+msgstr "Ход эпохи"
 
 msgid "estimate"
 msgstr "оценка"
@@ -717,6 +786,9 @@ msgstr "Evonode"
 msgid "evonodes only"
 msgstr "только эвоноды"
 
+msgid "Extended addresses"
+msgstr "Расширенные адреса"
+
 msgid "Failed"
 msgstr "Ошибка"
 
@@ -724,8 +796,50 @@ msgstr "Ошибка"
 msgid "fails after {0} missed checks in a row"
 msgstr "не пройдена после {0} пропущенных проверок подряд"
 
+msgid "First {name} key"
+msgstr "Первый ключ {name}"
+
+msgid "First block after activation"
+msgstr "Первый блок после активации"
+
+msgid "First ChainLock covering v24"
+msgstr "Первый ChainLock для v24"
+
+msgid "First failed transition"
+msgstr "Первый неудачный переход"
+
+msgid "First full epoch completed"
+msgstr "Завершена первая полная эпоха"
+
+msgid "First full withdrawal window"
+msgstr "Первое полное окно вывода"
+
+msgid "First masternode registration"
+msgstr "Первая регистрация мастерноды"
+
+msgid "First PV15 header"
+msgstr "Первый заголовок PV15"
+
 msgid "First seen"
 msgstr "Впервые замечено"
+
+msgid "First shared EvoNode"
+msgstr "Первый долевой EvoNode"
+
+msgid "First shared masternode"
+msgstr "Первая долевая мастернода"
+
+msgid "First successful transition"
+msgstr "Первый успешный переход"
+
+msgid "First superblock height"
+msgstr "Высота первого суперблока"
+
+msgid "First uses are counted from each activation. For batches, only the first action is checked."
+msgstr "Первое использование отсчитывается от каждой активации. В пакете проверяется только первое действие."
+
+msgid "First v4 coinbase"
+msgstr "Первая coinbase v4"
 
 msgid "First window that can count opens"
 msgstr "Первое окно, которое может засчитываться, открывается"
@@ -775,6 +889,9 @@ msgstr "Индекс Hyphen ещё проверяется."
 msgid "I2P"
 msgstr "I2P"
 
+msgid "Identity created"
+msgstr "Созданная идентичность"
+
 #. placeholder {0}: at(outlook.endHeight)
 msgid "If every pool keeps signalling as it does now ({share} of blocks), this window ends with about {ends} of the {needs} it needs and locks Core 24 in, about {0}."
 msgstr "Если каждый пул продолжит сигналить как сейчас ({share} блоков), это окно закончится примерно с {ends} из нужных {needs} и зафиксирует Core 24, около {0}."
@@ -799,6 +916,15 @@ msgstr "IPv6"
 #. placeholder {0}: String(doc.tip.height)
 msgid "It's from block {0}; our dashd or the crawler host may be down."
 msgstr "Оно с блока {0}; возможно, наш dashd или хост краулера не работает."
+
+msgid "Key with a spending limit"
+msgstr "Ключ с лимитом расходов"
+
+msgid "Key with an expiry"
+msgstr "Ключ со сроком действия"
+
+msgid "Keys"
+msgstr "Ключи"
 
 msgid "last crawl"
 msgstr "последний обход"
@@ -904,8 +1030,14 @@ msgstr "Участники кворума, который подписал бы 
 msgid "Mempool"
 msgstr "Мемпул"
 
+msgid "Milestones"
+msgstr "Этапы"
+
 msgid "Mined by"
 msgstr "Добыл"
+
+msgid "Miner signalling"
+msgstr "Сигналы майнеров"
 
 msgid "Miners are signalling for Core 24"
 msgstr "Майнеры сигнализируют о Core 24"
@@ -935,6 +1067,12 @@ msgstr "Майнеры пока не могут голосовать. Начин
 
 msgid "Miners' signalling"
 msgstr "Сигнал майнеров"
+
+msgid "Multi-action batch"
+msgstr "Пакет с несколькими действиями"
+
+msgid "Multiple owner payouts"
+msgstr "Несколько выплат владельцу"
 
 msgid "Needed"
 msgstr "Нужно"
@@ -970,6 +1108,9 @@ msgstr "Размер сети во времени"
 
 msgid "Network size. Use the left and right arrow keys to step through the points."
 msgstr "Размер сети. Стрелками влево и вправо переходите по точкам."
+
+msgid "New key with proof of possession"
+msgstr "Новый ключ с доказательством владения"
 
 #. placeholder {0}: String((next?.attempt ?? 0) + 1)
 msgid "Next window ends (attempt {0})"
@@ -1007,6 +1148,9 @@ msgstr "Данных о местоположении пока нет."
 
 msgid "no longer possible"
 msgstr "больше невозможна"
+
+msgid "No milestones yet."
+msgstr "Этапов пока нет."
 
 msgid "No Platform ban"
 msgstr "Нет бана на Platform"
@@ -1139,6 +1283,9 @@ msgstr "По времени"
 msgid "partly"
 msgstr "частично"
 
+msgid "Pending"
+msgstr "В ожидании"
+
 msgid "Pending transactions"
 msgstr "Ожидающие транзакции"
 
@@ -1166,6 +1313,9 @@ msgstr "Platform Explorer не отвечает"
 msgid "Platform height"
 msgstr "Высота Platform"
 
+msgid "Platform PV15 activation"
+msgstr "Активация Platform PV15"
+
 msgid "Platform rewards"
 msgstr "Награды Platform"
 
@@ -1190,17 +1340,35 @@ msgstr "Забанена PoSe"
 msgid "PoSe-banned included"
 msgstr "включая забаненные PoSe"
 
+msgid "Possible CoinJoin conversion"
+msgstr "Возможная конвертация CoinJoin"
+
+msgid "Private document"
+msgstr "Приватный документ"
+
 msgid "Protocol"
 msgstr "Протокол"
 
 msgid "Protocol version"
 msgstr "Версия протокола"
 
+msgid "PV15 advances into v24"
+msgstr "PV15 достигает v24"
+
+msgid "PV15 locked in"
+msgstr "PV15 зафиксирован"
+
+msgid "PV15 vote threshold"
+msgstr "Порог голосов PV15"
+
 msgid "Quantum-safe collateral"
 msgstr "Квантово-безопасный залог"
 
 msgid "Quorum"
 msgstr "Кворум"
+
+msgid "Quorum commitment"
+msgstr "Коммитмент кворума"
 
 msgid "Quorums that would sign the Core 24 signal"
 msgstr "Кворумы, которые подписали бы сигнал Core 24"
@@ -1283,6 +1451,12 @@ msgstr "ID запроса"
 msgid "same as a day ago"
 msgstr "столько же, сколько сутки назад"
 
+msgid "Scan delayed"
+msgstr "Сканирование задержано"
+
+msgid "Scanned through"
+msgstr "Проверено до"
+
 msgid "Search Radar"
 msgstr "Поиск по Radar"
 
@@ -1297,6 +1471,9 @@ msgstr "Замечено"
 
 msgid "Seen since you opened this page"
 msgstr "Замечено с момента открытия страницы"
+
+msgid "Separate activation"
+msgstr "Отдельная активация"
 
 msgid "Series"
 msgstr "Серия"
@@ -1321,6 +1498,18 @@ msgstr "Доля блоков каждого окна, порог отмечен
 
 msgid "Share of this window's blocks by pool"
 msgstr "Доля блоков этого окна по пулам"
+
+msgid "Share payout updated"
+msgstr "Выплата по доле обновлена"
+
+msgid "Shared masternode dissolved"
+msgstr "Общая мастернода распущена"
+
+msgid "Shared registrar updated"
+msgstr "Общая регистрация обновлена"
+
+msgid "Shielded token action"
+msgstr "Защищённая операция с токеном"
 
 #. placeholder {0}: formatInt(count)
 msgid "Show all {0}"
@@ -1356,6 +1545,9 @@ msgstr "Доля сигнала и порог для окон: {0}"
 msgid "since block {0}"
 msgstr "с блока {0}"
 
+msgid "Six blocks after activation"
+msgstr "Шесть блоков после активации"
+
 msgid "Size"
 msgstr "Размер"
 
@@ -1368,6 +1560,9 @@ msgstr "Оценки тестов скорости, {0}"
 
 msgid "Spending shows the public key"
 msgstr "Трата показывает открытый ключ"
+
+msgid "Stable transaction ID"
+msgstr "Стабильный ID транзакции"
 
 #. placeholder {0}: when(p.start_time)
 msgid "start time {0}"
@@ -1532,6 +1727,9 @@ msgstr "Порог"
 msgid "Threshold {0}; at this pace the window ends with {1}."
 msgstr "Порог {0}; при таком темпе окно закончится с {1}."
 
+msgid "Threshold missed"
+msgstr "Порог не достигнут"
+
 msgid "Threshold reached"
 msgstr "Порог достигнут"
 
@@ -1552,6 +1750,12 @@ msgstr "Сегодняшний темп — по последним {0} блок
 #. placeholder {2}: formatPercent(rate, 1)
 msgid "Today's pace is this window's so far: {0} of {1} blocks signalled ({2})."
 msgstr "Сегодняшний темп — по этому окну на сейчас: {0} из {1} блоков с сигналом ({2})."
+
+msgid "Token action"
+msgstr "Действие с токеном"
+
+msgid "Token fee from the shielded pool"
+msgstr "Комиссия токена из защищённого пула"
 
 msgid "Top three identified:"
 msgstr "Тройка крупнейших из известных:"
@@ -1580,6 +1784,9 @@ msgstr "Тх"
 msgid "Type"
 msgstr "Тип"
 
+msgid "Unavailable"
+msgstr "Недоступно"
+
 msgid "Unknown"
 msgstr "Неизвестно"
 
@@ -1589,8 +1796,17 @@ msgstr "неизвестная версия"
 msgid "Untagged"
 msgstr "Без метки"
 
+msgid "Up next"
+msgstr "Далее"
+
 msgid "Updated"
 msgstr "Обновлено"
+
+msgid "Upgrade tracker"
+msgstr "Ход обновления"
+
+msgid "Upgrade vote"
+msgstr "Голос за обновление"
 
 msgid "User agent"
 msgstr "User agent"
@@ -1600,6 +1816,9 @@ msgstr "Действительно"
 
 msgid "Valid members"
 msgstr "Действительные участники"
+
+msgid "Validator quorum changes"
+msgstr "Смена кворума валидаторов"
 
 msgid "Value"
 msgstr "Значение"
@@ -1618,6 +1837,15 @@ msgstr "Показать все"
 
 msgid "View all transitions"
 msgstr "Показать все переходы"
+
+msgid "Voting"
+msgstr "Голосование"
+
+msgid "Waiting"
+msgstr "Ожидание"
+
+msgid "Watching"
+msgstr "Наблюдение"
 
 #. placeholder {0}: g.error
 msgid "We couldn't read the signing quorum from our dashd: {0}"
@@ -1668,8 +1896,14 @@ msgstr "Кто добыл {0} блоков этого окна и сколько
 msgid "Window"
 msgstr "Окно"
 
+msgid "Withdrawal"
+msgstr "Вывод"
+
 msgid "would sign now"
 msgstr "подписал бы сейчас"
 
 msgid "yes"
 msgstr "да"
+
+msgid "Yes/no vote"
+msgstr "Голосование да/нет"

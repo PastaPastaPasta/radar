@@ -95,6 +95,10 @@ msgstr "{0} son taramaya yanıt verdi"
 msgid "{0} answering masternodes in {1} places"
 msgstr "{1} yerde yanıt veren {0} masternode"
 
+#. placeholder {0}: formatInt(Math.max(0, block - core.tip.height))
+msgid "{0} blocks to go"
+msgstr "{0} blok kaldı"
+
 #. placeholder {0}: formatInt(n)
 msgid "{0} exposed"
 msgstr "{0} açıkta"
@@ -245,6 +249,11 @@ msgstr "{0} güvenli"
 msgid "{0} tested · median {1} headers/s · ping {2} ms"
 msgstr "{0} test edildi · medyan {1} başlık/sn · ping {2} ms"
 
+#. placeholder {0}: formatInt(votes)
+#. placeholder {1}: formatInt(upgrade.required)
+msgid "{0} votes · {1} needed"
+msgstr "{0} oy · {1} gerekli"
+
 #. placeholder {0}: block(b)
 #. placeholder {1}: b.estimated ? t`about` + ' ' : ''
 #. placeholder {2}: when(blockMs(b))
@@ -305,6 +314,9 @@ msgstr "<0><1/> numaralı bloktan bu yana her blok sinyal verdi:</0> son {0} blo
 msgid "1 y"
 msgstr "1 yıl"
 
+msgid "100 blocks after activation"
+msgstr "Etkinleştirmeden 100 blok sonra"
+
 msgid "24 h"
 msgstr "24 sa"
 
@@ -325,6 +337,9 @@ msgstr "Bir kuantum bilgisayar özel anahtarı genel anahtarından bulabilir, am
 
 msgid "A registration signed with the collateral key"
 msgstr "Teminat anahtarıyla imzalanmış bir kayıt"
+
+msgid "A rejected transaction alone does not indicate a network failure."
+msgstr "Tek bir işlemin reddedilmesi ağ arızası anlamına gelmez."
 
 #. placeholder {0}: String(evo.params.bit)
 msgid "A second deployment, evo_shares (bit {0}), has the same window and thresholds, but Dash Core 24.0.0 doesn't sign its masternode signal, so it can't start until a later release does."
@@ -388,6 +403,9 @@ msgstr "Denenen adresler"
 
 msgid "Age"
 msgstr "Yaş"
+
+msgid "All"
+msgstr "Tümü"
 
 msgid "All blocks"
 msgstr "Tüm bloklar"
@@ -458,6 +476,9 @@ msgstr "Bugünkü hızla hiçbir pencere kilitlenmez: en düşük eşik bile {0}
 msgid "At today's pace window #{0} locks in, about {1}."
 msgstr "Bugünkü hızla #{0} numaralı pencere kilitlenir, yaklaşık {1}."
 
+msgid "Awaiting data"
+msgstr "Veri bekleniyor"
+
 #. placeholder {0}: g.llmq
 #. placeholder {1}: formatInt(size)
 #. placeholder {2}: formatInt(threshold)
@@ -478,6 +499,10 @@ msgstr "Blok"
 #. placeholder {0}: formatInt(q.height)
 msgid "block {0}"
 msgstr "blok {0}"
+
+#. placeholder {0}: formatInt(block)
+msgid "Block {0}"
+msgstr "Blok {0}"
 
 msgid "Block in the window"
 msgstr "Penceredeki blok"
@@ -538,8 +563,23 @@ msgstr "Teminat"
 msgid "Collateral keys whose public key has never been on chain"
 msgstr "Genel anahtarı zincire hiç girmemiş teminat anahtarları"
 
+msgid "Collateral shares"
+msgstr "Teminat payları"
+
 msgid "Compact block filters"
 msgstr "Kompakt blok filtreleri"
+
+msgid "Compiled schemas"
+msgstr "Derlenmiş şemalar"
+
+msgid "Confirmed"
+msgstr "Onaylandı"
+
+msgid "Contested resource vote"
+msgstr "Çekişmeli kaynak oyu"
+
+msgid "Contract-bound key"
+msgstr "Sözleşmeye bağlı anahtar"
 
 msgid "Core 24"
 msgstr "Core 24"
@@ -608,11 +648,20 @@ msgstr "Core blokları, masternode’lar ve Platform kayıtları tek yerde. Her 
 msgid "Core height"
 msgstr "Core yüksekliği"
 
+msgid "Core height advances on Platform"
+msgstr "Platform’da Core yüksekliği arttı"
+
 msgid "Core payments"
 msgstr "Core ödemeleri"
 
 msgid "Core tip"
 msgstr "Core ucu"
+
+msgid "Core v24 activation"
+msgstr "Core v24 etkinleştirmesi"
+
+msgid "Core v24 locked in"
+msgstr "Core v24 kesinleşti"
 
 #. placeholder {0}: formatInt(crawl.tip_height)
 msgid "counted at block {0}"
@@ -633,8 +682,14 @@ msgstr "Dash Core"
 msgid "Dash Platform"
 msgstr "Dash Platform"
 
+msgid "Data may be out of date."
+msgstr "Veriler güncel olmayabilir."
+
 msgid "Dates of windows to come are estimates."
 msgstr "Gelecek pencerelerin tarihleri tahminidir."
+
+msgid "Decision proposal"
+msgstr "Karar önerisi"
 
 msgid "Describing"
 msgstr "Gösterilen"
@@ -644,6 +699,12 @@ msgstr "Yanıt vermedi"
 
 msgid "Difficulty"
 msgstr "Zorluk"
+
+msgid "DKG readiness"
+msgstr "DKG hazırlığı"
+
+msgid "Document history erased"
+msgstr "Belge geçmişi silindi"
 
 msgid "Drag the slider or press the arrow keys to read a point."
 msgstr "Bir noktayı okumak için kaydırıcıyı sürükleyin veya ok tuşlarına basın."
@@ -684,10 +745,18 @@ msgstr "Etkin masternode’lar"
 msgid "ends about {0}"
 msgstr "yaklaşık {0} biter"
 
+#. placeholder {0}: formatInt(epoch)
+#. placeholder {0}: formatInt(platform.now.epoch)
+msgid "Epoch {0}"
+msgstr "Dönem {0}"
+
 #. placeholder {0}: formatInt(data.epoch.number)
 #. placeholder {1}: formatInt(Math.max(0, data.height - data.epoch.firstBlockHeight))
 msgid "Epoch {0} · {1} blocks in"
 msgstr "Epoch {0} · {1} blok geçti"
+
+msgid "Epoch progress"
+msgstr "Dönem ilerlemesi"
 
 msgid "estimate"
 msgstr "tahmin"
@@ -717,6 +786,9 @@ msgstr "Evonode’lar"
 msgid "evonodes only"
 msgstr "yalnızca evonode’lar"
 
+msgid "Extended addresses"
+msgstr "Genişletilmiş adresler"
+
 msgid "Failed"
 msgstr "Başarısız"
 
@@ -724,8 +796,50 @@ msgstr "Başarısız"
 msgid "fails after {0} missed checks in a row"
 msgstr "art arda {0} kaçırılan denetimden sonra başarısız"
 
+msgid "First {name} key"
+msgstr "İlk {name} anahtarı"
+
+msgid "First block after activation"
+msgstr "Etkinleştirmeden sonraki ilk blok"
+
+msgid "First ChainLock covering v24"
+msgstr "v24’ü kapsayan ilk ChainLock"
+
+msgid "First failed transition"
+msgstr "İlk başarısız geçiş"
+
+msgid "First full epoch completed"
+msgstr "İlk tam dönem tamamlandı"
+
+msgid "First full withdrawal window"
+msgstr "İlk tam çekim aralığı"
+
+msgid "First masternode registration"
+msgstr "İlk masternode kaydı"
+
+msgid "First PV15 header"
+msgstr "İlk PV15 başlığı"
+
 msgid "First seen"
 msgstr "İlk görülme"
+
+msgid "First shared EvoNode"
+msgstr "İlk paylaşımlı EvoNode"
+
+msgid "First shared masternode"
+msgstr "İlk paylaşımlı masternode"
+
+msgid "First successful transition"
+msgstr "İlk başarılı geçiş"
+
+msgid "First superblock height"
+msgstr "İlk süper blok yüksekliği"
+
+msgid "First uses are counted from each activation. For batches, only the first action is checked."
+msgstr "İlk kullanımlar her etkinleştirmeden itibaren sayılır. Toplu işlemlerde yalnızca ilk eylem kontrol edilir."
+
+msgid "First v4 coinbase"
+msgstr "İlk v4 coinbase"
 
 msgid "First window that can count opens"
 msgstr "Sayılabilecek ilk pencere açılır"
@@ -775,6 +889,9 @@ msgstr "Hyphen’in dizini hâlâ denetleniyor."
 msgid "I2P"
 msgstr "I2P"
 
+msgid "Identity created"
+msgstr "Oluşturulan kimlik"
+
 #. placeholder {0}: at(outlook.endHeight)
 msgid "If every pool keeps signalling as it does now ({share} of blocks), this window ends with about {ends} of the {needs} it needs and locks Core 24 in, about {0}."
 msgstr "Her havuz şimdiki gibi sinyal vermeye devam ederse (blokların {share} kadarı), bu pencere gereken {needs} bloğun yaklaşık {ends} tanesiyle biter ve Core 24'ü kilitler, yaklaşık {0}."
@@ -799,6 +916,15 @@ msgstr "IPv6"
 #. placeholder {0}: String(doc.tip.height)
 msgid "It's from block {0}; our dashd or the crawler host may be down."
 msgstr "{0}. bloktan; dashd’miz veya tarayıcı sunucusu kapalı olabilir."
+
+msgid "Key with a spending limit"
+msgstr "Harcama sınırlı anahtar"
+
+msgid "Key with an expiry"
+msgstr "Süreli anahtar"
+
+msgid "Keys"
+msgstr "Anahtarlar"
 
 msgid "last crawl"
 msgstr "son tarama"
@@ -904,8 +1030,14 @@ msgstr "Şimdi imzalayacak quorum’un Dash Core 24 duyuran üyeleri"
 msgid "Mempool"
 msgstr "Mempool"
 
+msgid "Milestones"
+msgstr "Kilometre taşları"
+
 msgid "Mined by"
 msgstr "Madenciliği yapan"
+
+msgid "Miner signalling"
+msgstr "Madenci sinyalleri"
 
 msgid "Miners are signalling for Core 24"
 msgstr "Madenciler Core 24 için sinyal veriyor"
@@ -935,6 +1067,12 @@ msgstr "Madenciler henüz oy veremez. Sayılan ilk pencereden itibaren, her {0} 
 
 msgid "Miners' signalling"
 msgstr "Madencilerin sinyali"
+
+msgid "Multi-action batch"
+msgstr "Çok işlemli grup"
+
+msgid "Multiple owner payouts"
+msgstr "Çoklu sahip ödemeleri"
 
 msgid "Needed"
 msgstr "Gereken"
@@ -970,6 +1108,9 @@ msgstr "Zaman içinde ağ boyutu"
 
 msgid "Network size. Use the left and right arrow keys to step through the points."
 msgstr "Ağ boyutu. Noktalar arasında gezinmek için sol ve sağ ok tuşlarını kullanın."
+
+msgid "New key with proof of possession"
+msgstr "Sahiplik kanıtlı yeni anahtar"
 
 #. placeholder {0}: String((next?.attempt ?? 0) + 1)
 msgid "Next window ends (attempt {0})"
@@ -1007,6 +1148,9 @@ msgstr "Henüz konum verisi yok."
 
 msgid "no longer possible"
 msgstr "artık mümkün değil"
+
+msgid "No milestones yet."
+msgstr "Henüz aşama yok."
 
 msgid "No Platform ban"
 msgstr "Platform yasağı yok"
@@ -1139,6 +1283,9 @@ msgstr "Zaman içinde"
 msgid "partly"
 msgstr "kısmen"
 
+msgid "Pending"
+msgstr "Beklemede"
+
 msgid "Pending transactions"
 msgstr "Bekleyen işlemler"
 
@@ -1166,6 +1313,9 @@ msgstr "Platform Explorer yanıt vermiyor"
 msgid "Platform height"
 msgstr "Platform yüksekliği"
 
+msgid "Platform PV15 activation"
+msgstr "Platform PV15 etkinleştirmesi"
+
 msgid "Platform rewards"
 msgstr "Platform ödülleri"
 
@@ -1190,17 +1340,35 @@ msgstr "PoSe tarafından yasaklı"
 msgid "PoSe-banned included"
 msgstr "PoSe tarafından yasaklılar dahil"
 
+msgid "Possible CoinJoin conversion"
+msgstr "Olası CoinJoin dönüşümü"
+
+msgid "Private document"
+msgstr "Özel belge"
+
 msgid "Protocol"
 msgstr "Protokol"
 
 msgid "Protocol version"
 msgstr "Protokol sürümü"
 
+msgid "PV15 advances into v24"
+msgstr "PV15 v24’e ilerliyor"
+
+msgid "PV15 locked in"
+msgstr "PV15 kesinleşti"
+
+msgid "PV15 vote threshold"
+msgstr "PV15 oy eşiği"
+
 msgid "Quantum-safe collateral"
 msgstr "Kuantuma karşı güvenli teminat"
 
 msgid "Quorum"
 msgstr "Quorum"
+
+msgid "Quorum commitment"
+msgstr "Quorum taahhüdü"
 
 msgid "Quorums that would sign the Core 24 signal"
 msgstr "Core 24 sinyalini imzalayacak quorum’lar"
@@ -1283,6 +1451,12 @@ msgstr "İstek kimliği"
 msgid "same as a day ago"
 msgstr "bir gün öncesiyle aynı"
 
+msgid "Scan delayed"
+msgstr "Tarama gecikti"
+
+msgid "Scanned through"
+msgstr "Taranan son blok"
+
 msgid "Search Radar"
 msgstr "Radar’da ara"
 
@@ -1297,6 +1471,9 @@ msgstr "Görüldü"
 
 msgid "Seen since you opened this page"
 msgstr "Bu sayfayı açtığınızdan beri görüldü"
+
+msgid "Separate activation"
+msgstr "Ayrı etkinleştirme"
 
 msgid "Series"
 msgstr "Seri"
@@ -1321,6 +1498,18 @@ msgstr "Her pencerenin bloklarındaki pay, eşik işaretli. Gelecek pencerelerin
 
 msgid "Share of this window's blocks by pool"
 msgstr "Bu pencerenin bloklarının havuzlara göre payı"
+
+msgid "Share payout updated"
+msgstr "Pay ödemesi güncellendi"
+
+msgid "Shared masternode dissolved"
+msgstr "Paylaşımlı masternode feshedildi"
+
+msgid "Shared registrar updated"
+msgstr "Ortak kayıt güncellendi"
+
+msgid "Shielded token action"
+msgstr "Korumalı token işlemi"
 
 #. placeholder {0}: formatInt(count)
 msgid "Show all {0}"
@@ -1356,6 +1545,9 @@ msgstr "{0} pencere için sinyal payı ve eşik"
 msgid "since block {0}"
 msgstr "{0}. bloktan beri"
 
+msgid "Six blocks after activation"
+msgstr "Etkinleştirmeden altı blok sonra"
+
 msgid "Size"
 msgstr "Boyut"
 
@@ -1368,6 +1560,9 @@ msgstr "Hız testi notları, {0}"
 
 msgid "Spending shows the public key"
 msgstr "Harcama genel anahtarı gösterir"
+
+msgid "Stable transaction ID"
+msgstr "Sabit işlem kimliği"
 
 #. placeholder {0}: when(p.start_time)
 msgid "start time {0}"
@@ -1532,6 +1727,9 @@ msgstr "Eşik"
 msgid "Threshold {0}; at this pace the window ends with {1}."
 msgstr "Eşik {0}; bu hızla pencere {1} ile biter."
 
+msgid "Threshold missed"
+msgstr "Eşiğe ulaşılamadı"
+
 msgid "Threshold reached"
 msgstr "Eşiğe ulaşıldı"
 
@@ -1552,6 +1750,12 @@ msgstr "Bugünkü hız son {0} bloğa göre: {1} tanesi sinyal verdi ({2})."
 #. placeholder {2}: formatPercent(rate, 1)
 msgid "Today's pace is this window's so far: {0} of {1} blocks signalled ({2})."
 msgstr "Bugünkü hız bu pencerenin şimdiye kadarkine göre: {1} bloğun {0} tanesi sinyal verdi ({2})."
+
+msgid "Token action"
+msgstr "Token işlemi"
+
+msgid "Token fee from the shielded pool"
+msgstr "Korumalı havuzdan token ücreti"
 
 msgid "Top three identified:"
 msgstr "Belirlenenlerden ilk üç:"
@@ -1580,6 +1784,9 @@ msgstr "İşlem"
 msgid "Type"
 msgstr "Tür"
 
+msgid "Unavailable"
+msgstr "Kullanılamıyor"
+
 msgid "Unknown"
 msgstr "Bilinmiyor"
 
@@ -1589,8 +1796,17 @@ msgstr "bilinmeyen sürüm"
 msgid "Untagged"
 msgstr "Etiketsiz"
 
+msgid "Up next"
+msgstr "Sırada"
+
 msgid "Updated"
 msgstr "Güncellendi"
+
+msgid "Upgrade tracker"
+msgstr "Yükseltme takibi"
+
+msgid "Upgrade vote"
+msgstr "Yükseltme oyu"
 
 msgid "User agent"
 msgstr "Kullanıcı aracısı"
@@ -1600,6 +1816,9 @@ msgstr "Geçerli"
 
 msgid "Valid members"
 msgstr "Geçerli üyeler"
+
+msgid "Validator quorum changes"
+msgstr "Doğrulayıcı nisabı değişimi"
 
 msgid "Value"
 msgstr "Değer"
@@ -1618,6 +1837,15 @@ msgstr "Tümünü gör"
 
 msgid "View all transitions"
 msgstr "Tüm geçişleri gör"
+
+msgid "Voting"
+msgstr "Oylama"
+
+msgid "Waiting"
+msgstr "Bekliyor"
+
+msgid "Watching"
+msgstr "İzleniyor"
 
 #. placeholder {0}: g.error
 msgid "We couldn't read the signing quorum from our dashd: {0}"
@@ -1668,8 +1896,14 @@ msgstr "Bu penceredeki {0} bloğu kimin ürettiği ve kaçının sinyal verdiği
 msgid "Window"
 msgstr "Pencere"
 
+msgid "Withdrawal"
+msgstr "Çekim"
+
 msgid "would sign now"
 msgstr "şimdi imzalar"
 
 msgid "yes"
 msgstr "evet"
+
+msgid "Yes/no vote"
+msgstr "Evet/hayır oyu"
