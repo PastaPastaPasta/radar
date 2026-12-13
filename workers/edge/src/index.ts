@@ -13,7 +13,10 @@ import { preloadFiles, preloadTable, withPreloads } from './preload'
 import { handleProxy, isProxyPath } from './proxy'
 import { redirectFor } from './redirects'
 
+export { UpgradeJournal } from './upgrades/journal'
+
 export interface Env extends BatchEnv {
+  UPGRADES: DurableObjectNamespace
   ASSETS: Fetcher
   /** How long the HTML may wait for a tx or block page's first data (ms); tests on a slow machine raise it. */
   FIRST_DATA_BUDGET_MS?: string
@@ -77,6 +80,9 @@ async function handle(request: Request, env: Env, ctx: ExecutionContext): Promis
     )
   }
 
+  const tracker = /^\/x\/upgrades\/(mainnet|testnet)$/.exec(url.pathname)
+  if (tracker) return env.UPGRADES.getByName(tracker[1]!).fetch(request)
+
   const redirect = redirectFor(url)
   if (redirect) {
     return new Response(null, {
@@ -134,6 +140,13 @@ async function handle(request: Request, env: Env, ctx: ExecutionContext): Promis
 }
 
 export default {
+  async scheduled(_event: ScheduledController, env: Env) {
+    await Promise.all(
+      ['mainnet', 'testnet'].map((net) =>
+        env.UPGRADES.getByName(net).fetch('https://journal/' + net, { method: 'POST' }),
+      ),
+    )
+  },
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     return withSecurityHeaders(await handle(request, env, ctx))
   },

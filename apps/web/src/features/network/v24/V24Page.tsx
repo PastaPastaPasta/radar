@@ -24,6 +24,7 @@ export function V24Page() {
     <PageFrame
       path="/v24"
       title={t`Core 24 activation`}
+      actions={<PageLink to="/upgrades" className="rx-go">{t`Upgrade tracker`}</PageLink>}
       eyebrow={t`Network`}
       layer="network"
       lede={t`Where Dash Core 24's activation stands: whether this window can lock in, which pools signal, miners' signalling window by window, the falling lock-in threshold and the masternode signal.`}

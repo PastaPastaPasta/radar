@@ -77,6 +77,7 @@ export const PAGE_STORIES: Record<string, readonly string[]> = {
   '/epochs': ['RA-60', 'RA-62', 'RA-63', 'NX-50', 'NX-52'],
   '/epoch/$n': ['NX-51'],
   '/protocol': ['RA-61', 'NX-56'],
+  '/upgrades': ['RA-70', 'RA-61'],
   '/v24': ['RA-70', 'RA-71', 'RA-72'],
   '/changes': ['RA-80'],
   '/validators': [],

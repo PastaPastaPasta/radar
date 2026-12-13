@@ -8,7 +8,12 @@ import { LOCALE_CODES, SOURCE_LOCALE } from './src/i18n/locales'
  * stays, so the ten locale files of one area change together without touching the others. ARCHITECTURE §9.1.
  */
 const PACKAGES = {
-  'net-a': ['features/network/nodes', 'features/network/v24', 'features/home'],
+  'net-a': [
+    'features/network/nodes',
+    'features/network/v24',
+    'features/network/upgrades',
+    'features/home',
+  ],
   'net-b': ['features/network/masternodes', 'data/masternodes'],
   'net-c': ['features/network/mn'],
   'net-d': ['features/network/map', 'features/network/changes', 'features/tools/api'],

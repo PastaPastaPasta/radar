@@ -294,8 +294,8 @@ describe('Home page', () => {
       expect(el).not.toBeNull()
       return el!
     })
-    expect(link).toHaveAttribute('href', '/v24')
-    expect(link).toHaveAccessibleName('Core 24 activation')
+    expect(link).toHaveAttribute('href', '/upgrades')
+    expect(link).toHaveAccessibleName('Upgrade tracker')
   })
 
   it('draws the masternode map from the crawl, with each place named in its tooltip and nothing over the map @IN-01', async () => {

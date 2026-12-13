@@ -9,7 +9,7 @@ import { useDecentralizedOnly } from '@/data/health'
 import { radarQueries } from '@/data/radar/queries'
 import type { RadarPlatform } from '@/data/radar/schemas'
 import { sdkQueries } from '@/data/sdk/queries'
-import { Entity, PageFrame, useNetwork } from '@/features/entity'
+import { Entity, PageFrame, PageLink, useNetwork } from '@/features/entity'
 import { sortRows, useSortedPaging } from '@/features/network/epochs/state'
 import { formatInt, formatPercent } from '@/lib/format'
 import { isDevnet } from '@/lib/network'
@@ -80,6 +80,7 @@ export function ProtocolPage() {
     <PageFrame
       path="/protocol"
       title={t`Protocol`}
+      actions={<PageLink to="/upgrades" className="rx-go">{t`Upgrade tracker`}</PageLink>}
       eyebrow={t`Platform`}
       layer="platform"
       lede={t`The Platform protocol version in force, and how the evonodes are voting on the next one.`}

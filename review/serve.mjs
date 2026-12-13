@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -47,12 +47,20 @@ execFileSync(
 )
 
 const mf = new Miniflare({
+  durableObjects: { UPGRADES: { className: 'UpgradeJournal', useSQLite: true } },
   modules: [
     {
       type: 'ESModule',
       path: 'index.js',
       contents: readFileSync(path.join(outdir, 'index.js'), 'utf8'),
     },
+    ...readdirSync(outdir)
+      .filter((name) => name.endsWith('.wasm'))
+      .map((name) => ({
+        type: 'CompiledWasm',
+        path: name,
+        contents: readFileSync(path.join(outdir, name)),
+      })),
   ],
   compatibilityDate: wrangler.compatibility_date,
   // A fixture build reads its recorded answers and never the edge's first data, so the Worker reads no live Hyphen

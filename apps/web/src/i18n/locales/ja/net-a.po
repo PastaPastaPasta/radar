@@ -37,6 +37,10 @@ msgstr "「Announce 24」は、過去1週間のクローラーとの直近のハ
 msgid "(empty)"
 msgstr "（空）"
 
+#. placeholder {0}: Math.max(0, block - core.tip.height)
+msgid "{0, plural, one {# block to go} other {# blocks to go}}"
+msgstr "{0, plural, other {残り#ブロック}}"
+
 #. placeholder {0}: realCountries.length
 msgid "{0, plural, one {# country} other {# countries}}"
 msgstr "{0, plural, other {# か国}}"
@@ -291,6 +295,10 @@ msgstr "このウィンドウで {blocks} 中 {signalled}"
 msgid "{silent, plural, one {# didn't answer} other {# didn't answer}}"
 msgstr "{silent, plural, other {# が応答なし}}"
 
+#. placeholder {0}: formatInt(upgrade.required)
+msgid "{votes, plural, one {# vote} other {# votes}} · {0} needed"
+msgstr "{votes, plural, other {#票}} · 必要数{0}票"
+
 msgid "<0.1%"
 msgstr "<0.1%"
 
@@ -304,6 +312,9 @@ msgstr "<0><1/> 以降のすべてのブロックがシグナルしています�
 
 msgid "1 y"
 msgstr "1年"
+
+msgid "100 blocks after activation"
+msgstr "有効化から100ブロック後"
 
 msgid "24 h"
 msgstr "24時間"
@@ -325,6 +336,9 @@ msgstr "量子コンピューターは公開鍵から秘密鍵を割り出せま
 
 msgid "A registration signed with the collateral key"
 msgstr "担保の鍵で署名された登録"
+
+msgid "A rejected transaction alone does not indicate a network failure."
+msgstr "取引の拒否だけではネットワーク障害とは判断できません。"
 
 #. placeholder {0}: String(evo.params.bit)
 msgid "A second deployment, evo_shares (bit {0}), has the same window and thresholds, but Dash Core 24.0.0 doesn't sign its masternode signal, so it can't start until a later release does."
@@ -388,6 +402,9 @@ msgstr "試行したアドレス"
 
 msgid "Age"
 msgstr "経過時間"
+
+msgid "All"
+msgstr "すべて"
 
 msgid "All blocks"
 msgstr "すべてのブロック"
@@ -458,6 +475,9 @@ msgstr "今日のペースではロックインするウィンドウはありま
 msgid "At today's pace window #{0} locks in, about {1}."
 msgstr "今日のペースではウィンドウ #{0} がロックインします（{1} ごろ）。"
 
+msgid "Awaiting data"
+msgstr "データ待ち"
+
 #. placeholder {0}: g.llmq
 #. placeholder {1}: formatInt(size)
 #. placeholder {2}: formatInt(threshold)
@@ -477,6 +497,10 @@ msgstr "ブロック"
 #. placeholder {0}: formatInt(d.ehf.height)
 #. placeholder {0}: formatInt(q.height)
 msgid "block {0}"
+msgstr "ブロック {0}"
+
+#. placeholder {0}: formatInt(block)
+msgid "Block {0}"
 msgstr "ブロック {0}"
 
 msgid "Block in the window"
@@ -538,8 +562,23 @@ msgstr "担保"
 msgid "Collateral keys whose public key has never been on chain"
 msgstr "公開鍵が一度もチェーンに載っていない担保の鍵"
 
+msgid "Collateral shares"
+msgstr "担保持分"
+
 msgid "Compact block filters"
 msgstr "コンパクトブロックフィルター"
+
+msgid "Compiled schemas"
+msgstr "コンパイル済みスキーマ"
+
+msgid "Confirmed"
+msgstr "確認済み"
+
+msgid "Contested resource vote"
+msgstr "競合リソースへの投票"
+
+msgid "Contract-bound key"
+msgstr "コントラクトに紐づく鍵"
 
 msgid "Core 24"
 msgstr "Core 24"
@@ -608,11 +647,20 @@ msgstr "Core のブロック、マスターノード、Platform のレコード�
 msgid "Core height"
 msgstr "Core の高さ"
 
+msgid "Core height advances on Platform"
+msgstr "Platform 上の Core 高さが更新"
+
 msgid "Core payments"
 msgstr "Core の支払い"
 
 msgid "Core tip"
 msgstr "Core の先頭"
+
+msgid "Core v24 activation"
+msgstr "Core v24 の有効化"
+
+msgid "Core v24 locked in"
+msgstr "Core v24 確定"
 
 #. placeholder {0}: formatInt(crawl.tip_height)
 msgid "counted at block {0}"
@@ -633,8 +681,14 @@ msgstr "Dash Core"
 msgid "Dash Platform"
 msgstr "Dash Platform"
 
+msgid "Data may be out of date."
+msgstr "データが古い可能性があります。"
+
 msgid "Dates of windows to come are estimates."
 msgstr "今後のウィンドウの日付は推定です。"
+
+msgid "Decision proposal"
+msgstr "決議案"
 
 msgid "Describing"
 msgstr "内容"
@@ -644,6 +698,12 @@ msgstr "応答なし"
 
 msgid "Difficulty"
 msgstr "難易度"
+
+msgid "DKG readiness"
+msgstr "DKG の準備状況"
+
+msgid "Document history erased"
+msgstr "ドキュメント履歴の消去"
 
 msgid "Drag the slider or press the arrow keys to read a point."
 msgstr "スライダーをドラッグするか矢印キーを押すと、各点を読み取れます。"
@@ -684,10 +744,18 @@ msgstr "有効なマスターノード"
 msgid "ends about {0}"
 msgstr "{0} ごろ終了"
 
+#. placeholder {0}: formatInt(epoch)
+#. placeholder {0}: formatInt(platform.now.epoch)
+msgid "Epoch {0}"
+msgstr "エポック {0}"
+
 #. placeholder {0}: formatInt(data.epoch.number)
 #. placeholder {1}: formatInt(Math.max(0, data.height - data.epoch.firstBlockHeight))
 msgid "Epoch {0} · {1} blocks in"
 msgstr "エポック {0}・{1} ブロック経過"
+
+msgid "Epoch progress"
+msgstr "エポックの進捗"
 
 msgid "estimate"
 msgstr "推定"
@@ -717,6 +785,9 @@ msgstr "Evonode"
 msgid "evonodes only"
 msgstr "Evonode のみ"
 
+msgid "Extended addresses"
+msgstr "拡張アドレス"
+
 msgid "Failed"
 msgstr "失敗"
 
@@ -724,8 +795,50 @@ msgstr "失敗"
 msgid "fails after {0} missed checks in a row"
 msgstr "{0} 回連続で応答がないと不合格"
 
+msgid "First {name} key"
+msgstr "初の {name} 鍵"
+
+msgid "First block after activation"
+msgstr "有効化直後のブロック"
+
+msgid "First ChainLock covering v24"
+msgstr "v24 を含む初の ChainLock"
+
+msgid "First failed transition"
+msgstr "初の遷移失敗"
+
+msgid "First full epoch completed"
+msgstr "最初の完全なエポックが終了"
+
+msgid "First full withdrawal window"
+msgstr "最初の出金期間が終了"
+
+msgid "First masternode registration"
+msgstr "初のマスターノード登録"
+
+msgid "First PV15 header"
+msgstr "初の PV15 ヘッダー"
+
 msgid "First seen"
 msgstr "初回確認"
+
+msgid "First shared EvoNode"
+msgstr "初の共有 EvoNode"
+
+msgid "First shared masternode"
+msgstr "初の共有マスターノード"
+
+msgid "First successful transition"
+msgstr "初の遷移成功"
+
+msgid "First superblock height"
+msgstr "最初のスーパーブロックの高さ"
+
+msgid "First uses are counted from each activation. For batches, only the first action is checked."
+msgstr "各有効化以降の初利用を集計します。バッチでは最初の操作のみ確認します。"
+
+msgid "First v4 coinbase"
+msgstr "初の v4 コインベース"
 
 msgid "First window that can count opens"
 msgstr "カウント可能な最初のウィンドウが開く"
@@ -775,6 +888,9 @@ msgstr "Hyphen のインデックスはまだ確認中です。"
 msgid "I2P"
 msgstr "I2P"
 
+msgid "Identity created"
+msgstr "作成されたアイデンティティ"
+
 #. placeholder {0}: at(outlook.endHeight)
 msgid "If every pool keeps signalling as it does now ({share} of blocks), this window ends with about {ends} of the {needs} it needs and locks Core 24 in, about {0}."
 msgstr "各プールが今のままシグナルを続けると（ブロックの {share}）、このウィンドウは必要な {needs} のうち約 {ends} で終わり、Core 24 がロックインします（{0} 頃）。"
@@ -799,6 +915,15 @@ msgstr "IPv6"
 #. placeholder {0}: String(doc.tip.height)
 msgid "It's from block {0}; our dashd or the crawler host may be down."
 msgstr "ブロック {0} 時点のものです。dashd またはクローラーのホストが停止している可能性があります。"
+
+msgid "Key with a spending limit"
+msgstr "利用限度額付きの鍵"
+
+msgid "Key with an expiry"
+msgstr "有効期限付きの鍵"
+
+msgid "Keys"
+msgstr "キー"
 
 msgid "last crawl"
 msgstr "直近のクロール"
@@ -904,8 +1029,14 @@ msgstr "今署名するクォーラムのメンバーのうち、Dash Core 24 �
 msgid "Mempool"
 msgstr "メモリプール"
 
+msgid "Milestones"
+msgstr "マイルストーン"
+
 msgid "Mined by"
 msgstr "マイナー"
+
+msgid "Miner signalling"
+msgstr "マイナーのシグナル"
 
 msgid "Miners are signalling for Core 24"
 msgstr "マイナーが Core 24 へのシグナルを出しています"
@@ -935,6 +1066,12 @@ msgstr "マイナーはまだ投票できません。カウントされる最初
 
 msgid "Miners' signalling"
 msgstr "マイナーのシグナル"
+
+msgid "Multi-action batch"
+msgstr "複数操作のバッチ"
+
+msgid "Multiple owner payouts"
+msgstr "所有者への複数支払い"
 
 msgid "Needed"
 msgstr "必要"
@@ -970,6 +1107,9 @@ msgstr "ネットワーク規模の推移"
 
 msgid "Network size. Use the left and right arrow keys to step through the points."
 msgstr "ネットワーク規模。左右の矢印キーで各点を順に移動できます。"
+
+msgid "New key with proof of possession"
+msgstr "所有証明付きの新しい鍵"
 
 #. placeholder {0}: String((next?.attempt ?? 0) + 1)
 msgid "Next window ends (attempt {0})"
@@ -1007,6 +1147,9 @@ msgstr "所在地のデータはまだありません。"
 
 msgid "no longer possible"
 msgstr "もう不可能"
+
+msgid "No milestones yet."
+msgstr "該当する項目はありません。"
 
 msgid "No Platform ban"
 msgstr "Platform での BAN なし"
@@ -1139,6 +1282,9 @@ msgstr "推移"
 msgid "partly"
 msgstr "一部"
 
+msgid "Pending"
+msgstr "保留中"
+
 msgid "Pending transactions"
 msgstr "保留中のトランザクション"
 
@@ -1166,6 +1312,9 @@ msgstr "Platform Explorer が応答していません"
 msgid "Platform height"
 msgstr "Platform の高さ"
 
+msgid "Platform PV15 activation"
+msgstr "Platform PV15 の有効化"
+
 msgid "Platform rewards"
 msgstr "Platform の報酬"
 
@@ -1190,17 +1339,35 @@ msgstr "PoSe で停止"
 msgid "PoSe-banned included"
 msgstr "PoSe で停止中のものを含む"
 
+msgid "Possible CoinJoin conversion"
+msgstr "CoinJoin 変換の可能性"
+
+msgid "Private document"
+msgstr "非公開ドキュメント"
+
 msgid "Protocol"
 msgstr "プロトコル"
 
 msgid "Protocol version"
 msgstr "プロトコルバージョン"
 
+msgid "PV15 advances into v24"
+msgstr "PV15 が v24 に到達"
+
+msgid "PV15 locked in"
+msgstr "PV15 確定"
+
+msgid "PV15 vote threshold"
+msgstr "PV15 投票しきい値"
+
 msgid "Quantum-safe collateral"
 msgstr "量子安全な担保"
 
 msgid "Quorum"
 msgstr "クォーラム"
+
+msgid "Quorum commitment"
+msgstr "クォーラムコミットメント"
 
 msgid "Quorums that would sign the Core 24 signal"
 msgstr "Core 24 のシグナルに署名するクォーラム"
@@ -1283,6 +1450,12 @@ msgstr "リクエスト ID"
 msgid "same as a day ago"
 msgstr "1 日前と同じ"
 
+msgid "Scan delayed"
+msgstr "スキャン遅延"
+
+msgid "Scanned through"
+msgstr "スキャン済みの高さ"
+
 msgid "Search Radar"
 msgstr "Radar を検索"
 
@@ -1297,6 +1470,9 @@ msgstr "確認"
 
 msgid "Seen since you opened this page"
 msgstr "このページを開いてから確認"
+
+msgid "Separate activation"
+msgstr "別途有効化"
 
 msgid "Series"
 msgstr "系列"
@@ -1321,6 +1497,18 @@ msgstr "各ウィンドウのブロックに占める割合（しきい値を表
 
 msgid "Share of this window's blocks by pool"
 msgstr "このウィンドウのブロックのプール別シェア"
+
+msgid "Share payout updated"
+msgstr "持分の支払いを更新"
+
+msgid "Shared masternode dissolved"
+msgstr "共有マスターノードが解散されました"
+
+msgid "Shared registrar updated"
+msgstr "共有登録の更新"
+
+msgid "Shielded token action"
+msgstr "秘匿トークン操作"
 
 #. placeholder {0}: formatInt(count)
 msgid "Show all {0}"
@@ -1356,6 +1544,9 @@ msgstr "{0} ウィンドウのシグナル割合としきい値"
 msgid "since block {0}"
 msgstr "ブロック {0} 以降"
 
+msgid "Six blocks after activation"
+msgstr "有効化から6ブロック後"
+
 msgid "Size"
 msgstr "サイズ"
 
@@ -1368,6 +1559,9 @@ msgstr "速度テストの評価、{0}"
 
 msgid "Spending shows the public key"
 msgstr "支出すると公開鍵が見えます"
+
+msgid "Stable transaction ID"
+msgstr "固定の取引 ID"
 
 #. placeholder {0}: when(p.start_time)
 msgid "start time {0}"
@@ -1532,6 +1726,9 @@ msgstr "しきい値"
 msgid "Threshold {0}; at this pace the window ends with {1}."
 msgstr "しきい値は {0}。このペースだとウィンドウは {1} で終わります。"
 
+msgid "Threshold missed"
+msgstr "しきい値未達"
+
 msgid "Threshold reached"
 msgstr "しきい値到達"
 
@@ -1552,6 +1749,12 @@ msgstr "今日のペースは直近 {0} ブロックのものです：{1} がシ
 #. placeholder {2}: formatPercent(rate, 1)
 msgid "Today's pace is this window's so far: {0} of {1} blocks signalled ({2})."
 msgstr "今日のペースはこのウィンドウのこれまでのものです：{1} ブロック中 {0} がシグナル（{2}）。"
+
+msgid "Token action"
+msgstr "トークン操作"
+
+msgid "Token fee from the shielded pool"
+msgstr "秘匿プールからのトークン手数料"
 
 msgid "Top three identified:"
 msgstr "特定済みの上位 3 つ:"
@@ -1580,6 +1783,9 @@ msgstr "Tx"
 msgid "Type"
 msgstr "種類"
 
+msgid "Unavailable"
+msgstr "利用不可"
+
 msgid "Unknown"
 msgstr "不明"
 
@@ -1589,8 +1795,17 @@ msgstr "不明なバージョン"
 msgid "Untagged"
 msgstr "タグなし"
 
+msgid "Up next"
+msgstr "今後の予定"
+
 msgid "Updated"
 msgstr "更新"
+
+msgid "Upgrade tracker"
+msgstr "アップグレード状況"
+
+msgid "Upgrade vote"
+msgstr "アップグレード投票"
 
 msgid "User agent"
 msgstr "ユーザーエージェント"
@@ -1600,6 +1815,9 @@ msgstr "有効"
 
 msgid "Valid members"
 msgstr "有効なメンバー"
+
+msgid "Validator quorum changes"
+msgstr "バリデータークォーラム変更"
 
 msgid "Value"
 msgstr "値"
@@ -1618,6 +1836,15 @@ msgstr "すべて表示"
 
 msgid "View all transitions"
 msgstr "すべてのトランジションを表示"
+
+msgid "Voting"
+msgstr "投票"
+
+msgid "Waiting"
+msgstr "待機中"
+
+msgid "Watching"
+msgstr "監視中"
 
 #. placeholder {0}: g.error
 msgid "We couldn't read the signing quorum from our dashd: {0}"
@@ -1668,8 +1895,14 @@ msgstr "このウィンドウの {0} ブロックを誰が採掘し、そのう�
 msgid "Window"
 msgstr "ウィンドウ"
 
+msgid "Withdrawal"
+msgstr "出金"
+
 msgid "would sign now"
 msgstr "今署名するもの"
 
 msgid "yes"
 msgstr "はい"
+
+msgid "Yes/no vote"
+msgstr "賛否投票"

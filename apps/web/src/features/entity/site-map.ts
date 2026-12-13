@@ -221,6 +221,15 @@ export const SITE_MAP: SitePage[] = [
     nav: true,
   }),
   page({
+    path: '/upgrades',
+    title: msg`Upgrade tracker`,
+    section: 'network',
+    layer: 'network',
+    summary: msg`Core v24 and Platform PV15 from voting to first use.`,
+    sources: ['radar', 'hyphen', 'pe'],
+    nav: true,
+  }),
+  page({
     path: '/v24',
     title: msg`Core 24 activation`,
     section: 'network',
@@ -819,6 +828,7 @@ const SECTION_OF_SEGMENT: Record<string, SiteSection> = {
   epochs: 'platform',
   epoch: 'platform',
   protocol: 'platform',
+  upgrades: 'network',
   v24: 'network',
   changes: 'network',
   validators: 'network',

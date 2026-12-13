@@ -12,6 +12,9 @@
   },
   "routes": [{ "pattern": "explorer.dashhq.org", "custom_domain": true }],
   "services": [{ "binding": "RADAR", "service": "dash-nodes" }],
+  "durable_objects": { "bindings": [{ "name": "UPGRADES", "class_name": "UpgradeJournal" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UpgradeJournal"] }],
+  "triggers": { "crons": ["* * * * *"] },
   "observability": { "enabled": true, "head_sampling_rate": 0.25 },
   "env": {
     "preview": {
@@ -20,6 +23,8 @@
       "preview_urls": false,
       "routes": [{ "pattern": "explorer-next.dashhq.org", "custom_domain": true }],
       "services": [{ "binding": "RADAR", "service": "dash-nodes" }],
+      "durable_objects": { "bindings": [{ "name": "UPGRADES", "class_name": "UpgradeJournal" }] },
+      "triggers": { "crons": [] },
       "observability": { "enabled": true, "head_sampling_rate": 1 },
     },
   },

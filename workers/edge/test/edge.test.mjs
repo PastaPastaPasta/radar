@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { after, before, describe, it } from 'node:test'
-import { mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
@@ -50,12 +50,20 @@ before(async () => {
     { cwd: root, stdio: 'pipe' },
   )
   mf = new Miniflare({
+    durableObjects: { UPGRADES: { className: 'UpgradeJournal', useSQLite: true } },
     modules: [
       {
         type: 'ESModule',
         path: 'index.js',
         contents: readFileSync(path.join(outdir, 'index.js'), 'utf8'),
       },
+      ...readdirSync(outdir)
+        .filter((name) => name.endsWith('.wasm'))
+        .map((name) => ({
+          type: 'CompiledWasm',
+          path: name,
+          contents: readFileSync(path.join(outdir, name)),
+        })),
     ],
     compatibilityDate: '2026-08-01',
     // The production budget (300 ms) is shorter than one Miniflare round trip on a loaded machine.
@@ -1595,19 +1603,7 @@ describe('per-entity title and OG', () => {
 
 describe('fetchFirstData', () => {
   it('answers while Hyphen and its own deadline are both still pending', async () => {
-    const { build } = createRequire(
-      realpathSync(path.join(root, 'node_modules/wrangler/package.json')),
-    )('esbuild')
-    const out = await build({
-      entryPoints: [path.join(root, 'src/first-data.ts')],
-      bundle: true,
-      format: 'esm',
-      platform: 'neutral',
-      write: false,
-    })
-    const { fetchFirstData } = await import(
-      `data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`
-    )
+    const { fetchFirstData } = await edgeModule('first-data')
     const saved = { fetch: globalThis.fetch, caches: globalThis.caches }
     let asked = 0
     globalThis.fetch = () => {
@@ -1632,5 +1628,185 @@ describe('fetchFirstData', () => {
       globalThis.fetch = saved.fetch
       globalThis.caches = saved.caches
     }
+  })
+})
+
+async function edgeModule(name) {
+  const { build } = createRequire(
+    realpathSync(path.join(root, 'node_modules/wrangler/package.json')),
+  )('esbuild')
+  const out = await build({
+    entryPoints: [path.join(root, 'src', name + '.ts')],
+    bundle: true,
+    format: 'esm',
+    platform: 'neutral',
+    write: false,
+  })
+  return import(
+    `data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`
+  )
+}
+
+describe('upgrade journal', () => {
+  it('scans the activation boundary, retries gaps, and never accepts public writes', async () => {
+    const fixture = JSON.parse(readFileSync(path.join(root, 'test/upgrade-testnet.json'), 'utf8'))
+    const stub = (await mf.getDurableObjectNamespace('UPGRADES')).getByName('testnet')
+    const update = () => stub.fetch('https://journal/testnet', { method: 'POST' })
+    const load = async () => (await get('/x/upgrades/testnet')).json()
+    const { blocks, keyUpdate } = fixture
+    let gap = true
+    const header = (height) => ({
+      height,
+      hash: '0'.repeat(58) + height,
+      quorumHash: 'd'.repeat(64),
+      appVersion: height < 740732 ? 14 : 15,
+      l1LockedHeight: height + 900000,
+      timestamp: '2026-11-25T19:41:30.571Z',
+    })
+    const tx = { hash: 'a'.repeat(64), index: 0, data: keyUpdate, status: 'SUCCESS' }
+    reset((request) => {
+      const { pathname, searchParams } = new URL(request.url)
+      if (pathname.endsWith('/activation'))
+        return Response.json({
+          network: 'testnet',
+          tip: { height: 1578002 },
+          deployments: [{ name: 'v24', consistent: true, state: 'active', since: 1578000 }],
+        })
+      if (pathname.endsWith('/platform'))
+        return Response.json({ now: { protocol_version: 15, height: 740733 }, epochs: [] })
+      if (pathname.includes('/rawblock/'))
+        return Response.json({ rawblock: blocks[pathname.split('/').pop()] })
+      if (pathname === '/blocks') {
+        const start = Number(searchParams.get('height_min'))
+        const resultSet = [740731, 740732, 740733]
+          .filter((h) => h >= start)
+          .slice(0, Number(searchParams.get('limit')))
+          .map((h) => ({ header: header(h), txs: h === 740733 ? [tx.hash] : [] }))
+        return Response.json({ resultSet })
+      }
+      if (pathname.startsWith('/block/'))
+        return Response.json({ header: header(740733), txs: gap ? [] : [tx] })
+      return new Response(null, { status: 404 })
+    })
+    assert.equal((await get('/x/upgrades/testnet', { method: 'POST' })).status, 405)
+    assert.deepEqual(await load(), {})
+    assert.equal(upstreamCalls.length, 0)
+    await update()
+    const partial = await load()
+    assert.equal(partial.coreError, false)
+    assert.equal(partial.core.hits.coinbase.height, 1578000)
+    assert.equal(partial.core.hits.chainlock.height, 1578001)
+    assert.equal(partial.core.through, 1578001)
+    assert.equal(partial.platform.through, 740732)
+    assert.equal(partial.platformError, true)
+    assert.equal(partial.platform.hits.success, undefined)
+    gap = false
+    await update()
+    const recovered = await load()
+    assert.equal(recovered.platformError, false)
+    assert.equal(recovered.platform.through, 740733)
+    for (const id of ['bound', 'expiry', 'budget', 'possession', 'key0', 'key2', 'identityUpdate'])
+      assert.equal(recovered.platform.hits[id].tx, tx.hash, id)
+    assert.equal(recovered.platform.hits.key1, undefined)
+    assert.deepEqual(await (await get('/x/upgrades/mainnet')).json(), {})
+  })
+
+  it('recovers the mainnet boundary from the locked epoch when Radar history has expired', async () => {
+    const stub = (await mf.getDurableObjectNamespace('UPGRADES')).getByName('mainnet')
+    const update = () => stub.fetch('https://journal/mainnet', { method: 'POST' })
+    const load = async () => (await get('/x/upgrades/mainnet')).json()
+    let number = 91
+    reset((request) => {
+      const { pathname, searchParams } = new URL(request.url)
+      if (pathname.endsWith('/activation'))
+        return Response.json({
+          network: 'mainnet',
+          tip: { height: 2588543 },
+          deployments: [{ name: 'v24', consistent: true, state: 'locked_in' }],
+        })
+      if (pathname.endsWith('/platform'))
+        return Response.json({ now: { protocol_version: 16, height: 2000000 }, epochs: [] })
+      if (pathname === '/epoch/92')
+        return Response.json({ epoch: { number, firstBlockHeight: '500000' } })
+      if (pathname === '/blocks') {
+        const height = Number(searchParams.get('height_min'))
+        const header = {
+          height,
+          appVersion: height === 499999 ? 14 : 15,
+          timestamp: '2026-12-15T08:00:00Z',
+          quorumHash: 'a'.repeat(64),
+          hash: 'b'.repeat(64),
+          l1LockedHeight: 2588600,
+        }
+        return Response.json({ resultSet: [{ header, txs: [] }] })
+      }
+      return new Response(null, { status: 404 })
+    })
+    await update()
+    assert.equal((await load()).platform, undefined)
+    number = 92
+    await update()
+    const recovered = await load()
+    assert.equal(recovered.platformError, false)
+    assert.equal(recovered.platform.epoch, 92)
+    assert.equal(recovered.platform.hits.pvBlock.height, 500000)
+  })
+
+  it('distinguishes shared collateral from split payouts, preserves first use and checks the parent', async () => {
+    const { coreEvents } = await edgeModule('upgrades/observations')
+    const block = (height, masternodeType, shares, prevBlockHash = 'previous') => ({
+      time: 1000,
+      prevBlockHash,
+      hash: 'parent',
+      txs: [
+        { payload: { kind: 'cbTx', height, version: 4 } },
+        {
+          txid: 'registration' + height,
+          payload: {
+            kind: 'proRegTx',
+            version: 3,
+            masternodeType,
+            payouts: [{}, {}],
+            sharedCollateral: { shares },
+          },
+        },
+      ],
+    })
+    const split = coreEvents({ start: 5, through: 4, hits: {} }, block(5, 0, []), 'mainnet')
+    assert.equal(split.hits.split.height, 5)
+    assert.equal(split.hits.shared, undefined)
+    assert.throws(() => coreEvents(split, block(6, 0, [{}, {}]), 'mainnet'), /Unexpected/)
+    const shared = coreEvents(split, block(6, 0, [{}, {}], 'parent'), 'mainnet')
+    const evo = coreEvents(shared, block(7, 1, [{}, {}], 'parent'), 'mainnet')
+    assert.equal(evo.hits.shared.tx, 'registration6')
+    assert.equal(evo.hits.sharedEvo.tx, 'registration7')
+    assert.equal(evo.hits.split.height, 5)
+  })
+
+  it('does not count rejected keys or commit incomplete transitions', async () => {
+    const { platformEvents } = await edgeModule('upgrades/observations')
+    const initial = { start: 10, through: 9, hits: {} }
+    const header = {
+      height: 10,
+      timestamp: '2026-12-12T00:00:00Z',
+      l1LockedHeight: 9,
+      quorumHash: 'a'.repeat(64),
+      appVersion: 15,
+    }
+    const tx = {
+      hash: 'B'.repeat(64),
+      status: 'FAIL',
+      data: Buffer.from([3, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 10, 0]).toString('base64'),
+    }
+    const scan = platformEvents(initial, header, [tx], 8)
+    assert.equal(scan.hits.failedTx.height, 10)
+    assert.equal(scan.hits.key1, undefined)
+    const next = { ...header, height: 11 }
+    tx.status = 'SUCCESS'
+    assert.throws(() => platformEvents(scan, next, [{ ...tx, data: 'AwAB' }], 8), /Truncated/)
+    const added = platformEvents(scan, next, [tx], 8)
+    assert.equal(added.hits.key1.height, 11)
+    assert.equal(added.hits.possession, undefined)
+    assert.equal(scan.hits.success, undefined)
   })
 })

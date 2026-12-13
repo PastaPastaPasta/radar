@@ -75,6 +75,7 @@ const sourcesBatch = http.get('*/x/batch', async ({ request }) => {
 })
 
 export const fixtureHandlers: AnyHandler[] = [
+  http.get('*/x/upgrades/:net', () => HttpResponse.json({})),
   sourcesBatch,
   hyphenBatch,
   ...radarHandlers,

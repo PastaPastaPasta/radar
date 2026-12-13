@@ -37,6 +37,10 @@ msgstr "\"Anunciam o 24\" conta os membros válidos cujo último handshake com o
 msgid "(empty)"
 msgstr "(vazio)"
 
+#. placeholder {0}: Math.max(0, block - core.tip.height)
+msgid "{0, plural, one {# block to go} other {# blocks to go}}"
+msgstr "{0, plural, =0 {Faltam # blocos} one {Falta # bloco} other {Faltam # blocos}}"
+
 #. placeholder {0}: realCountries.length
 msgid "{0, plural, one {# country} other {# countries}}"
 msgstr "{0, plural, one {# país} other {# países}}"
@@ -291,6 +295,10 @@ msgstr "{signalled} de {blocks} nesta janela"
 msgid "{silent, plural, one {# didn't answer} other {# didn't answer}}"
 msgstr "{silent, plural, one {# não respondeu} other {# não responderam}}"
 
+#. placeholder {0}: formatInt(upgrade.required)
+msgid "{votes, plural, one {# vote} other {# votes}} · {0} needed"
+msgstr "{votes, plural, =0 {# votos} one {# voto} other {# votos}} · {0} necessários"
+
 msgid "<0.1%"
 msgstr "<0,1%"
 
@@ -304,6 +312,9 @@ msgstr "<0>Todos os blocos desde o <1/> sinalizaram:</0> os últimos {0}, cerca 
 
 msgid "1 y"
 msgstr "1 a"
+
+msgid "100 blocks after activation"
+msgstr "100 blocos após a ativação"
 
 msgid "24 h"
 msgstr "24 h"
@@ -325,6 +336,9 @@ msgstr "Um computador quântico poderia deduzir uma chave privada a partir da su
 
 msgid "A registration signed with the collateral key"
 msgstr "Um registo assinado com a chave do colateral"
+
+msgid "A rejected transaction alone does not indicate a network failure."
+msgstr "Uma transação rejeitada por si só não indica uma falha da rede."
 
 #. placeholder {0}: String(evo.params.bit)
 msgid "A second deployment, evo_shares (bit {0}), has the same window and thresholds, but Dash Core 24.0.0 doesn't sign its masternode signal, so it can't start until a later release does."
@@ -388,6 +402,9 @@ msgstr "Endereços testados"
 
 msgid "Age"
 msgstr "Idade"
+
+msgid "All"
+msgstr "Tudo"
 
 msgid "All blocks"
 msgstr "Todos os blocos"
@@ -458,6 +475,9 @@ msgstr "No ritmo de hoje nenhuma janela é consolidada: mesmo o limiar mais baix
 msgid "At today's pace window #{0} locks in, about {1}."
 msgstr "No ritmo de hoje a janela #{0} é consolidada, por volta de {1}."
 
+msgid "Awaiting data"
+msgstr "Aguardando dados"
+
 #. placeholder {0}: g.llmq
 #. placeholder {1}: formatInt(size)
 #. placeholder {2}: formatInt(threshold)
@@ -478,6 +498,10 @@ msgstr "Bloco"
 #. placeholder {0}: formatInt(q.height)
 msgid "block {0}"
 msgstr "bloco {0}"
+
+#. placeholder {0}: formatInt(block)
+msgid "Block {0}"
+msgstr "Bloco {0}"
 
 msgid "Block in the window"
 msgstr "Bloco na janela"
@@ -538,8 +562,23 @@ msgstr "Colateral"
 msgid "Collateral keys whose public key has never been on chain"
 msgstr "Chaves de colateral cuja chave pública nunca esteve na cadeia"
 
+msgid "Collateral shares"
+msgstr "Cotas de garantia"
+
 msgid "Compact block filters"
 msgstr "Filtros de blocos compactos"
+
+msgid "Compiled schemas"
+msgstr "Esquemas compilados"
+
+msgid "Confirmed"
+msgstr "Confirmado"
+
+msgid "Contested resource vote"
+msgstr "Voto sobre recurso em disputa"
+
+msgid "Contract-bound key"
+msgstr "Chave vinculada a contrato"
 
 msgid "Core 24"
 msgstr "Core 24"
@@ -608,11 +647,20 @@ msgstr "Blocos Core, masternodes e registos da Platform num só lugar. Cada valo
 msgid "Core height"
 msgstr "Altura do Core"
 
+msgid "Core height advances on Platform"
+msgstr "Altura do Core avança na Platform"
+
 msgid "Core payments"
 msgstr "Pagamentos do Core"
 
 msgid "Core tip"
 msgstr "Ponta do Core"
+
+msgid "Core v24 activation"
+msgstr "Ativação do Core v24"
+
+msgid "Core v24 locked in"
+msgstr "Core v24 confirmado"
 
 #. placeholder {0}: formatInt(crawl.tip_height)
 msgid "counted at block {0}"
@@ -633,8 +681,14 @@ msgstr "Dash Core"
 msgid "Dash Platform"
 msgstr "Dash Platform"
 
+msgid "Data may be out of date."
+msgstr "Os dados podem estar desatualizados."
+
 msgid "Dates of windows to come are estimates."
 msgstr "As datas das janelas futuras são estimativas."
+
+msgid "Decision proposal"
+msgstr "Proposta de decisão"
 
 msgid "Describing"
 msgstr "A descrever"
@@ -644,6 +698,12 @@ msgstr "Não responderam"
 
 msgid "Difficulty"
 msgstr "Dificuldade"
+
+msgid "DKG readiness"
+msgstr "Prontidão DKG"
+
+msgid "Document history erased"
+msgstr "Histórico do documento apagado"
 
 msgid "Drag the slider or press the arrow keys to read a point."
 msgstr "Arraste o controlo deslizante ou prima as teclas de seta para ler um ponto."
@@ -684,10 +744,18 @@ msgstr "Masternodes ativados"
 msgid "ends about {0}"
 msgstr "termina por volta de {0}"
 
+#. placeholder {0}: formatInt(epoch)
+#. placeholder {0}: formatInt(platform.now.epoch)
+msgid "Epoch {0}"
+msgstr "Época {0}"
+
 #. placeholder {0}: formatInt(data.epoch.number)
 #. placeholder {1}: formatInt(Math.max(0, data.height - data.epoch.firstBlockHeight))
 msgid "Epoch {0} · {1} blocks in"
 msgstr "Época {0} · {1} blocos decorridos"
+
+msgid "Epoch progress"
+msgstr "Progresso da época"
 
 msgid "estimate"
 msgstr "estimativa"
@@ -717,6 +785,9 @@ msgstr "Evonodes"
 msgid "evonodes only"
 msgstr "apenas evonodes"
 
+msgid "Extended addresses"
+msgstr "Endereços estendidos"
+
 msgid "Failed"
 msgstr "Falhou"
 
@@ -724,8 +795,50 @@ msgstr "Falhou"
 msgid "fails after {0} missed checks in a row"
 msgstr "falha após {0} verificações perdidas seguidas"
 
+msgid "First {name} key"
+msgstr "Primeira chave {name}"
+
+msgid "First block after activation"
+msgstr "Primeiro bloco após a ativação"
+
+msgid "First ChainLock covering v24"
+msgstr "Primeiro ChainLock cobrindo v24"
+
+msgid "First failed transition"
+msgstr "Primeira transição com falha"
+
+msgid "First full epoch completed"
+msgstr "Primeira época completa concluída"
+
+msgid "First full withdrawal window"
+msgstr "Primeira janela de saque completa"
+
+msgid "First masternode registration"
+msgstr "Primeiro registro de masternode"
+
+msgid "First PV15 header"
+msgstr "Primeiro cabeçalho PV15"
+
 msgid "First seen"
 msgstr "Visto pela primeira vez"
+
+msgid "First shared EvoNode"
+msgstr "Primeiro EvoNode compartilhado"
+
+msgid "First shared masternode"
+msgstr "Primeiro masternode compartilhado"
+
+msgid "First successful transition"
+msgstr "Primeira transição bem-sucedida"
+
+msgid "First superblock height"
+msgstr "Primeira altura de superbloco"
+
+msgid "First uses are counted from each activation. For batches, only the first action is checked."
+msgstr "O primeiro uso conta a partir de cada ativação. Em lotes, só a primeira ação é verificada."
+
+msgid "First v4 coinbase"
+msgstr "Primeira coinbase v4"
 
 msgid "First window that can count opens"
 msgstr "Abre a primeira janela que pode contar"
@@ -775,6 +888,9 @@ msgstr "O índice do Hyphen ainda está a ser verificado."
 msgid "I2P"
 msgstr "I2P"
 
+msgid "Identity created"
+msgstr "Identidade criada"
+
 #. placeholder {0}: at(outlook.endHeight)
 msgid "If every pool keeps signalling as it does now ({share} of blocks), this window ends with about {ends} of the {needs} it needs and locks Core 24 in, about {0}."
 msgstr "Se cada pool continuar sinalizando como agora ({share} dos blocos), esta janela termina com cerca de {ends} dos {needs} necessários e consolida o Core 24, por volta de {0}."
@@ -799,6 +915,15 @@ msgstr "IPv6"
 #. placeholder {0}: String(doc.tip.height)
 msgid "It's from block {0}; our dashd or the crawler host may be down."
 msgstr "É do bloco {0}; o nosso dashd ou o anfitrião do rastreador pode estar em baixo."
+
+msgid "Key with a spending limit"
+msgstr "Chave com limite de gastos"
+
+msgid "Key with an expiry"
+msgstr "Chave com validade"
+
+msgid "Keys"
+msgstr "Chaves"
 
 msgid "last crawl"
 msgstr "último rastreio"
@@ -904,8 +1029,14 @@ msgstr "Membros do quórum que assinaria agora e que anunciam o Dash Core 24"
 msgid "Mempool"
 msgstr "Mempool"
 
+msgid "Milestones"
+msgstr "Marcos"
+
 msgid "Mined by"
 msgstr "Minerado por"
+
+msgid "Miner signalling"
+msgstr "Sinalização dos mineradores"
 
 msgid "Miners are signalling for Core 24"
 msgstr "Os mineradores sinalizam o Core 24"
@@ -935,6 +1066,12 @@ msgstr "Os mineiros ainda não podem votar. A partir da primeira janela que cont
 
 msgid "Miners' signalling"
 msgstr "Sinalização dos mineiros"
+
+msgid "Multi-action batch"
+msgstr "Lote com várias ações"
+
+msgid "Multiple owner payouts"
+msgstr "Vários pagamentos ao proprietário"
 
 msgid "Needed"
 msgstr "Necessário"
@@ -970,6 +1107,9 @@ msgstr "Tamanho da rede ao longo do tempo"
 
 msgid "Network size. Use the left and right arrow keys to step through the points."
 msgstr "Tamanho da rede. Use as setas esquerda e direita para percorrer os pontos."
+
+msgid "New key with proof of possession"
+msgstr "Nova chave com prova de posse"
 
 #. placeholder {0}: String((next?.attempt ?? 0) + 1)
 msgid "Next window ends (attempt {0})"
@@ -1007,6 +1147,9 @@ msgstr "Ainda sem dados de localização."
 
 msgid "no longer possible"
 msgstr "já não é possível"
+
+msgid "No milestones yet."
+msgstr "Ainda não há marcos."
 
 msgid "No Platform ban"
 msgstr "Sem banimento na Platform"
@@ -1139,6 +1282,9 @@ msgstr "Ao longo do tempo"
 msgid "partly"
 msgstr "em parte"
 
+msgid "Pending"
+msgstr "Pendente"
+
 msgid "Pending transactions"
 msgstr "Transações pendentes"
 
@@ -1166,6 +1312,9 @@ msgstr "O Platform Explorer não responde"
 msgid "Platform height"
 msgstr "Altura da Platform"
 
+msgid "Platform PV15 activation"
+msgstr "Ativação da Platform PV15"
+
 msgid "Platform rewards"
 msgstr "Recompensas da Platform"
 
@@ -1190,17 +1339,35 @@ msgstr "Banido pelo PoSe"
 msgid "PoSe-banned included"
 msgstr "incluindo os banidos pelo PoSe"
 
+msgid "Possible CoinJoin conversion"
+msgstr "Possível conversão CoinJoin"
+
+msgid "Private document"
+msgstr "Documento privado"
+
 msgid "Protocol"
 msgstr "Protocolo"
 
 msgid "Protocol version"
 msgstr "Versão do protocolo"
 
+msgid "PV15 advances into v24"
+msgstr "PV15 avança para v24"
+
+msgid "PV15 locked in"
+msgstr "PV15 confirmado"
+
+msgid "PV15 vote threshold"
+msgstr "Limite de votos para PV15"
+
 msgid "Quantum-safe collateral"
 msgstr "Colateral resistente à quântica"
 
 msgid "Quorum"
 msgstr "Quórum"
+
+msgid "Quorum commitment"
+msgstr "Compromisso de quórum"
 
 msgid "Quorums that would sign the Core 24 signal"
 msgstr "Quóruns que assinariam o sinal do Core 24"
@@ -1283,6 +1450,12 @@ msgstr "ID do pedido"
 msgid "same as a day ago"
 msgstr "o mesmo que há um dia"
 
+msgid "Scan delayed"
+msgstr "Varredura atrasada"
+
+msgid "Scanned through"
+msgstr "Verificado até"
+
 msgid "Search Radar"
 msgstr "Pesquisar no Radar"
 
@@ -1297,6 +1470,9 @@ msgstr "Visto"
 
 msgid "Seen since you opened this page"
 msgstr "Visto desde que abriu esta página"
+
+msgid "Separate activation"
+msgstr "Ativação separada"
 
 msgid "Series"
 msgstr "Série"
@@ -1321,6 +1497,18 @@ msgstr "Parte dos blocos de cada janela, com o limiar assinalado. As janelas fut
 
 msgid "Share of this window's blocks by pool"
 msgstr "Participação dos blocos desta janela por pool"
+
+msgid "Share payout updated"
+msgstr "Pagamento de cota atualizado"
+
+msgid "Shared masternode dissolved"
+msgstr "Masternode partilhado dissolvido"
+
+msgid "Shared registrar updated"
+msgstr "Registro compartilhado atualizado"
+
+msgid "Shielded token action"
+msgstr "Operação de token protegida"
 
 #. placeholder {0}: formatInt(count)
 msgid "Show all {0}"
@@ -1356,6 +1544,9 @@ msgstr "Parte de sinalização e limiar para {0} janelas"
 msgid "since block {0}"
 msgstr "desde o bloco {0}"
 
+msgid "Six blocks after activation"
+msgstr "Seis blocos após a ativação"
+
 msgid "Size"
 msgstr "Tamanho"
 
@@ -1368,6 +1559,9 @@ msgstr "Notas dos testes de velocidade, {0}"
 
 msgid "Spending shows the public key"
 msgstr "Gastar mostra a chave pública"
+
+msgid "Stable transaction ID"
+msgstr "ID de transação estável"
 
 #. placeholder {0}: when(p.start_time)
 msgid "start time {0}"
@@ -1532,6 +1726,9 @@ msgstr "Limiar"
 msgid "Threshold {0}; at this pace the window ends with {1}."
 msgstr "Limiar {0}; a este ritmo a janela termina com {1}."
 
+msgid "Threshold missed"
+msgstr "Limite não atingido"
+
 msgid "Threshold reached"
 msgstr "Limiar atingido"
 
@@ -1552,6 +1749,12 @@ msgstr "O ritmo de hoje é o dos últimos {0} blocos: {1} sinalizaram ({2})."
 #. placeholder {2}: formatPercent(rate, 1)
 msgid "Today's pace is this window's so far: {0} of {1} blocks signalled ({2})."
 msgstr "O ritmo de hoje é o desta janela até agora: {0} de {1} blocos sinalizaram ({2})."
+
+msgid "Token action"
+msgstr "Operação de token"
+
+msgid "Token fee from the shielded pool"
+msgstr "Taxa de token do pool protegido"
 
 msgid "Top three identified:"
 msgstr "Os três maiores identificados:"
@@ -1580,6 +1783,9 @@ msgstr "Tx"
 msgid "Type"
 msgstr "Tipo"
 
+msgid "Unavailable"
+msgstr "Indisponível"
+
 msgid "Unknown"
 msgstr "Desconhecido"
 
@@ -1589,8 +1795,17 @@ msgstr "versão desconhecida"
 msgid "Untagged"
 msgstr "Sem tag"
 
+msgid "Up next"
+msgstr "A seguir"
+
 msgid "Updated"
 msgstr "Atualizado"
+
+msgid "Upgrade tracker"
+msgstr "Acompanhamento de atualizações"
+
+msgid "Upgrade vote"
+msgstr "Voto de atualização"
 
 msgid "User agent"
 msgstr "User agent"
@@ -1600,6 +1815,9 @@ msgstr "Válido"
 
 msgid "Valid members"
 msgstr "Membros válidos"
+
+msgid "Validator quorum changes"
+msgstr "Mudança de quórum dos validadores"
 
 msgid "Value"
 msgstr "Valor"
@@ -1618,6 +1836,15 @@ msgstr "Ver tudo"
 
 msgid "View all transitions"
 msgstr "Ver todas as transições"
+
+msgid "Voting"
+msgstr "Votação"
+
+msgid "Waiting"
+msgstr "Aguardando"
+
+msgid "Watching"
+msgstr "Monitorando"
 
 #. placeholder {0}: g.error
 msgid "We couldn't read the signing quorum from our dashd: {0}"
@@ -1668,8 +1895,14 @@ msgstr "Quem minerou os {0} blocos desta janela e quantos sinalizaram. Aproximad
 msgid "Window"
 msgstr "Janela"
 
+msgid "Withdrawal"
+msgstr "Saque"
+
 msgid "would sign now"
 msgstr "assinaria agora"
 
 msgid "yes"
 msgstr "sim"
+
+msgid "Yes/no vote"
+msgstr "Voto sim/não"

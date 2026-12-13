@@ -34,3 +34,11 @@ export type V24Search = RouteSearch
 
 export const v24Prefetch: Prefetch<NoParams, V24Search> = (net) =>
   isDevnet(net) ? [] : [prefetchItem('http', radarQueries.activation(net), { wait: true })]
+
+export const upgradesPrefetch: Prefetch<NoParams, RouteSearch> = (net) =>
+  isDevnet(net)
+    ? []
+    : [
+        prefetchItem('http', radarQueries.activation(net), { wait: true }),
+        prefetchItem('http', radarQueries.platform(net)),
+      ]

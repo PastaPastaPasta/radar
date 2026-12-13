@@ -282,8 +282,8 @@ export function Hero() {
             </PageLink>
             <SearchButton />
             {v24 ? (
-              <Link to="/v24" className="rx-go" data-v24-link>
-                {t`Core 24 activation`}
+              <Link to="/upgrades" className="rx-go" data-v24-link>
+                {t`Upgrade tracker`}
               </Link>
             ) : null}
           </div>
