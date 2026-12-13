@@ -37,6 +37,10 @@ msgstr "\"Anunciam o 24\" conta os membros válidos cujo último handshake com o
 msgid "(empty)"
 msgstr "(vazio)"
 
+#. placeholder {0}: Math.max(0, block - core.tip.height)
+msgid "{0, plural, one {# block to go} other {# blocks to go}}"
+msgstr "{0, plural, =0 {Faltam # blocos} one {Falta # bloco} other {Faltam # blocos}}"
+
 #. placeholder {0}: realCountries.length
 msgid "{0, plural, one {# country} other {# countries}}"
 msgstr "{0, plural, one {# país} other {# países}}"
@@ -94,10 +98,6 @@ msgstr "{0} responderam ao último rastreio"
 #. placeholder {1}: formatInt(places.length)
 msgid "{0} answering masternodes in {1} places"
 msgstr "{0} masternodes que respondem em {1} locais"
-
-#. placeholder {0}: formatInt(Math.max(0, block - core.tip.height))
-msgid "{0} blocks to go"
-msgstr "Faltam {0} blocos"
 
 #. placeholder {0}: formatInt(n)
 msgid "{0} exposed"
@@ -249,11 +249,6 @@ msgstr "{0} seguros"
 msgid "{0} tested · median {1} headers/s · ping {2} ms"
 msgstr "{0} testados · mediana {1} cabeçalhos/s · ping {2} ms"
 
-#. placeholder {0}: formatInt(votes)
-#. placeholder {1}: formatInt(upgrade.required)
-msgid "{0} votes · {1} needed"
-msgstr "{0} votos · {1} necessários"
-
 #. placeholder {0}: block(b)
 #. placeholder {1}: b.estimated ? t`about` + ' ' : ''
 #. placeholder {2}: when(blockMs(b))
@@ -299,6 +294,10 @@ msgstr "{signalled} de {blocks} nesta janela"
 
 msgid "{silent, plural, one {# didn't answer} other {# didn't answer}}"
 msgstr "{silent, plural, one {# não respondeu} other {# não responderam}}"
+
+#. placeholder {0}: formatInt(upgrade.required)
+msgid "{votes, plural, one {# vote} other {# votes}} · {0} needed"
+msgstr "{votes, plural, =0 {# votos} one {# voto} other {# votos}} · {0} necessários"
 
 msgid "<0.1%"
 msgstr "<0,1%"

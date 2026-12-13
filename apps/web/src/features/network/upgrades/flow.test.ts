@@ -54,6 +54,28 @@ describe('dual upgrade flow', () => {
     expect(events[index('core1')]).toMatchObject({ height: 1578001, done: true })
     expect(events[index('coinbase')]?.done).toBe(false)
   })
+  it('keeps recorded boundaries when Radar lags and ignores hits for different heights', () => {
+    const now = { ...platform.now, protocol_version: 15, height: 740732, first_height: 740732 }
+    const time = now.start + 5000
+    const events = flow(
+      { ...active, tip: { ...active.tip, height: 1578000 } },
+      { ...platform, now },
+      {
+        core: { start: 1578000, through: 1578001, hits: { core1: { height: 1578001, time } } },
+        platform: {
+          start: 740732,
+          through: 740739,
+          hits: {
+            platform1: { height: 740733, time },
+            platform6: { height: 740739, time },
+          },
+        },
+      },
+    )
+    for (const id of ['core1', 'platform1'])
+      expect(events.find((e) => e.id === id)).toMatchObject({ done: true, time })
+    expect(events.find((e) => e.id === 'platform6')).toMatchObject({ done: false, height: 740738 })
+  })
   it('uses a retained boundary after PV15 ages out of the rolling epoch history', () => {
     const doc = {
       ...platform,

@@ -37,6 +37,10 @@ msgstr "\"Announce 24\", tarayıcımızla geçen hafta yaptığı son el sıkı�
 msgid "(empty)"
 msgstr "(boş)"
 
+#. placeholder {0}: Math.max(0, block - core.tip.height)
+msgid "{0, plural, one {# block to go} other {# blocks to go}}"
+msgstr "{0, plural, one {# blok kaldı} other {# blok kaldı}}"
+
 #. placeholder {0}: realCountries.length
 msgid "{0, plural, one {# country} other {# countries}}"
 msgstr "{0, plural, one {# ülke} other {# ülke}}"
@@ -94,10 +98,6 @@ msgstr "{0} son taramaya yanıt verdi"
 #. placeholder {1}: formatInt(places.length)
 msgid "{0} answering masternodes in {1} places"
 msgstr "{1} yerde yanıt veren {0} masternode"
-
-#. placeholder {0}: formatInt(Math.max(0, block - core.tip.height))
-msgid "{0} blocks to go"
-msgstr "{0} blok kaldı"
 
 #. placeholder {0}: formatInt(n)
 msgid "{0} exposed"
@@ -249,11 +249,6 @@ msgstr "{0} güvenli"
 msgid "{0} tested · median {1} headers/s · ping {2} ms"
 msgstr "{0} test edildi · medyan {1} başlık/sn · ping {2} ms"
 
-#. placeholder {0}: formatInt(votes)
-#. placeholder {1}: formatInt(upgrade.required)
-msgid "{0} votes · {1} needed"
-msgstr "{0} oy · {1} gerekli"
-
 #. placeholder {0}: block(b)
 #. placeholder {1}: b.estimated ? t`about` + ' ' : ''
 #. placeholder {2}: when(blockMs(b))
@@ -299,6 +294,10 @@ msgstr "bu pencerede {blocks} bloğun {signalled} tanesi"
 
 msgid "{silent, plural, one {# didn't answer} other {# didn't answer}}"
 msgstr "{silent, plural, one {# yanıt vermedi} other {# yanıt vermedi}}"
+
+#. placeholder {0}: formatInt(upgrade.required)
+msgid "{votes, plural, one {# vote} other {# votes}} · {0} needed"
+msgstr "{votes, plural, one {# oy} other {# oy}} · {0} gerekli"
 
 msgid "<0.1%"
 msgstr "<%0,1"

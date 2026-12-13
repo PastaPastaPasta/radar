@@ -1711,6 +1711,47 @@ describe('upgrade journal', () => {
     assert.deepEqual(await (await get('/x/upgrades/mainnet')).json(), {})
   })
 
+  it('recovers the mainnet boundary from the locked epoch when Radar history has expired', async () => {
+    const stub = (await mf.getDurableObjectNamespace('UPGRADES')).getByName('mainnet')
+    const update = () => stub.fetch('https://journal/mainnet', { method: 'POST' })
+    const load = async () => (await get('/x/upgrades/mainnet')).json()
+    let number = 91
+    reset((request) => {
+      const { pathname, searchParams } = new URL(request.url)
+      if (pathname.endsWith('/activation'))
+        return Response.json({
+          network: 'mainnet',
+          tip: { height: 2588543 },
+          deployments: [{ name: 'v24', consistent: true, state: 'locked_in' }],
+        })
+      if (pathname.endsWith('/platform'))
+        return Response.json({ now: { protocol_version: 16, height: 2000000 }, epochs: [] })
+      if (pathname === '/epoch/92')
+        return Response.json({ epoch: { number, firstBlockHeight: '500000' } })
+      if (pathname === '/blocks') {
+        const height = Number(searchParams.get('height_min'))
+        const header = {
+          height,
+          appVersion: height === 499999 ? 14 : 15,
+          timestamp: '2026-12-15T08:00:00Z',
+          quorumHash: 'a'.repeat(64),
+          hash: 'b'.repeat(64),
+          l1LockedHeight: 2588600,
+        }
+        return Response.json({ resultSet: [{ header, txs: [] }] })
+      }
+      return new Response(null, { status: 404 })
+    })
+    await update()
+    assert.equal((await load()).platform, undefined)
+    number = 92
+    await update()
+    const recovered = await load()
+    assert.equal(recovered.platformError, false)
+    assert.equal(recovered.platform.epoch, 92)
+    assert.equal(recovered.platform.hits.pvBlock.height, 500000)
+  })
+
   it('distinguishes shared collateral from split payouts, preserves first use and checks the parent', async () => {
     const { coreEvents } = await edgeModule('upgrades/observations')
     const block = (height, masternodeType, shares, prevBlockHash = 'previous') => ({

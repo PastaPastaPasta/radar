@@ -134,12 +134,15 @@ export function flow(core?: RadarActivation, platform?: RadarPlatform, journal?:
     const h = chain === 'core' ? activation?.height : start
     const height = h == null ? undefined : h + offset
     const tip = chain === 'core' ? core?.tip.height : platform?.now.height
-    const done = !!(height && tip && tip >= height && (chain === 'core' ? active : pvActive))
+    const id = chain + offset
+    const hit = journal?.[chain]?.hits[id]
+    const recorded = hit && hit.height === height ? hit : undefined
+    const done =
+      !!recorded || !!(height && tip && tip >= height && (chain === 'core' ? active : pvActive))
     const when = chain === 'core' ? blockMs(activation) : pvTime
     const pace = chain === 'core' ? core?.block_seconds : platform?.schedule.block_secs
     const estimate = when && pace ? when + offset * pace * 1000 : undefined
-    const id = chain + offset
-    const time = done ? journal?.[chain]?.hits[id]?.time : estimate
+    const time = done ? recorded?.time : estimate
     add(chain, id, label, done, { height, time, order: time ?? estimate })
   }
   const firstAfter = t`First block after activation`

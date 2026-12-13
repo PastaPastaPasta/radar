@@ -37,6 +37,10 @@ msgstr "«Объявляют 24» — это действительные уча
 msgid "(empty)"
 msgstr "(пусто)"
 
+#. placeholder {0}: Math.max(0, block - core.tip.height)
+msgid "{0, plural, one {# block to go} other {# blocks to go}}"
+msgstr "{0, plural, one {Остался # блок} few {Осталось # блока} many {Осталось # блоков} other {Осталось # блока}}"
+
 #. placeholder {0}: realCountries.length
 msgid "{0, plural, one {# country} other {# countries}}"
 msgstr "{0, plural, one {# страна} few {# страны} many {# стран} other {# страны}}"
@@ -94,10 +98,6 @@ msgstr "{0} ответили при последнем обходе"
 #. placeholder {1}: formatInt(places.length)
 msgid "{0} answering masternodes in {1} places"
 msgstr "{0} отвечающих мастернод в {1} местах"
-
-#. placeholder {0}: formatInt(Math.max(0, block - core.tip.height))
-msgid "{0} blocks to go"
-msgstr "Осталось блоков: {0}"
 
 #. placeholder {0}: formatInt(n)
 msgid "{0} exposed"
@@ -249,11 +249,6 @@ msgstr "{0} в безопасности"
 msgid "{0} tested · median {1} headers/s · ping {2} ms"
 msgstr "проверено {0} · медиана {1} заголовков/с · пинг {2} мс"
 
-#. placeholder {0}: formatInt(votes)
-#. placeholder {1}: formatInt(upgrade.required)
-msgid "{0} votes · {1} needed"
-msgstr "{0} голосов · нужно {1}"
-
 #. placeholder {0}: block(b)
 #. placeholder {1}: b.estimated ? t`about` + ' ' : ''
 #. placeholder {2}: when(blockMs(b))
@@ -299,6 +294,10 @@ msgstr "{signalled} из {blocks} в этом окне"
 
 msgid "{silent, plural, one {# didn't answer} other {# didn't answer}}"
 msgstr "{silent, plural, one {# не ответил} few {# не ответили} many {# не ответили} other {# не ответили}}"
+
+#. placeholder {0}: formatInt(upgrade.required)
+msgid "{votes, plural, one {# vote} other {# votes}} · {0} needed"
+msgstr "{votes, plural, one {# голос} few {# голоса} many {# голосов} other {# голоса}} · нужно {0}"
 
 msgid "<0.1%"
 msgstr "<0.1%"

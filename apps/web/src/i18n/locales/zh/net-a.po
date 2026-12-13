@@ -37,6 +37,10 @@ msgstr "\"Announce 24\" 统计的是过去一周内与我们的爬虫最近一�
 msgid "(empty)"
 msgstr "（空）"
 
+#. placeholder {0}: Math.max(0, block - core.tip.height)
+msgid "{0, plural, one {# block to go} other {# blocks to go}}"
+msgstr "{0, plural, other {还剩 # 个区块}}"
+
 #. placeholder {0}: realCountries.length
 msgid "{0, plural, one {# country} other {# countries}}"
 msgstr "{0, plural, other {# 个国家}}"
@@ -94,10 +98,6 @@ msgstr "{0} 在上次抓取中响应"
 #. placeholder {1}: formatInt(places.length)
 msgid "{0} answering masternodes in {1} places"
 msgstr "{1} 个地点的 {0} 个响应中的主节点"
-
-#. placeholder {0}: formatInt(Math.max(0, block - core.tip.height))
-msgid "{0} blocks to go"
-msgstr "还剩 {0} 个区块"
 
 #. placeholder {0}: formatInt(n)
 msgid "{0} exposed"
@@ -249,11 +249,6 @@ msgstr "{0} 安全"
 msgid "{0} tested · median {1} headers/s · ping {2} ms"
 msgstr "已测 {0} 个 · 中位数 {1} 区块头/秒 · ping {2} ms"
 
-#. placeholder {0}: formatInt(votes)
-#. placeholder {1}: formatInt(upgrade.required)
-msgid "{0} votes · {1} needed"
-msgstr "{0} 票 · 需要 {1} 票"
-
 #. placeholder {0}: block(b)
 #. placeholder {1}: b.estimated ? t`about` + ' ' : ''
 #. placeholder {2}: when(blockMs(b))
@@ -299,6 +294,10 @@ msgstr "本窗口 {blocks} 个中的 {signalled} 个"
 
 msgid "{silent, plural, one {# didn't answer} other {# didn't answer}}"
 msgstr "{silent, plural, other {# 个未响应}}"
+
+#. placeholder {0}: formatInt(upgrade.required)
+msgid "{votes, plural, one {# vote} other {# votes}} · {0} needed"
+msgstr "{votes, plural, other {# 票}} · 需要 {0} 票"
 
 msgid "<0.1%"
 msgstr "<0.1%"

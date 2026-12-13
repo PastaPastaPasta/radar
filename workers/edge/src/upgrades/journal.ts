@@ -106,15 +106,27 @@ async function platformStep(net: Net, j: Journal, env: BatchEnv) {
     const first = epochs.find(
       (e, i) => e.protocol_version === 15 && epochs[i - 1]?.protocol_version === 14,
     )
-    const start = first?.first_height ?? (net === 'testnet' ? 740732 : undefined)
-    if (!start || !validHeight(start)) throw Error('No PV15 epoch boundary')
+    const epoch = first?.epoch ?? (net === 'testnet' ? 20634 : 92)
+    let start = first?.first_height
+    if (!first) {
+      if (net === 'testnet') start = 740732
+      else {
+        const archive = await read<{ epoch: { number: number; firstBlockHeight: string } }>(
+          base + '/epoch/' + epoch,
+        )
+        if (archive.epoch.number !== epoch) throw Error('Wrong PV15 epoch')
+        start = Number(archive.epoch.firstBlockHeight)
+      }
+    }
+    if (!start || !validHeight(start) || start > doc.now.height)
+      throw Error('No PV15 epoch boundary')
     const prev = (await blocks(start - 1, 1))[0]?.header
     if (prev?.height !== start - 1 || prev.appVersion !== 14 || !validHeight(prev.l1LockedHeight))
       throw Error('No PV14 predecessor')
     scan = {
       start,
       through: start - 1,
-      epoch: first?.epoch ?? 20634,
+      epoch,
       locked: prev.l1LockedHeight,
       quorum: prev.quorumHash,
       hits: {},

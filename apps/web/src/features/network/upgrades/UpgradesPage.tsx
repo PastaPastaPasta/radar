@@ -1,3 +1,4 @@
+import { plural } from '@lingui/core/macro'
 import { useLingui } from '@lingui/react/macro'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
@@ -201,7 +202,10 @@ function Dashboard({ core, platform, journal, now, stale }: Inputs) {
       coreState = labels.locked
       if (block && block > d.since) {
         progress = (core.tip.height - d.since) / (block - d.since)
-        coreDetail = t`${formatInt(Math.max(0, block - core.tip.height))} blocks to go`
+        coreDetail = plural(Math.max(0, block - core.tip.height), {
+          one: '# block to go',
+          other: '# blocks to go',
+        })
       }
     } else {
       coreState = d.state === 'started' ? t`Signalling` : t`Not started`
@@ -251,7 +255,7 @@ function Dashboard({ core, platform, journal, now, stale }: Inputs) {
           ? '#' + formatInt(firstHeight)
           : 'PV' + platform?.now.protocol_version
         : upgrade
-          ? t`${formatInt(votes)} votes · ${formatInt(upgrade.required)} needed`
+          ? t`${plural(votes, { one: '# vote', other: '# votes' })} · ${formatInt(upgrade.required)} needed`
           : '—',
     },
   ] as const

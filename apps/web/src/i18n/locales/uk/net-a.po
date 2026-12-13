@@ -37,6 +37,10 @@ msgstr "\"Announce 24\" враховує дійсних учасників, чи
 msgid "(empty)"
 msgstr "(порожньо)"
 
+#. placeholder {0}: Math.max(0, block - core.tip.height)
+msgid "{0, plural, one {# block to go} other {# blocks to go}}"
+msgstr "{0, plural, one {Залишився # блок} few {Залишилося # блоки} many {Залишилося # блоків} other {Залишилося # блока}}"
+
 #. placeholder {0}: realCountries.length
 msgid "{0, plural, one {# country} other {# countries}}"
 msgstr "{0, plural, one {# країна} few {# країни} many {# країн} other {# країни}}"
@@ -94,10 +98,6 @@ msgstr "{0} відповіли в останньому обході"
 #. placeholder {1}: formatInt(places.length)
 msgid "{0} answering masternodes in {1} places"
 msgstr "{0} мастернод, що відповідають, у {1} місцях"
-
-#. placeholder {0}: formatInt(Math.max(0, block - core.tip.height))
-msgid "{0} blocks to go"
-msgstr "Залишилося блоків: {0}"
 
 #. placeholder {0}: formatInt(n)
 msgid "{0} exposed"
@@ -249,11 +249,6 @@ msgstr "{0} у безпеці"
 msgid "{0} tested · median {1} headers/s · ping {2} ms"
 msgstr "перевірено {0} · медіана {1} заголовків/с · пінг {2} мс"
 
-#. placeholder {0}: formatInt(votes)
-#. placeholder {1}: formatInt(upgrade.required)
-msgid "{0} votes · {1} needed"
-msgstr "{0} голосів · потрібно {1}"
-
 #. placeholder {0}: block(b)
 #. placeholder {1}: b.estimated ? t`about` + ' ' : ''
 #. placeholder {2}: when(blockMs(b))
@@ -299,6 +294,10 @@ msgstr "{signalled} з {blocks} у цьому вікні"
 
 msgid "{silent, plural, one {# didn't answer} other {# didn't answer}}"
 msgstr "{silent, plural, one {# не відповів} few {# не відповіли} many {# не відповіли} other {# не відповіли}}"
+
+#. placeholder {0}: formatInt(upgrade.required)
+msgid "{votes, plural, one {# vote} other {# votes}} · {0} needed"
+msgstr "{votes, plural, one {# голос} few {# голоси} many {# голосів} other {# голосу}} · потрібно {0}"
 
 msgid "<0.1%"
 msgstr "<0.1%"

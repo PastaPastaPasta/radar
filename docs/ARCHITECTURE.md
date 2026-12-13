@@ -506,8 +506,10 @@ A gap stops that chain at the last complete block. Scan heights show how much hi
 This is indexed evidence. It cannot prove mempool rejections, local validation behavior, or why a round was skipped.
 
 Core starts at the locked v24 heights of 2,588,544 on mainnet and 1,578,000 on testnet. Platform starts at the
-PV14 to PV15 epoch boundary with a predecessor check. Testnet epoch 20,634 at block 740,732 has already left
-Radar’s rolling history. The edge test fixture contains Hyphen testnet blocks 1,578,000–1,578,002 and the encoded
+PV14 to PV15 epoch boundary with a predecessor check. If Radar’s rolling history no longer covers the transition,
+the scanner reads the first block height of mainnet’s locked epoch 92 from Platform Explorer. Testnet epoch
+20,634 already has a known start at block 740,732. The edge test fixture contains Hyphen testnet blocks
+1,578,000–1,578,002 and the encoded
 identity update from Platform testnet block 793,420 (transaction 659A2BFE…88C31C6C).
 
 ## 3. The SDK worker (`data/sdk`)
