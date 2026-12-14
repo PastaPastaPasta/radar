@@ -30,6 +30,12 @@ const ACCEPT = { accept: 'application/json' }
 const NDJSON = 'application/x-ndjson'
 /** Radar's whole masternode list (about 2 MB): sent alone, so the browser keeps revalidating it by its ETag. */
 const LARGE_RADAR_READ = /^(?:mainnet|testnet)\/masternodes(?:\?|$)/
+/**
+ * Platform Explorer reads the edge caches (epochs, aggregate rankings, history charts): even a lone read goes
+ * through `/x/batch` so tab switches and single epoch lookups hit Cloudflare's edge cache instead of PE's origin.
+ */
+const EDGE_CACHED_PE =
+  /^pe\/(?:mainnet|testnet)\/(?:epoch(?:\/\d+)?$|validators(?:\?|$)|identities\/active(?:\?|$)|dataContracts\/active(?:\?|$)|tokens\/rating(?:\?|$)|transactions\/(?:history|statistic|shield\/history|unshield\/history)(?:\?|$)|identities\/history(?:\?|$)|blocks\/avgBlockTime\/history(?:\?|$)|identities\?(?:.*&)?order_by=(?:balance|tx_count)(?:&|$)|dataContracts\?(?:.*&)?order_by=documents_count(?:&|$))/
 
 export interface BatchResult {
   status: number
@@ -210,7 +216,7 @@ async function flush(base: string, queue: Queue): Promise<void> {
     return !i.signal.aborted
   })
   if (items.length === 0) return
-  if (items.length === 1) return void alone(items[0]!)
+  if (items.length === 1 && !EDGE_CACHED_PE.test(items[0]!.path)) return void alone(items[0]!)
   // `p` names the probes, which the fixture layer tells apart from a page's reads; the edge reads only `r`.
   const query = [
     ...items.map((i) => `r=${encodeURIComponent(i.path)}`),

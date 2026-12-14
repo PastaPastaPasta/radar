@@ -2,7 +2,7 @@ import { useLingui } from '@lingui/react/macro'
 import { useQueries, useQuery } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import type { ColumnDef } from '@tanstack/react-table'
-import { useMemo, useState, type FormEvent } from 'react'
+import { useMemo, useState, type CSSProperties, type FormEvent } from 'react'
 import { useDecentralizedOnly } from '@/data/health'
 import { peQueries } from '@/data/pe/queries'
 import type { PeEpochDetail } from '@/data/pe/schemas'
@@ -57,12 +57,21 @@ export function resolveRange(
   return { from: a, to: Math.max(lo, hi), custom: from !== undefined || to !== undefined, clamped }
 }
 
+const CELL_SKEL: CSSProperties = {
+  display: 'inline-block',
+  width: '3.5rem',
+  verticalAlign: 'middle',
+}
+
 interface Row {
   epoch: EpochDto
   /** The next epoch's first block time; absent for the current epoch. */
   endsAt: number | undefined
   blocks: number | undefined
   detail: PeEpochDetail | undefined
+  detailPending: boolean
+  detailError: boolean
+  onRetryDetail: () => void
 }
 
 /** NX-52: start, end and fee multiplier of a range of epochs, the latest twenty unless a range is asked for. */
@@ -103,8 +112,11 @@ export function RangeTable({ from, to }: { from?: number | undefined; to?: numbe
   })
   const rows = useMemo<Row[]>(() => {
     if (!range) return []
-    const detailOf = new Map<number, PeEpochDetail>()
-    for (const q of details) if (q.data) detailOf.set(q.data.data.epoch.number, q.data.data)
+    const queryOf = new Map<number, (typeof details)[number]>()
+    shownIndexes.forEach((n, i) => {
+      const q = details[i]
+      if (q) queryOf.set(n, q)
+    })
     const byIndex = new Map<number, EpochDto>()
     for (const q of infos) for (const e of q.data?.data ?? []) byIndex.set(e.index, e)
     const out: Row[] = []
@@ -112,15 +124,24 @@ export function RangeTable({ from, to }: { from?: number | undefined; to?: numbe
       const epoch = byIndex.get(n)
       if (!epoch) continue
       const next = byIndex.get(n + 1)
+      const q = queryOf.get(n)
+      const detail = q?.data?.data.epoch.number === n ? q.data.data : undefined
+      const detailError = indexed && detail === undefined && q?.isError === true
+      const detailPending = indexed && detail === undefined && !detailError
       out.push({
         epoch,
         endsAt: next?.firstBlockTimeMs,
         blocks: next ? next.firstBlockHeight - epoch.firstBlockHeight : undefined,
-        detail: detailOf.get(n),
+        detail,
+        detailPending,
+        detailError,
+        onRetryDetail: () => {
+          void q?.refetch()
+        },
       })
     }
     return out
-  }, [infos, details, range])
+  }, [infos, details, shownIndexes, range, indexed])
   const length = epochLengthMs(net)
   const columns = useMemo<ColumnDef<Row>[]>(
     () => [
@@ -167,28 +188,75 @@ export function RangeTable({ from, to }: { from?: number | undefined; to?: numbe
       {
         id: 'transitions',
         header: t`Transitions`,
-        cell: ({ row }) =>
-          row.original.detail?.totalTxCount == null ? (
-            '—'
-          ) : row.original.endsAt === undefined ? (
-            <span>
-              {formatInt(row.original.detail.totalTxCount)}{' '}
-              <span className="rx-dim">{t`(so far)`}</span>
-            </span>
-          ) : (
-            formatInt(row.original.detail.totalTxCount)
-          ),
+        cell: ({ row }) => {
+          const r = row.original
+          if (r.detail?.totalTxCount != null) {
+            return r.endsAt === undefined ? (
+              <span>
+                {formatInt(r.detail.totalTxCount)} <span className="rx-dim">{t`(so far)`}</span>
+              </span>
+            ) : (
+              formatInt(r.detail.totalTxCount)
+            )
+          }
+          if (r.detailError) {
+            return (
+              <button
+                type="button"
+                className="dh-btn dh-btn--sm rx-cellbtn"
+                onClick={r.onRetryDetail}
+                data-epoch-retry
+              >
+                {t`Retry`}
+              </button>
+            )
+          }
+          if (r.detailPending) {
+            return (
+              <span
+                className="rx-skel"
+                style={CELL_SKEL}
+                aria-label={t`Loading`}
+                data-epoch-loading
+              />
+            )
+          }
+          return '—'
+        },
         meta: { numeric: true, phone: 'hidden' },
       },
       {
         id: 'fees',
         header: t`Fees`,
-        cell: ({ row }) =>
-          row.original.detail?.totalCollectedFees == null ? (
-            '—'
-          ) : (
-            <Amount value={row.original.detail.totalCollectedFees} kind="credits" compact />
-          ),
+        cell: ({ row }) => {
+          const r = row.original
+          if (r.detail?.totalCollectedFees != null) {
+            return <Amount value={r.detail.totalCollectedFees} kind="credits" compact />
+          }
+          if (r.detailError) {
+            return (
+              <button
+                type="button"
+                className="dh-btn dh-btn--sm rx-cellbtn"
+                onClick={r.onRetryDetail}
+                data-epoch-retry
+              >
+                {t`Retry`}
+              </button>
+            )
+          }
+          if (r.detailPending) {
+            return (
+              <span
+                className="rx-skel"
+                style={CELL_SKEL}
+                aria-label={t`Loading`}
+                data-epoch-loading
+              />
+            )
+          }
+          return '—'
+        },
         meta: { numeric: true, phone: 'hidden' },
       },
     ],

@@ -33,8 +33,8 @@ export function PlatformHomePage({
   const devnet = isDevnet(net)
   const indexed = !off && !devnet
   const idle = useAfterIdle()
-  const [chainRef, chainSeen] = useInView<HTMLDivElement>(2_000)
-  const [historyRef, historySeen] = useInView<HTMLDivElement>(4_000)
+  const [chainRef, chainSeen] = useInView<HTMLDivElement>(400)
+  const [historyRef, historySeen] = useInView<HTMLDivElement>(800)
   const chain = idle && chainSeen
   const claim = useEpochClaim()
 

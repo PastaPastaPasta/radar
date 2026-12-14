@@ -2,6 +2,7 @@
 import type { ChartRangeSearch } from '@/lib/chart-range'
 import { isDevnet } from '@/lib/network'
 import { peQueries } from '@/data/pe/queries'
+import { radarQueries } from '@/data/radar/queries'
 import { sdkQueries } from '@/data/sdk/queries'
 import { prefetchItem } from '../loader'
 import type { NoParams, Prefetch, RouteSearch } from './types'
@@ -14,7 +15,8 @@ const NONE = {} as const
 
 /**
  * The first screen only: the vital signs (four SDK reads, started only when the SDK is already connected) and the
- * indexer's pulse and newest lists. Charts, leaderboards and the chain cards load when they scroll near.
+ * indexer's pulse, Radar's Platform snapshot and newest lists. Charts, leaderboards and the chain cards load when they
+ * scroll near.
  */
 export const platformHomePrefetch: Prefetch<NoParams, PlatformHomeSearch> = (net) => [
   prefetchItem('sdk', sdkQueries['epoch.current'](net, NONE)),
@@ -24,6 +26,7 @@ export const platformHomePrefetch: Prefetch<NoParams, PlatformHomeSearch> = (net
   ...(isDevnet(net)
     ? []
     : [
+        prefetchItem('http', radarQueries.platform(net)),
         prefetchItem('http', peQueries.status(net)),
         prefetchItem('http', peQueries.epoch(net)),
         prefetchItem('http', peQueries.latestBlocks(net, 5)),

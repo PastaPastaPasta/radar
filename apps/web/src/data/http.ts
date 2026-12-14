@@ -287,8 +287,8 @@ async function readSourced<S extends z.ZodType, N extends 'throw' | 'null' = 'th
               signal: controller.signal,
               fragment,
               onStart: arm,
-              // The edge gives a batched read 9 s, so one that asks for longer goes to its source itself.
-              alone: timeoutMs > DEFAULT_TIMEOUT_MS,
+              // The edge gives batched reads 9 s (12 s for PE epoch reads); longer reads go straight to the source.
+              alone: timeoutMs > 12_000,
             })
           : fetch(`${resolveUrl(url)}${fragment}`, {
               method: req.method ?? 'GET',

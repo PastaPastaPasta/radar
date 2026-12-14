@@ -48,12 +48,22 @@ export function Pulse() {
           {
             label: t`Average block time`,
             value:
-              avg == null ? (
-                '—'
-              ) : (
+              avg != null ? (
                 <span data-pulse="block-time">
                   {t`${formatNumber(avg / 1000, { maximumFractionDigits: 1 })} s`}
                 </span>
+              ) : detail.isError ? (
+                <button
+                  type="button"
+                  className="dh-btn dh-btn--sm"
+                  onClick={() => void detail.refetch()}
+                >
+                  {t`Retry`}
+                </button>
+              ) : detail.data === undefined ? (
+                '…'
+              ) : (
+                '—'
               ),
           },
           {
