@@ -90,13 +90,7 @@ export const YouIcon = () => (
   </svg>
 )
 
-/** Radar's mark: two range rings and the sweep, on the brand tile. */
+/** Radar's mark: the favicon itself, so the tab and the header always show the same art. */
 export const RadarMark = ({ size = 28 }: { size?: number }) => (
-  <svg viewBox="0 0 28 28" width={size} height={size} aria-hidden="true" className="rx-mark">
-    <rect width="28" height="28" rx="8" className="rx-mark__tile" />
-    <circle cx="14" cy="14" r="8.25" className="rx-mark__ring" />
-    <circle cx="14" cy="14" r="4" className="rx-mark__ring" />
-    <path d="M14 14l5.9-5.9" className="rx-mark__sweep" />
-    <circle cx="14" cy="14" r="1.6" className="rx-mark__dot" />
-  </svg>
+  <img src="/favicon.svg" width={size} height={size} alt="" className="rx-mark" />
 )
