@@ -74,22 +74,16 @@
   flex: none;
 }
 .rx-mark__tile {
-  fill: var(--dh-brand-fill);
+  fill: var(--dh-brand);
 }
-.rx-mark__ring {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.5;
-  opacity: 0.55;
-}
-.rx-mark__sweep {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-}
-.rx-mark__dot {
+.rx-mark__glyph {
   fill: #fff;
+}
+.rx-mark__arc {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
 }
 
 .rx-side__nav {

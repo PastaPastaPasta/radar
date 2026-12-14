@@ -90,13 +90,17 @@ export const YouIcon = () => (
   </svg>
 )
 
-/** Radar's mark: two range rings and the sweep, on the brand tile. */
+/** Radar's mark, as in the favicon: the Dash D with a radar signal, on the brand tile. */
 export const RadarMark = ({ size = 28 }: { size?: number }) => (
-  <svg viewBox="0 0 28 28" width={size} height={size} aria-hidden="true" className="rx-mark">
-    <rect width="28" height="28" rx="8" className="rx-mark__tile" />
-    <circle cx="14" cy="14" r="8.25" className="rx-mark__ring" />
-    <circle cx="14" cy="14" r="4" className="rx-mark__ring" />
-    <path d="M14 14l5.9-5.9" className="rx-mark__sweep" />
-    <circle cx="14" cy="14" r="1.6" className="rx-mark__dot" />
+  <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" className="rx-mark">
+    <rect width="32" height="32" rx="7" className="rx-mark__tile" />
+    <g className="rx-mark__glyph">
+      <g transform="translate(2 12) scale(.6) translate(-17.02 -247.17)">
+        <path d="M40.633 247.172H27.505l-1.088 6.08 11.847.014c5.834-.002 7.56 2.118 7.51 5.632-.026 1.802-.807 4.846-1.144 5.834-.899 2.631-2.745 5.633-9.67 5.622l-11.516-.005-1.09 6.087h13.098c4.62 0 6.584-.537 8.666-1.499 4.613-2.131 7.358-6.683 8.457-12.625 1.638-8.847-.402-15.14-11.943-15.14" />
+        <path d="M21.841 258.75c-3.439 0-3.931 2.241-4.257 3.596-.426 1.773-.566 2.49-.566 2.49h13.441c3.44 0 3.932-2.24 4.258-3.595.426-1.773.566-2.49.566-2.49z" />
+      </g>
+      <circle cx="24" cy="8" r="2" />
+    </g>
+    <path d="M24 2.5a5.5 5.5 0 0 1 5.5 5.5" className="rx-mark__arc" />
   </svg>
 )
