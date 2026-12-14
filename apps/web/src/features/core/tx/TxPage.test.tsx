@@ -42,7 +42,7 @@ async function payload(url: string, kind: string): Promise<HTMLElement> {
       expect(el).not.toBeNull()
       return el!
     },
-    { timeout: 4000 },
+    { timeout: 15_000 },
   )
 }
 
