@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react/macro'
 import { useQueries, useQuery } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
-import { useMemo, type CSSProperties } from 'react'
+import { useMemo } from 'react'
 import { earlyAnswers } from '@/data/early'
 import { stampOf, type Sourced } from '@/data/envelope'
 import { useDecentralizedOnly } from '@/data/health'
@@ -14,22 +14,15 @@ import { Entity, PageLink, useNetwork } from '@/features/entity'
 import { formatInt } from '@/lib/format'
 import { isDevnet } from '@/lib/network'
 import { Amount, Card, DataTable, Time, queryView, stampsOf } from '@/ui'
+import { EpochDetailCell, type EpochDetailState } from '@/ui/epoch-detail-cell'
 
 const RECENT = 4
-const CELL_SKEL: CSSProperties = {
-  display: 'inline-block',
-  width: '3.5rem',
-  verticalAlign: 'middle',
-}
 
-interface Row {
+interface Row extends EpochDetailState {
   epoch: EpochDto
   /** Blocks in the epoch: the next epoch's first block less its own; the current epoch counts up to the tip. */
   blocks: number | undefined
   detail: PeEpochDetail | undefined
-  detailPending: boolean
-  detailError: boolean
-  onRetryDetail: () => void
 }
 
 /** PE-03: the current epoch and the three before it. Starts and block counts are proof-checked; totals are the index's. */
@@ -83,15 +76,18 @@ export function RecentEpochs({ active }: { active: boolean }) {
     const doc = radar.data.data
     const blocks = new Map<number, number>()
     const byIndex = new Map<number, EpochDto>()
-    byIndex.set(doc.now.epoch, {
-      index: doc.now.epoch,
-      firstCoreBlockHeight: doc.now.core_height,
-      firstBlockHeight: doc.now.first_height,
-      firstBlockTimeMs: doc.now.start,
-      feeMultiplierPermille: 1000,
-      protocolVersion: doc.now.protocol_version,
-    })
-    blocks.set(doc.now.epoch, doc.now.blocks)
+    // `firstCoreBlockHeight` and `feeMultiplierPermille` are not displayed by this table; SDK fills the full DTO.
+    if (doc.now.epoch >= first && doc.now.epoch <= current) {
+      byIndex.set(doc.now.epoch, {
+        index: doc.now.epoch,
+        firstCoreBlockHeight: doc.now.core_height,
+        firstBlockHeight: doc.now.first_height,
+        firstBlockTimeMs: doc.now.start,
+        feeMultiplierPermille: 1000,
+        protocolVersion: doc.now.protocol_version,
+      })
+      blocks.set(doc.now.epoch, doc.now.blocks)
+    }
     for (const e of doc.epochs) {
       if (e.epoch < first || e.epoch > current) continue
       byIndex.set(e.epoch, {
@@ -186,30 +182,15 @@ export function RecentEpochs({ active }: { active: boolean }) {
               header: t`Transitions`,
               cell: ({ row }) => {
                 const r = row.original
-                if (r.detail?.totalTxCount != null) return formatInt(r.detail.totalTxCount)
-                if (r.detailError) {
-                  return (
-                    <button
-                      type="button"
-                      className="dh-btn dh-btn--sm rx-cellbtn"
-                      onClick={r.onRetryDetail}
-                      data-epoch-retry
-                    >
-                      {t`Retry`}
-                    </button>
-                  )
-                }
-                if (r.detailPending) {
-                  return (
-                    <span
-                      className="rx-skel"
-                      style={CELL_SKEL}
-                      aria-label={t`Loading`}
-                      data-epoch-loading
-                    />
-                  )
-                }
-                return '—'
+                return (
+                  <EpochDetailCell
+                    epochIndex={r.epoch.index}
+                    value={r.detail?.totalTxCount == null ? null : formatInt(r.detail.totalTxCount)}
+                    detailPending={r.detailPending}
+                    detailError={r.detailError}
+                    onRetryDetail={r.onRetryDetail}
+                  />
+                )
               },
               meta: {
                 numeric: true,
@@ -222,32 +203,19 @@ export function RecentEpochs({ active }: { active: boolean }) {
               header: t`Fees`,
               cell: ({ row }) => {
                 const r = row.original
-                if (r.detail?.totalCollectedFees != null) {
-                  return <Amount value={r.detail.totalCollectedFees} kind="credits" compact />
-                }
-                if (r.detailError) {
-                  return (
-                    <button
-                      type="button"
-                      className="dh-btn dh-btn--sm rx-cellbtn"
-                      onClick={r.onRetryDetail}
-                      data-epoch-retry
-                    >
-                      {t`Retry`}
-                    </button>
-                  )
-                }
-                if (r.detailPending) {
-                  return (
-                    <span
-                      className="rx-skel"
-                      style={CELL_SKEL}
-                      aria-label={t`Loading`}
-                      data-epoch-loading
-                    />
-                  )
-                }
-                return '—'
+                return (
+                  <EpochDetailCell
+                    epochIndex={r.epoch.index}
+                    value={
+                      r.detail?.totalCollectedFees == null ? null : (
+                        <Amount value={r.detail.totalCollectedFees} kind="credits" compact />
+                      )
+                    }
+                    detailPending={r.detailPending}
+                    detailError={r.detailError}
+                    onRetryDetail={r.onRetryDetail}
+                  />
+                )
               },
               meta: { numeric: true, phone: 'hidden' },
             },

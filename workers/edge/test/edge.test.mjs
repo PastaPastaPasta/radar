@@ -990,6 +990,15 @@ describe('sources batch', () => {
       upstreamCalls.map((c) => c.url),
       ['https://api.pe.dashhq.org/epoch/87'],
     )
+
+    // Verify TTL split: settled ended epoch cached for 24 h, current epoch for 60 s.
+    const cache = (await mf.getCaches()).default
+    const endedCached = await cache.match(`${origin}/__pe-cache/mainnet/epoch/88`)
+    const currentCached = await cache.match(`${origin}/__pe-cache/testnet/epoch`)
+    const failedCached = await cache.match(`${origin}/__pe-cache/mainnet/epoch/87`)
+    assert.equal(endedCached?.headers.get('cache-control'), 'public, max-age=86400')
+    assert.equal(currentCached?.headers.get('cache-control'), 'public, max-age=60')
+    assert.equal(failedCached, undefined)
   })
 
   it('refuses a body that is not JSON, a redirect, an empty or oversized batch, and any method but GET', async () => {

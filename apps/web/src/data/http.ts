@@ -280,15 +280,21 @@ async function readSourced<S extends z.ZodType, N extends 'throw' | 'null' = 'th
       inlined = get && !req.probe ? firstDataAnswer(resolveUrl(url)) : undefined
       const fragment = req.probe ? PROBE_FRAGMENT : ''
       if (inlined || !get) arm()
+      const resolved = resolveUrl(url)
+      const batchLimitMs =
+        source === 'pe' &&
+        /^\/epoch(?:\/\d+)?$/.test(new URL(resolved, 'http://radar.invalid').pathname)
+          ? 12_000
+          : DEFAULT_TIMEOUT_MS
       res =
         inlined?.response ??
         (await (get
-          ? sharedGet(resolveUrl(url), {
+          ? sharedGet(resolved, {
               signal: controller.signal,
               fragment,
               onStart: arm,
-              // The edge gives batched reads 9 s (12 s for PE epoch reads); longer reads go straight to the source.
-              alone: timeoutMs > 12_000,
+              // The edge gives batched reads 9 s (11 s for PE epoch reads); longer reads go straight to the source.
+              alone: timeoutMs > batchLimitMs,
             })
           : fetch(`${resolveUrl(url)}${fragment}`, {
               method: req.method ?? 'GET',

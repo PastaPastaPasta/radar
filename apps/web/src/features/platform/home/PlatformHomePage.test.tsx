@@ -293,13 +293,18 @@ describe('Platform overview', () => {
     const epochs = await ready('recent-epochs')
     await waitFor(() => expect(epochs.querySelector('[data-row-id="86"]')).not.toBeNull())
     const row86 = epochs.querySelector<HTMLElement>('[data-row-id="86"]')!
-    // While pending, Transitions and Fees show loading skeletons rather than a bare "—".
+    // While pending, Transitions and Fees show loading skeletons (hidden from AT, with SR text) rather than a bare "—".
     expect(row86.querySelectorAll('[data-epoch-loading]')).toHaveLength(2)
+    expect(row86.querySelector('[data-epoch-loading]')).toHaveAttribute('aria-hidden', 'true')
     expect(row86.querySelectorAll('td')[4]?.textContent).not.toBe('—')
     expect(row86.querySelectorAll('td')[5]?.textContent).not.toBe('—')
-    // Once failed, both cells offer Retry rather than a bare "—".
+    // Once failed, both cells offer accessible Retry buttons rather than a bare "—".
     releaseFirst()
     await waitFor(() => expect(row86.querySelectorAll('[data-epoch-retry]')).toHaveLength(2))
+    expect(row86.querySelector('[data-epoch-retry]')).toHaveAttribute(
+      'aria-label',
+      'Retry epoch 86 totals',
+    )
     fail = false
     await user.click(row86.querySelector<HTMLButtonElement>('[data-epoch-retry]')!)
     await waitFor(() => expect(row86).toHaveTextContent('4,321'))

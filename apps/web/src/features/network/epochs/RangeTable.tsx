@@ -2,7 +2,7 @@ import { useLingui } from '@lingui/react/macro'
 import { useQueries, useQuery } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import type { ColumnDef } from '@tanstack/react-table'
-import { useMemo, useState, type CSSProperties, type FormEvent } from 'react'
+import { useMemo, useState, type FormEvent } from 'react'
 import { useDecentralizedOnly } from '@/data/health'
 import { peQueries } from '@/data/pe/queries'
 import type { PeEpochDetail } from '@/data/pe/schemas'
@@ -22,6 +22,7 @@ import {
   useAfterIdle,
 } from '@/ui'
 import { formatMultiplier } from './CurrentEpoch'
+import { EpochDetailCell, type EpochDetailState } from '@/ui/epoch-detail-cell'
 import { epochLengthMs } from '@/lib/epoch-length'
 
 /** Drive answers at most this many epochs per call. */
@@ -57,21 +58,12 @@ export function resolveRange(
   return { from: a, to: Math.max(lo, hi), custom: from !== undefined || to !== undefined, clamped }
 }
 
-const CELL_SKEL: CSSProperties = {
-  display: 'inline-block',
-  width: '3.5rem',
-  verticalAlign: 'middle',
-}
-
-interface Row {
+interface Row extends EpochDetailState {
   epoch: EpochDto
   /** The next epoch's first block time; absent for the current epoch. */
   endsAt: number | undefined
   blocks: number | undefined
   detail: PeEpochDetail | undefined
-  detailPending: boolean
-  detailError: boolean
-  onRetryDetail: () => void
 }
 
 /** NX-52: start, end and fee multiplier of a range of epochs, the latest twenty unless a range is asked for. */
@@ -190,38 +182,23 @@ export function RangeTable({ from, to }: { from?: number | undefined; to?: numbe
         header: t`Transitions`,
         cell: ({ row }) => {
           const r = row.original
-          if (r.detail?.totalTxCount != null) {
-            return r.endsAt === undefined ? (
-              <span>
-                {formatInt(r.detail.totalTxCount)} <span className="rx-dim">{t`(so far)`}</span>
-              </span>
-            ) : (
-              formatInt(r.detail.totalTxCount)
-            )
-          }
-          if (r.detailError) {
-            return (
-              <button
-                type="button"
-                className="dh-btn dh-btn--sm rx-cellbtn"
-                onClick={r.onRetryDetail}
-                data-epoch-retry
-              >
-                {t`Retry`}
-              </button>
-            )
-          }
-          if (r.detailPending) {
-            return (
-              <span
-                className="rx-skel"
-                style={CELL_SKEL}
-                aria-label={t`Loading`}
-                data-epoch-loading
-              />
-            )
-          }
-          return '—'
+          return (
+            <EpochDetailCell
+              epochIndex={r.epoch.index}
+              value={
+                r.detail?.totalTxCount == null ? null : r.endsAt === undefined ? (
+                  <span>
+                    {formatInt(r.detail.totalTxCount)} <span className="rx-dim">{t`(so far)`}</span>
+                  </span>
+                ) : (
+                  formatInt(r.detail.totalTxCount)
+                )
+              }
+              detailPending={r.detailPending}
+              detailError={r.detailError}
+              onRetryDetail={r.onRetryDetail}
+            />
+          )
         },
         meta: { numeric: true, phone: 'hidden' },
       },
@@ -230,32 +207,19 @@ export function RangeTable({ from, to }: { from?: number | undefined; to?: numbe
         header: t`Fees`,
         cell: ({ row }) => {
           const r = row.original
-          if (r.detail?.totalCollectedFees != null) {
-            return <Amount value={r.detail.totalCollectedFees} kind="credits" compact />
-          }
-          if (r.detailError) {
-            return (
-              <button
-                type="button"
-                className="dh-btn dh-btn--sm rx-cellbtn"
-                onClick={r.onRetryDetail}
-                data-epoch-retry
-              >
-                {t`Retry`}
-              </button>
-            )
-          }
-          if (r.detailPending) {
-            return (
-              <span
-                className="rx-skel"
-                style={CELL_SKEL}
-                aria-label={t`Loading`}
-                data-epoch-loading
-              />
-            )
-          }
-          return '—'
+          return (
+            <EpochDetailCell
+              epochIndex={r.epoch.index}
+              value={
+                r.detail?.totalCollectedFees == null ? null : (
+                  <Amount value={r.detail.totalCollectedFees} kind="credits" compact />
+                )
+              }
+              detailPending={r.detailPending}
+              detailError={r.detailError}
+              onRetryDetail={r.onRetryDetail}
+            />
+          )
         },
         meta: { numeric: true, phone: 'hidden' },
       },

@@ -64,8 +64,8 @@ const MAX_QUERY = 2_000
 
 /** Each line goes out when its read is done, so a read may take nearly as long as the page waits for it alone (10 s). */
 const SOURCES_READ_TIMEOUT_MS = 9_000
-/** PE recounts an epoch on every read; matches `pe.epoch`'s 12 s client timeout so cold misses still settle. */
-const PE_EPOCH_TIMEOUT_MS = 12_000
+/** PE recounts an epoch on every read; 1 s under `pe.epoch`'s 12 s client timeout so cold misses reply before client abort. */
+const PE_EPOCH_TIMEOUT_MS = 11_000
 /**
  * Aggregate/list Platform Explorer reads that already have a 5-minute client staleTime and 5-minute aligned windows.
  * Caching their 2xx replies at Cloudflare's edge for 60 s shields PE's upstream DAPI rate-limit budget (150/min)
@@ -177,33 +177,37 @@ async function readPeEpoch(
       if (body !== undefined) return { status: 200, body, headers: {} }
     }
   }
-  const entry = await upstream(
-    `${PE_API[net]}/${pePath}`,
-    accept,
-    undefined,
-    0,
-    PE_EPOCH_TIMEOUT_MS,
-  )
-  if (cache && key && entry.status === 200 && entry.body && typeof entry.body === 'object') {
-    const ep = (entry.body as { epoch?: { totalBlocksInEpoch?: unknown; endTime?: unknown } }).epoch
-    if (ep && typeof ep === 'object') {
-      const settledEnded =
-        pePath !== 'epoch' &&
-        typeof ep.totalBlocksInEpoch === 'number' &&
-        typeof ep.endTime === 'number' &&
-        Date.now() - ep.endTime >= PE_EPOCH_SETTLE_MS
-      const ttl = settledEnded ? PE_ENDED_EPOCH_TTL_SECONDS : PE_AGGREGATE_TTL_SECONDS
-      const put = cache
-        .put(
-          key,
-          Response.json(entry.body, { headers: { 'cache-control': `public, max-age=${ttl}` } }),
-        )
-        .catch(() => undefined)
-      if (ctx) ctx.waitUntil(put)
-      else await put
+  const fill = (async (): Promise<BatchEntry> => {
+    const entry = await upstream(
+      `${PE_API[net]}/${pePath}`,
+      accept,
+      undefined,
+      0,
+      PE_EPOCH_TIMEOUT_MS,
+    )
+    if (cache && key && entry.status === 200 && entry.body && typeof entry.body === 'object') {
+      const ep = (entry.body as { epoch?: { totalBlocksInEpoch?: unknown; endTime?: unknown } })
+        .epoch
+      if (ep && typeof ep === 'object') {
+        const settledEnded =
+          pePath !== 'epoch' &&
+          typeof ep.totalBlocksInEpoch === 'number' &&
+          typeof ep.endTime === 'number' &&
+          Date.now() - ep.endTime >= PE_EPOCH_SETTLE_MS
+        const ttl = settledEnded ? PE_ENDED_EPOCH_TTL_SECONDS : PE_AGGREGATE_TTL_SECONDS
+        await cache
+          .put(
+            key,
+            Response.json(entry.body, { headers: { 'cache-control': `public, max-age=${ttl}` } }),
+          )
+          .catch(() => undefined)
+      }
     }
-  }
-  return entry
+    return entry
+  })()
+  // Keep warming the edge cache even if the browser gives up before a slow PE recount finishes.
+  if (ctx) ctx.waitUntil(fill.catch(() => undefined))
+  return fill
 }
 
 /**
