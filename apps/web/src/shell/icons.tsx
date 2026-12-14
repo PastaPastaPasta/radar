@@ -90,7 +90,10 @@ export const YouIcon = () => (
   </svg>
 )
 
-/** Radar's mark, as in the favicon: the Dash D with a radar signal, on the brand tile. */
+/**
+ * Radar's mark, as in the favicon: the Dash D with a radar signal, on the brand tile. The D is from dashpay/dash
+ * `share/pixmaps/dash-hicolor-scalable.svg` (MIT).
+ */
 export const RadarMark = ({ size = 28 }: { size?: number }) => (
   <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" className="rx-mark">
     <rect width="32" height="32" rx="7" className="rx-mark__tile" />
