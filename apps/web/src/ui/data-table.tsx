@@ -78,7 +78,7 @@ declare module '@tanstack/react-table' {
     numeric?: boolean
     phone?: 'title' | 'primary' | 'secondary' | 'hidden'
     /** A short unit written after the value on a phone card, where the column header is not shown. */
-    phoneUnit?: string | ((row: TData) => string)
+    phoneUnit?: string | ((row: TData) => string | undefined)
     filterable?: boolean
     width?: string
   }

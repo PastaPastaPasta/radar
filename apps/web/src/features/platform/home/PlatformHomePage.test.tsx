@@ -3,6 +3,8 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import type * as ClientModule from '@/data/core/client'
+import { enableEarlyAnswers } from '@/data/early'
+import { sdk } from '@/data/sdk/client'
 import { App } from '@/app'
 import { delay, http, HttpResponse } from 'msw'
 import { writeSourceMode } from '@/lib/source-mode'
@@ -61,6 +63,7 @@ const ready = async (id: string) => {
 afterEach(() => {
   server.events.removeAllListeners()
   writeSourceMode('all')
+  enableEarlyAnswers(false)
 })
 
 describe('Platform overview', () => {
@@ -256,6 +259,88 @@ describe('Platform overview', () => {
     await waitFor(() => expect(within(epochs).getAllByRole('row')).toHaveLength(5))
     expect(epochs).toHaveTextContent('88')
     expect(epochs).toHaveTextContent('85')
+  })
+
+  it('shows loading then a retry instead of a bare dash when a past epoch read fails @PE-03', async () => {
+    const user = userEvent.setup()
+    const PE = 'https://api.pe.dashhq.org'
+    let fail = true
+    let releaseFirst: () => void = () => undefined
+    const firstPending = new Promise<void>((r) => (releaseFirst = r))
+    server.use(
+      http.get(`${PE}/epoch/86`, async () => {
+        if (fail) {
+          await firstPending
+          return HttpResponse.json({ message: 'down' }, { status: 400 })
+        }
+        return HttpResponse.json({
+          epoch: {
+            number: 86,
+            firstBlockHeight: 455_000,
+            firstCoreBlockHeight: 2_555_000,
+            startTime: 1_792_500_000_000,
+            endTime: 1_793_288_400_000,
+            feeMultiplier: 1000,
+            totalBlocksInEpoch: 6100,
+          },
+          totalTxCount: 4321,
+          totalCollectedFees: 987_654_321,
+          avgBlockTime: 120_000,
+        })
+      }),
+    )
+    renderAt('/platform')
+    const epochs = await ready('recent-epochs')
+    await waitFor(() => expect(epochs.querySelector('[data-row-id="86"]')).not.toBeNull())
+    const row86 = epochs.querySelector<HTMLElement>('[data-row-id="86"]')!
+    // While pending, Transitions and Fees show loading skeletons (hidden from AT, with SR text) rather than a bare "—".
+    expect(row86.querySelectorAll('[data-epoch-loading]')).toHaveLength(2)
+    expect(row86.querySelector('[data-epoch-loading]')).toHaveAttribute('aria-hidden', 'true')
+    expect(row86.querySelectorAll('td')[4]?.textContent).not.toBe('—')
+    expect(row86.querySelectorAll('td')[5]?.textContent).not.toBe('—')
+    // Once failed, both cells offer accessible Retry buttons rather than a bare "—".
+    releaseFirst()
+    await waitFor(() => expect(row86.querySelectorAll('[data-epoch-retry]')).toHaveLength(2))
+    expect(row86.querySelector('[data-epoch-retry]')).toHaveAttribute(
+      'aria-label',
+      'Retry epoch 86 totals',
+    )
+    fail = false
+    await user.click(row86.querySelector<HTMLButtonElement>('[data-epoch-retry]')!)
+    await waitFor(() => expect(row86).toHaveTextContent('4,321'))
+    expect(row86.querySelectorAll('[data-epoch-retry]')).toHaveLength(0)
+  })
+
+  it('fills Top proposers and Recent epochs early from Radar before the SDK finishes @NX-02 @PE-03', async () => {
+    enableEarlyAnswers(true)
+    const realCall = sdk.call.bind(sdk)
+    let releaseSdk: () => void = () => undefined
+    const sdkHeld = new Promise<void>((r) => (releaseSdk = r))
+    const spy = vi.spyOn(sdk, 'call').mockImplementation(async (net, method, args, signal) => {
+      if (method === 'epoch.evonodesProposedBlocksByRange' || method === 'epoch.epochsInfo') {
+        await sdkHeld
+      }
+      return realCall(net, method, args, signal)
+    })
+    onTestFinished(() => {
+      releaseSdk()
+      spy.mockRestore()
+    })
+    renderAt('/platform')
+    const proposers = await ready('proposers')
+    await waitFor(() => expect(within(proposers).getAllByRole('row').length).toBeGreaterThan(1))
+    const epochs = await ready('recent-epochs')
+    await waitFor(() => expect(within(epochs).getAllByRole('row')).toHaveLength(5))
+    expect(
+      document.querySelector('#chain [data-source="radar"][data-fallback="sdk-cold"]'),
+    ).not.toBeNull()
+    releaseSdk()
+    await waitFor(() =>
+      expect(proposers).toHaveTextContent('Combined from 4 proof-checked answers'),
+    )
+    expect(
+      document.querySelector('#chain [data-source="radar"][data-fallback="sdk-cold"]'),
+    ).toBeNull()
   })
 
   it('draws the four charts with a table equivalent, for the range in the address @PE-04', async () => {

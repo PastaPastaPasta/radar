@@ -213,6 +213,21 @@ describe('sourceView fallbacks', () => {
     expect(down.label).not.toBe(cold.label)
     expect(down.spinner).toBe(false)
     expect(down.age).toBeDefined()
+
+    const radar = { source: 'radar' as const, asOf: NOW, fetchedAt: NOW, proved: false }
+    const radarCold = sourceView({ ...radar, fallback: 'sdk-cold' }, health, NOW)
+    const radarDown = sourceView({ ...radar, fallback: 'sdk-down' }, health, NOW)
+    expect(radarCold).toMatchObject({
+      label: 'Checked by Radar · checking…',
+      icon: 'radar',
+      spinner: true,
+    })
+    expect(radarDown).toMatchObject({
+      label: 'Checked by Radar · proofs unavailable',
+      icon: 'radar',
+      spinner: false,
+    })
+    expect(radarDown.age).toBeDefined()
   })
 })
 

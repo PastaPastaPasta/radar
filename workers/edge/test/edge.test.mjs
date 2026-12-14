@@ -940,19 +940,65 @@ describe('sources batch', () => {
     ])
   })
 
-  it('leaves a Platform Explorer epoch, which can outlast a batched read, for the page to read alone', async () => {
-    reset(() => Response.json({ ok: true }))
-    const answered = await results(
-      await batch(['pe/mainnet/epoch/88', 'pe/testnet/epoch', 'pe/mainnet/status']),
+  it('carries and edge-caches Platform Explorer epoch reads, caching settled ended epochs for a day and never caching errors', async () => {
+    const ended = {
+      epoch: { number: 88, totalBlocksInEpoch: 5921, endTime: Date.now() - 3_600_000 },
+      totalTxCount: 1234,
+      totalCollectedFees: 5678,
+    }
+    const current = {
+      epoch: { number: 91, totalBlocksInEpoch: null, endTime: Date.now() + 3_600_000 },
+      totalTxCount: 42,
+      totalCollectedFees: 99,
+    }
+    reset((req) => {
+      const p = new URL(req.url).pathname
+      if (p === '/epoch/88') return Response.json(ended)
+      if (p === '/epoch') return Response.json(current)
+      if (p === '/epoch/87') return Response.json({ error: 'rate limited' }, { status: 500 })
+      return Response.json({ ok: true })
+    })
+    const first = await results(
+      await batch([
+        'pe/mainnet/epoch/88',
+        'pe/testnet/epoch',
+        'pe/mainnet/epoch/87',
+        'pe/mainnet/epoch/bad',
+        'pe/mainnet/epoch/88?x=1',
+      ]),
     )
     assert.deepEqual(
-      answered.map((r) => (r.status === 400 ? r.body.error : r.status)),
-      ['not_batched', 'not_batched', 200],
+      first.map((r) => (r.status === 400 ? r.body.error : r.status)),
+      [200, 200, 500, 'not_batched', 'not_batched'],
     )
+    assert.equal(first[0].body.totalTxCount, 1234)
+    assert.equal(first[1].body.totalTxCount, 42)
+    assert.equal(upstreamCalls.length, 3)
+
+    // Repeat: cached 200 epochs skip upstream; the 500 error was not cached and hits upstream again.
+    upstreamCalls = []
+    const second = await results(
+      await batch(['pe/mainnet/epoch/88', 'pe/testnet/epoch', 'pe/mainnet/epoch/87']),
+    )
+    assert.deepEqual(
+      second.map((r) => r.status),
+      [200, 200, 500],
+    )
+    assert.equal(second[0].body.totalTxCount, 1234)
+    assert.equal(second[1].body.totalTxCount, 42)
     assert.deepEqual(
       upstreamCalls.map((c) => c.url),
-      ['https://api.pe.dashhq.org/status'],
+      ['https://api.pe.dashhq.org/epoch/87'],
     )
+
+    // Verify TTL split: settled ended epoch cached for 24 h, current epoch for 60 s.
+    const cache = (await mf.getCaches()).default
+    const endedCached = await cache.match(`${origin}/__pe-cache/mainnet/epoch/88`)
+    const currentCached = await cache.match(`${origin}/__pe-cache/testnet/epoch`)
+    const failedCached = await cache.match(`${origin}/__pe-cache/mainnet/epoch/87`)
+    assert.equal(endedCached?.headers.get('cache-control'), 'public, max-age=86400')
+    assert.equal(currentCached?.headers.get('cache-control'), 'public, max-age=60')
+    assert.equal(failedCached, undefined)
   })
 
   it('refuses a body that is not JSON, a redirect, an empty or oversized batch, and any method but GET', async () => {
@@ -971,16 +1017,19 @@ describe('sources batch', () => {
   })
 
   it('caches only slow-moving PE aggregate/list paths at the edge and leaves live/detail paths uncached', async () => {
-    const cfByPath = new Map()
+    const cfByKey = new Map()
     reset((req) => {
       const u = new URL(req.url)
-      cfByPath.set(u.pathname, req.cf)
+      cfByKey.set(`${u.pathname}${u.search}`, req.cf)
       return Response.json({ path: u.pathname })
     })
     const cached = [
       'pe/mainnet/validators?isActive=true&limit=100',
       'pe/mainnet/identities/active?limit=50',
+      'pe/mainnet/identities?limit=50&order=desc&order_by=balance',
+      'pe/mainnet/identities?limit=50&order=desc&order_by=tx_count',
       'pe/mainnet/dataContracts/active?limit=50',
+      'pe/mainnet/dataContracts?limit=10&order=desc&order_by=documents_count',
       'pe/mainnet/tokens/rating?limit=50',
       'pe/mainnet/transactions/history?intervalsCount=24',
       'pe/mainnet/transactions/statistic',
@@ -1001,34 +1050,17 @@ describe('sources batch', () => {
     const r1 = await results(await batch(cached))
     const r2 = await results(await batch(uncached))
     assert.ok([...r1, ...r2].every((r) => r.status === 200))
-    for (const p of [
-      '/validators',
-      '/identities/active',
-      '/dataContracts/active',
-      '/tokens/rating',
-      '/transactions/history',
-      '/transactions/statistic',
-      '/transactions/shield/history',
-      '/transactions/unshield/history',
-      '/identities/history',
-      '/blocks/avgBlockTime/history',
-    ]) {
-      const cf = cfByPath.get(p)
-      assert.equal(cf?.cacheEverything, true, p)
-      assert.deepEqual(cf?.cacheTtlByStatus, { '200-299': 60, '300-499': 0, '500-599': 0 }, p)
+    for (const r of cached) {
+      const k = '/' + r.slice('pe/mainnet/'.length)
+      const cf = cfByKey.get(k)
+      assert.equal(cf?.cacheEverything, true, k)
+      assert.deepEqual(cf?.cacheTtlByStatus, { '200-299': 60, '300-499': 0, '500-599': 0 }, k)
     }
-    for (const p of [
-      '/status',
-      '/blocks',
-      '/transactions',
-      '/identities',
-      '/dataContracts',
-      '/validator/' + 'a'.repeat(64),
-      '/identity/Bjix',
-    ]) {
-      const cf = cfByPath.get(p)
-      assert.equal(cf?.cacheEverything, undefined, p)
-      assert.equal(cf?.cacheTtlByStatus, undefined, p)
+    for (const r of uncached) {
+      const k = '/' + r.slice('pe/mainnet/'.length)
+      const cf = cfByKey.get(k)
+      assert.equal(cf?.cacheEverything, undefined, k)
+      assert.equal(cf?.cacheTtlByStatus, undefined, k)
     }
   })
 

@@ -63,7 +63,7 @@ async function preloaded(res: Response, request: Request, env: Env, url: URL): P
 async function handle(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const url = new URL(request.url)
 
-  if (url.pathname === BATCH_PATH) return handleSourcesBatch(request, url, env)
+  if (url.pathname === BATCH_PATH) return handleSourcesBatch(request, url, env, ctx)
   if (isProxyPath(url.pathname)) return handleProxy(request, url)
 
   if (url.pathname.startsWith('/api/v1/')) {

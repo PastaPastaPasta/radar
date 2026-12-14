@@ -482,6 +482,25 @@ describe('sharedGet', () => {
       expect(calls).toHaveLength(5)
     })
 
+    it('routes a lone edge-cacheable Platform Explorer read through /x/batch while keeping uncached ones alone', async () => {
+      const page = location.origin
+      answer = (url) =>
+        url.startsWith(`${page}/x/batch?`)
+          ? ndjson([{ status: 200, body: { batched: true } }])
+          : Response.json({ alone: url })
+      const epoch = await read('https://api.pe.dashhq.org/epoch/90')
+      const tokens = await read('https://api.pe.dashhq.org/tokens/rating?limit=50')
+      const status = await read('https://api.pe.dashhq.org/status')
+      expect(await epoch.json()).toEqual({ batched: true })
+      expect(await tokens.json()).toEqual({ batched: true })
+      expect(await status.json()).toEqual({ alone: 'https://api.pe.dashhq.org/status' })
+      expect(calls).toEqual([
+        `${page}/x/batch?r=${encodeURIComponent('pe/mainnet/epoch/90')}`,
+        `${page}/x/batch?r=${encodeURIComponent('pe/mainnet/tokens/rating?limit=50')}`,
+        'https://api.pe.dashhq.org/status',
+      ])
+    })
+
     it('sends a batch early before its address grows too long', async () => {
       answer = (url) => {
         const n = new URL(url).searchParams.getAll('r').length

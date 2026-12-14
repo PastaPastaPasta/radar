@@ -22,6 +22,7 @@ import {
   useAfterIdle,
 } from '@/ui'
 import { formatMultiplier } from './CurrentEpoch'
+import { EpochDetailCell, type EpochDetailState } from '@/ui/epoch-detail-cell'
 import { epochLengthMs } from '@/lib/epoch-length'
 
 /** Drive answers at most this many epochs per call. */
@@ -57,7 +58,7 @@ export function resolveRange(
   return { from: a, to: Math.max(lo, hi), custom: from !== undefined || to !== undefined, clamped }
 }
 
-interface Row {
+interface Row extends EpochDetailState {
   epoch: EpochDto
   /** The next epoch's first block time; absent for the current epoch. */
   endsAt: number | undefined
@@ -103,8 +104,11 @@ export function RangeTable({ from, to }: { from?: number | undefined; to?: numbe
   })
   const rows = useMemo<Row[]>(() => {
     if (!range) return []
-    const detailOf = new Map<number, PeEpochDetail>()
-    for (const q of details) if (q.data) detailOf.set(q.data.data.epoch.number, q.data.data)
+    const queryOf = new Map<number, (typeof details)[number]>()
+    shownIndexes.forEach((n, i) => {
+      const q = details[i]
+      if (q) queryOf.set(n, q)
+    })
     const byIndex = new Map<number, EpochDto>()
     for (const q of infos) for (const e of q.data?.data ?? []) byIndex.set(e.index, e)
     const out: Row[] = []
@@ -112,15 +116,24 @@ export function RangeTable({ from, to }: { from?: number | undefined; to?: numbe
       const epoch = byIndex.get(n)
       if (!epoch) continue
       const next = byIndex.get(n + 1)
+      const q = queryOf.get(n)
+      const detail = q?.data?.data.epoch.number === n ? q.data.data : undefined
+      const detailError = indexed && detail === undefined && q?.isError === true
+      const detailPending = indexed && detail === undefined && !detailError
       out.push({
         epoch,
         endsAt: next?.firstBlockTimeMs,
         blocks: next ? next.firstBlockHeight - epoch.firstBlockHeight : undefined,
-        detail: detailOf.get(n),
+        detail,
+        detailPending,
+        detailError,
+        onRetryDetail: () => {
+          void q?.refetch()
+        },
       })
     }
     return out
-  }, [infos, details, range])
+  }, [infos, details, shownIndexes, range, indexed])
   const length = epochLengthMs(net)
   const columns = useMemo<ColumnDef<Row>[]>(
     () => [
@@ -167,28 +180,47 @@ export function RangeTable({ from, to }: { from?: number | undefined; to?: numbe
       {
         id: 'transitions',
         header: t`Transitions`,
-        cell: ({ row }) =>
-          row.original.detail?.totalTxCount == null ? (
-            '—'
-          ) : row.original.endsAt === undefined ? (
-            <span>
-              {formatInt(row.original.detail.totalTxCount)}{' '}
-              <span className="rx-dim">{t`(so far)`}</span>
-            </span>
-          ) : (
-            formatInt(row.original.detail.totalTxCount)
-          ),
+        cell: ({ row }) => {
+          const r = row.original
+          return (
+            <EpochDetailCell
+              epochIndex={r.epoch.index}
+              value={
+                r.detail?.totalTxCount == null ? null : r.endsAt === undefined ? (
+                  <span>
+                    {formatInt(r.detail.totalTxCount)} <span className="rx-dim">{t`(so far)`}</span>
+                  </span>
+                ) : (
+                  formatInt(r.detail.totalTxCount)
+                )
+              }
+              detailPending={r.detailPending}
+              detailError={r.detailError}
+              onRetryDetail={r.onRetryDetail}
+            />
+          )
+        },
         meta: { numeric: true, phone: 'hidden' },
       },
       {
         id: 'fees',
         header: t`Fees`,
-        cell: ({ row }) =>
-          row.original.detail?.totalCollectedFees == null ? (
-            '—'
-          ) : (
-            <Amount value={row.original.detail.totalCollectedFees} kind="credits" compact />
-          ),
+        cell: ({ row }) => {
+          const r = row.original
+          return (
+            <EpochDetailCell
+              epochIndex={r.epoch.index}
+              value={
+                r.detail?.totalCollectedFees == null ? null : (
+                  <Amount value={r.detail.totalCollectedFees} kind="credits" compact />
+                )
+              }
+              detailPending={r.detailPending}
+              detailError={r.detailError}
+              onRetryDetail={r.onRetryDetail}
+            />
+          )
+        },
         meta: { numeric: true, phone: 'hidden' },
       },
     ],

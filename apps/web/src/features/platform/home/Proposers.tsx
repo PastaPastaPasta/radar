@@ -3,9 +3,14 @@ import { useLingui } from '@lingui/react/macro'
 import { useQuery } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
 import { useMemo } from 'react'
+import { earlyAnswers } from '@/data/early'
+import { stampOf, type Sourced } from '@/data/envelope'
+import { useDecentralizedOnly } from '@/data/health'
+import { radarQueries } from '@/data/radar/queries'
 import { platformTipQuery } from '@/data/sdk/queries'
 import { Entity, PageLink, useNetwork } from '@/features/entity'
 import { formatInt, formatPercent } from '@/lib/format'
+import { isDevnet } from '@/lib/network'
 import { Card, DataTable, queryView, stampsOf } from '@/ui'
 import { rankDesc } from './rank'
 import { homeQueries, type EpochProposers, type Proposer } from './queries'
@@ -19,17 +24,39 @@ interface Row extends Proposer {
   share: number
 }
 
+const byBlocks = (a: Proposer, b: Proposer): number =>
+  a.blocks === b.blocks ? (a.proTxHash < b.proTxHash ? -1 : 1) : a.blocks > b.blocks ? -1 : 1
+
 /** NX-02: the ten evonodes that proposed the most blocks this epoch. */
 export function Proposers({ active }: { active: boolean }) {
   const { t } = useLingui()
   const net = useNetwork()
+  const off = useDecentralizedOnly()
+  const early = earlyAnswers() && !off && !isDevnet(net)
   const tip = useQuery({ ...platformTipQuery(net), enabled: active })
-  const epoch = tip.data?.data.epoch.number
+  const radar = useQuery({ ...radarQueries.platform(net), enabled: early })
+  const epoch = tip.data?.data.epoch.number ?? (early ? radar.data?.data.now.epoch : undefined)
   const query = useQuery({
     ...homeQueries.proposers(net, epoch ?? 0),
     enabled: active && epoch !== undefined,
   })
-  const answer = query.data?.data
+  const earlyAnswer = useMemo<Sourced<EpochProposers> | undefined>(() => {
+    if (!early || query.data || !radar.data) return undefined
+    const doc = radar.data.data
+    const proposers: Proposer[] = doc.evonodes
+      .filter((e) => (e.epoch_blocks ?? 0) > 0)
+      .map((e) => ({ proTxHash: e.protx, blocks: BigInt(e.epoch_blocks!) }))
+      .sort(byBlocks)
+    if (proposers.length === 0 && doc.now.blocks > 0) return undefined
+    const total = proposers.reduce((sum, p) => sum + p.blocks, 0n)
+    return {
+      ...stampOf(radar.data),
+      fallback: query.isError || tip.isError ? 'sdk-down' : 'sdk-cold',
+      data: { epoch: doc.now.epoch, proposers, total, pages: 0 },
+    }
+  }, [early, query.data, query.isError, tip.isError, radar.data])
+  const sourced = query.data ?? earlyAnswer
+  const answer = sourced?.data
   const rows = useMemo<Row[]>(() => {
     if (!answer) return []
     const total = Number(answer.total)
@@ -83,6 +110,16 @@ export function Proposers({ active }: { active: boolean }) {
   const pages = answer?.pages ?? 0
   const base = (a: EpochProposers) =>
     t`Epoch ${formatInt(a.epoch)}. Evonodes that proposed a block: ${formatInt(a.proposers.length)}. Blocks proposed: ${formatInt(Number(a.total))}.`
+  const view =
+    earlyAnswer && !query.data
+      ? {
+          state: 'ready' as const,
+          error: undefined,
+          onRetry: () => {
+            void query.refetch()
+          },
+        }
+      : queryView(query, tip)
   return (
     <Card
       id="proposers"
@@ -98,7 +135,7 @@ export function Proposers({ active }: { active: boolean }) {
             : base(answer)
           : t`The evonodes that proposed the most blocks this epoch.`
       }
-      source={stampsOf(query.data)}
+      source={stampsOf(sourced)}
       actions={
         <PageLink to="/masternodes" search={{ view: 'platform' }} className="rx-go">
           {t`All evonodes`}
@@ -110,7 +147,7 @@ export function Proposers({ active }: { active: boolean }) {
         columns={columns}
         rows={rows}
         getRowId={(r) => r.proTxHash}
-        {...queryView(query, tip)}
+        {...view}
         empty={t`No evonode has proposed a block in this epoch yet.`}
       />
     </Card>

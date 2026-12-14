@@ -95,9 +95,19 @@ const ICON: Record<SourceId, IconName> = {
 
 function base(stamp: SourceStamp): { label: string; icon: IconName; showAge: boolean } {
   if (stamp.fallback === 'sdk-cold') {
+    if (stamp.source === 'radar') {
+      return { label: t`Checked by Radar · checking…`, icon: ICON.radar, showAge: false }
+    }
     return { label: t`Indexed by Platform Explorer · checking…`, icon: 'index', showAge: false }
   }
   if (stamp.fallback === 'sdk-down') {
+    if (stamp.source === 'radar') {
+      return {
+        label: t`Checked by Radar · proofs unavailable`,
+        icon: ICON.radar,
+        showAge: true,
+      }
+    }
     return {
       label: t`Indexed by Platform Explorer · proofs unavailable`,
       icon: 'index',

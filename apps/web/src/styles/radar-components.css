@@ -1138,17 +1138,17 @@ button.rx-src--proof:hover {
 .rx-table--feed th {
   position: static;
 }
-.rx-cellbtn {
+.rx-cellbtn:where(:not(.dh-btn)) {
   all: unset;
   cursor: pointer;
   border-radius: 3px;
 }
-.rx-cellbtn:hover {
+.rx-cellbtn:where(:not(.dh-btn)):hover {
   color: var(--dh-brand-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.rx-cellbtn:focus-visible {
+.rx-cellbtn:where(:not(.dh-btn)):focus-visible {
   outline: var(--dh-ring-w) solid var(--dh-focus);
 }
 /* entering row: slides in, then its ground fades from the layer flash */
