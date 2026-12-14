@@ -6,6 +6,8 @@ export const STATIC_ASSET_PATTERNS = [
   '/assets/*',
   '/dashhq/*',
   '/favicon.ico',
+  '/favicon.svg',
+  '/apple-touch-icon.png',
   '/robots.txt',
 ] as const
 
