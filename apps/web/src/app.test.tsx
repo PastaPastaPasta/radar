@@ -155,6 +155,18 @@ describe('legacy and alias paths', () => {
     },
   )
 
+  it('reads a Platform Explorer search ?query= as ?q=', async () => {
+    const history = renderAt('/search?query=mempo')
+    await waitFor(() => expect(history.location.search).toBe('?q=mempo'))
+  })
+
+  it('keeps the network when it reads a Platform Explorer search', async () => {
+    const history = renderAt('/search?query=therealslimshaddy5&network=testnet')
+    await waitFor(() =>
+      expect(history.location.search).toBe('?network=testnet&q=therealslimshaddy5'),
+    )
+  })
+
   it('keeps the day when it opens an Insight blocks list', async () => {
     const history = renderAt('/insight/blocks?blockDate=2026-10-01')
     await waitFor(() => expect(history.location.pathname).toBe('/blocks'))
