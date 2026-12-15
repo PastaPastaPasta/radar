@@ -11,6 +11,7 @@ import { Amount, Card, SegFilter, Time, queryView, stampsOf } from '@/ui'
 import { arrangeBoards, type Placement } from './arrange'
 import { keepWithinNetwork, SPAN_FRESH_MS, VALIDATOR_SET_PAGE } from './queries'
 import { BOARD_PAGE, boardRows, newestFirst, topFloor, type Ranked } from './rank'
+import { useTokenName } from '../tokens/token-name'
 import { Validators } from './Validators'
 
 const TOP = 10
@@ -117,6 +118,7 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
   const { t } = useLingui()
   const net = useNetwork()
   const navigate = useNavigate()
+  const tokenName = useTokenName()
   const [kind, setKind] = useState<Kind>('identities')
   const on = (k: Kind) => active && kind === k
   const span = { ...BOARD_PAGE, ...rangeWindow(SPAN) }
@@ -278,7 +280,13 @@ export function Leaderboards({ rich, active }: { rich: 'balance' | 'txs'; active
       rows: (page) =>
         page.items.map((r) => ({
           key: r.tokenIdentifier,
-          who: <Entity kind="token" id={r.tokenIdentifier} />,
+          who: (
+            <Entity
+              kind="token"
+              id={r.tokenIdentifier}
+              label={tokenName(r.tokenIdentifier, r.localizations)}
+            />
+          ),
           value: r.transitionCount,
         })),
       figure: count,

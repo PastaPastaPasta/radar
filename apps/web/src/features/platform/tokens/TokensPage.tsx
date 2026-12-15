@@ -2,7 +2,7 @@ import { useLingui } from '@lingui/react/macro'
 import { useQueries, useQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from '@tanstack/react-router'
 import type { ColumnDef } from '@tanstack/react-table'
-import { useCallback, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { stampOf, type SourceStamp } from '@/data/envelope'
 import { useDecentralizedOnly } from '@/data/health'
 import { peQueries } from '@/data/pe/queries'
@@ -38,8 +38,8 @@ import { BOARD_PAGE, rankDesc } from '../home/rank'
 import { useListControls } from '../blocks/use-list-controls'
 import { usePeScroll } from '../pe-scroll'
 import { ByContractForm } from '../token/ByContractForm'
-import { localizationsOf, pickLocalization } from '../token/token-config'
 import { NEWEST_FIRST, textFilter, tokensQuery, type TokensSearch } from './token-list'
+import { useTokenName } from './token-name'
 
 const TRENDING_SHOWN = 5
 
@@ -132,24 +132,10 @@ function OpenToken() {
   )
 }
 
-/** The name a row shows: the UI language's from the index's own localisations, else the well-known symbol. */
-function useNameOf() {
-  const { i18n } = useLingui()
-  const net = useNetwork()
-  return useCallback(
-    (id: string, localizations: PeToken['localizations']): string | undefined => {
-      const known = wellKnownTokens(net).find((k) => k.id === id)
-      const parsed = localizationsOf({ conventions: { localizations: localizations ?? {} } })
-      return pickLocalization(parsed, i18n.locale)?.singular ?? known?.symbol
-    },
-    [net, i18n.locale],
-  )
-}
-
 function Trending() {
   const { t } = useLingui()
   const net = useNetwork()
-  const nameOf = useNameOf()
+  const nameOf = useTokenName()
   const q = useQuery(peQueries.tokenRating(net, BOARD_PAGE))
   const rows = rankDesc(q.data?.data.items ?? [], (r) => r.transitionCount)
     .map((r) => r.item)
@@ -196,7 +182,7 @@ function TokenList() {
   const controls = useListControls<TokensSearch>('/tokens')
   const { search } = controls
   const { limit } = search
-  const nameOf = useNameOf()
+  const nameOf = useTokenName()
   const query = useMemo(() => tokensQuery(search), [search])
 
   const list = usePeScroll({
