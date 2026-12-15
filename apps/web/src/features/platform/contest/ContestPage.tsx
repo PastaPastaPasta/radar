@@ -311,13 +311,20 @@ function VotersCard({
 }) {
   const { t } = useLingui()
   const setSearch = useSetSearch()
+  const decentralized = useDecentralizedOnly()
   const names = useIdentityNames(state.contenders.map((c) => c.identityId))
+  // Platform drops a poll's voters once it is decided.
+  const decided = state.winner !== null
   return (
     <Card
       layer="platform"
       id="contest-voters"
       title={t`Voters`}
-      subtitle={t`The masternode voting identities that voted for one contender.`}
+      subtitle={
+        decided
+          ? t`The masternode voting identities that voted for one contender, from Platform Explorer’s index.`
+          : t`The masternode voting identities that voted for one contender.`
+      }
     >
       {state.contenders.length === 0 || picked === undefined ? (
         <Empty kind="none-yet" title={t`This contest has no contenders.`} />
@@ -335,7 +342,16 @@ function VotersCard({
               count: c.voteTally ?? 0,
             }))}
           />
-          <Voters key={picked} ref_={ref_} picked={picked} after={after} />
+          {!decided ? (
+            <Voters key={picked} ref_={ref_} picked={picked} after={after} />
+          ) : decentralized ? (
+            <Unavailable
+              compact
+              title={t`Who voted in a decided contest comes from Platform Explorer’s index`}
+            />
+          ) : (
+            <IndexedVoters ref_={ref_} picked={picked} />
+          )}
         </>
       )}
     </Card>
@@ -398,6 +414,55 @@ function Voters({
 }
 
 const voteId = (v: PeVote) => `${v.proTxHash}:${v.timestamp}`
+
+/** Who voted for `picked` by each masternode's latest vote: PE keeps every vote, including ones later changed. */
+function IndexedVoters({ ref_, picked }: { ref_: ContestRef; picked: string }) {
+  const { t } = useLingui()
+  const net = useNetwork()
+  const votes = useQuery(peQueries.contestedResourceAllVotes(net, ref_.indexValues))
+  const rows = useMemo(() => {
+    const latest = new Map<string, PeVote>()
+    for (const v of votes.data?.data ?? []) {
+      const ours = v.dataContractIdentifier === ref_.contractId && v.documentTypeName === ref_.type
+      if (ours && !latest.has(v.proTxHash)) latest.set(v.proTxHash, v)
+    }
+    return [...latest.values()].filter(
+      (v) => v.choice === VOTE_CHOICE.towards && v.towardsIdentity === picked,
+    )
+  }, [votes.data, picked, ref_.contractId, ref_.type])
+  const columns = useMemo<ColumnDef<PeVote>[]>(
+    () => [
+      {
+        id: 'voter',
+        header: t`Voter`,
+        cell: ({ row }) => <Entity kind="identity" id={row.original.voterIdentifier} identicon />,
+        enableSorting: false,
+        meta: { phone: 'title' },
+      },
+      {
+        id: 'power',
+        header: t`Power`,
+        cell: ({ row }) => formatInt(row.original.power ?? 0),
+        enableSorting: false,
+        meta: { align: 'end', numeric: true, phone: 'secondary' },
+      },
+    ],
+    [t],
+  )
+  return (
+    <DataTable
+      caption={t`Voters`}
+      columns={columns}
+      rows={rows}
+      getRowId={(v) => v.proTxHash}
+      state={loadState(votes)}
+      error={votes.error}
+      onRetry={() => void votes.refetch()}
+      source={votes.data ? stampOf(votes.data) : undefined}
+      empty={<Empty kind="none-yet" title={t`No votes for this contender.`} />}
+    />
+  )
+}
 
 function VotesTab({
   ref_,
