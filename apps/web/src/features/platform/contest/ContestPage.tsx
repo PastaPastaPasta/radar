@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from '@lingui/core'
 import { msg } from '@lingui/core/macro'
 import { useLingui } from '@lingui/react/macro'
-import { useQuery } from '@tanstack/react-query'
+import { useQueries, useQuery } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
 import { useMemo } from 'react'
 import { stampOf, type SourceStamp } from '@/data/envelope'
@@ -311,13 +311,20 @@ function VotersCard({
 }) {
   const { t } = useLingui()
   const setSearch = useSetSearch()
+  const decentralized = useDecentralizedOnly()
   const names = useIdentityNames(state.contenders.map((c) => c.identityId))
+  // Platform keeps a poll's voters only until it is decided; after that only Platform Explorer's index has them.
+  const decided = state.winner !== null
   return (
     <Card
       layer="platform"
       id="contest-voters"
       title={t`Voters`}
-      subtitle={t`The masternode voting identities that voted for one contender.`}
+      subtitle={
+        decided
+          ? t`The masternode voting identities that voted for one contender, from Platform Explorer’s index.`
+          : t`The masternode voting identities that voted for one contender.`
+      }
     >
       {state.contenders.length === 0 || picked === undefined ? (
         <Empty kind="none-yet" title={t`This contest has no contenders.`} />
@@ -335,7 +342,16 @@ function VotersCard({
               count: c.voteTally ?? 0,
             }))}
           />
-          <Voters key={picked} ref_={ref_} picked={picked} after={after} />
+          {!decided ? (
+            <Voters key={picked} ref_={ref_} picked={picked} after={after} />
+          ) : decentralized ? (
+            <Unavailable
+              compact
+              title={t`Who voted in a decided contest comes from Platform Explorer’s index`}
+            />
+          ) : (
+            <IndexedVoters ref_={ref_} picked={picked} />
+          )}
         </>
       )}
     </Card>
@@ -398,6 +414,72 @@ function Voters({
 }
 
 const voteId = (v: PeVote) => `${v.proTxHash}:${v.timestamp}`
+
+const VOTER_PAGE = 100
+const VOTER_PAGES = 10
+
+/**
+ * Who voted for `picked`, by each masternode's latest vote: Platform Explorer keeps every vote, so one cast for a
+ * contender and later changed must not count for it.
+ */
+function IndexedVoters({ ref_, picked }: { ref_: ContestRef; picked: string }) {
+  const { t } = useLingui()
+  const net = useNetwork()
+  const query = (page: number) =>
+    peQueries.contestedResourceVotes(net, ref_.indexValues, {
+      limit: VOTER_PAGE,
+      order: 'desc',
+      ...(page > 1 ? { page } : {}),
+    })
+  const first = useQuery(query(1))
+  const pageCount = Math.min(Math.ceil((first.data?.data.total ?? 0) / VOTER_PAGE), VOTER_PAGES)
+  const rest = useQueries({
+    queries: Array.from({ length: Math.max(pageCount - 1, 0) }, (_, i) => query(i + 2)),
+  })
+  const pages = [first, ...rest]
+  const latest = new Map<string, PeVote>()
+  for (const v of pages.flatMap((p) => p.data?.data.items ?? [])) {
+    if (!latest.has(v.voterIdentifier)) latest.set(v.voterIdentifier, v)
+  }
+  const rows = [...latest.values()].filter(
+    (v) => v.choice === VOTE_CHOICE.towards && v.towardsIdentity === picked,
+  )
+  const columns = useMemo<ColumnDef<PeVote>[]>(
+    () => [
+      {
+        id: 'voter',
+        header: t`Voter`,
+        cell: ({ row }) => <Entity kind="identity" id={row.original.voterIdentifier} identicon />,
+        enableSorting: false,
+        meta: { phone: 'title' },
+      },
+      {
+        id: 'power',
+        header: t`Power`,
+        cell: ({ row }) => formatInt(row.original.power ?? 0),
+        enableSorting: false,
+        meta: { align: 'end', numeric: true, phone: 'secondary' },
+      },
+    ],
+    [t],
+  )
+  const failed = pages.find((p) => p.isError)
+  return (
+    <DataTable
+      caption={t`Voters`}
+      columns={columns}
+      rows={rows}
+      getRowId={(v) => v.voterIdentifier}
+      state={pages.some((p) => p.isPending) ? 'loading' : failed ? 'error' : 'ready'}
+      error={failed?.error}
+      onRetry={() => {
+        for (const p of pages) if (p.isError) void p.refetch()
+      }}
+      source={pages.flatMap((p) => (p.data ? [stampOf(p.data)] : []))}
+      empty={<Empty kind="none-yet" title={t`No votes for this contender.`} />}
+    />
+  )
+}
 
 function VotesTab({
   ref_,
