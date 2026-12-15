@@ -555,6 +555,34 @@ describe('Platform overview', () => {
     expect(document.querySelector('[data-quiet-boards]')).toBeNull()
   })
 
+  it('names trending tokens by their localised name, as the tokens page does @PE-05', async () => {
+    const PE = 'https://api.pe.dashhq.org'
+    const unnamed = '6vE35cuvPif5jZwBy8SHeBj2zbo9GSho14tUEU9WBLAC'
+    server.use(
+      http.get(`${PE}/tokens/rating`, () =>
+        HttpResponse.json({
+          pagination: { page: 1, limit: 50, total: 8 },
+          resultSet: [
+            {
+              tokenIdentifier: 'C8Yt59Mg7BGNUKRVWz5mxFxgkdNDuqVZ6y4f3sUwi3vz',
+              transitionCount: 4,
+              localizations: {
+                en: { singularForm: 'LynxBucks', pluralForm: 'LynxBucks', shouldCapitalize: true },
+              },
+            },
+            { tokenIdentifier: unnamed, transitionCount: 3 },
+          ],
+        }),
+      ),
+    )
+    renderAt('/platform')
+    const tokens = await ready('board-tokens')
+    await waitFor(() => expect(tokens.querySelectorAll('li')).toHaveLength(2))
+    const [first, second] = tokens.querySelectorAll('li')
+    expect(first).toHaveTextContent('LynxBucks')
+    expect(second).toHaveTextContent(unnamed.slice(0, 6))
+  })
+
   it('ranks contracts by documents created and validators by blocks, in the current set and by their newest block @PE-05', async () => {
     renderAt('/platform')
     const figures = (el: HTMLElement) =>
