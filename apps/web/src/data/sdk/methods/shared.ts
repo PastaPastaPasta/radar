@@ -164,6 +164,8 @@ export interface VotePollDto {
   documentTypeName: string
   indexName: string
   indexValues: unknown[]
+  /** A decision proposal's yes/no poll: the proposal document. It has no index, so `indexName` and `indexValues` are empty. */
+  proposalId?: string
 }
 
 export interface VotePollsByEndDateDto {

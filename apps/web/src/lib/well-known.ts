@@ -90,6 +90,15 @@ const SYSTEM_CONTRACTS: readonly WellKnownContract[] = [
   },
 ]
 
+/**
+ * The decision proposals system contract (protocol version 15) and its yes/no proposal document type. It is kept out of
+ * the system contracts above until mainnet runs the protocol version that creates it.
+ */
+export const DECISION_PROPOSALS = {
+  contractId: '3iNyoNwjCTkb7XS3RHyWUtLx7pgC6AFAEQNNDHzxqngF',
+  type: 'proposal',
+} as const
+
 const TOKENS: Partial<Record<'mainnet' | 'testnet', readonly WellKnownToken[]>> = {
   mainnet: [
     {

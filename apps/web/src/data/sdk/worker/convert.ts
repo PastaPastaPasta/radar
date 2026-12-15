@@ -23,6 +23,7 @@ import type {
 import { base58Decode, base58Encode } from '@/lib/base58'
 import { decodePlatformAddress } from '@/lib/bech32'
 import { bytesToHex } from '@/lib/hex'
+import { DECISION_PROPOSALS } from '@/lib/well-known'
 import type { Freeable } from './impl/types'
 
 interface IdentityKeyLike extends Freeable {
@@ -421,6 +422,19 @@ function votePollDto(raw: unknown): VotePollDto | undefined {
       ? (raw as { toJSON(): unknown }).toJSON()
       : raw
   ) as Record<string, unknown>
+  if (poll.$type === 'yesNoVotePoll') {
+    const purpose = poll.purpose as Record<string, unknown> | undefined
+    const proposalId = purpose?.$type === 'decisionProposal' ? str(purpose.documentId) : ''
+    return proposalId
+      ? {
+          contractId: DECISION_PROPOSALS.contractId,
+          documentTypeName: DECISION_PROPOSALS.type,
+          indexName: '',
+          indexValues: [],
+          proposalId,
+        }
+      : undefined
+  }
   return {
     contractId: str(poll.contractId),
     documentTypeName: str(poll.documentTypeName),
