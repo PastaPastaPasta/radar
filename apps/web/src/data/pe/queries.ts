@@ -7,14 +7,14 @@ import { peKeys } from '../query/keys'
 import { dataClass, POLL_MS } from '../query/stale'
 import { pe } from './client'
 import type { PeQuery, PeRange, PeTimeframe } from './params'
-import type { PeEpochDetail, PeStatus, PeValidator } from './schemas'
+import type { PeEpochDetail, PeStatus, PeValidator, PeVote } from './schemas'
 
 const EPOCH_SETTLE_MS = 10 * 60_000
 
-/** PE answers at most this many validators per call. */
-const VALIDATORS_PAGE = 100
-/** More pages than any network has validators for; a runaway answer stops here. */
-const MAX_VALIDATOR_PAGES = 10
+/** PE answers at most this many rows per call. */
+const FULL_PAGE = 100
+/** More pages than any network has validators or votes on one contest for; a runaway answer stops here. */
+const MAX_FULL_PAGES = 10
 
 /** Several pages read as one answer: the newest of their times, and a height only when there is one page. */
 function joinPages<T>(answers: readonly Sourced<Page<T>>[]): Sourced<T[]> {
@@ -26,6 +26,26 @@ function joinPages<T>(answers: readonly Sourced<Page<T>>[]): Sourced<T[]> {
     height: answers.length === 1 ? last.height : undefined,
     data: answers.flatMap((a) => a.data.items),
   }
+}
+
+/** Every page of a PE list, read in turn; a list longer than `MAX_FULL_PAGES` fails as `tooLong` rather than show part of it. */
+async function readAll<T>(
+  read: (page: number) => Promise<Sourced<Page<T>>>,
+  tooLong: string,
+): Promise<Sourced<T[]>> {
+  const answers: Sourced<Page<T>>[] = []
+  let count = 0
+  let complete = false
+  for (let page = 1; page <= MAX_FULL_PAGES && !complete; page++) {
+    const answer = await read(page)
+    answers.push(answer)
+    count += answer.data.items.length
+    complete =
+      answer.data.items.length < FULL_PAGE ||
+      (answer.data.total !== undefined && count >= answer.data.total)
+  }
+  if (!complete) throw new Error(tooLong)
+  return joinPages(answers)
 }
 
 const params = (q: PeQuery): Record<string, string | number | boolean | undefined> => {
@@ -168,26 +188,11 @@ export const peQueries = {
     queryOptions({
       queryKey: peKeys(net, 'validators-with-blocks', { min }),
       queryFn: async ({ signal }): Promise<Sourced<PeValidator[]>> => {
-        const answers: Sourced<Page<PeValidator>>[] = []
-        let read = 0
-        let complete = false
-        for (let page = 1; page <= MAX_VALIDATOR_PAGES && !complete; page++) {
-          const answer = await pe.validators(
-            net,
-            { blocks_proposed_min: min, limit: VALIDATORS_PAGE, page },
-            signal,
-          )
-          answers.push(answer)
-          read += answer.data.items.length
-          complete =
-            answer.data.items.length < VALIDATORS_PAGE ||
-            (answer.data.total !== undefined && read >= answer.data.total)
-        }
-        if (!complete)
-          throw new Error(
-            `More than ${MAX_VALIDATOR_PAGES} pages of validators reach ${min} blocks`,
-          )
-        const joined = joinPages(answers)
+        const joined = await readAll(
+          (page) =>
+            pe.validators(net, { blocks_proposed_min: min, limit: FULL_PAGE, page }, signal),
+          `More than ${MAX_FULL_PAGES} pages of validators reach ${min} blocks`,
+        )
         // Offset pages can repeat a validator that moved while they were read; it counts once, at its larger figure.
         const byHash = new Map<string, PeValidator>()
         for (const v of joined.data) {
@@ -292,6 +297,23 @@ export const peQueries = {
         ...params(q),
       }),
       queryFn: ({ signal }) => pe.contestedResourceVotes(net, values, q, signal),
+      ...dataClass('index'),
+    }),
+  /** Every vote on one contest, newest first. */
+  contestedResourceAllVotes: (net: NetworkId, values: readonly string[]) =>
+    queryOptions({
+      queryKey: peKeys(net, 'contested-resource-all-votes', { value: JSON.stringify(values) }),
+      queryFn: ({ signal }): Promise<Sourced<PeVote[]>> =>
+        readAll(
+          (page) =>
+            pe.contestedResourceVotes(
+              net,
+              values,
+              { limit: FULL_PAGE, order: 'desc', page },
+              signal,
+            ),
+          `More than ${MAX_FULL_PAGES} pages of votes on this contest`,
+        ),
       ...dataClass('index'),
     }),
   masternodeVotes: list('masternode-votes', (n, q, sig) => pe.masternodeVotes(n, q, sig)),

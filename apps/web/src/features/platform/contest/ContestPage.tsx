@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from '@lingui/core'
 import { msg } from '@lingui/core/macro'
 import { useLingui } from '@lingui/react/macro'
-import { useQueries, useQuery } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
 import { useMemo } from 'react'
 import { stampOf, type SourceStamp } from '@/data/envelope'
@@ -313,7 +313,7 @@ function VotersCard({
   const setSearch = useSetSearch()
   const decentralized = useDecentralizedOnly()
   const names = useIdentityNames(state.contenders.map((c) => c.identityId))
-  // Platform keeps a poll's voters only until it is decided; after that only Platform Explorer's index has them.
+  // Platform drops a poll's voters once it is decided.
   const decided = state.winner !== null
   return (
     <Card
@@ -415,35 +415,18 @@ function Voters({
 
 const voteId = (v: PeVote) => `${v.proTxHash}:${v.timestamp}`
 
-const VOTER_PAGE = 100
-const VOTER_PAGES = 10
-
-/**
- * Who voted for `picked`, by each masternode's latest vote: Platform Explorer keeps every vote, so one cast for a
- * contender and later changed must not count for it.
- */
+/** Who voted for `picked` by each masternode's latest vote: PE keeps every vote, including ones later changed. */
 function IndexedVoters({ ref_, picked }: { ref_: ContestRef; picked: string }) {
   const { t } = useLingui()
   const net = useNetwork()
-  const query = (page: number) =>
-    peQueries.contestedResourceVotes(net, ref_.indexValues, {
-      limit: VOTER_PAGE,
-      order: 'desc',
-      ...(page > 1 ? { page } : {}),
-    })
-  const first = useQuery(query(1))
-  const pageCount = Math.min(Math.ceil((first.data?.data.total ?? 0) / VOTER_PAGE), VOTER_PAGES)
-  const rest = useQueries({
-    queries: Array.from({ length: Math.max(pageCount - 1, 0) }, (_, i) => query(i + 2)),
-  })
-  const pages = [first, ...rest]
-  const latest = new Map<string, PeVote>()
-  for (const v of pages.flatMap((p) => p.data?.data.items ?? [])) {
-    if (!latest.has(v.voterIdentifier)) latest.set(v.voterIdentifier, v)
-  }
-  const rows = [...latest.values()].filter(
-    (v) => v.choice === VOTE_CHOICE.towards && v.towardsIdentity === picked,
-  )
+  const votes = useQuery(peQueries.contestedResourceAllVotes(net, ref_.indexValues))
+  const rows = useMemo(() => {
+    const latest = new Map<string, PeVote>()
+    for (const v of votes.data?.data ?? []) if (!latest.has(v.proTxHash)) latest.set(v.proTxHash, v)
+    return [...latest.values()].filter(
+      (v) => v.choice === VOTE_CHOICE.towards && v.towardsIdentity === picked,
+    )
+  }, [votes.data, picked])
   const columns = useMemo<ColumnDef<PeVote>[]>(
     () => [
       {
@@ -463,19 +446,16 @@ function IndexedVoters({ ref_, picked }: { ref_: ContestRef; picked: string }) {
     ],
     [t],
   )
-  const failed = pages.find((p) => p.isError)
   return (
     <DataTable
       caption={t`Voters`}
       columns={columns}
       rows={rows}
-      getRowId={(v) => v.voterIdentifier}
-      state={pages.some((p) => p.isPending) ? 'loading' : failed ? 'error' : 'ready'}
-      error={failed?.error}
-      onRetry={() => {
-        for (const p of pages) if (p.isError) void p.refetch()
-      }}
-      source={pages.flatMap((p) => (p.data ? [stampOf(p.data)] : []))}
+      getRowId={(v) => v.proTxHash}
+      state={loadState(votes)}
+      error={votes.error}
+      onRetry={() => void votes.refetch()}
+      source={votes.data ? stampOf(votes.data) : undefined}
       empty={<Empty kind="none-yet" title={t`No votes for this contender.`} />}
     />
   )
