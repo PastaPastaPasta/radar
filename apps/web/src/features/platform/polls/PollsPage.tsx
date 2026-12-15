@@ -92,7 +92,7 @@ export function PollsPage({ search }: { search: PollsPageSearch }) {
   const capped = (buckets?.length ?? 0) >= POLL_BUCKETS
   const titles = useProposalTitles(
     net,
-    rows.map((r) => r.poll),
+    all.map((r) => r.poll),
   )
 
   const columns = useMemo<ColumnDef<PollRow>[]>(

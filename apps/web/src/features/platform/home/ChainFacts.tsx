@@ -81,6 +81,7 @@ export function PollsCard({ active }: { active: boolean }) {
   const titles = useProposalTitles(
     net,
     shown.map((p) => p.poll),
+    active,
   )
   return (
     <Card

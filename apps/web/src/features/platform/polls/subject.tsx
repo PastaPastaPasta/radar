@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro'
-import { useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
 import { DPNS } from '@/data/query/prefetch/p-vote'
 import type { VotePollDto } from '@/data/sdk/methods'
@@ -31,10 +31,10 @@ export function pollProposal(
 const MAX_IN = 100
 
 /** The titles of the decision proposals among `polls`, by proposal id, from one proof-checked query. */
-export function useProposalTitles(net: NetworkId, polls: readonly VotePollDto[]) {
+export function useProposalTitles(net: NetworkId, polls: readonly VotePollDto[], enabled = true) {
   const ids = [...new Set(polls.flatMap((p) => (p.proposalId ? [p.proposalId] : [])))]
-    .sort()
     .slice(0, MAX_IN)
+    .sort()
   const query = useQuery({
     ...sdkQueries['documents.query'](net, {
       contractId: DECISION_PROPOSALS.contractId,
@@ -42,7 +42,8 @@ export function useProposalTitles(net: NetworkId, polls: readonly VotePollDto[])
       where: [['$id', 'in', ids]],
       limit: ids.length,
     }),
-    enabled: ids.length > 0,
+    enabled: enabled && ids.length > 0,
+    placeholderData: keepPreviousData,
   })
   return useMemo(() => {
     const titles = new Map<string, string>()
