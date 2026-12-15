@@ -82,5 +82,7 @@ describe('Contests page', () => {
       expect(row).not.toBeNull()
       expect(within(row!).getByText('Finished')).toBeInTheDocument()
     })
+    expect(within(all).queryAllByText('Active')).toHaveLength(0)
+    expect(all.querySelectorAll('time')).toHaveLength(0)
   })
 })

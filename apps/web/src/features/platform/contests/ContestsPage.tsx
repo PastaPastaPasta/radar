@@ -541,7 +541,7 @@ function AllContests({ search }: { search: ContestsPageSearch }) {
         id: 'status',
         header: t`Status`,
         cell: ({ row }) =>
-          contestOpen(row.original, open).open ? (
+          contestOpen(row.original, open, net === 'mainnet').open ? (
             <Badge tone="success">{t({ message: 'Active', context: 'contest status' })}</Badge>
           ) : (
             <Badge>{t`Finished`}</Badge>
@@ -586,14 +586,14 @@ function AllContests({ search }: { search: ContestsPageSearch }) {
         id: 'end',
         header: t`Ends`,
         cell: ({ row }) => {
-          const { endsAt } = contestOpen(row.original, open)
+          const { endsAt } = contestOpen(row.original, open, net === 'mainnet')
           return endsAt ? <Time ms={endsAt} mode="absolute" /> : '—'
         },
         enableSorting: false,
         meta: { phone: 'secondary' },
       },
     ],
-    [t, open],
+    [t, open, net],
   )
   const setFilters = useSetSearch()
   const status = statusOf(search)

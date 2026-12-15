@@ -3,7 +3,7 @@ import { useNavigate, type LinkProps } from '@tanstack/react-router'
 import type { Page } from '@/data/page'
 import type { Sourced } from '@/data/envelope'
 import type { PeContestedResource } from '@/data/pe/schemas'
-import type { VotePollsByEndDateDto } from '@/data/sdk/methods'
+import type { VotePollDto, VotePollsByEndDateDto } from '@/data/sdk/methods'
 import { sdkQueries } from '@/data/sdk/queries'
 import {
   DPNS,
@@ -37,39 +37,43 @@ export function pollEnds(polls: readonly VotePollsByEndDateDto[]): Map<string, n
 export const endOf = (ends: Map<string, number>, ref: ContestKey) =>
   ends.get(pollKey(ref.contractId, ref.type, ref.index, ref.indexValues))
 
-/** The open DPNS contests the poll tree proves; `complete` once its answer stops short of the limit, which counts polls of every kind. */
+// A decision proposal's yes/no poll names no index; once the converter knows them, they carry `proposalId` as well.
+const isContestPoll = (p: VotePollDto) => p.indexName !== '' && !('proposalId' in p)
+
+/** The open contests the poll tree proves; `complete` once its answer stops short of the limit, which counts polls of every kind. */
 export interface OpenPolls {
   ends: Map<string, number>
+  /** `contract|type` of every open contest, for documents whose index values Radar may not spell as Platform Explorer does. */
+  kinds: Set<string>
   count: number
   complete: boolean
 }
 
 export function openPolls(polls: readonly VotePollsByEndDateDto[]): OpenPolls {
-  const dpns = polls.map((bucket) => ({
-    ...bucket,
-    polls: bucket.polls.filter(
-      (p) => p.contractId === DPNS.contractId() && p.documentTypeName === DPNS.type,
-    ),
-  }))
+  const contests = polls.map((bucket) => ({ ...bucket, polls: bucket.polls.filter(isContestPoll) }))
+  const all = contests.flatMap((bucket) => bucket.polls)
   return {
-    ends: pollEnds(dpns),
-    count: dpns.reduce((n, bucket) => n + bucket.polls.length, 0),
+    ends: pollEnds(contests),
+    kinds: new Set(all.map((p) => `${p.contractId}|${p.documentTypeName}`)),
+    count: all.length,
     complete: polls.reduce((n, bucket) => n + bucket.polls.length, 0) < POLL_BUCKETS,
   }
 }
 
 /**
- * Whether a contest Platform Explorer lists is still open, and when it ends. For a DPNS contest the poll tree decides:
- * Platform Explorer derives both from mainnet's poll length, which testnet doesn't use.
+ * Whether a contest Platform Explorer lists is still open, and when it ends. The poll tree decides where it can:
+ * Platform Explorer derives both from mainnet's poll length, so off mainnet its end times are never right.
  */
 export function contestOpen(
   r: PeContestedResource,
   open: OpenPolls | undefined,
+  peEndsTrusted: boolean,
 ): { open: boolean; endsAt: number | null | undefined } {
   const contractId = r.dataContractIdentifier ?? DPNS.contractId()
   const type = r.documentTypeName ?? DPNS.type
-  const peSays = { open: !r.finished, endsAt: r.endTimestamp }
-  if (!open || contractId !== DPNS.contractId() || type !== DPNS.type) return peSays
+  const peEnd = peEndsTrusted ? r.endTimestamp : undefined
+  const peSays = { open: !r.finished, endsAt: peEnd }
+  if (!open) return peSays
   const endsAt = endOf(open.ends, {
     contractId,
     type,
@@ -77,8 +81,9 @@ export function contestOpen(
     indexValues: (r.resourceValue ?? []).map(String),
   })
   if (endsAt !== undefined) return { open: true, endsAt }
-  if (!open.complete) return peSays
-  return { open: false, endsAt: r.finished ? r.endTimestamp : undefined }
+  const dpns = contractId === DPNS.contractId() && type === DPNS.type
+  if (!open.complete || (!dpns && open.kinds.has(`${contractId}|${type}`))) return peSays
+  return { open: false, endsAt: r.finished ? peEnd : undefined }
 }
 
 /** The next end dates, shared by the polls page and by every contest that needs its end time. */
