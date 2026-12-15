@@ -81,10 +81,19 @@ describe('Contest page', () => {
     const CONTENDER = 'CUaJuBYgwXBCLarN2Gfnnve7SvaM8zvqiQ5PEUztHh4H'
     const OTHER = 'DQL7p6M8AnzBBYahv9mMYnjeoDbRcFjfzfSpYf76m1e6'
     const VOTES = 'https://api.pe.dashhq.org/contestedResource/:key/votes'
+    const DPNS_ID = 'GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec'
     const voter = (n: number) => `voter${String(n).padStart(40, 'x')}`
     /** Masternode `n`'s vote, `age` minutes before the newest: each masternode votes with its own proTxHash. */
-    const vote = (n: number, age: number, choice: number, towards: string | null = null) => ({
+    const vote = (
+      n: number,
+      age: number,
+      choice: number,
+      towards: string | null = null,
+      contract = DPNS_ID,
+    ) => ({
       proTxHash: n.toString(16).padStart(64, '0'),
+      dataContractIdentifier: contract,
+      documentTypeName: 'domain',
       voterIdentifier: voter(n),
       choice,
       timestamp: new Date(Date.UTC(2026, 10, 12, 21) - age * 60_000).toISOString(),
@@ -139,6 +148,7 @@ describe('Contest page', () => {
         vote(3, 3, 0, OTHER),
         vote(2, 4, 0, CONTENDER),
         vote(4, 5, 0, CONTENDER),
+        vote(5, 6, 0, CONTENDER, 'EG7RGfV8gKDAg7MWsMG6WVgq9qn1pbmN9XpWqTi2Gtpb'),
       ])
       renderAt('/contest/reza')
       const voters = await waitFor(() => {

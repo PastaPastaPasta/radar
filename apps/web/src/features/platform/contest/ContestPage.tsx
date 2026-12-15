@@ -422,11 +422,14 @@ function IndexedVoters({ ref_, picked }: { ref_: ContestRef; picked: string }) {
   const votes = useQuery(peQueries.contestedResourceAllVotes(net, ref_.indexValues))
   const rows = useMemo(() => {
     const latest = new Map<string, PeVote>()
-    for (const v of votes.data?.data ?? []) if (!latest.has(v.proTxHash)) latest.set(v.proTxHash, v)
+    for (const v of votes.data?.data ?? []) {
+      const ours = v.dataContractIdentifier === ref_.contractId && v.documentTypeName === ref_.type
+      if (ours && !latest.has(v.proTxHash)) latest.set(v.proTxHash, v)
+    }
     return [...latest.values()].filter(
       (v) => v.choice === VOTE_CHOICE.towards && v.towardsIdentity === picked,
     )
-  }, [votes.data, picked])
+  }, [votes.data, picked, ref_.contractId, ref_.type])
   const columns = useMemo<ColumnDef<PeVote>[]>(
     () => [
       {
