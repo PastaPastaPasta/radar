@@ -1,6 +1,7 @@
 import { cleanup, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { renderAt } from '../identity/test-utils'
+import { pollProposal } from './subject'
 
 afterEach(() => {
   cleanup()
@@ -16,5 +17,27 @@ describe('Polls page', () => {
         0,
       )
     })
+  })
+})
+
+describe('pollProposal', () => {
+  it('names the proposal document of a yes/no poll and nothing for a contest', () => {
+    expect(
+      pollProposal({
+        contractId: 'C',
+        documentTypeName: 'proposal',
+        indexName: '',
+        indexValues: [],
+        proposalId: 'P',
+      }),
+    ).toEqual({ contract: 'C', type: 'proposal', id: 'P' })
+    expect(
+      pollProposal({
+        contractId: 'C',
+        documentTypeName: 'domain',
+        indexName: 'parentNameAndLabel',
+        indexValues: ['dash', 'x'],
+      }),
+    ).toBeUndefined()
   })
 })

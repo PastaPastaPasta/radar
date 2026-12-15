@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { sharedImpl, type SharedReads } from '@/data/sdk/worker/impl/shared'
 import { base58Encode } from '@/lib/base58'
 import { hexToBytes } from '@/lib/hex'
+import { DECISION_PROPOSALS } from '@/lib/well-known'
 import { fakeIdentity, proved } from './fakes'
 
 const ID = '5DbLwAxGBzUzo81VewMUwn4b5P4bpv9FNFybi25XB5Bk'
@@ -626,6 +627,48 @@ describe('quorums, polls and addresses', () => {
             documentTypeName: 'domain',
             indexName: 'parentNameAndLabel',
             indexValues: ['dash', 'bob'],
+          },
+        ],
+      },
+    ])
+  })
+
+  it('maps a decision proposal yes/no poll to its proposal document', async () => {
+    const yesNo = {
+      toJSON: () => ({
+        $type: 'yesNoVotePoll',
+        purpose: {
+          $type: 'decisionProposal',
+          documentId: 'Prop1111111111111111111111111111111111111',
+        },
+        supermajorityNumerator: 60,
+        supermajorityDenominator: 100,
+      }),
+    }
+    const unknownPurpose = {
+      toJSON: () => ({ $type: 'yesNoVotePoll', purpose: { $type: 'other' } }),
+    }
+    const votePollsByEndDateWithProof = vi.fn(() =>
+      Promise.resolve(
+        proved([
+          { timestampMs: 1_800_000_000_000n, votePolls: [yesNo, unknownPurpose], free: vi.fn() },
+        ]),
+      ),
+    )
+    const out = await sharedImpl['voting.votePollsByEndDate'](
+      reads({ voting: { votePollsByEndDateWithProof } }),
+      { limit: 5 },
+    )
+    expect(out.data).toEqual([
+      {
+        timestampMs: 1_800_000_000_000,
+        polls: [
+          {
+            contractId: DECISION_PROPOSALS.contractId,
+            documentTypeName: 'proposal',
+            indexName: '',
+            indexValues: [],
+            proposalId: 'Prop1111111111111111111111111111111111111',
           },
         ],
       },

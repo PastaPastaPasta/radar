@@ -5,7 +5,6 @@ import { useMemo, useRef, useState } from 'react'
 import { stampOf } from '@/data/envelope'
 import {
   customPollsArgs,
-  DPNS,
   POLL_BUCKETS,
   POLLS_PAGE,
   POLL_RANGE_MS,
@@ -13,7 +12,7 @@ import {
 } from '@/data/query/prefetch/p-vote'
 import type { VotePollDto } from '@/data/sdk/methods'
 import { sdkQueries } from '@/data/sdk/queries'
-import { Entity, PageFrame, PageGroupTabs, useNetwork } from '@/features/entity'
+import { PageFrame, PageGroupTabs, useNetwork } from '@/features/entity'
 import { formatInt } from '@/lib/format'
 import {
   Card,
@@ -28,6 +27,7 @@ import {
 } from '@/ui'
 import { useSetSearch } from '../contest/shared'
 import { loadState } from '../identity/common'
+import { pollContest, pollProposal, PollSubject, useProposalTitles } from './subject'
 
 export type PollRange = '24h' | '7d' | '30d' | '90d' | 'upcoming' | 'custom'
 
@@ -46,16 +46,6 @@ interface PollRow {
 }
 
 const RANGES: PollRange[] = ['24h', '7d', '30d', '90d', 'upcoming', 'custom']
-
-/** The contest a poll belongs to: a DPNS name by its label, anything else with the place to look it up. */
-export function pollContest(p: VotePollDto): { id: string; search?: Record<string, string> } {
-  const tail = p.indexValues[p.indexValues.length - 1]
-  const id = typeof tail === 'string' || typeof tail === 'number' ? String(tail) : ''
-  const dpns = p.documentTypeName === DPNS.type && p.contractId === DPNS.contractId()
-  return dpns
-    ? { id }
-    : { id, search: { contract: p.contractId, type: p.documentTypeName, index: p.indexName } }
-}
 
 export function PollsPage({ search }: { search: PollsPageSearch }) {
   const { t } = useLingui()
@@ -100,16 +90,17 @@ export function PollsPage({ search }: { search: PollsPageSearch }) {
     total: all.length,
   })
   const capped = (buckets?.length ?? 0) >= POLL_BUCKETS
+  const titles = useProposalTitles(
+    net,
+    rows.map((r) => r.poll),
+  )
 
   const columns = useMemo<ColumnDef<PollRow>[]>(
     () => [
       {
         id: 'contest',
         header: t`Contest`,
-        cell: ({ row }) => {
-          const c = pollContest(row.original.poll)
-          return <Entity kind="contest" id={c.id} search={c.search} />
-        },
+        cell: ({ row }) => <PollSubject poll={row.original.poll} titles={titles} />,
         meta: { phone: 'title' },
       },
       {
@@ -121,11 +112,14 @@ export function PollsPage({ search }: { search: PollsPageSearch }) {
       {
         id: 'resource',
         header: t`Resource`,
-        accessorFn: (r) => `${r.poll.documentTypeName} · ${r.poll.indexName}`,
+        accessorFn: (r) =>
+          r.poll.proposalId
+            ? t`Decision proposal · yes/no`
+            : `${r.poll.documentTypeName} · ${r.poll.indexName}`,
         meta: { phone: 'secondary' },
       },
     ],
-    [t],
+    [t, titles],
   )
 
   const label = (r: PollRange): string =>
@@ -189,6 +183,8 @@ export function PollsPage({ search }: { search: PollsPageSearch }) {
             rows={rows}
             getRowId={(r) => r.key}
             rowLink={(r) => {
+              const doc = pollProposal(r.poll)
+              if (doc) return { to: '/document/$contract/$type/$id', params: doc } as never
               const c = pollContest(r.poll)
               return { to: '/contest/$label', params: { label: c.id }, search: c.search } as never
             }}

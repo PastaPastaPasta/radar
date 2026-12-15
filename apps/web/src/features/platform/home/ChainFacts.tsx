@@ -8,6 +8,7 @@ import { formatInt } from '@/lib/format'
 import { wellKnownContracts } from '@/lib/well-known'
 import { Card, Empty, Time, queryView, stampsOf } from '@/ui'
 import { homeQueries } from './queries'
+import { PollSubject, useProposalTitles } from '../polls/subject'
 
 const NONE = {} as const
 const POLLS_SHOWN = 5
@@ -76,6 +77,11 @@ export function PollsCard({ active }: { active: boolean }) {
   const net = useNetwork()
   const query = useQuery({ ...homeQueries.polls(net), enabled: active })
   const polls = query.data?.data.polls ?? []
+  const shown = polls.slice(0, POLLS_SHOWN)
+  const titles = useProposalTitles(
+    net,
+    shown.map((p) => p.poll),
+  )
   return (
     <Card
       id="polls"
@@ -102,20 +108,24 @@ export function PollsCard({ active }: { active: boolean }) {
             {query.data?.data.truncated ? ` ${t`Later ones may be missing.`}` : null}
           </p>
           <ul className="grid gap-2">
-            {polls.slice(0, POLLS_SHOWN).map(({ endsAt, poll }) => {
+            {shown.map(({ endsAt, poll }) => {
               const last = poll.indexValues.at(-1)
               const label = typeof last === 'string' ? last : JSON.stringify(last)
               return (
                 <li
-                  key={`${endsAt}-${poll.contractId}-${poll.indexValues.join('/')}`}
-                  className="flex flex-wrap items-center justify-between gap-2"
+                  key={`${endsAt}-${poll.contractId}-${poll.proposalId ?? poll.indexValues.join('/')}`}
+                  className="flex items-center justify-between gap-2"
                 >
-                  {poll.documentTypeName === 'domain' ? (
+                  {poll.proposalId ? (
+                    <PollSubject poll={poll} titles={titles} />
+                  ) : poll.documentTypeName === 'domain' ? (
                     <Entity kind="contest" id={label} label={`${label}.dash`} />
                   ) : (
                     <Entity kind="contract" id={poll.contractId} />
                   )}
-                  <Time ms={endsAt} mode="relative" />
+                  <span className="shrink-0">
+                    <Time ms={endsAt} mode="relative" />
+                  </span>
                 </li>
               )
             })}
