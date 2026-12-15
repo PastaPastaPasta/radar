@@ -61,4 +61,26 @@ describe('Contests page', () => {
     })
     expect(details.open).toBe(true)
   })
+
+  it('takes whether a name contest is open from Platform’s poll tree, not Platform Explorer’s status @NX-42', async () => {
+    renderAt('/contests?network=testnet')
+    const stats = await waitFor(() => {
+      const el = document.querySelector<HTMLElement>('#contest-stats')
+      expect(el).not.toBeNull()
+      return el!
+    })
+    await waitFor(() => {
+      const open = [...stats.querySelectorAll('.rx-stat')].find((el) =>
+        el.textContent.includes('Open now'),
+      )
+      expect(open?.querySelector('.rx-stat__value')).toHaveTextContent(/^0$/)
+    })
+    await screen.findByText('No contest is open.')
+    const all = document.querySelector<HTMLElement>('#contests-all')!
+    await waitFor(() => {
+      const row = within(all).getByText('v0t1ng1', { exact: false }).closest('tr')
+      expect(row).not.toBeNull()
+      expect(within(row!).getByText('Finished')).toBeInTheDocument()
+    })
+  })
 })

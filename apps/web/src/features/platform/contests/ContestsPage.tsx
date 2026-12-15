@@ -44,7 +44,14 @@ import {
   type LoadState,
 } from '@/ui'
 import { loadState } from '../identity/common'
-import { CURSOR_PAGE, usePeList, useSetSearch, useUpcomingPolls } from '../contest/shared'
+import {
+  contestOpen,
+  CURSOR_PAGE,
+  openPolls,
+  usePeList,
+  useSetSearch,
+  useUpcomingPolls,
+} from '../contest/shared'
 import { TallyText } from '../contest/Tally'
 
 export type ContestsPageSearch = ContestsFilters & {
@@ -239,7 +246,15 @@ function ContestStats() {
   const { t } = useLingui()
   const net = useNetwork()
   const stats = useQuery(peQueries.contestedResourcesStats(net))
+  const polls = useUpcomingPolls()
+  const open = polls.data ? openPolls(polls.data.data) : undefined
   const s = stats.data?.data
+  const proved = open?.complete && polls.data ? stampOf(polls.data) : undefined
+  const openNow = open?.complete
+    ? formatInt(open.count)
+    : s
+      ? formatInt(s.totalPendingContestedResources)
+      : '—'
   return (
     <Card
       layer="platform"
@@ -252,7 +267,7 @@ function ContestStats() {
     >
       <Stats>
         <Stat label={t`Contests`} value={s ? formatInt(s.totalContestedResources) : '—'} />
-        <Stat label={t`Open now`} value={s ? formatInt(s.totalPendingContestedResources) : '—'} />
+        <Stat label={t`Open now`} value={openNow} source={proved} loading={polls.isPending} />
         <Stat label={t`Votes cast`} value={s ? formatInt(s.totalVotesCount) : '—'} />
       </Stats>
     </Card>
@@ -496,6 +511,8 @@ const contestId = (r: PeContestedResource) =>
 function AllContests({ search }: { search: ContestsPageSearch }) {
   const { t } = useLingui()
   const net = useNetwork()
+  const polls = useUpcomingPolls()
+  const open = useMemo(() => (polls.data ? openPolls(polls.data.data) : undefined), [polls.data])
   const list = usePeList(
     JSON.stringify(peContestsQuery(search, 1)),
     search,
@@ -524,10 +541,10 @@ function AllContests({ search }: { search: ContestsPageSearch }) {
         id: 'status',
         header: t`Status`,
         cell: ({ row }) =>
-          row.original.finished ? (
-            <Badge>{t`Finished`}</Badge>
-          ) : (
+          contestOpen(row.original, open).open ? (
             <Badge tone="success">{t({ message: 'Active', context: 'contest status' })}</Badge>
+          ) : (
+            <Badge>{t`Finished`}</Badge>
           ),
         enableSorting: false,
         meta: { phone: 'primary' },
@@ -568,13 +585,15 @@ function AllContests({ search }: { search: ContestsPageSearch }) {
       {
         id: 'end',
         header: t`Ends`,
-        cell: ({ row }) =>
-          row.original.endTimestamp ? <Time ms={row.original.endTimestamp} mode="absolute" /> : '—',
+        cell: ({ row }) => {
+          const { endsAt } = contestOpen(row.original, open)
+          return endsAt ? <Time ms={endsAt} mode="absolute" /> : '—'
+        },
         enableSorting: false,
         meta: { phone: 'secondary' },
       },
     ],
-    [t],
+    [t, open],
   )
   const setFilters = useSetSearch()
   const status = statusOf(search)
@@ -613,7 +632,7 @@ function AllContests({ search }: { search: ContestsPageSearch }) {
         id="contests-all"
         title={t`All contests`}
         subtitle={t`From Platform Explorer’s index: every contest that has been held, with its vote count.`}
-        source={list.stamps}
+        source={polls.data ? [...list.stamps, stampOf(polls.data)] : list.stamps}
       >
         {/* `page` also places the open contests above, so the list does not write it back as it scrolls. */}
         <ScrollList chain={list}>

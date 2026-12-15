@@ -2,9 +2,15 @@ import { useQuery, type QueryKey, type UseQueryOptions } from '@tanstack/react-q
 import { useNavigate, type LinkProps } from '@tanstack/react-router'
 import type { Page } from '@/data/page'
 import type { Sourced } from '@/data/envelope'
+import type { PeContestedResource } from '@/data/pe/schemas'
 import type { VotePollsByEndDateDto } from '@/data/sdk/methods'
 import { sdkQueries } from '@/data/sdk/queries'
-import { upcomingPollsArgs, type ContestKey } from '@/data/query/prefetch/p-vote'
+import {
+  DPNS,
+  POLL_BUCKETS,
+  upcomingPollsArgs,
+  type ContestKey,
+} from '@/data/query/prefetch/p-vote'
 import { useNetwork } from '@/features/entity'
 import { usePeScroll } from '../pe-scroll'
 
@@ -30,6 +36,50 @@ export function pollEnds(polls: readonly VotePollsByEndDateDto[]): Map<string, n
 
 export const endOf = (ends: Map<string, number>, ref: ContestKey) =>
   ends.get(pollKey(ref.contractId, ref.type, ref.index, ref.indexValues))
+
+/** The open DPNS contests the poll tree proves; `complete` once its answer stops short of the limit, which counts polls of every kind. */
+export interface OpenPolls {
+  ends: Map<string, number>
+  count: number
+  complete: boolean
+}
+
+export function openPolls(polls: readonly VotePollsByEndDateDto[]): OpenPolls {
+  const dpns = polls.map((bucket) => ({
+    ...bucket,
+    polls: bucket.polls.filter(
+      (p) => p.contractId === DPNS.contractId() && p.documentTypeName === DPNS.type,
+    ),
+  }))
+  return {
+    ends: pollEnds(dpns),
+    count: dpns.reduce((n, bucket) => n + bucket.polls.length, 0),
+    complete: polls.reduce((n, bucket) => n + bucket.polls.length, 0) < POLL_BUCKETS,
+  }
+}
+
+/**
+ * Whether a contest Platform Explorer lists is still open, and when it ends. For a DPNS contest the poll tree decides:
+ * Platform Explorer derives both from mainnet's poll length, which testnet doesn't use.
+ */
+export function contestOpen(
+  r: PeContestedResource,
+  open: OpenPolls | undefined,
+): { open: boolean; endsAt: number | null | undefined } {
+  const contractId = r.dataContractIdentifier ?? DPNS.contractId()
+  const type = r.documentTypeName ?? DPNS.type
+  const peSays = { open: !r.finished, endsAt: r.endTimestamp }
+  if (!open || contractId !== DPNS.contractId() || type !== DPNS.type) return peSays
+  const endsAt = endOf(open.ends, {
+    contractId,
+    type,
+    index: r.indexName ?? DPNS.index,
+    indexValues: (r.resourceValue ?? []).map(String),
+  })
+  if (endsAt !== undefined) return { open: true, endsAt }
+  if (!open.complete) return peSays
+  return { open: false, endsAt: r.finished ? r.endTimestamp : undefined }
+}
 
 /** The next end dates, shared by the polls page and by every contest that needs its end time. */
 export function useUpcomingPolls() {
