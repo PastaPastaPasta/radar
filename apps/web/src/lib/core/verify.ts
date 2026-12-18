@@ -5,9 +5,54 @@ const sha256d = (bytes: Uint8Array): Uint8Array => sha256(sha256(bytes))
 
 const reverseHex = (hex: string): Uint8Array => hexToBytes(hex).reverse()
 
+const SPECIAL_TX_VERSION = 3
+const ASSET_UNLOCK_TYPE = 9
+const UNLOCK_PAYLOAD_BYTES = 145
+const UNLOCK_SIGNING_INFO_BYTES = 132
+const STABLE_TXID_PAYLOAD_VERSION = 2
+
+function compactSize(view: DataView, at: number): [value: number, next: number] {
+  const first = view.getUint8(at)
+  if (first < 0xfd) return [first, at + 1]
+  if (first === 0xfd) return [view.getUint16(at + 1, true), at + 3]
+  if (first === 0xfe) return [view.getUint32(at + 1, true), at + 5]
+  return [Number(view.getBigUint64(at + 1, true)), at + 9]
+}
+
+/**
+ * Where the quorum signing info (request height, quorum hash, signature) of an asset unlock starts, for the payload
+ * versions whose transaction id leaves it out. Platform signs an expired withdrawal again, and Dash Core keeps one id
+ * across those instances (`IsAssetUnlockWithStableTxid`).
+ */
+function unlockSigningInfoStart(bytes: Uint8Array): number | undefined {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+  try {
+    if (view.getInt16(0, true) < SPECIAL_TX_VERSION) return undefined
+    if (view.getUint16(2, true) !== ASSET_UNLOCK_TYPE) return undefined
+    let [count, at] = compactSize(view, 4)
+    for (; count > 0; count--) {
+      const [script, next] = compactSize(view, at + 36)
+      at = next + script + 4
+    }
+    ;[count, at] = compactSize(view, at)
+    for (; count > 0; count--) {
+      const [script, next] = compactSize(view, at + 8)
+      at = next + script
+    }
+    const [size, payload] = compactSize(view, at + 4)
+    if (size !== UNLOCK_PAYLOAD_BYTES || payload + size !== bytes.length) return undefined
+    if (view.getUint8(payload) < STABLE_TXID_PAYLOAD_VERSION) return undefined
+    return bytes.length - UNLOCK_SIGNING_INFO_BYTES
+  } catch {
+    return undefined
+  }
+}
+
 /** The transaction id of a serialized transaction, in the display order every explorer prints. */
 export function txidOfBytes(bytes: Uint8Array): string {
-  return bytesToHex(sha256d(bytes).reverse())
+  const signingInfo = unlockSigningInfoStart(bytes)
+  const hashed = signingInfo === undefined ? bytes : bytes.slice().fill(0, signingInfo)
+  return bytesToHex(sha256d(hashed).reverse())
 }
 
 /**

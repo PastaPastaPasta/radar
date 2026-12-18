@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { merkleRootOf, meetsProofOfWork, targetOfBits, txidOfBytes } from './verify'
+import { bytesToHex, hexToBytes } from '../hex'
 
 const GENESIS_HASH = '00000ffd590b1485b3caadc19b22e6379c733355108f107a430458cdf3407ab6'
 const GENESIS_MERKLE = 'e0028eb9648db56b1ac77cf090b99048a8007e2bb64b68f092c03c7f56a662c7'
@@ -64,6 +65,34 @@ describe('txidOfBytes', () => {
   it('double-hashes and reverses', () => {
     expect(txidOfBytes(new Uint8Array(0))).toBe(
       '56944c5d3f98413ef45cf54545538103cc9f298e0575820ad3591376e2e0f65d',
+    )
+  })
+
+  // Mainnet withdrawal 16715, mined in block 2589077.
+  const unlock =
+    '030009000001fcc0a51f000000001976a914abfd942375b1e26836ef3d655c91a92860837ace88ac0000000091024b41000000000000be00000094812700fe52842234966ab3e5f098fdda81c08164617976a84081011400000000000000b47c400fd8723946d5428aca975f35b6049ca11f82f787001d87983d8baa22ab4373e165a932ea2321d91679bd256bfc007bd9cd9c055068bd53f439949e5a258889852c11dd5de1cefed963bb67e0dbff4600bbecfee49b44036e6c722243f1'
+  const payloadVersionAt = unlock.length / 2 - 145
+
+  it('leaves the quorum signing info out of a version 2 asset unlock', () => {
+    const bytes = hexToBytes(unlock)
+    expect(txidOfBytes(bytes)).toBe(
+      'a1d708a5dea0aabe6a5c711ecd00c144e9587562298a13501f85a4ad9bc3b215',
+    )
+    expect(bytesToHex(bytes)).toBe(unlock)
+  })
+
+  it('hashes all of a version 1 asset unlock', () => {
+    const bytes = hexToBytes(unlock)
+    bytes[payloadVersionAt] = 1
+    expect(txidOfBytes(bytes)).toBe(
+      '8a67d1178de8da199defdc06a81b8a42e846d918b12fd2cb6a7ab3d9a4892929',
+    )
+  })
+
+  it('hashes all of a transaction that ends before its payload does', () => {
+    const bytes = hexToBytes(unlock).slice(0, -1)
+    expect(txidOfBytes(bytes)).toBe(
+      '4ab95e56050830e00d0f6e7552a04f9cd3467db8a842c42765d0b56d84d1d67e',
     )
   })
 })
