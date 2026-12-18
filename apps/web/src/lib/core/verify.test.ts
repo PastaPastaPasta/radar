@@ -81,6 +81,14 @@ describe('txidOfBytes', () => {
     expect(bytesToHex(bytes)).toBe(unlock)
   })
 
+  it('reads a version 2 asset unlock that is a view into a longer buffer', () => {
+    const buffer = hexToBytes(`ff${unlock}ff`)
+    expect(txidOfBytes(buffer.subarray(1, -1))).toBe(
+      'a1d708a5dea0aabe6a5c711ecd00c144e9587562298a13501f85a4ad9bc3b215',
+    )
+    expect(bytesToHex(buffer)).toBe(`ff${unlock}ff`)
+  })
+
   it('hashes all of a version 1 asset unlock', () => {
     const bytes = hexToBytes(unlock)
     bytes[payloadVersionAt] = 1
