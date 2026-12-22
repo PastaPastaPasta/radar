@@ -90,6 +90,8 @@ export function sdkSplit(opts: { fixtures?: boolean } = {}): Plugin {
     },
     config() {
       return {
+        // The dev server's dependency bundler runs without this plugin, so it can't load the shim's virtual module.
+        optimizeDeps: { exclude: ['@dashevo/wasm-sdk/compressed'] },
         resolve: {
           alias: [
             { find: /^@dashevo\/evo-sdk$/, replacement: evoSdkSourceFile() },
